@@ -1,0 +1,24 @@
+# One item = one scope point of BESTIARENA_PLAN ch. 5. size: S = 1, M = 2, L = 4, set once.
+# status: todo | wip | hotovo | blokováno | čeká na Olina | ověřeno (Olin only). Regenerate: go run ./Tools/bestia progress
+milestones: [M0, M1, M2, M3, M4, M5, M6]
+
+notes:
+  - "Viditelnost repa čeká na Olina (otázka 1); repo je zatím jen místní a píše se jako veřejné."
+  - "align-repo.sh nezná stack Unreal: použitý stack go, pravidla Unrealu jsou ručně v .gitignore."
+
+items:
+  - {id: M0-1, milestone: M0, name: "repo, konvence, CLAUDE.md, README, CI na Linuxu pro sim test", size: S, status: hotovo, done: 2026-12-25, evidence: ".github/workflows/ci.yml; go run ./Tools/bestia sim test"}
+  - {id: M0-2, milestone: M0, name: "jádro BestiaSim (pevný krok, otisk stavu) a simcli", size: S, status: hotovo, done: 2026-12-25, evidence: "go run ./Tools/bestia sim test"}
+  - {id: M0-3, milestone: M0, name: "bestia: doctor, data check, sim, ue, test, progress; čekání na cizí engine", size: M, status: hotovo, done: 2026-12-25, evidence: "go test ./Tools/bestia; go run ./Tools/bestia doctor"}
+  - {id: M0-4, milestone: M0, name: "projekt z textu, tři moduly, ue build bez okna", size: M, status: todo}
+  - {id: M0-5, milestone: M0, name: "prázdná mapa z commandletu s vlastní značkou", size: S, status: todo}
+  - {id: M0-6, milestone: M0, name: "ue test: automation test a shoda otisků se simcli", size: S, status: todo}
+  - {id: M0-7, milestone: M0, name: "balíček pro Mac, běh s -AgentMode do result.json", size: M, status: todo}
+  - {id: M0-8, milestone: M0, name: "MCP na 8018: nástroje, krychle, snímek, klávesa", size: M, status: todo}
+  - {id: M0-9, milestone: M0, name: "docs/overeni.md (OVĚŘ z kap. 2.4) a docs/metrics.yaml", size: S, status: wip}
+  - {id: M1-1, milestone: M1, name: "jádro boje bez enginu (kap. 5, M1)", size: L, status: todo}
+  - {id: M2-1, milestone: M2, name: "šedý Unreal, pak STOP", size: L, status: todo}
+  - {id: M3-1, milestone: M3, name: "linka assetů na jednom řezu, pak STOP", size: L, status: todo}
+  - {id: M4-1, milestone: M4, name: "dvě postavy, MVP, pak STOP", size: L, status: todo}
+  - {id: M5-1, milestone: M5, name: "plná šíře", size: L, status: todo}
+  - {id: M6-1, milestone: M6, name: "vydání", size: M, status: todo}

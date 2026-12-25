@@ -1,0 +1,25 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.9",
+	"Category": "",
+	"Description": "Bestiarena: an original 1v1 3D fighting game",
+	"Modules": [
+		{ "Name": "BestiaSim", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "BestiaGame", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "BestiaEditor", "Type": "Editor", "LoadingPhase": "Default" }
+	],
+	"DisableEnginePluginsByDefault": true,
+	"Plugins": [
+		{ "Name": "ModelContextProtocol", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "ToolsetRegistry", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "EditorToolset", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "SceneCaptureToolset", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "PerfToolset", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "AutomationTestToolset", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "ConfigSettingsToolset", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "BlueprintToolsets", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "InputToolset", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "EnhancedInput", "Enabled": true },
+		{ "Name": "Cascade", "Enabled": true }
+	]
+}

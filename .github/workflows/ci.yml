@@ -1,0 +1,18 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go vet ./Tools/bestia
+      - run: go test ./Tools/bestia
+      - run: go run ./Tools/bestia data check
+      # the golden hashes were written on macOS: the same bits on Linux are the determinism check of plan ch. 2.5
+      - run: go run ./Tools/bestia sim test

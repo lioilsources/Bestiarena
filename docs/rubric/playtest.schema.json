@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bestiarena fresh-player playtest report",
+  "type": "object",
+  "required": ["rubric", "prompt_version", "judge", "build", "minutes_played", "matches", "fun", "defects"],
+  "additionalProperties": false,
+  "properties": {
+    "rubric": { "const": "playtest" },
+    "prompt_version": { "type": "string", "pattern": "^play-[0-9]+$" },
+    "judge": { "type": "string" },
+    "build": { "type": "string", "pattern": "^b[0-9]{3}$" },
+    "minutes_played": { "type": "integer", "minimum": 0 },
+    "matches": {
+      "type": "object",
+      "required": ["played", "won"],
+      "additionalProperties": false,
+      "properties": { "played": { "type": "integer", "minimum": 0 }, "won": { "type": "integer", "minimum": 0 } }
+    },
+    "fun": {
+      "type": "object",
+      "required": ["score", "why"],
+      "additionalProperties": false,
+      "properties": { "score": { "type": "integer", "minimum": 1, "maximum": 5 }, "why": { "type": "string" } }
+    },
+    "defects": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "severity", "title", "steps", "expected", "actual", "repro_input", "shot"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^b[0-9]{3}-[0-9]{2}$" },
+          "category": { "enum": ["crash", "input", "rules", "ai", "camera", "animation", "ui", "perf", "other"] },
+          "severity": { "enum": ["blocker", "major", "minor"] },
+          "title": { "type": "string" },
+          "steps": { "type": "string" },
+          "expected": { "type": "string" },
+          "actual": { "type": "string" },
+          "repro_input": { "type": "string" },
+          "shot": { "type": "string" }
+        }
+      }
+    },
+    "verify": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "result"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^b[0-9]{3}-[0-9]{2}$" },
+          "result": { "enum": ["fixed", "better", "same"] }
+        }
+      }
+    }
+  }
+}

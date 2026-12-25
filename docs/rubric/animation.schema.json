@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bestiarena animation judge report",
+  "type": "object",
+  "required": ["rubric", "prompt_version", "judge", "clip", "scores", "overall", "pass", "unsure", "notes"],
+  "additionalProperties": false,
+  "properties": {
+    "rubric": { "const": "animation" },
+    "prompt_version": { "type": "string", "pattern": "^anim-[0-9]+$" },
+    "judge": { "type": "string" },
+    "clip": { "type": "string" },
+    "build": { "type": "string", "pattern": "^b[0-9]{3}$" },
+    "scores": {
+      "type": "object",
+      "required": ["readability", "silhouette_match", "anatomy", "contact", "flow", "distinctness"],
+      "additionalProperties": false,
+      "properties": {
+        "readability": { "$ref": "#/$defs/score" },
+        "silhouette_match": { "$ref": "#/$defs/score" },
+        "anatomy": { "$ref": "#/$defs/score" },
+        "contact": { "$ref": "#/$defs/score" },
+        "flow": { "$ref": "#/$defs/score" },
+        "distinctness": { "$ref": "#/$defs/score" }
+      }
+    },
+    "overall": { "$ref": "#/$defs/score" },
+    "pass": { "type": "boolean" },
+    "unsure": { "type": "boolean" },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["criterion", "frame", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "criterion": { "enum": ["readability", "silhouette_match", "anatomy", "contact", "flow", "distinctness"] },
+          "frame": { "type": "integer", "minimum": 1 },
+          "text": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": { "score": { "type": "integer", "minimum": 0, "maximum": 10 } }
+}

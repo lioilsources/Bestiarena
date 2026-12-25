@@ -36,4 +36,5 @@ Každý build, test a balíček se sám zapíše do `docs/lab/runs.jsonl` (proje
 - Cesta k enginu jen v `Tools/bestia/local.yaml` (mimo git, `engine: <cesta>`) nebo `BESTIA_ENGINE`.
 
 ## Kam dál
+Workflow rolí, buildů, předávek a soudců: `docs/WORKFLOW.md` (briefy rolí `docs/roles/`).
 `plans/BESTIARENA_PLAN.md` (kap. 2 architektura, kap. 5 milníky), `plans/ROZHODNUTI.md`, `docs/overeni.md`, `docs/lab/`.

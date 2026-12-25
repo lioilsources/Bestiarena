@@ -12,14 +12,16 @@ go run ./Tools/bestia test        # data check + sim test + ue test (bez enginu 
 go test ./Tools/bestia
 go run ./Tools/bestia doctor      # stroj, engine, Metal, běžící procesy enginu
 ```
-Další: `ue build | levels | package --platform mac | smoke | mcp smoke`, `progress`. Časy jdou samy do `docs/metrics.yaml`.
+Další: `ue build | levels | package --platform mac|win64|linux | smoke | mcp smoke`, `progress`, `lab report`.
+Každý build, test a balíček se sám zapíše do `docs/lab/runs.jsonl` (projekt je laboratoř) a časy do `docs/metrics.yaml`.
 
 ## Mapa
 - `Source/BestiaSim/` čisté C++20 jádro boje, bez enginu; tytéž zdrojáky překládá `Tools/simcli`.
 - `Source/BestiaGame/` běh hry a automation testy (`Bestia.*`); `Source/BestiaEditor/` commandlety a `BestiaToolset` (MCP).
 - `Tools/bestia/` Go, jediný vstupní bod. `Tools/simcli/` program nad jádrem a `golden.txt` s otisky.
 - `Data/` JSON (údery, postavy, AI, arény). `docs/overeni.md` výsledky míst OVĚŘ, `docs/metrics.yaml` časy.
-- `run/` (mimo git) logy, PID, balíček, reporty testů. `Content/` (mimo git) jen generované assety.
+- `run/` (mimo git, symlink na externí disk MacBooku) logy, PID, balíček, reporty. `Content/` (mimo git) jen generované assety.
+- `plans/ROZHODNUTI.md` rozhodnutí Olina, mají přednost před plánem. Kódy postav: `mia`, `bestie`.
 
 ## Invarianty
 - Jádro: žádná hlavička enginu (kromě `BestiaSimModule.cpp`), žádný `float`/`double`, čas ani náhoda mimo seed.
@@ -33,4 +35,4 @@ Další: `ue build | levels | package --platform mac | smoke | mcp smoke`, `prog
 - Cesta k enginu jen v `Tools/bestia/local.yaml` (mimo git, `engine: <cesta>`) nebo `BESTIA_ENGINE`.
 
 ## Kam dál
-`plans/BESTIARENA_PLAN.md` (kap. 2 architektura, kap. 5 milníky), `docs/overeni.md`, `README.md`.
+`plans/BESTIARENA_PLAN.md` (kap. 2 architektura, kap. 5 milníky), `plans/ROZHODNUTI.md`, `docs/overeni.md`, `docs/lab/`.

@@ -26,5 +26,5 @@ bin/
 *.xcodeproj/
 *.xcworkspace/
 # local tool state
-/run/
+/run
 /Tools/bestia/local.yaml

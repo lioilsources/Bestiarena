@@ -8,7 +8,7 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 
 | Milník | Hotovo (body) | Blokováno nebo čeká na Olina | Rozpracováno | Zbývá |
 |---|---|---|---|---|
-| M0 | 4 / 13 | 0 | 1 | 8 |
+| M0 | 5 / 14 | 0 | 1 | 8 |
 | M1 | 0 / 4 | 0 | 0 | 4 |
 | M2 | 0 / 4 | 0 | 0 | 4 |
 | M3 | 0 / 4 | 0 | 0 | 4 |
@@ -18,12 +18,12 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 
 ## Odchylky a výklady plánu
 
-- Viditelnost repa čeká na Olina (otázka 1); repo je zatím jen místní a píše se jako veřejné.
+- Rozhodnutí Olina z 25. 12. jsou v plans/ROZHODNUTI.md: veřejné repo, nic na NAS (run/ je symlink na externí disk), kódy postav mia a bestie, platformy macOS, Windows a Linux (M0 balí jen Mac).
 - align-repo.sh nezná stack Unreal: použitý stack go, pravidla Unrealu jsou ručně v .gitignore.
 
 ## Tempo
 
-- 2026-12-25: 4 bodů
+- 2026-12-25: 5 bodů
 
 ## Položky
 
@@ -37,6 +37,7 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 | M0-6 | ue test: automation test a shoda otisků se simcli | S | todo |  |  |
 | M0-7 | balíček pro Mac, běh s -AgentMode do result.json | M | todo |  |  |
 | M0-8 | MCP na 8018: nástroje, krychle, snímek, klávesa | M | todo |  |  |
+| M0-10 | laboratoř: každý build, test a balíček do docs/lab/runs.jsonl, bestia lab log a lab report | S | hotovo | 2026-12-25 | docs/lab/runs.jsonl; go test ./Tools/bestia (TestLabReport) |
 | M0-9 | docs/overeni.md (OVĚŘ z kap. 2.4) a docs/metrics.yaml | S | wip |  |  |
 | M1-1 | jádro boje bez enginu (kap. 5, M1) | L | todo |  |  |
 | M2-1 | šedý Unreal, pak STOP | L | todo |  |  |

@@ -16,11 +16,13 @@ const usage = `usage: go run ./Tools/bestia <command>
   sim build | test           simcli without the engine: core purity, selftest, golden hashes
   sim test --update          rewrite Tools/simcli/golden.txt (only after an intended rule change)
   ue build | test | levels   engine wrappers; each waits until no other engine process runs
-  ue package --platform mac  levels (if missing) + BuildCookRun + ue smoke
+  ue package --platform mac|win64|linux  levels (if missing) + BuildCookRun (+ ue smoke on mac)
   ue smoke                   run the packaged app with -AgentMode, read its result.json
   ue mcp                     start the editor on MCP port 8018 and run the MCP smoke
   test                       gate: data check + sim test + ue test (ue test skipped without an engine)
   progress                   plans/progress.yaml -> PROGRESS.md
+  lab log <what> <s> [fail]  append a run made outside bestia to docs/lab/runs.jsonl
+  lab report                 docs/lab/runs.jsonl -> docs/lab/summary.md (build, test, package runs log themselves)
   metrics add <key> <value>  append to docs/metrics.yaml`
 
 func main() {
@@ -33,7 +35,9 @@ func main() {
 		os.Exit(2)
 	}
 	start := time.Now()
-	if err := run(args); err != nil {
+	err := run(args)
+	labRecord(args, time.Since(start), err)
+	if err != nil {
 		fail(err)
 	}
 	if err := recordDuration(args, time.Since(start)); err != nil {
@@ -53,6 +57,8 @@ func run(args []string) error {
 		return testAll()
 	case "progress":
 		return progress()
+	case "lab":
+		return lab(sub, rest)
 	case "data":
 		if sub == "check" {
 			return dataCheck("Data")

@@ -129,15 +129,15 @@ func ue(sub string, args []string) error {
 	case "test":
 		return e.test()
 	case "package":
-		if flag(args, "--platform") == "mac" {
-			return e.pack()
+		if p := uatPlatform[flag(args, "--platform")]; p != "" {
+			return e.pack(p)
 		}
 	case "smoke":
 		return smoke()
 	case "mcp":
 		return e.mcp(args)
 	}
-	return errors.New("usage: ue build | test | levels | package --platform mac | smoke | mcp")
+	return errors.New("usage: ue build | test | levels | package --platform mac|win64|linux | smoke | mcp")
 }
 
 // logged runs a command with a time limit, copying its output to the terminal and to run/<name>.log.
@@ -267,17 +267,20 @@ func compareHashes(log []byte) error {
 	return nil
 }
 
-// pack: BuildCookRun for Mac into run/package, then the smoke run of the app. Over 10 minutes: start it with nohup.
-func (e engine) pack() error {
+// target platforms (plans/ROZHODNUTI.md 6); win64 and linux need their own toolchain or machine, M0 packages Mac only
+var uatPlatform = map[string]string{"mac": "Mac", "win64": "Win64", "linux": "Linux"}
+
+// pack: BuildCookRun into run/package/<Platform>, then on Mac the smoke run of the app. Over 10 minutes: start it with nohup.
+func (e engine) pack(platform string) error {
 	if err := e.ensureLevels(); err != nil {
 		return err
 	}
-	archive, err := filepath.Abs("run/package")
+	archive, err := filepath.Abs(filepath.Join("run/package", platform))
 	if err != nil {
 		return err
 	}
 	out, err := logged("ue-package", 90*time.Minute, filepath.Join(e.batch, "RunUAT.sh"), "BuildCookRun", "-project="+e.project,
-		"-platform=Mac", "-clientconfig=Development", "-build", "-cook", "-stage", "-pak", "-archive",
+		"-platform="+platform, "-clientconfig=Development", "-build", "-cook", "-stage", "-pak", "-archive",
 		"-archivedirectory="+archive, "-unattended", "-nop4", "-utf8output",
 		"-ubtargs=-UBADisableRemote") // UBT under UAT otherwise listens on 0.0.0.0:1345
 	if bytes.Contains(out, []byte("Listening on 0.0.0.0")) {
@@ -286,12 +289,15 @@ func (e engine) pack() error {
 	if err != nil {
 		return fmt.Errorf("ue package failed, see run/ue-package.log: %w", err)
 	}
+	if platform != "Mac" {
+		return nil
+	}
 	return smoke()
 }
 
 // smoke runs the packaged app off-screen with -AgentMode and judges it by its result file and markers (plan M0).
 func smoke() error {
-	apps, _ := filepath.Glob("run/package/Mac*/Bestiarena.app/Contents/MacOS/Bestiarena")
+	apps, _ := filepath.Glob("run/package/Mac/Mac*/Bestiarena.app/Contents/MacOS/Bestiarena")
 	if len(apps) == 0 {
 		return errors.New("no packaged app under run/package, run ue package --platform mac")
 	}

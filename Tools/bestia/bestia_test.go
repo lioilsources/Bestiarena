@@ -110,3 +110,18 @@ func TestProgressText(t *testing.T) {
 		t.Error("hotovo without evidence accepted")
 	}
 }
+
+func TestLabReport(t *testing.T) {
+	runs := []labRun{
+		{What: "ue build", DurationS: 200, PeakRSSMB: 900, OK: true, At: "a"},
+		{What: "ue build", DurationS: 100, PeakRSSMB: 1200, OK: true, At: "b"},
+		{What: "ue build", DurationS: 5, OK: false, At: "c"},
+	}
+	out := labReport(runs)
+	if !strings.Contains(out, "| ue build | 3 | 2 | 200.0 | 200.0 | 1200 | c |") {
+		t.Fatalf("report row wrong:\n%s", out)
+	}
+	if labKey([]string{"ue", "build"}) != "ue build" || labKey([]string{"test"}) != "test" {
+		t.Error("lab key")
+	}
+}

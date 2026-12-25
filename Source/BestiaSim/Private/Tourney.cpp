@@ -52,6 +52,12 @@ uint64_t fuzz_hash(const GameData& d, uint64_t seed, int32_t n, int32_t* stuck) 
 	return h.h;
 }
 
+uint64_t golden_seed_hash(const GameData& d, uint64_t seed) {
+	const int32_t a = 0, b = d.nfighters > 1 ? 1 : 0;
+	Entrant e[2] = {{seed % 2 ? a : b, CK_RANDOM, -1}, {seed % 2 ? b : a, CK_RANDOM, -1}};
+	return play_match(d, e, seed, nullptr, 0).hash;
+}
+
 std::vector<GoldenEntry> golden_hashes(const GameData& d) {
 	std::vector<GoldenEntry> out;
 	const int32_t a = 0, b = d.nfighters > 1 ? 1 : 0;
@@ -60,10 +66,7 @@ std::vector<GoldenEntry> golden_hashes(const GameData& d) {
 		out.push_back({"idle", play_match(d, e, 0, nullptr, 0).hash});
 	}
 	const uint64_t seeds[] = {1, 2, 42, 1234};
-	for (const uint64_t s : seeds) {
-		Entrant e[2] = {{s % 2 ? a : b, CK_RANDOM, -1}, {s % 2 ? b : a, CK_RANDOM, -1}};
-		out.push_back({"seed" + std::to_string(s), play_match(d, e, s, nullptr, 0).hash});
-	}
+	for (const uint64_t s : seeds) out.push_back({"seed" + std::to_string(s), golden_seed_hash(d, s)});
 	out.push_back({"fuzz1000", fuzz_hash(d, 1000, 1000, nullptr)});
 	Hasher h;
 	for (int64_t k = 0; k < 2 * roster_size(d) * 2; ++k) {

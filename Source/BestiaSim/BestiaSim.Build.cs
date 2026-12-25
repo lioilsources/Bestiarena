@@ -10,5 +10,8 @@ public class BestiaSim : ModuleRules
 		PCHUsage = PCHUsageMode.NoSharedPCHs;
 		PrivatePCHHeaderFile = "Private/BestiaSimPCH.h";
 		FPSemantics = FPSemanticsMode.Precise;
+		// simcli compiles every file on its own; the engine build does the same, so helpers in anonymous namespaces
+		// of different files can never collide
+		bUseUnity = false;
 	}
 }

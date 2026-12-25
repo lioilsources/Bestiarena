@@ -6,6 +6,7 @@
 //   simcli [--data DIR] --tourney N SEED THREADS DIR  all roster pairs on THREADS threads, JSON summary, worst replays in DIR
 //   simcli [--data DIR] --fuzz N SEED              N random matches with invariant checks
 //   simcli [--data DIR] --reach                    reach of every move against every fighter
+//   simcli [--data DIR] --trace P1 C1 P2 C2 SEED FROM TO  one line per frame of a match (states, inputs, events)
 #include "BestiaSim/Replay.h"
 #include "BestiaSim/Tourney.h"
 #include "tests.h"
@@ -234,6 +235,28 @@ static int cmd_tourney(const GameData& d, int64_t n, uint64_t seed, int32_t thre
 	return stuck ? 1 : 0;
 }
 
+static int cmd_trace(const GameData& d, char** a) {
+	Entrant e[2];
+	if (!parse_entrant(d, a[0], a[1], e[0]) || !parse_entrant(d, a[2], a[3], e[1])) return usage();
+	const uint64_t seed = std::strtoull(a[4], nullptr, 10);
+	const int from = std::atoi(a[5]), to = std::atoi(a[6]);
+	MatchState s = start_match(d, e[0].fighter, e[1].fighter);
+	Controller c[2];
+	for (int i = 0; i < 2; ++i) init_controller(c[i], e[i].kind, e[i].ai, i, mix_seed(seed, static_cast<uint64_t>(i) + 1));
+	while (s.winner < 0 && s.t < to) {
+		const InputMask x = control(c[0], s, d), y = control(c[1], s, d);
+		step(s, d, x, y);
+		if (s.t < from) continue;
+		std::printf("%5d r%d d%5d", s.t, s.round, distance(s));
+		for (const FighterState& f : s.f) {
+			const char* mv = f.move >= 0 ? d.fighters[f.def].moves[f.move].id : "-";
+			std::printf(" | %03x %-9s %-12s mf%2d hp%3d ev%d", f.held, state_name(f.state), mv, f.mf, f.health, f.event);
+		}
+		std::printf("\n");
+	}
+	return 0;
+}
+
 static int cmd_reach(const GameData& d) {
 	for (int32_t a = 0; a < d.nfighters; ++a) {
 		const FighterDef& f = d.fighters[a];
@@ -274,5 +297,6 @@ int main(int argc, char** argv) {
 	}
 	if (std::strcmp(cmd, "--fuzz") == 0 && n == 2) return run_fuzz(d, std::atoi(rest[0]), std::strtoull(rest[1], nullptr, 10));
 	if (std::strcmp(cmd, "--reach") == 0) return cmd_reach(d);
+	if (std::strcmp(cmd, "--trace") == 0 && n == 7) return cmd_trace(d, rest);
 	return usage();
 }

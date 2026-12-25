@@ -17,6 +17,7 @@ Každý build, test a balíček se sám zapíše do `docs/lab/runs.jsonl` (proje
 
 ## Mapa
 - `Source/BestiaSim/` čisté C++20 jádro boje, bez enginu; tytéž zdrojáky překládá `Tools/simcli`.
+  Pravidla boje, AI, příkazy (`sim tourney`, `sim replay`, `data report`): `docs/jadro.md`.
 - `Source/BestiaGame/` běh hry a automation testy (`Bestia.*`); `Source/BestiaEditor/` commandlety a `BestiaToolset` (MCP).
 - `Tools/bestia/` Go, jediný vstupní bod. `Tools/simcli/` program nad jádrem a `golden.txt` s otisky.
 - `Data/` JSON (údery, postavy, AI, arény). `docs/overeni.md` výsledky míst OVĚŘ, `docs/metrics.yaml` časy.

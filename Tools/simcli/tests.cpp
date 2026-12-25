@@ -271,7 +271,7 @@ void mechanics(const GameData& d) {
 		check(sim.move(1, slow).startup > sim.move(0, m).startup, "the bestie move is slower");
 		check(sim.f(1).event == EV_COUNTER || sim.f(1).event == EV_LAUNCH, "counter hit registered");
 		check(sim.f(1).health == d.fighters[bestie].health - sim.move(0, m).damage * COUNTER_PCT / 100, "counter damage");
-		check(sim.f(1).state == FS_AIR, "st_rk launches on counter");
+		check(sim.f(1).state == FS_AIR, "st_rk knocks down on counter");
 	}
 	{
 		Scenario sc("counter stagger adds hitstun");

@@ -4,12 +4,12 @@
   "silhouette": "bestie_st_lp",
   "context": "stand",
   "input": "LP",
-  "frames": { "startup": 13, "active": 3, "recovery": 15 },
+  "frames": { "startup": 11, "active": 3, "recovery": 18 },
   "level": "high",
-  "damage": 10,
+  "damage": 12,
   "hitstop": 7,
-  "blockstun": 13,
-  "hitstun": 19,
+  "blockstun": 16,
+  "hitstun": 22,
   "on_counter": "stagger",
   "reaction": "high_light",
   "pushback_mm": 300,
@@ -17,21 +17,21 @@
   "reach_assist_mm": 0,
   "cancel": [
     {
-      "from": 17,
-      "to": 21,
+      "from": 15,
+      "to": 19,
       "into": ["bestie.st_rp"]
     }
   ],
   "hit": [
     {
-      "f": [13, 15],
+      "f": [11, 13],
       "bone": "claw_l",
       "r_mm": 90,
       "len_mm": 500
     }
   ],
   "events": [
-    { "f": 13, "sfx": "claw_light", "fx": "spark_high" }
+    { "f": 11, "sfx": "claw_light", "fx": "spark_high" }
   ],
   "generated": {
     "root_mm": [],

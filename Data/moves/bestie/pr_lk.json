@@ -4,7 +4,7 @@
   "silhouette": "bestie_pr_lk",
   "context": "prowl",
   "input": "LK",
-  "frames": { "startup": 16, "active": 3, "recovery": 22 },
+  "frames": { "startup": 14, "active": 3, "recovery": 22 },
   "level": "low",
   "damage": 12,
   "hitstop": 7,
@@ -18,14 +18,14 @@
   "cancel": [],
   "hit": [
     {
-      "f": [16, 18],
+      "f": [14, 16],
       "bone": "claw_l",
       "r_mm": 100,
-      "len_mm": 600
+      "len_mm": 620
     }
   ],
   "events": [
-    { "f": 16, "sfx": "tail_sweep", "fx": "spark_low" }
+    { "f": 14, "sfx": "tail_sweep", "fx": "spark_low" }
   ],
   "generated": {
     "root_mm": [],

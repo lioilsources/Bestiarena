@@ -4,13 +4,13 @@
   "silhouette": "mia_st_rk",
   "context": "stand",
   "input": "RK",
-  "frames": { "startup": 16, "active": 3, "recovery": 22 },
+  "frames": { "startup": 18, "active": 3, "recovery": 20 },
   "level": "high",
   "damage": 20,
   "hitstop": 10,
   "blockstun": 14,
   "hitstun": 26,
-  "on_counter": "launch",
+  "on_counter": "knockdown",
   "reaction": "high_heavy",
   "pushback_mm": 500,
   "tracks": "both",
@@ -18,14 +18,14 @@
   "cancel": [],
   "hit": [
     {
-      "f": [16, 18],
+      "f": [18, 20],
       "bone": "foot_r",
       "r_mm": 100,
       "len_mm": 550
     }
   ],
   "events": [
-    { "f": 16, "sfx": "kick_heavy", "fx": "spark_high" }
+    { "f": 18, "sfx": "kick_heavy", "fx": "spark_high" }
   ],
   "generated": {
     "root_mm": [],

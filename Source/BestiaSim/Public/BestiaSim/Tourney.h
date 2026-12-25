@@ -27,6 +27,9 @@ struct GoldenEntry {
 /** The named runs whose hashes are in Tools/simcli/golden.txt (simcli and the engine compute the same). */
 BESTIA_API std::vector<GoldenEntry> golden_hashes(const GameData& d);
 
+/** Final hash of the golden run "seed<N>": random input on both sides, the fighters alternate with the seed. */
+BESTIA_API uint64_t golden_seed_hash(const GameData& d, uint64_t seed);
+
 /** Hash over the results of n random-input matches from a seed: the determinism check of plan ch. 2.5. */
 BESTIA_API uint64_t fuzz_hash(const GameData& d, uint64_t seed, int32_t n, int32_t* stuck);
 

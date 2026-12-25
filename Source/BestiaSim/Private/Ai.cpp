@@ -118,17 +118,21 @@ int32_t fastest_reaching(const GameData& d, const FighterState& me, const Fighte
 }
 
 /** Longest reach among the ground strikes: the distance the AI walks to. */
+/** The distance the AI walks to: the reach of its fastest standing strike, so the quick answers are in range too. */
 mm poke_range(const GameData& d, const FighterState& me, const FighterState& op) {
 	const FighterDef& fd = d.fighters[me.def];
-	mm best = 0;
+	int32_t best = -1;
 	for (int32_t m = 0; m < fd.nmoves; ++m) {
-		if (fd.moves[m].ctx == CTX_STAND) best = imax(best, reach(d, me, m, op, false));
+		const MoveDef& mv = fd.moves[m];
+		if (mv.ctx != CTX_STAND || reach(d, me, m, op, false) == 0) continue;
+		if (best < 0 || mv.startup < fd.moves[best].startup) best = m;
 	}
-	return best;
+	return best < 0 ? 0 : reach(d, me, best, op, false);
 }
 
-/** A random move of a level class that reaches: 0 any strike, LV_LOW lows, LV_THROW throws. */
-int32_t pick_move(Controller& c, const GameData& d, const FighterState& me, const FighterState& op, mm dist, int32_t want) {
+/** A random move of a class that reaches: 0 any strike, LV_LOW lows, LV_THROW throws, -1 crouching moves. */
+int32_t pick_move(Controller& c, const GameData& d, const FighterState& me, const FighterState& op, mm dist, int32_t want,
+	frame max_startup = 999) {
 	const FighterDef& fd = d.fighters[me.def];
 	int32_t cand[MAX_MOVES];
 	int32_t n = 0;
@@ -136,17 +140,31 @@ int32_t pick_move(Controller& c, const GameData& d, const FighterState& me, cons
 		const MoveDef& mv = fd.moves[m];
 		if (!ground_move(mv)) continue;
 		if (want == LV_LOW && mv.level != LV_LOW) continue;
+		if (want == -1 && (mv.ctx != CTX_CROUCH || mv.level == LV_THROW)) continue;
 		if (want == LV_THROW && mv.level != LV_THROW) continue;
 		if (want == 0 && mv.level == LV_THROW) continue;
-		if (reach(d, me, m, op, false) < dist) continue;
+		if (reach(d, me, m, op, false) < dist || mv.startup > max_startup) continue;
 		cand[n++] = m;
 	}
 	return n > 0 ? cand[c.rng.below(n)] : -1;
 }
 
-InputMask guard(const GameData& d, const FighterState& op, const Obs& ov) {
+/** Guard against what the opponent is doing. stand is IN_BACK (walks away while guarding) or IN_BLOCK (holds the spot). */
+InputMask guard(const GameData& d, const FighterState& op, const Obs& ov, InputMask stand = IN_BACK) {
 	if (ov.state == FS_ATTACK && ov.move >= 0 && move_of(d, op, ov.move).level == LV_LOW) return static_cast<InputMask>(IN_BACK | IN_DOWN);
-	return IN_BACK;
+	return stand;
+}
+
+/** Guard posture from memory: an opponent who mostly goes high (or throws) is met crouching, which ducks it. */
+InputMask posture(const Controller& c, const AiDef& a, const GameData& d, const FighterState& op, const Obs& ov) {
+	if (ov.state == FS_ATTACK && ov.move >= 0) {
+		const int32_t lv = move_of(d, op, ov.move).level;
+		if (lv == LV_LOW) return static_cast<InputMask>(IN_BACK | IN_DOWN);
+		if (lv == LV_MID) return IN_BLOCK;
+	}
+	if (a.adapt_pm > 0 && c.levels[0] > 2 * c.levels[1] + 4) return static_cast<InputMask>(IN_BACK | IN_DOWN);
+	// the AI guards on the spot with the block button: walking back would hand the opponent the ring
+	return IN_BLOCK;
 }
 
 const Obs& delayed(const Controller& c, const MatchState& s, frame delay) {
@@ -161,6 +179,34 @@ InputMask ai(Controller& c, const MatchState& s, const GameData& d) {
 	const Obs& ov = delayed(c, s, a.reaction);
 	if (op.event == EV_BLOCK) ++c.opp_blocked;
 	if (op.event == EV_HIT || op.event == EV_COUNTER || op.event == EV_LAUNCH) ++c.opp_hit;
+	// remember what levels the opponent attacks at (seen late, like everything about the opponent)
+	if (ov.state == FS_ATTACK && ov.move >= 0 && ov.move_start != c.last_opp_start) {
+		c.last_opp_start = ov.move_start;
+		const int32_t lv = move_of(d, op, ov.move).level;
+		for (int32_t& n : c.levels) n = n * 7 / 8;
+		c.levels[lv == LV_MID ? 1 : (lv == LV_LOW ? 2 : 0)] += 8;
+	}
+	// what my own body feels is known at once; the frame data of the opponent's move is known from experience
+	if ((me.event == EV_BLOCK || me.event == EV_HIT || me.event == EV_COUNTER) && op.state == FS_ATTACK) {
+		const frame opp_rem = move_of(d, op, op.move).total - op.mf;
+		const frame adv = opp_rem - me.slen; // > 0: the opponent is still busy when I can act
+		c.punish_move = -1;
+		if (me.event == EV_BLOCK && adv > 0 && c.rng.chance(a.punish_pm)) {
+			c.punish_move = pick_punish(d, me, op, distance(s), adv);
+			// nothing fast enough to punish: still take the turn, the opponent's next move starts later than mine
+			if (c.punish_move < 0) c.punish_move = fastest_reaching(d, me, op, distance(s));
+		} else if (adv <= 0 && c.rng.chance(a.block_pm)) {
+			c.guard_until = s.t + me.slen + me.freeze - adv + 6;
+		}
+	}
+	if (c.punish_move >= 0 && (me.state == FS_BLOCKSTUN || actionable(me))) {
+		if (frames_to_act(s, d, c.me) <= 2) {
+			const int32_t m = c.punish_move;
+			c.punish_move = -1;
+			return press(c, move_mask(move_of(d, me, m)));
+		}
+		return IN_BACK;
+	}
 	const bool hurt = me.state == FS_HITSTUN || me.state == FS_AIR || me.state == FS_THROWN || me.state == FS_DOWN;
 	if (c.plan_len > 0) {
 		if (!hurt) return plan_next(c);
@@ -211,7 +257,7 @@ InputMask ai(Controller& c, const MatchState& s, const GameData& d) {
 	case FS_GETUP:
 	case FS_ROLL:
 	case FS_AIR:
-		return guard(d, op, ov);
+		return guard(d, op, ov, IN_BLOCK);
 	default:
 		return c.hold & (IN_FORWARD | IN_BACK);
 	}
@@ -231,7 +277,7 @@ InputMask ai(Controller& c, const MatchState& s, const GameData& d) {
 			}
 			if (c.defend) {
 				if (om.level == LV_THROW) return IN_DOWN; // duck the throw
-				return guard(d, op, ov);
+				return guard(d, op, ov, IN_BLOCK);
 			}
 		}
 		// 2. punish a move in its recovery
@@ -244,6 +290,7 @@ InputMask ai(Controller& c, const MatchState& s, const GameData& d) {
 			}
 		}
 	}
+	if (s.t < c.guard_until) return posture(c, a, d, op, ov);
 	// 3. juggle a launched opponent
 	if (ov.state == FS_AIR && op.state == FS_AIR) {
 		if (c.decided_for != -1000 - (s.t / 8)) {
@@ -260,11 +307,14 @@ InputMask ai(Controller& c, const MatchState& s, const GameData& d) {
 		return ov.dist > poke_range(d, me, op) ? IN_FORWARD : IN_BACK;
 	}
 	// 5. neutral: a decision every few frames
-	if (s.t < c.next_think) return c.hold;
-	c.next_think = s.t + a.think + c.rng.below(a.think);
+	// spacing uses where the bodies are now; only the opponent's actions are seen late
 	const mm range = poke_range(d, me, op);
-	if (ov.dist > range + 50) {
-		if (ov.dist > range + 900 && c.rng.chance(a.dash_pm)) return double_tap(c, IN_FORWARD);
+	const mm dist = distance(s);
+	const bool walking_in = c.hold == IN_FORWARD && dist <= range;
+	if (s.t < c.next_think && !walking_in) return c.hold;
+	c.next_think = s.t + a.think + c.rng.below(a.think);
+	if (dist > range + 50) {
+		if (dist > range + 900 && c.rng.chance(a.dash_pm)) return double_tap(c, IN_FORWARD);
 		c.hold = IN_FORWARD;
 		return c.hold;
 	}
@@ -273,8 +323,14 @@ InputMask ai(Controller& c, const MatchState& s, const GameData& d) {
 		// a guarded opponent gets more lows and throws
 		const int32_t boost = c.opp_blocked > c.opp_hit + 2 ? a.adapt_pm : 0;
 		int32_t m = -1;
-		if (c.rng.chance(a.throw_pm + boost)) m = pick_move(c, d, me, op, ov.dist, LV_THROW);
+		// against an opponent who mostly goes high, attack from a crouch: its highs pass over
+		const bool high_heavy = a.adapt_pm > 0 && c.levels[0] > 2 * c.levels[1] + 4;
+		if (high_heavy && c.rng.chance(a.adapt_pm + 400)) m = pick_move(c, d, me, op, ov.dist, -1);
+		if (m < 0 && c.rng.chance(a.throw_pm + boost)) m = pick_move(c, d, me, op, ov.dist, LV_THROW);
 		if (m < 0 && c.rng.chance(a.low_pm + boost)) m = pick_move(c, d, me, op, ov.dist, LV_LOW);
+		// inside the opponent's reach a slow move gets counter-hit: mostly pick one about as fast as theirs
+		const int32_t threat = fastest_reaching(d, op, me, ov.dist);
+		if (m < 0 && threat >= 0 && c.rng.chance(700)) m = pick_move(c, d, me, op, ov.dist, 0, move_of(d, op, threat).startup + 3);
 		if (m < 0) m = pick_move(c, d, me, op, ov.dist, 0);
 		if (m >= 0) {
 			c.hold = 0;
@@ -284,7 +340,7 @@ InputMask ai(Controller& c, const MatchState& s, const GameData& d) {
 		return c.hold;
 	}
 	if (r < a.aggression_pm + a.sidestep_pm / 2) return sidestep(c, c.rng.chance(500));
-	c.hold = c.rng.chance(750) ? IN_BACK : IN_FORWARD;
+	c.hold = posture(c, a, d, op, ov);
 	return c.hold;
 }
 

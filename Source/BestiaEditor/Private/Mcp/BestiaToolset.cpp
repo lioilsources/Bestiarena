@@ -1,15 +1,24 @@
 #include "Mcp/BestiaToolset.h"
 
-#include "BestiaSim/Match.h"
+#include "BestiaData.h"
+#include "BestiaSim/Tourney.h"
+#include "Templates/UniquePtr.h"
 
 FString UBestiaToolset::GetCoreHashes()
 {
-	FString Out = TEXT("{");
-	for (int32 I = 0; I < bestia::SCENARIO_COUNT; ++I)
+	TUniquePtr<bestia::GameData> Data = MakeUnique<bestia::GameData>();
+	FString Error;
+	if (!BestiaLoadData(*Data, Error))
 	{
-		const bestia::Scenario& Sc = bestia::SCENARIOS[I];
-		Out += FString::Printf(TEXT("%s\"%s\":\"%016llx\""), I ? TEXT(",") : TEXT(""), ANSI_TO_TCHAR(Sc.name),
-			static_cast<unsigned long long>(bestia::state_hash(bestia::run_scenario(Sc))));
+		return FString::Printf(TEXT("{\"error\":\"%s\"}"), *Error.ReplaceCharWithEscapedChar());
+	}
+	FString Out = TEXT("{");
+	bool First = true;
+	for (const bestia::GoldenEntry& Entry : bestia::golden_hashes(*Data))
+	{
+		Out += FString::Printf(TEXT("%s\"%s\":\"%016llx\""), First ? TEXT("") : TEXT(","), UTF8_TO_TCHAR(Entry.name.c_str()),
+			static_cast<unsigned long long>(Entry.hash));
+		First = false;
 	}
 	return Out + TEXT("}");
 }

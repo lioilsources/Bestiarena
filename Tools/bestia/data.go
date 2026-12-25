@@ -251,7 +251,9 @@ func checkFighters(fs map[string]fighter) []error {
 	var errs []error
 	for _, code := range sortedKeys(fs) {
 		f := fs[code]
-		bad := func(format string, a ...any) { errs = append(errs, fmt.Errorf("fighter %s: "+format, append([]any{code}, a...)...)) }
+		bad := func(format string, a ...any) {
+			errs = append(errs, fmt.Errorf("fighter %s: "+format, append([]any{code}, a...)...))
+		}
 		if f.Health <= 0 || f.Weight <= 0 || f.PushFrontMM <= 0 || f.Jump.VY <= 0 || f.Jump.Gravity <= 0 || f.Jump.JuggleGravity <= 0 {
 			bad("health, weight, push_front_mm, jump vy, gravity and juggle_gravity must be positive")
 		}
@@ -308,7 +310,9 @@ func checkMoves(ds dataSet) []error {
 	perFighter := map[string]int{}
 	for _, id := range ids {
 		m := ds.moves[id]
-		bad := func(format string, a ...any) { errs = append(errs, fmt.Errorf("%s: "+format, append([]any{id}, a...)...)) }
+		bad := func(format string, a ...any) {
+			errs = append(errs, fmt.Errorf("%s: "+format, append([]any{id}, a...)...))
+		}
 		code := ds.owner[id]
 		perFighter[code]++
 		f, known := ds.fighters[code]
@@ -518,4 +522,37 @@ func sortedKeys[V any](m map[string]V) []string {
 	}
 	sort.Strings(keys)
 	return keys
+}
+
+// dataReport prints the frame data of every move (plan ch. 2.3): advantage on hit and on block, for tuning.
+func dataReport(root string) error {
+	ds, errs := loadDataSet(root)
+	if len(errs) > 0 {
+		return errors.Join(errs...)
+	}
+	fmt.Println("| Úder | Kontext | Vstup | Výška | Start | Aktivní | Zotavení | Celkem | Poškození | Na zásah | Na kryt |")
+	fmt.Println("|---|---|---|---|---|---|---|---|---|---|---|")
+	for _, id := range sortedKeys(ds.moves) {
+		fmt.Println(reportRow(ds.moves[id]))
+	}
+	return nil
+}
+
+func reportRow(m move) string {
+	after := m.Frames.Active - 1 + m.Frames.Recovery // frames of the attacker after the first active frame
+	onHit := fmt.Sprintf("%+d", m.Hitstun-after)
+	switch m.Reaction {
+	case "launch":
+		onHit = "vyhození"
+	case "knockdown":
+		onHit = "pád"
+	case "throw":
+		onHit = "hod"
+	}
+	onBlock := fmt.Sprintf("%+d", m.Blockstun-after)
+	if m.Level == "throw" {
+		onBlock = "–"
+	}
+	return fmt.Sprintf("| %s | %s | %s | %s | %d | %d | %d | %d | %d | %s | %s |", m.ID, m.Context, m.Input, m.Level, m.Frames.Startup,
+		m.Frames.Active, m.Frames.Recovery, totalFrames(m), m.Damage, onHit, onBlock)
 }

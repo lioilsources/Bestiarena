@@ -113,7 +113,7 @@ func TestTourneySummary(t *testing.T) {
 	r := len(out.Roster)
 	out.Results = make([][3]int64, r*r)
 	for i := range out.Results {
-		out.Results[i] = [3]int64{1, 0, 1}
+		out.Results[i] = [3]int64{100, 0, 100} // enough matches per pair for the fighter matchup to count
 	}
 	_, failures := tourneySummary(out)
 	// bots win 50 % against medium: three failures; the fighter matchup is even
@@ -123,14 +123,25 @@ func TestTourneySummary(t *testing.T) {
 	for i := range out.Results {
 		a, b := i/r, i%r
 		if out.Roster[a].Slot == "medium" && out.Roster[b].Slot != "medium" {
-			out.Results[i] = [3]int64{2, 0, 0}
+			out.Results[i] = [3]int64{200, 0, 0}
 		}
 		if out.Roster[b].Slot == "medium" && out.Roster[a].Slot != "medium" {
-			out.Results[i] = [3]int64{0, 0, 2}
+			out.Results[i] = [3]int64{0, 0, 200}
 		}
 	}
 	if _, failures := tourneySummary(out); len(failures) != 0 {
 		t.Fatalf("all bounds should pass: %v", failures)
+	}
+	// an uneven matchup fails, but only with enough matches behind it
+	for i := range out.Results {
+		a, b := i/r, i%r
+		if out.Roster[a].Fighter == "x" && out.Roster[b].Fighter == "y" && out.Roster[a].Slot == out.Roster[b].Slot {
+			out.Results[i] = [3]int64{1500, 0, 500}
+			out.Results[b*r+a] = [3]int64{500, 0, 1500}
+		}
+	}
+	if _, failures := tourneySummary(out); len(failures) != 3 {
+		t.Fatalf("want 3 failed matchups, got %v", failures)
 	}
 }
 
@@ -218,5 +229,13 @@ func TestLabReport(t *testing.T) {
 	}
 	if labKey([]string{"ue", "build"}) != "ue build" || labKey([]string{"test"}) != "test" {
 		t.Error("lab key")
+	}
+}
+
+func TestReportRow(t *testing.T) {
+	m, _ := parseMove([]byte(goodMove))
+	// 18 hitstun - (2 - 1 + 12) = +5, 12 blockstun - 13 = -1
+	if got := reportRow(m); !strings.Contains(got, "| +5 | -1 |") {
+		t.Fatalf("got %s", got)
 	}
 }

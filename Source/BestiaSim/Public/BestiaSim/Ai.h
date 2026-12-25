@@ -42,7 +42,10 @@ struct Controller {
 	int32_t opp_blocked = 0, opp_hit = 0; // memory: how my attacks fared
 	frame opp_move_start = -1;  // tracks the opponent's move instances
 	int32_t opp_move = -1;
-	int32_t last_my_event = EV_NONE;
+	int32_t punish_move = -1;   // chosen when blocking: comes out the first frame the blockstun allows
+	frame guard_until = 0;      // keep guarding after a stun while the opponent is at an advantage
+	frame last_opp_start = -1;  // last opponent move instance counted in levels
+	int32_t levels[3] = {};     // decayed count of the opponent's high (and throw), mid and low moves
 };
 
 BESTIA_API void init_controller(Controller& c, int32_t kind, int32_t ai_level, int32_t me, uint64_t seed);

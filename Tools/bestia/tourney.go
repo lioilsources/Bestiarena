@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"math"
 	"os"
 	"os/exec"
 	"runtime"
@@ -34,6 +35,10 @@ type tourneyOut struct {
 	Results [][3]int64 `json:"results"` // [a*len(roster)+b] = win, draw, loss of a against b
 	Replays []string   `json:"replays"`
 }
+
+// a fighter matchup per AI level needs this many matches before its 45-55 % band means anything (+-3.7 % at 95 %);
+// a 100 000-match tourney gives about 780
+const minMatchupSample = 700
 
 var tourneySlots = []string{"easy", "medium", "hard", "Novice", "Masher", "Spammer", "Turtle", "Runner"}
 
@@ -182,8 +187,21 @@ func tourneySummary(t tourneyOut) (string, []string) {
 		for _, lvl := range []string{"easy", "medium", "hard"} {
 			f0 := fighters[0]
 			w, d, l := t.cell(func(f, s string) bool { return f == f0 && s == lvl }, func(f, s string) bool { return f != f0 && s == lvl })
-			score := pct(2*w+d, 2*(w+d+l))
-			bound(score >= 45 && score <= 55, "%s vs %s at %s: %.1f %% (45 to 55 %%, draws count half)", fighters[0], fighters[1], lvl, score)
+			n := w + d + l
+			score := pct(2*w+d, 2*n)
+			// 95 % interval of a share from n matches: a 10 000-match tourney has about 80 per level, so +-11 %
+			ci := 0.0
+			if n > 0 {
+				ci = 196 * math.Sqrt(score/100*(1-score/100)/float64(n))
+			}
+			if n < minMatchupSample {
+				// +-11 % from 80 matches cannot show a 10 % band: say so instead of passing or failing on noise
+				fmt.Fprintf(&b, "  ?    %s vs %s at %s: %.1f %% +- %.1f from %d matches: too few, judge with --matches 100000\n",
+					fighters[0], fighters[1], lvl, score, ci, n)
+				continue
+			}
+			bound(score >= 45 && score <= 55, "%s vs %s at %s: %.1f %% +- %.1f from %d matches (45 to 55 %%, draws count half)",
+				fighters[0], fighters[1], lvl, score, ci, n)
 		}
 	}
 	b.WriteString("\nfor later milestones (not required in M1)\n")

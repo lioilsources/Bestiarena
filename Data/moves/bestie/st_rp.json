@@ -4,7 +4,7 @@
   "silhouette": "bestie_st_rp",
   "context": "stand",
   "input": "RP",
-  "frames": { "startup": 18, "active": 3, "recovery": 22 },
+  "frames": { "startup": 16, "active": 3, "recovery": 22 },
   "level": "mid",
   "damage": 20,
   "hitstop": 10,
@@ -18,14 +18,14 @@
   "cancel": [],
   "hit": [
     {
-      "f": [18, 20],
+      "f": [16, 18],
       "bone": "claw_r",
       "r_mm": 110,
-      "len_mm": 550
+      "len_mm": 580
     }
   ],
   "events": [
-    { "f": 18, "sfx": "claw_heavy", "fx": "spark_mid" }
+    { "f": 16, "sfx": "claw_heavy", "fx": "spark_mid" }
   ],
   "generated": {
     "root_mm": [],

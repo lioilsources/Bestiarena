@@ -27,7 +27,7 @@ func simBuild() error {
 	if err != nil {
 		return err
 	}
-	args := []string{"-std=c++20", "-O2", "-pthread", "-ffp-contract=off", "-fno-exceptions", "-fno-rtti", "-Wall", "-Wextra", "-Wshadow", "-Werror",
+	args := []string{"-std=c++20", "-O2", "-pthread", "-ffp-contract=off", "-fno-exceptions", "-fno-rtti", "-Wall", "-Wextra", "-Wshadow", "-Wshorten-64-to-32", "-Werror",
 		"-ISource/BestiaSim/Public", "-ITools/simcli", "-o", simcli}
 	for _, f := range src {
 		if filepath.Base(f) != "BestiaSimModule.cpp" { // the only file with an engine macro

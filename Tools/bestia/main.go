@@ -13,6 +13,7 @@ const usage = `usage: go run ./Tools/bestia <command>
 
   doctor                     machine, engine, Xcode, Metal, disk, engine processes of other projects
   data check                 schema and rules of Data/**/*.json (plan ch. 2.3)
+  data report                frame data of every move: advantage on hit and on block
   sim build | test           simcli without the engine: core purity, selftest, golden hashes
   sim test --update          rewrite Tools/simcli/golden.txt (only after an intended rule change)
   sim tourney [--matches N] [--seed S] [--threads T] [--strict]
@@ -64,8 +65,11 @@ func run(args []string) error {
 	case "lab":
 		return lab(sub, rest)
 	case "data":
-		if sub == "check" {
+		switch sub {
+		case "check":
 			return dataCheck("Data")
+		case "report":
+			return dataReport("Data")
 		}
 	case "sim":
 		switch sub {

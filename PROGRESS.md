@@ -9,7 +9,7 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 | Milník | Hotovo (body) | Blokováno nebo čeká na Olina | Rozpracováno | Zbývá |
 |---|---|---|---|---|
 | M0 | 5 / 14 | 0 | 1 | 8 |
-| M1 | 0 / 4 | 0 | 0 | 4 |
+| M1 | 4 / 4 | 0 | 0 | 0 |
 | M2 | 0 / 4 | 0 | 0 | 4 |
 | M3 | 0 / 4 | 0 | 0 | 4 |
 | M4 | 0 / 4 | 0 | 0 | 4 |
@@ -20,10 +20,13 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 
 - Rozhodnutí Olina z 25. 12. jsou v plans/ROZHODNUTI.md: veřejné repo, nic na NAS (run/ je symlink na externí disk), kódy postav mia a bestie, platformy macOS, Windows a Linux (M0 balí jen Mac).
 - align-repo.sh nezná stack Unreal: použitý stack go, pravidla Unrealu jsou ručně v .gitignore.
+- M1: 8 úderů na postavu = 4 údery, 2 ze skrčení nebo plížení, 1 ze skoku, hod (vstávací útok až s ležícím soupeřem). Kosti jsou zatím tabulka póz v datech postavy, generated.hit_track je nahradí po ue bake.
+- M1: mez bestie vs mia 45 až 55 % platí od 700 zápasů na úroveň (turnaj 100 000); 10 000 zápasů dá jen asi 80 na úroveň (±11 %), proto tam turnaj mez jen ukáže.
+- M1: engine test a BestiaToolset čtou Data/ přes BestiaLoadData, ale bez enginu nejsou přeložené (ue byl v M1 zakázaný); ověří je M0-6.
 
 ## Tempo
 
-- 2026-12-25: 5 bodů
+- 2026-12-25: 9 bodů
 
 ## Položky
 
@@ -39,7 +42,7 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 | M0-8 | MCP na 8018: nástroje, krychle, snímek, klávesa | M | todo |  |  |
 | M0-10 | laboratoř: každý build, test a balíček do docs/lab/runs.jsonl, bestia lab log a lab report | S | hotovo | 2026-12-25 | docs/lab/runs.jsonl; go test ./Tools/bestia (TestLabReport) |
 | M0-9 | docs/overeni.md (OVĚŘ z kap. 2.4) a docs/metrics.yaml | S | wip |  |  |
-| M1-1 | jádro boje bez enginu (kap. 5, M1) | L | todo |  |  |
+| M1-1 | jádro boje bez enginu (kap. 5, M1) | L | hotovo | 2026-12-25 | go run ./Tools/bestia sim test (259 scénářů); go run ./Tools/bestia sim tourney --matches 100000 --strict; docs/jadro.md |
 | M2-1 | šedý Unreal, pak STOP | L | todo |  |  |
 | M3-1 | linka assetů na jednom řezu, pak STOP | L | todo |  |  |
 | M4-1 | dvě postavy, MVP, pak STOP | L | todo |  |  |

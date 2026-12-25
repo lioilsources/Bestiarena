@@ -4,7 +4,7 @@
   "silhouette": "mia_cr_lk",
   "context": "crouch",
   "input": "LK",
-  "frames": { "startup": 12, "active": 2, "recovery": 18 },
+  "frames": { "startup": 14, "active": 2, "recovery": 16 },
   "level": "low",
   "damage": 9,
   "hitstop": 6,
@@ -18,14 +18,14 @@
   "cancel": [],
   "hit": [
     {
-      "f": [12, 13],
+      "f": [14, 15],
       "bone": "foot_l",
       "r_mm": 90,
       "len_mm": 500
     }
   ],
   "events": [
-    { "f": 12, "sfx": "kick_light", "fx": "spark_low" }
+    { "f": 14, "sfx": "kick_light", "fx": "spark_low" }
   ],
   "generated": {
     "root_mm": [],

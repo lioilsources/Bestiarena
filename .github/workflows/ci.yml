@@ -16,3 +16,5 @@ jobs:
       - run: go run ./Tools/bestia data check
       # the golden hashes were written on macOS: the same bits on Linux are the determinism check of plan ch. 2.5
       - run: go run ./Tools/bestia sim test
+      # M1 gate: no match may get stuck, bots under 25 % against medium (results do not depend on the core count)
+      - run: go run ./Tools/bestia sim tourney --matches 10000 --seed 1 --strict

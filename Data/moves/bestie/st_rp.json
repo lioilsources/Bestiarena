@@ -1,0 +1,34 @@
+{
+  "id": "bestie.st_rp",
+  "anim": "bestie_st_rp",
+  "silhouette": "bestie_st_rp",
+  "context": "stand",
+  "input": "RP",
+  "frames": { "startup": 16, "active": 3, "recovery": 22 },
+  "level": "mid",
+  "damage": 20,
+  "hitstop": 10,
+  "blockstun": 15,
+  "hitstun": 26,
+  "on_counter": "knockdown",
+  "reaction": "mid_heavy",
+  "pushback_mm": 450,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    {
+      "f": [16, 18],
+      "bone": "claw_r",
+      "r_mm": 110,
+      "len_mm": 580
+    }
+  ],
+  "events": [
+    { "f": 16, "sfx": "claw_heavy", "fx": "spark_mid" }
+  ],
+  "generated": {
+    "root_mm": [],
+    "hit_track": []
+  }
+}

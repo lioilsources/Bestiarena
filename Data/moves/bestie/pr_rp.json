@@ -1,0 +1,34 @@
+{
+  "id": "bestie.pr_rp",
+  "anim": "bestie_pr_rp",
+  "silhouette": "bestie_pr_rp",
+  "context": "prowl",
+  "input": "RP",
+  "frames": { "startup": 17, "active": 3, "recovery": 30 },
+  "level": "mid",
+  "damage": 17,
+  "hitstop": 10,
+  "blockstun": 12,
+  "hitstun": 30,
+  "on_counter": "none",
+  "reaction": "launch",
+  "pushback_mm": 0,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    {
+      "f": [17, 19],
+      "bone": "jaw",
+      "r_mm": 120,
+      "len_mm": 550
+    }
+  ],
+  "events": [
+    { "f": 17, "sfx": "bite", "fx": "spark_mid" }
+  ],
+  "generated": {
+    "root_mm": [],
+    "hit_track": []
+  }
+}

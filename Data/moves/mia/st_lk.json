@@ -1,0 +1,34 @@
+{
+  "id": "mia.st_lk",
+  "anim": "mia_st_lk",
+  "silhouette": "mia_st_lk",
+  "context": "stand",
+  "input": "LK",
+  "frames": { "startup": 14, "active": 3, "recovery": 18 },
+  "level": "mid",
+  "damage": 14,
+  "hitstop": 9,
+  "blockstun": 13,
+  "hitstun": 22,
+  "on_counter": "knockdown",
+  "reaction": "mid_heavy",
+  "pushback_mm": 400,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    {
+      "f": [14, 16],
+      "bone": "foot_l",
+      "r_mm": 100,
+      "len_mm": 500
+    }
+  ],
+  "events": [
+    { "f": 14, "sfx": "kick_light", "fx": "spark_mid" }
+  ],
+  "generated": {
+    "root_mm": [],
+    "hit_track": []
+  }
+}

@@ -13,8 +13,13 @@ const usage = `usage: go run ./Tools/bestia <command>
 
   doctor                     machine, engine, Xcode, Metal, disk, engine processes of other projects
   data check                 schema and rules of Data/**/*.json (plan ch. 2.3)
+  data report                frame data of every move: advantage on hit and on block
   sim build | test           simcli without the engine: core purity, selftest, golden hashes
   sim test --update          rewrite Tools/simcli/golden.txt (only after an intended rule change)
+  sim tourney [--matches N] [--seed S] [--threads T] [--strict]
+                             every roster pair on all cores: win matrix, bounds, worst replays in run/replays
+  sim match P1 C1 P2 C2 [--seed S] [--out F]  one match (C = easy|medium|hard|Novice|Masher|Spammer|Turtle|Runner)
+  sim replay FILE            play a replay, check its data hash and final hash
   ue build | test | levels   engine wrappers; each waits until no other engine process runs
   ue package --platform mac|win64|linux  levels (if missing) + BuildCookRun (+ ue smoke on mac)
   ue smoke                   run the packaged app with -AgentMode, read its result.json
@@ -60,8 +65,11 @@ func run(args []string) error {
 	case "lab":
 		return lab(sub, rest)
 	case "data":
-		if sub == "check" {
+		switch sub {
+		case "check":
 			return dataCheck("Data")
+		case "report":
+			return dataReport("Data")
 		}
 	case "sim":
 		switch sub {
@@ -69,6 +77,12 @@ func run(args []string) error {
 			return simBuild()
 		case "test":
 			return simTest(hasFlag(rest, "--update"))
+		case "tourney":
+			return simTourney(rest)
+		case "replay":
+			return simReplay(rest)
+		case "match":
+			return simMatch(rest)
 		}
 	case "ue":
 		return ue(sub, rest)

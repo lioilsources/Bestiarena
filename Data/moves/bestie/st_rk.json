@@ -1,0 +1,34 @@
+{
+  "id": "bestie.st_rk",
+  "anim": "bestie_st_rk",
+  "silhouette": "bestie_st_rk",
+  "context": "stand",
+  "input": "RK",
+  "frames": { "startup": 22, "active": 4, "recovery": 26 },
+  "level": "mid",
+  "damage": 22,
+  "hitstop": 11,
+  "blockstun": 16,
+  "hitstun": 28,
+  "on_counter": "knockdown",
+  "reaction": "knockdown",
+  "pushback_mm": 500,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    {
+      "f": [22, 25],
+      "bone": "jaw",
+      "r_mm": 140,
+      "len_mm": 550
+    }
+  ],
+  "events": [
+    { "f": 22, "sfx": "headbutt", "fx": "spark_mid" }
+  ],
+  "generated": {
+    "root_mm": [],
+    "hit_track": []
+  }
+}

@@ -1,0 +1,1 @@
+{ "reaction_frames": 26, "think_frames": 10, "block_pm": 350, "punish_pm": 150, "sidestep_pm": 30, "throw_break_pm": 100, "low_pm": 150, "throw_pm": 60, "aggression_pm": 300, "juggle_pm": 250, "roll_pm": 100, "chain_pm": 200, "dash_pm": 100, "adapt_pm": 0 }

@@ -30,11 +30,20 @@ type labRun struct {
 	Commit    string `json:"commit,omitempty"`
 	Engine    string `json:"engine,omitempty"`
 	Error     string `json:"error,omitempty"`
+	// measured values of the run itself (tourney throughput: matches, cores, matches per second)
+	Metrics map[string]any `json:"metrics,omitempty"`
 }
+
+// set by a command that measures more than its duration; labRecord writes them with the run
+var (
+	labMetrics map[string]any
+	labPeakRSS int // the measured process alone, when the child total would include the compiler
+)
 
 // logged commands: everything that builds, tests or packages
 var labbed = map[string]bool{"test": true, "sim build": true, "sim test": true, "data check": true, "ue build": true,
-	"ue test": true, "ue levels": true, "ue package": true, "ue smoke": true, "ue mcp": true}
+	"ue test": true, "ue levels": true, "ue package": true, "ue smoke": true, "ue mcp": true, "sim tourney": true, "sim replay": true,
+	"sim match": true}
 
 func labKey(args []string) string {
 	key := args[0]
@@ -57,7 +66,10 @@ func labRecord(args []string, d time.Duration, runErr error) {
 		key += " " + args[2]
 	}
 	r := labRun{What: key, At: time.Now().Format(time.RFC3339), Machine: machine(), DurationS: roundTo(d.Seconds(), 1),
-		PeakRSSMB: peakChildRSSMB(), OK: runErr == nil, Commit: gitCommit()}
+		PeakRSSMB: peakChildRSSMB(), OK: runErr == nil, Commit: gitCommit(), Metrics: labMetrics}
+	if labPeakRSS > 0 {
+		r.PeakRSSMB = labPeakRSS
+	}
 	if strings.HasPrefix(key, "ue") || key == "test" {
 		r.Engine = engineVersion()
 	}

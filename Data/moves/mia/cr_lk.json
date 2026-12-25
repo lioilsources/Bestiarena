@@ -1,0 +1,34 @@
+{
+  "id": "mia.cr_lk",
+  "anim": "mia_cr_lk",
+  "silhouette": "mia_cr_lk",
+  "context": "crouch",
+  "input": "LK",
+  "frames": { "startup": 14, "active": 2, "recovery": 16 },
+  "level": "low",
+  "damage": 9,
+  "hitstop": 6,
+  "blockstun": 11,
+  "hitstun": 16,
+  "on_counter": "stagger",
+  "reaction": "low_light",
+  "pushback_mm": 250,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    {
+      "f": [14, 15],
+      "bone": "foot_l",
+      "r_mm": 90,
+      "len_mm": 500
+    }
+  ],
+  "events": [
+    { "f": 14, "sfx": "kick_light", "fx": "spark_low" }
+  ],
+  "generated": {
+    "root_mm": [],
+    "hit_track": []
+  }
+}

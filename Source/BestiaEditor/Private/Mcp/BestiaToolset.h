@@ -15,8 +15,8 @@ class UBestiaToolset : public UToolsetDefinition
 
 public:
 	/**
-	 * Runs every scripted scenario of the fight core and returns its state hash.
-	 * @return JSON object: scenario name -> 16 hex digit hash, the same as `simcli --hash`.
+	 * Runs every golden run of the fight core (Data/ loaded like simcli) and returns its state hash.
+	 * @return JSON object: run name -> 16 hex digit hash, the same as `simcli --hash`.
 	 */
 	UFUNCTION(meta = (AICallable, AIAccessMode = "Read"), Category = "Bestia")
 	static FString GetCoreHashes();

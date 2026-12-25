@@ -6,13 +6,15 @@
 #include "Modules/ModuleManager.h"
 #include "UObject/UObjectGlobals.h"
 
-#include "BestiaSim/Match.h"
+#include "BestiaData.h"
+#include "BestiaSim/Tourney.h"
+#include "Templates/UniquePtr.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogBestia, Log, All);
 
 /**
  * Game runtime. In M0 it only reports to the agent harness: native -game runs print no UE_RUN READY by themselves,
- * so the game prints it once the first map is up, with the core's hash of one scenario. With -BestiaQuitAfterFrames=<n>
+ * so the game prints it once the first map is up, with the core's hash of one golden run (seed1). With -BestiaQuitAfterFrames=<n>
  * it ends itself n frames later (-ExitTimeout stays a failure limit).
  */
 class FBestiaGameModule : public FDefaultGameModuleImpl
@@ -41,9 +43,17 @@ class FBestiaGameModule : public FDefaultGameModuleImpl
 		{
 			return;
 		}
-		const bestia::Scenario& Sc = bestia::SCENARIOS[1];
-		const uint64 Hash = bestia::state_hash(bestia::run_scenario(Sc));
-		UE_LOG(LogBestia, Display, TEXT("BestiaHash %s %016llx"), ANSI_TO_TCHAR(Sc.name), static_cast<unsigned long long>(Hash));
+		TUniquePtr<bestia::GameData> Data = MakeUnique<bestia::GameData>();
+		FString Error;
+		if (BestiaLoadData(*Data, Error))
+		{
+			const uint64 Hash = bestia::golden_seed_hash(*Data, 1);
+			UE_LOG(LogBestia, Display, TEXT("BestiaHash seed1 %016llx"), static_cast<unsigned long long>(Hash));
+		}
+		else
+		{
+			UE_LOG(LogBestia, Error, TEXT("Bestia data: %s"), *Error);
+		}
 		UE::RunResult::Marker(TEXT("READY"), FString::Printf(TEXT("map=%s"), *World->GetMapName()));
 
 		int32 Frames = 0;

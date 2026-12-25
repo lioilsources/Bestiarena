@@ -1,0 +1,34 @@
+{
+  "id": "bestie.po_rk",
+  "anim": "bestie_po_rk",
+  "silhouette": "bestie_po_rk",
+  "context": "pounce",
+  "input": "RK",
+  "frames": { "startup": 12, "active": 6, "recovery": 12 },
+  "level": "mid",
+  "damage": 18,
+  "hitstop": 10,
+  "blockstun": 14,
+  "hitstun": 22,
+  "on_counter": "knockdown",
+  "reaction": "mid_heavy",
+  "pushback_mm": 450,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    {
+      "f": [12, 17],
+      "bone": "claw_r",
+      "r_mm": 120,
+      "len_mm": 500
+    }
+  ],
+  "events": [
+    { "f": 12, "sfx": "pounce", "fx": "spark_mid" }
+  ],
+  "generated": {
+    "root_mm": [],
+    "hit_track": []
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "bestie.maul",
+  "anim": "bestie_maul",
+  "silhouette": "bestie_maul",
+  "context": "maul",
+  "input": "LP+LK",
+  "frames": { "startup": 13, "active": 2, "recovery": 28 },
+  "level": "throw",
+  "damage": 32,
+  "hitstop": 0,
+  "blockstun": 0,
+  "hitstun": 0,
+  "on_counter": "none",
+  "reaction": "throw",
+  "pushback_mm": 0,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    {
+      "f": [13, 14],
+      "bone": "jaw",
+      "r_mm": 130,
+      "len_mm": 450
+    }
+  ],
+  "events": [
+    { "f": 13, "sfx": "maul", "fx": "dust" }
+  ],
+  "generated": {
+    "root_mm": [],
+    "hit_track": []
+  },
+  "break_window": 20
+}

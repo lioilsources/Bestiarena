@@ -5,6 +5,9 @@ milestones: [M0, M1, M2, M3, M4, M5, M6]
 notes:
   - "Rozhodnutí Olina z 25. 12. jsou v plans/ROZHODNUTI.md: veřejné repo, nic na NAS (run/ je symlink na externí disk), kódy postav mia a bestie, platformy macOS, Windows a Linux (M0 balí jen Mac)."
   - "align-repo.sh nezná stack Unreal: použitý stack go, pravidla Unrealu jsou ručně v .gitignore."
+  - "M1: 8 úderů na postavu = 4 údery, 2 ze skrčení nebo plížení, 1 ze skoku, hod (vstávací útok až s ležícím soupeřem). Kosti jsou zatím tabulka póz v datech postavy, generated.hit_track je nahradí po ue bake."
+  - "M1: mez bestie vs mia 45 až 55 % platí od 700 zápasů na úroveň (turnaj 100 000); 10 000 zápasů dá jen asi 80 na úroveň (±11 %), proto tam turnaj mez jen ukáže."
+  - "M1: engine test a BestiaToolset čtou Data/ přes BestiaLoadData, ale bez enginu nejsou přeložené (ue byl v M1 zakázaný); ověří je M0-6."
 
 items:
   - {id: M0-1, milestone: M0, name: "repo, konvence, CLAUDE.md, README, CI na Linuxu pro sim test", size: S, status: hotovo, done: 2026-12-25, evidence: ".github/workflows/ci.yml; go run ./Tools/bestia sim test"}
@@ -17,7 +20,7 @@ items:
   - {id: M0-8, milestone: M0, name: "MCP na 8018: nástroje, krychle, snímek, klávesa", size: M, status: todo}
   - {id: M0-10, milestone: M0, name: "laboratoř: každý build, test a balíček do docs/lab/runs.jsonl, bestia lab log a lab report", size: S, status: hotovo, done: 2026-12-25, evidence: "docs/lab/runs.jsonl; go test ./Tools/bestia (TestLabReport)"}
   - {id: M0-9, milestone: M0, name: "docs/overeni.md (OVĚŘ z kap. 2.4) a docs/metrics.yaml", size: S, status: wip}
-  - {id: M1-1, milestone: M1, name: "jádro boje bez enginu (kap. 5, M1)", size: L, status: todo}
+  - {id: M1-1, milestone: M1, name: "jádro boje bez enginu (kap. 5, M1)", size: L, status: hotovo, done: 2026-12-25, evidence: "go run ./Tools/bestia sim test (259 scénářů); go run ./Tools/bestia sim tourney --matches 100000 --strict; docs/jadro.md"}
   - {id: M2-1, milestone: M2, name: "šedý Unreal, pak STOP", size: L, status: todo}
   - {id: M3-1, milestone: M3, name: "linka assetů na jednom řezu, pak STOP", size: L, status: todo}
   - {id: M4-1, milestone: M4, name: "dvě postavy, MVP, pak STOP", size: L, status: todo}

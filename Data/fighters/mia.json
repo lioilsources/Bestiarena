@@ -1,0 +1,65 @@
+{
+  "code": "mia",
+  "name": "Mia",
+  "skeleton": "human",
+  "health": 170,
+  "weight": 100,
+  "walk_fwd_mm": 40,
+  "walk_back_mm": 30,
+  "dash": { "frames": 16, "mm": 900 },
+  "backdash": { "frames": 20, "mm": 850 },
+  "sidestep": { "frames": 18, "mm": 700 },
+  "jump": { "vy": 50, "vx": 30, "gravity": 3, "juggle_gravity": 2 },
+  "push_front_mm": 260,
+  "launch_vy": 52,
+  "contexts": { "stand": "stand", "crouch": "crouch", "jump": "jump", "throw": "throw" },
+  "body": {
+    "stand": [
+      {
+        "a": [0, 250, 0],
+        "b": [0, 1450, 0],
+        "r": 200
+      }
+    ],
+    "crouch": [
+      {
+        "a": [0, 250, 0],
+        "b": [0, 700, 0],
+        "r": 220
+      }
+    ],
+    "air": [
+      {
+        "a": [-200, 500, 0],
+        "b": [200, 1100, 0],
+        "r": 230
+      }
+    ],
+    "down": [
+      {
+        "a": [-600, 150, 0],
+        "b": [500, 150, 0],
+        "r": 160
+      }
+    ]
+  },
+  "poses": {
+    "stand": {
+      "hand_l": [250, 1450, 120],
+      "hand_r": [250, 1400, -120],
+      "foot_l": [200, 800, 100],
+      "foot_r": [250, 1500, -100]
+    },
+    "crouch": {
+      "hand_r": [250, 850, -80],
+      "foot_l": [250, 150, 100]
+    },
+    "jump": {
+      "foot_r": [250, 500, -80]
+    },
+    "throw": {
+      "hand_l": [200, 1200, 150],
+      "hand_r": [200, 1200, -150]
+    }
+  }
+}

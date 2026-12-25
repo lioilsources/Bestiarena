@@ -1,0 +1,34 @@
+{
+  "id": "mia.st_rk",
+  "anim": "mia_st_rk",
+  "silhouette": "mia_st_rk",
+  "context": "stand",
+  "input": "RK",
+  "frames": { "startup": 16, "active": 3, "recovery": 22 },
+  "level": "high",
+  "damage": 20,
+  "hitstop": 10,
+  "blockstun": 14,
+  "hitstun": 26,
+  "on_counter": "launch",
+  "reaction": "high_heavy",
+  "pushback_mm": 500,
+  "tracks": "both",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    {
+      "f": [16, 18],
+      "bone": "foot_r",
+      "r_mm": 100,
+      "len_mm": 550
+    }
+  ],
+  "events": [
+    { "f": 16, "sfx": "kick_heavy", "fx": "spark_high" }
+  ],
+  "generated": {
+    "root_mm": [],
+    "hit_track": []
+  }
+}

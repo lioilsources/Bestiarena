@@ -27,7 +27,7 @@ func simBuild() error {
 	if err != nil {
 		return err
 	}
-	args := []string{"-std=c++20", "-O2", "-ffp-contract=off", "-fno-exceptions", "-fno-rtti", "-Wall", "-Wextra", "-Werror",
+	args := []string{"-std=c++20", "-O2", "-pthread", "-ffp-contract=off", "-fno-exceptions", "-fno-rtti", "-Wall", "-Wextra", "-Wshadow", "-Werror",
 		"-ISource/BestiaSim/Public", "-ITools/simcli", "-o", simcli}
 	for _, f := range src {
 		if filepath.Base(f) != "BestiaSimModule.cpp" { // the only file with an engine macro
@@ -60,7 +60,7 @@ func simTest(update bool) error {
 	if diff := hashDiff(parseHashes(want), parseHashes(have)); len(diff) > 0 {
 		return fmt.Errorf("golden hashes differ: %s", strings.Join(diff, ", "))
 	}
-	fmt.Printf("sim test: %d/%d scenario hashes match the golden file\n", len(parseHashes(want)), len(parseHashes(want)))
+	fmt.Printf("sim test: %d/%d golden hashes match\n", len(parseHashes(want)), len(parseHashes(want)))
 	return nil
 }
 

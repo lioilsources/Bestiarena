@@ -1,9 +1,40 @@
-{ "id": "mia.st_lp", "anim": "mia_st_lp", "context": "stand", "input": "LP",
+{
+  "id": "mia.st_lp",
+  "anim": "mia_st_lp",
+  "silhouette": "mia_st_lp",
+  "context": "stand",
+  "input": "LP",
   "frames": { "startup": 10, "active": 2, "recovery": 12 },
-  "level": "high", "damage": 7, "hitstop": 5, "blockstun": 12, "hitstun": 18,
-  "on_counter": "stagger", "reaction": "high_light", "pushback_mm": 200,
-  "tracks": "none", "reach_assist_mm": 0,
-  "cancel": [ { "from": 12, "to": 16, "into": ["mia.st_lp"] } ],
-  "hit": [ { "f": [10, 11], "bone": "hand_l", "r_mm": 80, "len_mm": 250 } ],
-  "events": [ { "f": 10, "sfx": "punch_light", "fx": "spark_high" } ],
-  "generated": { "root_mm": [], "hit_track": [] } }
+  "level": "high",
+  "damage": 7,
+  "hitstop": 6,
+  "blockstun": 12,
+  "hitstun": 18,
+  "on_counter": "stagger",
+  "reaction": "high_light",
+  "pushback_mm": 200,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [
+    {
+      "from": 13,
+      "to": 17,
+      "into": ["mia.st_rp"]
+    }
+  ],
+  "hit": [
+    {
+      "f": [10, 11],
+      "bone": "hand_l",
+      "r_mm": 80,
+      "len_mm": 350
+    }
+  ],
+  "events": [
+    { "f": 10, "sfx": "punch_light", "fx": "spark_high" }
+  ],
+  "generated": {
+    "root_mm": [],
+    "hit_track": []
+  }
+}

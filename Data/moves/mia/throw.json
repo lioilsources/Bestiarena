@@ -1,0 +1,35 @@
+{
+  "id": "mia.throw",
+  "anim": "mia_throw",
+  "silhouette": "mia_throw",
+  "context": "throw",
+  "input": "LP+LK",
+  "frames": { "startup": 12, "active": 2, "recovery": 26 },
+  "level": "throw",
+  "damage": 30,
+  "hitstop": 0,
+  "blockstun": 0,
+  "hitstun": 0,
+  "on_counter": "none",
+  "reaction": "throw",
+  "pushback_mm": 0,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    {
+      "f": [12, 13],
+      "bone": "hand_l",
+      "r_mm": 120,
+      "len_mm": 300
+    }
+  ],
+  "events": [
+    { "f": 12, "sfx": "throw", "fx": "dust" }
+  ],
+  "generated": {
+    "root_mm": [],
+    "hit_track": []
+  },
+  "break_window": 20
+}

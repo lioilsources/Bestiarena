@@ -1,41 +1,136 @@
 package main
 
 import (
+	"encoding/json"
 	"errors"
 	"strings"
 	"testing"
 )
 
-const goodMove = `{ "id": "a.st_lp", "anim": "a_st_lp", "context": "stand", "input": "LP",
+const goodMove = `{ "id": "a.st_lp", "anim": "a_st_lp", "silhouette": "a_st_lp", "context": "stand", "input": "LP",
   "frames": { "startup": 10, "active": 2, "recovery": 12 }, "level": "high", "damage": 7, "hitstop": 5,
   "blockstun": 12, "hitstun": 18, "on_counter": "stagger", "reaction": "high_light", "pushback_mm": 200,
-  "tracks": "none", "reach_assist_mm": 0, "cancel": [], "hit": [], "events": [], "generated": {} }`
+  "tracks": "none", "reach_assist_mm": 0, "cancel": [], "hit": [{"f": [10, 11], "bone": "hand", "r_mm": 80, "len_mm": 300}],
+  "events": [{"f": 10, "sfx": "punch", "fx": "spark"}], "generated": {"root_mm": [], "hit_track": []} }`
+
+func testFighter() fighter {
+	cap1 := []capsule{{A: [3]int{0, 200, 0}, B: [3]int{0, 1400, 0}, R: 200}}
+	return fighter{Code: "a", Health: 100, Weight: 100, PushFrontMM: 250, WalkFwdMM: 40, WalkBackMM: 30,
+		Dash: burst{16, 900}, Backdash: burst{20, 800}, Sidestep: burst{18, 700},
+		Jump: struct {
+			VY            int `json:"vy"`
+			VX            int `json:"vx"`
+			Gravity       int `json:"gravity"`
+			JuggleGravity int `json:"juggle_gravity"`
+		}{50, 30, 3, 2},
+		Contexts: map[string]string{"crouch": "low"},
+		Body:     map[string][]capsule{"stand": cap1, "crouch": cap1, "air": cap1, "down": cap1},
+		Poses:    map[string]map[string][3]int{"stand": {"hand": {200, 1400, 0}}}}
+}
+
+func dataOf(ms ...move) dataSet {
+	ds := dataSet{fighters: map[string]fighter{"a": testFighter()}, moves: map[string]move{}, owner: map[string]string{}}
+	for _, m := range ms {
+		ds.moves[m.ID], ds.owner[m.ID] = m, "a"
+	}
+	return ds
+}
 
 func TestMoveRules(t *testing.T) {
 	m, err := parseMove([]byte(goodMove))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if errs := checkMoves(map[string]move{m.ID: m}); len(errs) != 0 {
+	if errs := checkMoves(dataOf(m)); len(errs) != 0 {
 		t.Fatalf("good move refused: %v", errs)
 	}
 	for name, change := range map[string]func(*move){
 		"block advantage": func(m *move) { m.Blockstun = 20 },
 		"unknown into":    func(m *move) { m.Cancel = []cancel{{From: 1, To: 2, Into: []string{"a.nope"}}} },
 		"window outside":  func(m *move) { m.Cancel = []cancel{{From: 20, To: 40}} },
+		"self loop":       func(m *move) { m.Cancel = []cancel{{From: 12, To: 14, Into: []string{"a.st_lp"}}} },
 		"level":           func(m *move) { m.Level = "middle" },
 		"input":           func(m *move) { m.Input = "X" },
 		"startup":         func(m *move) { m.Frames.Startup = 0 },
 		"reaction":        func(m *move) { m.Reaction = "" },
+		"silhouette":      func(m *move) { m.Silhouette = "" },
+		"sound":           func(m *move) { m.Events = nil },
+		"context":         func(m *move) { m.Context = "crouch" }, // this fighter calls its crouch "low"
+		"bone":            func(m *move) { m.Hit = []hitCap{{F: [2]int{10, 11}, Bone: "tail", RMM: 80}} },
+		"hit frames":      func(m *move) { m.Hit = []hitCap{{F: [2]int{8, 11}, Bone: "hand", RMM: 80}} },
+		"throw input":     func(m *move) { m.Level = "throw" },
+		"clip length":     func(m *move) { m.Generated.HitTrack = make([]json.RawMessage, 5) },
+		"id prefix":       func(m *move) { m.ID = "b.st_lp" },
 	} {
 		bad := m
 		change(&bad)
-		if len(checkMoves(map[string]move{bad.ID: bad})) == 0 {
+		if len(checkMoves(dataOf(bad))) == 0 {
 			t.Errorf("%s: not caught", name)
 		}
 	}
 	if _, err := parseMove([]byte(strings.Replace(goodMove, `"damage"`, `"dmg"`, 1))); err == nil {
 		t.Error("unknown key accepted")
+	}
+}
+
+func TestChainDamage(t *testing.T) {
+	a, _ := parseMove([]byte(goodMove))
+	b := a
+	b.ID, b.Damage = "a.st_rp", 60
+	a.Cancel = []cancel{{From: 12, To: 14, Into: []string{"a.st_rp"}}}
+	// 7 + 60 = 67 > 60 % of 100
+	if errs := checkChains(dataOf(a, b)); len(errs) == 0 {
+		t.Error("chain over 60 % accepted")
+	}
+	b.Damage = 40
+	if errs := checkChains(dataOf(a, b)); len(errs) != 0 {
+		t.Errorf("chain of 47 refused: %v", errs)
+	}
+}
+
+func TestFighterRules(t *testing.T) {
+	if errs := checkFighters(map[string]fighter{"a": testFighter()}); len(errs) != 0 {
+		t.Fatal(errs)
+	}
+	f := testFighter()
+	f.Body = map[string][]capsule{"stand": f.Body["stand"]}
+	f.Poses["jump"] = map[string][3]int{}
+	if errs := checkFighters(map[string]fighter{"a": f}); len(errs) < 3 {
+		t.Errorf("missing stances and an unknown pose: %v", errs)
+	}
+}
+
+func TestTourneySummary(t *testing.T) {
+	var out tourneyOut
+	for _, f := range []string{"x", "y"} {
+		for _, s := range tourneySlots {
+			out.Roster = append(out.Roster, struct {
+				Fighter string `json:"fighter"`
+				Slot    string `json:"slot"`
+			}{f, s})
+		}
+	}
+	r := len(out.Roster)
+	out.Results = make([][3]int64, r*r)
+	for i := range out.Results {
+		out.Results[i] = [3]int64{1, 0, 1}
+	}
+	_, failures := tourneySummary(out)
+	// bots win 50 % against medium: three failures; the fighter matchup is even
+	if len(failures) != 3 {
+		t.Fatalf("want 3 failed bounds, got %v", failures)
+	}
+	for i := range out.Results {
+		a, b := i/r, i%r
+		if out.Roster[a].Slot == "medium" && out.Roster[b].Slot != "medium" {
+			out.Results[i] = [3]int64{2, 0, 0}
+		}
+		if out.Roster[b].Slot == "medium" && out.Roster[a].Slot != "medium" {
+			out.Results[i] = [3]int64{0, 0, 2}
+		}
+	}
+	if _, failures := tourneySummary(out); len(failures) != 0 {
+		t.Fatalf("all bounds should pass: %v", failures)
 	}
 }
 

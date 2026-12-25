@@ -1,0 +1,40 @@
+{
+  "id": "bestie.st_lp",
+  "anim": "bestie_st_lp",
+  "silhouette": "bestie_st_lp",
+  "context": "stand",
+  "input": "LP",
+  "frames": { "startup": 13, "active": 3, "recovery": 15 },
+  "level": "high",
+  "damage": 10,
+  "hitstop": 7,
+  "blockstun": 13,
+  "hitstun": 19,
+  "on_counter": "stagger",
+  "reaction": "high_light",
+  "pushback_mm": 300,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [
+    {
+      "from": 17,
+      "to": 21,
+      "into": ["bestie.st_rp"]
+    }
+  ],
+  "hit": [
+    {
+      "f": [13, 15],
+      "bone": "claw_l",
+      "r_mm": 90,
+      "len_mm": 500
+    }
+  ],
+  "events": [
+    { "f": 13, "sfx": "claw_light", "fx": "spark_high" }
+  ],
+  "generated": {
+    "root_mm": [],
+    "hit_track": []
+  }
+}

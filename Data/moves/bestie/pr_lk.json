@@ -1,0 +1,34 @@
+{
+  "id": "bestie.pr_lk",
+  "anim": "bestie_pr_lk",
+  "silhouette": "bestie_pr_lk",
+  "context": "prowl",
+  "input": "LK",
+  "frames": { "startup": 16, "active": 3, "recovery": 22 },
+  "level": "low",
+  "damage": 12,
+  "hitstop": 7,
+  "blockstun": 12,
+  "hitstun": 16,
+  "on_counter": "knockdown",
+  "reaction": "low_heavy",
+  "pushback_mm": 300,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    {
+      "f": [16, 18],
+      "bone": "claw_l",
+      "r_mm": 100,
+      "len_mm": 600
+    }
+  ],
+  "events": [
+    { "f": 16, "sfx": "tail_sweep", "fx": "spark_low" }
+  ],
+  "generated": {
+    "root_mm": [],
+    "hit_track": []
+  }
+}

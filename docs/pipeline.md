@@ -30,7 +30,7 @@ Log Blenderu: `run/logs/anim-*.log`. Python vždy s `-I`.
 | `Tools/pipeline/poses/<postava>/` | `_lib.json` pojmenované pózy, jeden JSON na klip |
 | `Tools/pipeline/anim_check.py` | měřicí brána (jen standardní knihovna) |
 | `Tools/pipeline/render_sheets.py` | arch 8 snímků na klip, arch siluet v okamžiku zásahu a jejich překryv |
-| `Tools/pipeline/conform_mesh.py` | síť z L40S (TRELLIS + UniRig) převedená na naši kostru a znovu navážená |
+| `Tools/pipeline/conform_mesh.py` | síť z L40S (TRELLIS + UniRig) převedená na naši kostru a znovu navážená (člověk i čtyřnožec) |
 | `Tools/pipeline/spark_actor.py` | cesta A: herecká videa Wan 2.2 na SPARKu |
 
 **Kostra v JSON.** Souřadnice v mm, osy Blenderu: Z nahoru, postava hledí do −Y, levá strana je +X.
@@ -86,7 +86,7 @@ Siluety (průměr IoU z boku a zepředu, mez 0,75): mia lp/rp 0,54, lp/rk 0,43, 
 bestie lp/rp 0,68, lk/rp 0,65, lk/lp 0,59. Nejbližší jsou dva údery paží bestie, dají se oddělit výškou zásahu.
 
 Archy: `run/assets/sheets/<postava>/<postava>_contact.png` a `_silhouettes.png` (+ `_silhouettes.json`),
-na skutečné síti Mii `run/assets/sheets/mia_mesh/`.
+na skutečné síti `run/assets/sheets/mia_mesh/` a `run/assets/sheets/bestie_mesh/`.
 
 ## Síť z L40S
 
@@ -94,8 +94,30 @@ na skutečné síti Mii `run/assets/sheets/mia_mesh/`.
 s páteří a dvěma nohama, hrudník s krkem a dvěma pažemi), síť zmenší na `height_mm`, napne ji do naší klidové
 pózy, sloučí vrcholy rozdělené na švech UV (0,0005) a naváže automatickými vahami na kostru z JSON. Vrcholy bez
 váhy dostanou nejbližší kost. Mia s1: 15 466 vrcholů → 2 578 po sloučení, 0 bez váhy, 2 s.
-Bestie zatím ne: UniRig jí nedal řetězce kostěných paží a ocas i paže jsou v síti v jiné póze než naše klidová.
-Potřebuje vlastní mapování (čtyřnožec) nebo nový běh UniRigu na síti v klidové póze.
+
+**Bestie (čtyřnožec, 26. 12.).** Síť `bestie_quad_q20_4_s1` (L40S, TRELLIS + UniRig, 37 kostí) z kola 2 obrázků:
+dvě kostěné paže, ocas s kyjem, nejčistší silueta (`q20_1` má stejnou topologii kostí a jde stejnou cestou).
+Mapování čtyřnožce (`map_quadruped`) jde jen podle topologie: kyčelní uzel (první kost s 3+ dětmi) má dvě boční
+děti = zadní nohy, středové dítě dopředu = páteř a dozadu = ocas; páteř končí ramenním uzlem (boční děti = přední
+nohy s lopatkou, středové = krk), krk končí hlavou (středové dítě = čelist, boční = rohy). UniRig kostěným pažím
+řetězec nedal (jen 8 listů: 4 tlapy, 2 rohy, čelist, ocas), proto `find_arms` hledá paže v síti: vrcholy víc než
+0,25 m nad páteří, za krkem a víc než 0,12 m od osy, rozdělené na strany; středová lomená čára podél hlavní osy
+(12 přihrádek) prodloužená 0,15 m do ramene. Řetězce s víc našimi kostmi než klouby UniRigu (páteř, ocas 10 + kyj,
+paže) se dělí podle podílů délky naší klidové kostry. Měřítko: průměrná výška kloubů čtyř nohou = JSON (980 mm).
+Kosti bez protějšku (lopatky, čelist, krunýř) drží odsazení z JSON od rodiče, otočené zpět rotací rodiče z klidové
+pózy do pózy sítě, takže je napnutí do klidové pózy nese tuhě s rodičem. Napnutí otočí paže (v síti nahoru a dozadu)
+i visící ocas do naší klidové pózy. Výsledek: 27 862 vrcholů → 4 640 po sloučení, **0 bez váhy** (i před napnutím),
+46 skupin, výška 2 092 mm, 0,6 s. Mia se stejným skriptem dává stejný report jako dřív (2 578 vrcholů, 0 bez váhy).
+
+```
+blender -b --factory-startup -P Tools/pipeline/conform_mesh.py -- bestie run/assets/l40s/rig/bestie_quad/rig/bestie_quad_q20_4_s1_rigged_unirig.glb
+blender -b --factory-startup -P Tools/pipeline/render_sheets.py -- bestie --out run/assets/sheets/bestie_mesh --mesh run/assets/mesh/bestie/bestie_mesh.fbx
+```
+
+Všech 6 klipů bestie na síti projde branou (brána měří kostru, síť je na ni navázaná), archy
+`run/assets/sheets/bestie_mesh/`: siluety na síti lk/lp 0,53, lk/rp 0,58, lp/rp 0,61 (mez 0,75). Známé vady: drobné
+plovoucí kousky krunýře ze sítě TRELLIS (3 komponenty, 19 vrcholů) a ostny krunýře u kořene paží se při napnutí
+paží zvednou.
 
 ## Co zbývá pro L40S (předávka `handoff/M3-5-l40s-pathA.md`)
 
@@ -103,5 +125,4 @@ Potřebuje vlastní mapování (čtyřnožec) nebo nový běh UniRigu na síti v
 - GVHMR (záloha WHAM) na 6 videích `run/assets/pathA/mia/*/mia_*_take*.mp4` → rotace kloubů, výběr záběru
   měřením, přečasování na data a úklid stejnou bránou.
 - Póza zásahu z obrázku jako cíl IK (cesta A, krok 5).
-- Bestie: síť v klidové póze (TRELLIS z A-pózy nebo úprava) a auto-rig, pak `conform_mesh.py` s mapováním čtyřnožce.
 - Čas a GPU minuty na úder každou cestou (A, B, C) pro srovnání v M3.

@@ -29,7 +29,7 @@ items:
   - {id: M3-4, milestone: M3, name: "měřicí brána klipů a archy snímků a siluet", size: M, status: hotovo, done: 2026-12-26, evidence: "go run ./Tools/bestia anim check (12/12); run/assets/sheets/"}
   - {id: M3-5, milestone: M3, name: "cesta A: herecká videa Wan 2.2 na SPARKu (3 údery × 2 záběry); GVHMR na L40S", size: M, status: wip, evidence: "run/assets/pathA/mia/; handoff/M3-5-l40s-pathA.md"}
   - {id: M3-6, milestone: M3, name: "bestia lab log s poli model, tool, vram, cost, ref; benchmark SPARK proti L40S", size: S, status: hotovo, done: 2026-12-26, evidence: "go test ./Tools/bestia (TestParseLabLog); docs/lab/benchmark.md"}
-  - {id: M3-7, milestone: M3, name: "síť z L40S (TRELLIS + UniRig) navázaná na naši kostru: mia hotová, bestie čeká na síť v klidové póze", size: M, status: wip, evidence: "Tools/pipeline/conform_mesh.py; run/assets/mesh/mia/mia_mesh.fbx"}
+  - {id: M3-7, milestone: M3, name: "síť z L40S (TRELLIS + UniRig) navázaná na naši kostru: mia a bestie (mapování čtyřnožce, paže ze sítě)", size: M, status: hotovo, done: 2026-12-26, evidence: "Tools/pipeline/conform_mesh.py; run/assets/mesh/{mia,bestie}/; run/assets/sheets/bestie_mesh/ (0 vrcholů bez váhy, anim check 12/12)"}
   - {id: M4-1, milestone: M4, name: "dvě postavy, MVP, pak STOP", size: L, status: todo}
   - {id: M5-1, milestone: M5, name: "plná šíře", size: L, status: todo}
   - {id: M6-1, milestone: M6, name: "vydání", size: M, status: todo}

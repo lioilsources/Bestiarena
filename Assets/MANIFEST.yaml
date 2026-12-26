@@ -2,48 +2,48 @@
 # Written by bestia (anim rig|clips|sheets, assets add); checked by `bestia assets verify`.
 assets:
     - path: run/assets/clips/bestie/bestie_hit_high.fbx
-      sha256: 4232df2a354191b798637a1e19e1bd8ff423891d3cf8adfcd06a4e5aa4b2818f
-      bytes: 599884
+      sha256: db1381ccda6a2c18e57b6eae87c87ceae46107e0304305510b722d2f2c41c1fb
+      bytes: 599932
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/clips/bestie/bestie_idle.fbx
-      sha256: 9b00fe9b02a545ac91576b10684ecd635ef94d738c3da990e35622b1f91251c8
-      bytes: 724876
+      sha256: 9b79e02af9009bbef552533b8d430e51e23f3f06be7cbaad04cac7e157efa8a8
+      bytes: 724908
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/clips/bestie/bestie_st_lk.fbx
-      sha256: 76e5e1468514ded0f198050cb7baced1db950eda2e7616a0971548f329caed6e
-      bytes: 684988
+      sha256: 5f998e34fa43ee528669f514a453ccf60dfda367d494cd7cbf892ffb16f79281
+      bytes: 684956
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/clips/bestie/bestie_st_lp.fbx
-      sha256: dd531837d415f5e94d22f9ef21514948cf918d2a5374391cf88218ba80ccd139
-      bytes: 656060
+      sha256: 6c6bf64deb733751aefff3c8fed8579bda0b68b9da1462f868cb535e7f097ddd
+      bytes: 656012
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/clips/bestie/bestie_st_rp.fbx
-      sha256: 48b9cef2d233dd1c145539e8b4f6159a3d6b5d65fcc9b9c2989141cf814ec057
-      bytes: 663180
+      sha256: 1e73ecc996c6a38f157eaf7820a519c0ba14c879699c34541deaa9bc117f42e6
+      bytes: 663228
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/clips/bestie/bestie_walk_fwd.fbx
-      sha256: 880a760859a470ecbbdc900318ca901dccc597a2ab971886a11ff7db21668bb2
-      bytes: 643532
+      sha256: 6f5d045577df0804436844f1aa4ab303922376cd36d714b9ea4e08e634df1634
+      bytes: 643500
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
@@ -227,6 +227,14 @@ assets:
       licence: MIT
       by: L40S
       date: "2026-12-26"
+    - path: run/assets/mesh/bestie/bestie_mesh.fbx
+      sha256: ada55eae9fa412cfd6be73d985bf3fff2358fc3e7f12eb8d532d69b9f5a50c6e
+      bytes: 1997196
+      tool: blender 5.3.1, Tools/pipeline/conform_mesh.py (quadruped)
+      source: run/assets/l40s/rig/bestie_quad/rig/bestie_quad_q20_4_s1_rigged_unirig.glb
+      licence: MIT (TRELLIS, UniRig) + own work
+      by: Pohyb (agent)
+      date: "2026-12-26"
     - path: run/assets/mesh/mia/mia_mesh.fbx
       sha256: 55662a5d872584fc2793a188a748fb40eca90f7cd3c3069752c4bcedb7ebf8ed
       bytes: 1676572
@@ -355,6 +363,22 @@ assets:
       tool: blender 5.3.1
       source: Tools/pipeline/render_sheets.py (Workbench)
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sheets/bestie_mesh/bestie_contact.png
+      sha256: dc1356c7416cdc5cb4fb7ae37d01647040eef31167c368420056a26f25ca8a81
+      bytes: 4031608
+      tool: blender 5.3.1, Tools/pipeline/render_sheets.py --mesh
+      source: run/assets/mesh/bestie/bestie_mesh.fbx
+      licence: own work
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sheets/bestie_mesh/bestie_silhouettes.png
+      sha256: 9989fdb8b4bf24caf0b2b2a0b9dec9d1dc9828e05fef40951f0888ae460de0e1
+      bytes: 404969
+      tool: blender 5.3.1, Tools/pipeline/render_sheets.py --mesh
+      source: run/assets/mesh/bestie/bestie_mesh.fbx
+      licence: own work
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/sheets/mia/mia_contact.png

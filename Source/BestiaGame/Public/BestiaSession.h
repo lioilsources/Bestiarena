@@ -16,6 +16,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 
+#include "BestiaAnim.h"
 #include "BestiaMatch.h"
 #include "BestiaRig.h"
 
@@ -26,6 +27,8 @@ class UCanvas;
 class UInstancedStaticMeshComponent;
 class UMaterialInstanceDynamic;
 class UStaticMesh;
+class USkeletalMeshComponent;
+class USoundBase;
 
 UENUM()
 enum class EBestiaPhase : uint8
@@ -44,6 +47,14 @@ enum class EBestiaMode : uint8
 	Training,
 	Demo,
 	Replay,
+};
+
+USTRUCT()
+struct FBestiaSoundList
+{
+	GENERATED_BODY()
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<USoundBase>> List;
 };
 
 UCLASS()
@@ -105,9 +116,34 @@ protected:
 	TArray<TObjectPtr<UMaterialInstanceDynamic>> FighterMaterials;
 	UPROPERTY(Transient)
 	TObjectPtr<ACameraActor> Camera;
+	/** Fighters with a mesh (M4); a fighter without one keeps its capsule puppet. */
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<USkeletalMeshComponent>> Bodies;
+	/** Hit sparks and flashes: per kind (hit, counter, block) a stretched cube and a sphere, unlit and glowing. */
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UInstancedStaticMeshComponent>> SparkMeshes;
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UInstancedStaticMeshComponent>> FlashMeshes;
+	UPROPERTY(Transient)
+	TObjectPtr<UStaticMesh> CubeMesh;
+	UPROPERTY(Transient)
+	TMap<FName, FBestiaSoundList> Sounds;
 
 private:
 	TArray<FBestiaRig> Rigs;           // per fighter definition (GameData index)
+	FBestiaAnimConfig AnimConfig;
+	TArray<FBestiaClipSet> ClipSets;   // per fighter definition; Mesh() null = capsule puppet
+	FBestiaAnimContext AnimCtx[2];
+	struct FSpark
+	{
+		FVector Pos, Vel;
+		int32 Life = 0, MaxLife = 1, Kind = 0;
+		bool bFlash = false;
+		float Size = 1.f;
+	};
+	TArray<FSpark> Sparks;
+	int32 SoundPick = 0;
+	int32 StepPhase[2] = {0, 0};
 	FBestiaRigMemory RigMem[2];
 	FVector CamSide = FVector(0, 1, 0);
 	FVector CamMid = FVector::ZeroVector;
@@ -173,6 +209,14 @@ private:
 	bestia::InputMask HumanMask(int32 Player, int32 Side = -1) const;
 	bestia::InputMask DummyMask() const;
 	void UpdatePuppets();
+	bool HasMesh(int32 Side) const;
+	void LoadAnimAndSounds();
+	void PlaySound(FName Event, float Volume = 1.f);
+	void SpawnHit(const FVector& At, int32 Kind, float Strength);
+	void UpdateSparks();
+	/** Where fighter Att's current move touches (its hit capsule tip), world cm. */
+	FVector StrikePoint(int32 Att) const;
+	void AudioVisualEvents(const bestia::MatchState& Before);
 	/** Hit flash per rendered frame (also while the core waits in a round intro). */
 	void UpdateColors();
 	void UpdateCamera(float DeltaSeconds);

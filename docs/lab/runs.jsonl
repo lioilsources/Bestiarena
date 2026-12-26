@@ -161,3 +161,6 @@
 {"what":"sim tourney","at":"2026-12-26T18:50:33+01:00","machine":"MacBookPro18,3, Apple M1 Pro, 32 GB, macOS 27.2.1","duration_s":4.9,"peak_rss_mb":2,"ok":true,"commit":"1aebc6a","metrics":{"bounds_failed":0,"cores":10,"frames":17481784,"hash":"0aa14f4afcf547ea","matches":2000,"matches_per_s":7299,"peak_rss_mb":2,"seed":1,"sim_s":0.27,"stuck":0}}
 {"what":"sim test","at":"2026-12-26T18:50:53+01:00","machine":"MacBookPro18,3, Apple M1 Pro, 32 GB, macOS 27.2.1","duration_s":7.6,"peak_rss_mb":153,"ok":true,"commit":"1aebc6a"}
 {"what":"data check","at":"2026-12-26T18:50:53+01:00","machine":"MacBookPro18,3, Apple M1 Pro, 32 GB, macOS 27.2.1","duration_s":0,"peak_rss_mb":2,"ok":true,"commit":"1aebc6a"}
+{"what":"data check","at":"2026-12-26T18:58:39+01:00","machine":"MacBookPro18,3, Apple M1 Pro, 32 GB, macOS 27.2.1","duration_s":0,"peak_rss_mb":2,"ok":true,"commit":"1dc2340"}
+{"what":"sim test","at":"2026-12-26T19:04:43+01:00","machine":"MacBookPro18,3, Apple M1 Pro, 32 GB, macOS 27.2.1","duration_s":13.2,"peak_rss_mb":149,"ok":true,"commit":"1dc2340"}
+{"what":"ue build","at":"2026-12-26T19:09:03+01:00","machine":"MacBookPro18,3, Apple M1 Pro, 32 GB, macOS 27.2.1","duration_s":420.9,"peak_rss_mb":1628,"ok":false,"commit":"1dc2340","engine":"5.9.0-61469031","error":"ue build failed, see run/ue-build.log: exit status 6"}

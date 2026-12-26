@@ -5,6 +5,9 @@
 #include "Camera/CameraComponent.h"
 #include "CanvasItem.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Kismet/GameplayStatics.h"
+#include "Sound/SoundBase.h"
 #include "DrawDebugHelpers.h"
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
@@ -40,6 +43,7 @@ namespace
 {
 	constexpr double Step60 = 1.0 / 60.0;
 	constexpr int32 IntroLength = 50;
+	constexpr int32 ResultHold = 90; // frames the result shows before a button leaves it
 	const TCHAR* const AiNames[] = {TEXT("easy"), TEXT("medium"), TEXT("hard")};
 	const TCHAR* const DummyNames[] = {TEXT("stand"), TEXT("crouch"), TEXT("block"), TEXT("crouch block"), TEXT("jump"), TEXT("CPU medium")};
 	constexpr int32 DummyCount = UE_ARRAY_COUNT(DummyNames);
@@ -76,6 +80,8 @@ ABestiaSession::ABestiaSession()
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> Cyl(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> Sph(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
 	static ConstructorHelpers::FObjectFinder<UMaterialInterface> Mat(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> Cub(TEXT("/Engine/BasicShapes/Cube.Cube"));
+	CubeMesh = Cub.Object;
 	CylinderMesh = Cyl.Object;
 	SphereMesh = Sph.Object;
 	ShapeMaterial = Mat.Object;
@@ -104,6 +110,7 @@ void ABestiaSession::BeginPlay()
 		return;
 	}
 	LoadRigs();
+	LoadAnimAndSounds();
 	CreateVisuals();
 	SetupCamera();
 	// Mia on the left, Bestie on the right unless the command line says otherwise
@@ -165,6 +172,249 @@ void ABestiaSession::CreateVisuals()
 			C->RegisterComponent();
 			(Kind == 0 ? Cylinders : Spheres).Add(C);
 		}
+		USkeletalMeshComponent* Body = NewObject<USkeletalMeshComponent>(this);
+		Body->SetAnimInstanceClass(UBestiaAnimInstance::StaticClass());
+		Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Body->SetupAttachment(RootComponent);
+		Body->SetVisibility(false);
+		Body->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+		Body->RegisterComponent();
+		Bodies.Add(Body);
+	}
+	// hit effects: unlit glowing material from ue levels, the basic shape material when the map is older
+	UMaterialInterface* Glow = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Materials/M_Glow.M_Glow"));
+	const FLinearColor KindColor[3] = {FLinearColor(6.f, 3.2f, 0.8f), FLinearColor(8.f, 6.5f, 0.6f), FLinearColor(0.6f, 2.2f, 8.f)};
+	for (int32 Kind = 0; Kind < 3; ++Kind)
+	{
+		UMaterialInstanceDynamic* Mid = UMaterialInstanceDynamic::Create(Glow ? Glow : ShapeMaterial.Get(), this);
+		Mid->SetVectorParameterValue(TEXT("Color"), KindColor[Kind]);
+		for (int32 Shape = 0; Shape < 2; ++Shape)
+		{
+			UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(this);
+			C->SetStaticMesh(Shape == 0 ? CubeMesh : SphereMesh);
+			C->SetMaterial(0, Mid);
+			C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			C->SetMobility(EComponentMobility::Movable);
+			C->SetCastShadow(false);
+			C->SetupAttachment(RootComponent);
+			C->RegisterComponent();
+			(Shape == 0 ? SparkMeshes : FlashMeshes).Add(C);
+		}
+	}
+}
+
+void ABestiaSession::LoadAnimAndSounds()
+{
+	const GameData& D = Match.Data();
+	FString Text, Error;
+	const FString Path = FPaths::ProjectDir() / TEXT("Data/anim/clips.json");
+	if (!FFileHelper::LoadFileToString(Text, *Path) || !AnimConfig.Parse(Text, Error))
+	{
+		UE_LOG(LogBestiaSession, Warning, TEXT("anim config %s: %s"), *Path, *Error);
+	}
+	ClipSets.SetNum(D.nfighters);
+	for (int32 F = 0; F < D.nfighters; ++F)
+	{
+		ClipSets[F].Load(D.fighters[F], AnimConfig);
+	}
+	int32 Loaded = 0;
+	for (const auto& Kv : AnimConfig.Sounds)
+	{
+		FBestiaSoundList& L = Sounds.Add(Kv.Key);
+		for (const FString& Name : Kv.Value)
+		{
+			const FString Package = TEXT("/Game/Audio/") + Name;
+			if (FPackageName::DoesPackageExist(Package))
+			{
+				if (USoundBase* Snd = LoadObject<USoundBase>(nullptr, *(Package + TEXT(".") + Name)))
+				{
+					L.List.Add(Snd);
+					++Loaded;
+				}
+			}
+		}
+	}
+	UE_LOG(LogBestiaSession, Display, TEXT("BestiaAudio: %d sounds for %d events"), Loaded, AnimConfig.Sounds.Num());
+}
+
+bool ABestiaSession::HasMesh(int32 Side) const
+{
+	const int32 Def = Match.State.f[Side].def;
+	return ClipSets.IsValidIndex(Def) && ClipSets[Def].Mesh() != nullptr && Bodies.IsValidIndex(Side);
+}
+
+void ABestiaSession::PlaySound(FName Ev, float Volume)
+{
+	const FBestiaSoundList* L = Sounds.Find(Ev);
+	if (!L || L->List.Num() == 0 || bPaused)
+	{
+		return;
+	}
+	USoundBase* Snd = L->List[SoundPick++ % L->List.Num()];
+	UGameplayStatics::PlaySound2D(this, Snd, Volume, 0.95f + 0.1f * ((SoundPick * 7) % 5) / 4.f);
+}
+
+FVector ABestiaSession::StrikePoint(int32 Att) const
+{
+	const GameData& D = Match.Data();
+	const FighterState& A = Match.State.f[Att];
+	const FighterState& V = Match.State.f[1 - Att];
+	const FighterDef& FD = D.fighters[A.def];
+	if (A.move >= 0 && A.move < FD.nmoves && FD.moves[A.move].nhit > 0)
+	{
+		const MoveDef& M = FD.moves[A.move];
+		const HitDef& H = M.hit[0];
+		const Local P = FD.pose[M.ctx][H.bone];
+		return FBestiaRig::LocalToWorld(A, P.f + H.len, P.u, P.s);
+	}
+	// throws and anything without a capsule: between the two, at chest height
+	return (FBestiaRig::SimToWorld(A.x, A.y, A.z) + FBestiaRig::SimToWorld(V.x, V.y, V.z)) * 0.5 + FVector(0, 0, 110);
+}
+
+void ABestiaSession::SpawnHit(const FVector& At, int32 Kind, float Strength)
+{
+	const int32 N = Kind == 2 ? 6 : FMath::RoundToInt(10 * Strength);
+	for (int32 K = 0; K < N; ++K)
+	{
+		// deterministic spray (visual only): a golden-angle spiral around a random-free axis
+		const float A = K * 2.39996f + GameFrame * 0.7f;
+		const float Up = FMath::Fmod(K * 0.618f, 1.f) * 2.f - 0.6f;
+		FSpark Sp;
+		Sp.Pos = At;
+		Sp.Vel = FVector(FMath::Cos(A), FMath::Sin(A), Up).GetSafeNormal() * (5.f + 5.f * Strength) * (0.6f + 0.4f * FMath::Fmod(K * 0.37f, 1.f));
+		Sp.MaxLife = Sp.Life = 10 + K % 6;
+		Sp.Kind = Kind;
+		Sp.Size = 0.6f + 0.6f * Strength;
+		Sparks.Add(Sp);
+	}
+	FSpark Fl;
+	Fl.Pos = At;
+	Fl.Vel = FVector::ZeroVector;
+	Fl.bFlash = true;
+	Fl.MaxLife = Fl.Life = 8;
+	Fl.Kind = Kind;
+	Fl.Size = 0.25f + 0.35f * Strength;
+	Sparks.Add(Fl);
+	if (Sparks.Num() > 256)
+	{
+		Sparks.RemoveAt(0, Sparks.Num() - 256);
+	}
+}
+
+void ABestiaSession::UpdateSparks()
+{
+	TArray<FTransform> Cubes[3], Balls[3];
+	for (int32 K = Sparks.Num() - 1; K >= 0; --K)
+	{
+		FSpark& Sp = Sparks[K];
+		if (!bPaused)
+		{
+			Sp.Pos += Sp.Vel;
+			Sp.Vel = Sp.Vel * 0.86f + FVector(0, 0, -0.35f);
+			--Sp.Life;
+		}
+		if (Sp.Life <= 0)
+		{
+			Sparks.RemoveAtSwap(K);
+			continue;
+		}
+		const float T = static_cast<float>(Sp.Life) / Sp.MaxLife;
+		if (Sp.bFlash)
+		{
+			Balls[Sp.Kind].Add(FTransform(FQuat::Identity, Sp.Pos, FVector(Sp.Size * (1.6f - T))));
+		}
+		else
+		{
+			const FQuat Q = FRotationMatrix::MakeFromZ(Sp.Vel.GetSafeNormal(UE_SMALL_NUMBER, FVector::UpVector)).ToQuat();
+			Cubes[Sp.Kind].Add(FTransform(Q, Sp.Pos, FVector(0.025f, 0.025f, 0.05f + 0.12f * T) * Sp.Size));
+		}
+	}
+	for (int32 Kind = 0; Kind < 3 && Kind < SparkMeshes.Num(); ++Kind)
+	{
+		for (int32 Shape = 0; Shape < 2; ++Shape)
+		{
+			UInstancedStaticMeshComponent* C = Shape == 0 ? SparkMeshes[Kind] : FlashMeshes[Kind];
+			const TArray<FTransform>& X = Shape == 0 ? Cubes[Kind] : Balls[Kind];
+			if (C->GetInstanceCount() != X.Num())
+			{
+				C->ClearInstances();
+				if (X.Num() > 0)
+				{
+					C->AddInstances(X, false, true);
+				}
+			}
+			else if (X.Num() > 0)
+			{
+				C->BatchUpdateInstancesTransforms(0, X, true, true, true);
+			}
+		}
+	}
+}
+
+void ABestiaSession::AudioVisualEvents(const MatchState& Before)
+{
+	const MatchState& S = Match.State;
+	const GameData& D = Match.Data();
+	for (int32 I = 0; I < 2; ++I)
+	{
+		const FighterState& F = S.f[I];
+		const FighterState& A = S.f[1 - I];
+		const FString Code = UTF8_TO_TCHAR(D.fighters[F.def].code);
+		const FighterDef& AD = D.fighters[A.def];
+		const bool bHeavy = A.move >= 0 && A.move < AD.nmoves && AD.moves[A.move].damage >= 15;
+		if (F.event == EV_HIT || F.event == EV_COUNTER || F.event == EV_LAUNCH)
+		{
+			if (A.move >= 0 && A.move < AD.nmoves)
+			{
+				AnimCtx[I].HitLevel = AD.moves[A.move].level;
+			}
+			const bool bCounter = F.event == EV_COUNTER;
+			SpawnHit(StrikePoint(1 - I), bCounter ? 1 : 0, bCounter || F.event == EV_LAUNCH ? 1.6f : (bHeavy ? 1.2f : 0.8f));
+			PlaySound(bCounter ? FName(TEXT("counter")) : (bHeavy ? FName(TEXT("hit_heavy")) : FName(TEXT("hit_light"))));
+			PlaySound(FName(*(TEXT("hurt_") + Code)), 0.7f);
+		}
+		else if (F.event == EV_BLOCK)
+		{
+			SpawnHit(StrikePoint(1 - I), 2, 0.7f);
+			PlaySound(TEXT("block"));
+		}
+		else if (F.event == EV_THROWN)
+		{
+			PlaySound(TEXT("throw"));
+		}
+		// a new move: its swing, and now and then a voice
+		const FighterState& B = Before.f[I];
+		const FighterDef& FD = D.fighters[F.def];
+		if ((F.state == FS_ATTACK || F.state == FS_THROWING) && (B.move != F.move || (F.state == FS_ATTACK && F.mf < B.mf) || (B.state != FS_ATTACK && B.state != FS_THROWING)) && F.move >= 0 && F.move < FD.nmoves)
+		{
+			const MoveDef& M = FD.moves[F.move];
+			const FName* Ev = AnimConfig.MoveSounds.Find(UTF8_TO_TCHAR(M.id));
+			PlaySound(M.damage >= 15 ? FName(TEXT("whoosh_heavy")) : FName(TEXT("whoosh_light")), 0.6f);
+			if (Ev)
+			{
+				PlaySound(*Ev, 0.8f);
+			}
+			if ((S.t / 7 + I) % 3 == 0)
+			{
+				PlaySound(FName(*(TEXT("attack_") + Code)), 0.6f);
+			}
+		}
+		// footsteps on the walk cycle
+		if (F.state == FS_STAND && (F.held & (IN_FORWARD | IN_BACK)))
+		{
+			if (++StepPhase[I] % 20 == 1)
+			{
+				PlaySound(FName(*(TEXT("step_") + Code)), 0.35f);
+			}
+		}
+		else
+		{
+			StepPhase[I] = 0;
+		}
+	}
+	if (Before.pause == 0 && S.pause > 0 && (S.f[0].health == 0 || S.f[1].health == 0))
+	{
+		PlaySound(TEXT("ko"));
 	}
 }
 
@@ -417,12 +667,13 @@ void ABestiaSession::Tick(float DeltaSeconds)
 			In->ConsumeLatches();
 		}
 	}
-	if (Match.Frames != FramesBefore || !RigMem[0].bInit)
+	if (Match.Frames != FramesBefore || !RigMem[0].bInit || HasMesh(0) || HasMesh(1))
 	{
 		UpdatePuppets();
 	}
 	UpdateCamera(DeltaSeconds);
 	UpdateColors();
+	UpdateSparks();
 	if (bShowCapsules && Phase == EBestiaPhase::Fight)
 	{
 		DrawCapsules();
@@ -592,7 +843,8 @@ void ABestiaSession::TickMenus()
 			break;
 		}
 		Nav(3);
-		if (Ok && ResultFrames > 20)
+		// the result stays readable: a button mashed in the fight must not skip it (b001-08)
+		if (Ok && ResultFrames > ResultHold)
 		{
 			switch (MenuIndex)
 			{
@@ -747,7 +999,9 @@ void ABestiaSession::StepOnce()
 			P1 &= ~(IN_FORWARD | IN_BACK);
 		}
 	}
+	const MatchState Before = S;
 	Match.Step(P1, P2);
+	AudioVisualEvents(Before);
 	if (FBestiaInput* In = FBestiaInput::Get())
 	{
 		In->ConsumeLatches();
@@ -874,9 +1128,42 @@ void ABestiaSession::OnMatchOver()
 void ABestiaSession::UpdatePuppets()
 {
 	const GameData& D = Match.Data();
+	const MatchState& St = Match.State;
 	for (int32 I = 0; I < 2; ++I)
 	{
-		const int32 Def = Match.State.f[I].def;
+		const int32 Def = St.f[I].def;
+		const bool bMesh = HasMesh(I);
+		if (Bodies.IsValidIndex(I))
+		{
+			Bodies[I]->SetVisibility(bMesh);
+		}
+		Cylinders[I]->SetVisibility(!bMesh);
+		Spheres[I]->SetVisibility(!bMesh);
+		if (bMesh)
+		{
+			// the mesh stands where the core puts the fighter, turned to the core's facing; the clip shows the state
+			const FBestiaClipSet& Set = ClipSets[Def];
+			const FighterState& F = St.f[I];
+			const FBestiaAnimConfig::FFighter& Fc = AnimConfig.Fighter(UTF8_TO_TCHAR(D.fighters[Def].code));
+			USkeletalMeshComponent* Body = Bodies[I];
+			if (Body->GetSkeletalMeshAsset() != Set.Mesh())
+			{
+				Body->SetSkeletalMesh(Set.Mesh());
+				Body->SetAnimInstanceClass(UBestiaAnimInstance::StaticClass());
+			}
+			const FVector Facing = FVector(F.fx, -F.fz, 0).GetSafeNormal();
+			const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(Facing.Y, Facing.X)) + Fc.YawDeg;
+			Body->SetWorldLocationAndRotation(FBestiaRig::SimToWorld(F.x, F.y, F.z) + Facing * Fc.ForwardCm, FRotator(0, Yaw, 0));
+			Body->SetWorldScale3D(FVector(Fc.Scale));
+			AnimCtx[I].GameFrame = GameFrame;
+			AnimCtx[I].bIntro = IntroFrames > 0;
+			AnimCtx[I].bWinner = St.pause > 0 && (St.round_winner == I);
+			if (UBestiaAnimInstance* Anim = Cast<UBestiaAnimInstance>(Body->GetAnimInstance()))
+			{
+				Anim->Show(Set.Pick(St, D, I, AnimCtx[I]), AnimConfig.BlendFrames);
+			}
+			continue;
+		}
 		if (!Rigs.IsValidIndex(Def) || Rigs[Def].NumSegments() == 0)
 		{
 			continue;
@@ -1281,7 +1568,7 @@ void ABestiaSession::DrawHud(UCanvas* C)
 	if (Phase == EBestiaPhase::Result)
 	{
 		DrawMenu(C, S, Message, {Mode == EBestiaMode::Replay ? TEXT("Demo") : TEXT("Rematch"), TEXT("Character select"), TEXT("Title")}, MenuIndex,
-			Mode == EBestiaMode::Demo ? TEXT("next demo match in a moment") : TEXT(""));
+			Mode == EBestiaMode::Demo ? TEXT("next demo match in a moment") : (ResultFrames > ResultHold ? TEXT("") : TEXT("...")));
 	}
 	else if (bPaused)
 	{

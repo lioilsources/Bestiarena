@@ -1,8 +1,21 @@
-# Šedá hra (M2)
+# Hra (M2 šedá, M4 postavy)
 
 Hra běží v mapě `/Game/Maps/Arena`, kterou staví `ue levels` (commandlet, nic ručně). Boj počítá jádro,
 Unreal jen kreslí, čte vstup a měří. Kód: `Source/BestiaGame/` (`BestiaSession` smyčka a obrazovky,
 `BestiaRig` figury, `BestiaInput` vstup, `BestiaMatch` zápas bez UObjectů, `BestiaGameMode` HUD a ovladač).
+
+## Postavy, aréna, efekty (M4)
+
+`ue assets` (commandlet `BestiaAssets`) importuje z `run/assets` mesh postavy do `/Game/Fighters/<kód>/SK_<kód>`,
+každý klip `clips/<kód>/<kód>_<jméno>.fbx` do `/Game/Fighters/<kód>/Anims/` a zvuky `sfx/*.wav` do `/Game/Audio/`.
+Hra klipy hledá podle jména (`Data/anim/clips.json`: stav → kandidáti, smyčky, prolnutí, natočení a měřítko meshe,
+zvuky k událostem a úderům); úder bere klip podle id po tečce (`st_lp`). Nový klip tedy nechce kód, jen jméno a
+`ue assets`. Postava bez importovaného meshe zůstane kapslová figura. `UBestiaAnimInstance` jen kreslí: jádro dá
+stav, `FBestiaClipSet::Pick` z něj spočítá klip a snímek (úder = snímek úderu, stavy s délkou poměrem, smyčky podle
+počítadla), pohyb kořene klipu se zahodí, tělo stojí tam, kde ho má jádro. Test `Bestia.Game.Anim`.
+Aréna `dome`: kruhová hala, svítící hrana kousek vně okraje jádra (tělo nikdy nepřesáhne čáru), stěna s pásy světla,
+kopule z žeber. Zásah = jiskry a záblesk (oranžová zásah, žlutá kontra, modrá kryt) z místa úderu, zvuk úderu, zásahu
+a hlasu; výsledek kola nejde odmáčknout dřív než po 1,5 s.
 
 ## Ovládání
 
@@ -34,7 +47,8 @@ Každý zápas se uloží jako záznam do `Saved/Replays/last.bra` (a s časem),
 ## Příkazy
 
 ```
-go run ./Tools/bestia ue levels                       # mapy Empty a Arena, materiály
+go run ./Tools/bestia ue assets                       # meshe, všechny klipy a zvuky z run/assets do Content/ (M4)
+go run ./Tools/bestia ue levels                       # mapy Empty a Arena (dóm), materiály
 go run ./Tools/bestia ue test                         # + 20 záznamů simcli přehraných smyčkou hry (Bestia.Game.ReplayParity)
 go run ./Tools/bestia ue record [--seconds 60] [--packaged]  # minutové video ukázky bez okna -> run/record/<čas>/demo-60s.mp4
 go run ./Tools/bestia ue perf [--res 1920x1200] [--packaged] # čas snímku p50/p95/p99, brána p95 < 16,7 ms

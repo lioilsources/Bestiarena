@@ -11,6 +11,9 @@ sim_test_s:
     - value: "7.6"
       at: 2026-12-26T18:50
       commit: 1aebc6a
+    - value: "13.3"
+      at: 2026-12-26T19:04
+      commit: 1dc2340
 ue_build_s:
     - value: "1881.8"
       at: 2026-12-25T19:27

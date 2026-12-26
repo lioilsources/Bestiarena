@@ -384,16 +384,35 @@ void ABestiaSession::AudioVisualEvents(const MatchState& Before)
 		const FString Code = UTF8_TO_TCHAR(D.fighters[F.def].code);
 		const FighterDef& AD = D.fighters[A.def];
 		const bool bHeavy = A.move >= 0 && A.move < AD.nmoves && AD.moves[A.move].damage >= 15;
-		if (F.event == EV_HIT || F.event == EV_COUNTER || F.event == EV_LAUNCH)
+		if (F.event == EV_HIT || F.event == EV_COUNTER || F.event == EV_LAUNCH || F.event == EV_GROUND || F.event == EV_CRUMPLE)
 		{
 			if (A.move >= 0 && A.move < AD.nmoves)
 			{
-				AnimCtx[I].HitLevel = AD.moves[A.move].level;
+				const MoveDef& HM = AD.moves[A.move];
+				AnimCtx[I].HitLevel = HM.level;
+				AnimCtx[I].bHeavyHit = HM.reaction != RE_LIGHT;
+				AnimCtx[I].bTrip = HM.reaction == RE_KNOCKDOWN && HM.level == LV_LOW;
+			}
+			if (F.event == EV_GROUND)
+			{
+				AnimCtx[I].GroundHit = AnimCtx[I].GameFrame;
 			}
 			const bool bCounter = F.event == EV_COUNTER;
-			SpawnHit(StrikePoint(1 - I), bCounter ? 1 : 0, bCounter || F.event == EV_LAUNCH ? 1.6f : (bHeavy ? 1.2f : 0.8f));
-			PlaySound(bCounter ? FName(TEXT("counter")) : (bHeavy ? FName(TEXT("hit_heavy")) : FName(TEXT("hit_light"))));
+			const bool bBig = bCounter || F.event == EV_LAUNCH || F.event == EV_CRUMPLE;
+			SpawnHit(StrikePoint(1 - I), bCounter ? 1 : 0, bBig ? 1.6f : (bHeavy ? 1.2f : 0.8f));
+			PlaySound(bCounter ? FName(TEXT("counter")) : (bHeavy || F.event == EV_GROUND || F.event == EV_CRUMPLE ? FName(TEXT("hit_heavy")) : FName(TEXT("hit_light"))));
 			PlaySound(FName(*(TEXT("hurt_") + Code)), 0.7f);
+		}
+		else if (F.event == EV_WALL)
+		{
+			SpawnHit(StrikePoint(I), 1, 1.8f);
+			PlaySound(TEXT("hit_heavy"));
+		}
+		else if (F.event == EV_GUARDBREAK)
+		{
+			SpawnHit(StrikePoint(1 - I), 2, 1.6f);
+			PlaySound(TEXT("block"));
+			PlaySound(TEXT("hit_heavy"));
 		}
 		else if (F.event == EV_BLOCK)
 		{
@@ -619,7 +638,9 @@ void ABestiaSession::StartFight(EBestiaMode InMode)
 		SelFighter[0] = (SelFighter[0] + DemoCount) % FMath::Max(1, D.nfighters);
 		SelFighter[1] = (SelFighter[0] + 1) % FMath::Max(1, D.nfighters);
 	}
-	Match.Start(SelFighter[0], SelFighter[1], Match.Seed);
+	// the arena first: its radius and walls are rules of the core (M5a), the look follows in ApplyArena
+	const int32 ShowArena = Mode == EBestiaMode::Demo ? (ArenaSel + DemoCount) % FMath::Max(1, Present.Arenas.Num()) : ArenaSel;
+	Match.Start(SelFighter[0], SelFighter[1], Match.Seed, CoreArena(ShowArena));
 	switch (Mode)
 	{
 	case EBestiaMode::VsCpu:
@@ -658,14 +679,7 @@ void ABestiaSession::StartFight(EBestiaMode InMode)
 	bHideHud = false;
 	Trail[0].Reset();
 	Trail[1].Reset();
-	if (Mode == EBestiaMode::Demo)
-	{
-		ApplyArena((ArenaSel + DemoCount) % FMath::Max(1, Present.Arenas.Num()));
-	}
-	else
-	{
-		ApplyArena(ArenaSel);
-	}
+	ApplyArena(ShowArena);
 	if (Present.Arenas.IsValidIndex(CurArena))
 	{
 		PlayMusic(Present.Arenas[CurArena].Music);
@@ -741,6 +755,15 @@ void ABestiaSession::Tick(float DeltaSeconds)
 		bQuitRequested = true;
 	}
 	RunScript();
+	// a log line at least every 20 s: the run watchdog (-NoProgressTimeout) counts log lines as progress, and menus,
+	// intros and the showcase log little
+	const double NowS = FPlatformTime::Seconds();
+	if (NowS - LastAliveLog > 20.0)
+	{
+		LastAliveLog = NowS;
+		UE_LOG(LogBestiaSession, Display, TEXT("BestiaAlive phase %d mode %d frame %lld kos %d"), static_cast<int32>(Phase),
+			static_cast<int32>(Mode), static_cast<long long>(Match.Frames), KoCount);
+	}
 	FBestiaInput* In = FBestiaInput::Get();
 	if (In)
 	{
@@ -1143,9 +1166,10 @@ void ABestiaSession::StepOnce()
 		{
 			continue;
 		}
-		static const TCHAR* const EvNames[] = {TEXT("none"), TEXT("hit"), TEXT("counter"), TEXT("block"), TEXT("thrown"), TEXT("break"), TEXT("launch"), TEXT("whiff")};
-		Event(TEXT("event"), FString::Printf(TEXT("\"who\":%d,\"ev\":\"%s\",\"hp\":%d,\"combo\":%d"), I, EvNames[FMath::Clamp(F.event, 0, 7)], F.health, F.combo_hits));
-		if (F.event == EV_HIT || F.event == EV_COUNTER || F.event == EV_LAUNCH || F.event == EV_THROWN)
+		static const TCHAR* const EvNames[] = {TEXT("none"), TEXT("hit"), TEXT("counter"), TEXT("block"), TEXT("thrown"), TEXT("break"), TEXT("launch"), TEXT("whiff"),
+			TEXT("wall"), TEXT("ground"), TEXT("crumple"), TEXT("guard_break")};
+		Event(TEXT("event"), FString::Printf(TEXT("\"who\":%d,\"ev\":\"%s\",\"hp\":%d,\"combo\":%d"), I, EvNames[FMath::Clamp(F.event, 0, UE_ARRAY_COUNT(EvNames) - 1)], F.health, F.combo_hits));
+		if (F.event == EV_HIT || F.event == EV_COUNTER || F.event == EV_LAUNCH || F.event == EV_THROWN || F.event == EV_WALL || F.event == EV_GROUND || F.event == EV_CRUMPLE || F.event == EV_GUARDBREAK)
 		{
 			Flash[I] = 6;
 			FlashKind[I] = F.event == EV_COUNTER ? 2 : 0;
@@ -1534,7 +1558,7 @@ void ABestiaSession::DrawCapsules() const
 	for (int32 K = 0; K < N; ++K)
 	{
 		const float A0 = 2 * PI * K / N, A1 = 2 * PI * (K + 1) / N;
-		DrawDebugLine(World, FVector(FMath::Cos(A0), FMath::Sin(A0), 0.02f) * ARENA_RADIUS * 0.1f, FVector(FMath::Cos(A1), FMath::Sin(A1), 0.02f) * ARENA_RADIUS * 0.1f,
+		DrawDebugLine(World, FVector(FMath::Cos(A0), FMath::Sin(A0), 0.02f) * arena_radius(S, Match.Data()) * 0.1f, FVector(FMath::Cos(A1), FMath::Sin(A1), 0.02f) * arena_radius(S, Match.Data()) * 0.1f,
 			FColor(255, 120, 40), false, -1.f, SDPG_World, 2.f);
 	}
 }

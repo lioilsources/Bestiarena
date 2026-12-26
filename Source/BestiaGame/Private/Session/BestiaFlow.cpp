@@ -178,7 +178,8 @@ void ABestiaSession::StartFilm()
 			return;
 		}
 		const int32 Strong = Match.Data().ai_level(TCHAR_TO_UTF8(*AiName(AiCount() - 1)));
-		FilmPicks = FBestiaFilm::Pick(Scratch, Present.FilmCandidates, Match.Seed * 1000 + 11, SelFighter[0], SelFighter[1], Strong);
+		FilmPicks = FBestiaFilm::Pick(Scratch, Present.FilmCandidates, Match.Seed * 1000 + 11, SelFighter[0], SelFighter[1], Strong,
+			CoreArena(ArenaSel));
 		FilmIndex = 0;
 		UE_LOG(LogBestiaFlow, Display, TEXT("BestiaFilm: %d candidates, best score %d"), FilmPicks.Num(), FilmPicks.Num() ? FilmPicks[0].Score : 0);
 	}
@@ -198,7 +199,7 @@ void ABestiaSession::StartFilm()
 	RigMem[0] = RigMem[1] = FBestiaRigMemory();
 	SlowAccum = 0;
 	bHideHud = true;
-	ApplyArena((ArenaSel + FilmIndex) % FMath::Max(1, Present.Arenas.Num()));
+	ApplyArena(PresentArena(Match.State.arena));
 	if (Present.Arenas.IsValidIndex(CurArena))
 	{
 		PlayMusic(Present.Arenas[CurArena].Music);
@@ -1121,6 +1122,18 @@ void ABestiaSession::DrawFightHud(UCanvas* C, float S)
 		HudBox(C, X, Top, BarW, BarH, FLinearColor(0.25f, 0.05f, 0.05f, 0.9f));
 		const float Fill = BarW * Frac;
 		HudBox(C, I == 0 ? X + BarW - Fill : X, Top, Fill, BarH, Frac > 0.3f ? FLinearColor(0.95f, 0.8f, 0.2f) : FLinearColor(0.95f, 0.3f, 0.15f));
+		// guard meter (M5a): a thin bar under the health, colour by guard_state
+		{
+			const float GMax = static_cast<float>(FMath::Max(1, D.fighters[F.def].guard));
+			const float GFrac = FMath::Clamp(F.guard / GMax, 0.f, 1.f);
+			const int32 GS = guard_state(Match.State, D, I);
+			const FLinearColor GCol = GS == GS_FULL ? FLinearColor(0.3f, 0.7f, 1.f) : GS == GS_WORN ? FLinearColor(0.9f, 0.85f, 0.3f)
+				: GS == GS_CRACKED ? FLinearColor(1.f, 0.45f, 0.15f) : FLinearColor(1.f, 0.1f, 0.1f);
+			const float GW = BarW * 0.6f, GH = 5 * S, GY = Top + BarH + 3 * S;
+			const float GX = I == 0 ? X + BarW - GW : X;
+			HudBox(C, GX, GY, GW, GH, FLinearColor(0, 0, 0, 0.6f));
+			HudBox(C, I == 0 ? GX + GW - GW * GFrac : GX, GY, GW * GFrac, GH, GCol);
+		}
 		const FString Name = FString(UTF8_TO_TCHAR(D.fighters[F.def].code)).ToUpper() + FString::Printf(TEXT("  %d"), F.health);
 		HudText(C, Name, I == 0 ? X : X + BarW, Top + BarH + 6 * S, 0.9f * S, FLinearColor::White, I == 0 ? 0.f : 1.f);
 		for (int32 K = 0; K < WINS_NEEDED; ++K)

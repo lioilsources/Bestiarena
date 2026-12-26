@@ -184,6 +184,27 @@ void ABestiaSession::ApplySettings()
 	}
 }
 
+int32 ABestiaSession::CoreArena(int32 Index) const
+{
+	if (!Present.Arenas.IsValidIndex(Index) || !Match.HasData())
+	{
+		return 0;
+	}
+	const int32 A = Match.Data().arena(TCHAR_TO_UTF8(*Present.Arenas[Index].Id));
+	return A >= 0 ? A : 0;
+}
+
+int32 ABestiaSession::PresentArena(int32 Core) const
+{
+	if (!Match.HasData() || Core < 0 || Core >= Match.Data().narenas)
+	{
+		return 0;
+	}
+	const FString Name = UTF8_TO_TCHAR(Match.Data().arenas[Core].name);
+	const int32 I = Present.ArenaIndex(Name);
+	return I >= 0 ? I : 0;
+}
+
 void ABestiaSession::ApplyArena(int32 Index, bool bForce)
 {
 	if (!Present.Arenas.IsValidIndex(Index) || (Index == CurArena && CurStyle == Settings.Style && !bForce))
@@ -391,7 +412,8 @@ void ABestiaSession::Callout(const FString& Key, int32 Side)
 /**
  * What the presentation makes of one core step: callouts from the events, the hit bend the same frame, the rising
  * chain tone, the throw and big-move cameras and the trails. The core's events: EV_HIT, EV_COUNTER, EV_BLOCK,
- * EV_THROWN, EV_BREAK, EV_LAUNCH (M4); walls and guard breaks wire in when the core has them (handoff/M5-assets.md).
+ * EV_THROWN, EV_BREAK, EV_LAUNCH (M4), EV_WALL, EV_GROUND, EV_CRUMPLE, EV_GUARDBREAK and the cinematic flag (M5a,
+ * handoff/M5-assets.md).
  */
 void ABestiaSession::PresentEvents(const MatchState& Before)
 {
@@ -402,7 +424,7 @@ void ABestiaSession::PresentEvents(const MatchState& Before)
 		const FighterState& F = S.f[I];       // the one the event happened to
 		const FighterState& A = S.f[1 - I];   // the other: the attacker of a hit
 		const FighterDef& AD = D.fighters[A.def];
-		const bool bHit = F.event == EV_HIT || F.event == EV_COUNTER || F.event == EV_LAUNCH;
+		const bool bHit = F.event == EV_HIT || F.event == EV_COUNTER || F.event == EV_LAUNCH || F.event == EV_GROUND || F.event == EV_CRUMPLE;
 		if (bHit)
 		{
 			const MoveDef* M = A.move >= 0 && A.move < AD.nmoves ? &AD.moves[A.move] : nullptr;
@@ -442,6 +464,15 @@ void ABestiaSession::PresentEvents(const MatchState& Before)
 		{
 			Callout(TEXT("break"), I);
 		}
+		else if (F.event == EV_WALL)
+		{
+			Callout(TEXT("wall"), 1 - I);
+			Announce(TEXT("wall"));
+		}
+		else if (F.event == EV_GUARDBREAK)
+		{
+			Callout(TEXT("guard_break"), 1 - I);
+		}
 		// throw camera from the first frame of a throw; big-move camera for the moves marked big (or the power context)
 		const FighterState& B = Before.f[I];
 		if (Mode != EBestiaMode::Training && Phase == EBestiaPhase::Fight)
@@ -454,10 +485,15 @@ void ABestiaSession::PresentEvents(const MatchState& Before)
 			if (F.state == FS_ATTACK && F.mf == 1 && F.move >= 0 && F.move < FD.nmoves)
 			{
 				const MoveDef& M = FD.moves[F.move];
-				if (M.ctx == CTX_POWER || Present.BigMoves.Contains(UTF8_TO_TCHAR(M.id)))
+				if (Present.BigMoves.Contains(UTF8_TO_TCHAR(M.id)))
 				{
 					StartShot(EBestiaShot::Big, M.total + 8, I, false);
 				}
+			}
+			// the core's cinematic flag (M5a): a landed power move gets the big-move camera for the flag's length
+			if (S.cine == CI_POWER && Before.cine != CI_POWER && S.cine_who == I)
+			{
+				StartShot(EBestiaShot::Big, FMath::Max(S.cine_t, 30), I, false);
 			}
 		}
 	}

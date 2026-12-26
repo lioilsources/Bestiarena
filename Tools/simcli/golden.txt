@@ -3,5 +3,5 @@ seed1 e5b75ea0e814dad9
 seed2 e7bcf13d3177cab3
 seed42 2c3d0421b33c2b49
 seed1234 68f8bff080d08737
-fuzz1000 e041d38c1f49f4cc
-roster80 bf863fd57442e629
+fuzz1000 7f6cdcdecbb1c7d6
+roster80 a6d8425c2757af3c

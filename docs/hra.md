@@ -21,7 +21,7 @@ a hlasu; výsledek kola nejde odmáčknout dřív než po 1,5 s.
 
 Kód: `BestiaFlow.cpp` (obrazovky, autopilot přehlídky, HUD), `BestiaCinema.cpp` (arény, zvuk, hlášky, kamery,
 zpomalené KO, ohnutí, stopy), `BestiaPresent.h` (data prezentace, nastavení a klávesy, filmařský režim). Data:
-`Data/anim/present.json` (hlášky, kamery, ohnutí, stopy, velké údery, žebřík, film), `Data/arenas/*.json` (světlo,
+`Data/anim/present.json` (hlášky, kamery, ohnutí, stopy, velké údery, žebřík, film), `Data/anim/arenas/*.json` (světlo,
 mlha, dozvuk, hudba, dlaždice textur), `Data/texts/endings.json` (závěry a hlášky vítěze). Jádro nic z toho nečte.
 
 - **Obrazovky:** titul → výběr postav (a obtížnosti) → výběr arény a vzhledu (aréna se mění naživo) → „proti“ →

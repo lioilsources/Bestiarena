@@ -160,11 +160,11 @@ bool FBestiaPresentConfig::Load(const FString& DataDir, FString& Error)
 
 	// arenas, dome first (the arena of M4), the rest by name
 	TArray<FString> Files;
-	IFileManager::Get().FindFiles(Files, *(DataDir / TEXT("arenas/*.json")), true, false);
+	IFileManager::Get().FindFiles(Files, *(DataDir / TEXT("anim/arenas/*.json")), true, false);
 	Files.Sort([](const FString& A, const FString& B) { return A != B && (A == TEXT("dome.json") || (B != TEXT("dome.json") && A < B)); });
 	for (const FString& File : Files)
 	{
-		const TSharedPtr<FJsonObject> A = PReadJson(DataDir / TEXT("arenas") / File);
+		const TSharedPtr<FJsonObject> A = PReadJson(DataDir / TEXT("anim/arenas") / File);
 		if (!A.IsValid())
 		{
 			UE_LOG(LogBestiaPresent, Warning, TEXT("arena %s does not parse"), *File);
@@ -387,7 +387,7 @@ void FBestiaSettings::Save() const
 
 // ---------------------------------------------------------------------------------------------------------------- film
 
-TArray<FBestiaFilm::FCandidate> FBestiaFilm::Pick(FBestiaMatch& M, int32 N, uint64 FirstSeed, int32 P1, int32 P2, int32 AiLevel)
+TArray<FBestiaFilm::FCandidate> FBestiaFilm::Pick(FBestiaMatch& M, int32 N, uint64 FirstSeed, int32 P1, int32 P2, int32 AiLevel, int32 Arena)
 {
 	TArray<FCandidate> Out;
 	for (int32 K = 0; K < N; ++K)
@@ -397,7 +397,7 @@ TArray<FBestiaFilm::FCandidate> FBestiaFilm::Pick(FBestiaMatch& M, int32 N, uint
 		C.P1 = (K % 2 == 0) ? P1 : P2;
 		C.P2 = (K % 2 == 0) ? P2 : P1;
 		M.Who[0] = M.Who[1] = EBestiaSide::Ai;
-		M.Start(C.P1, C.P2, C.Seed);
+		M.Start(C.P1, C.P2, C.Seed, Arena);
 		M.SetSide(0, EBestiaSide::Ai, CK_AI, AiLevel);
 		M.SetSide(1, EBestiaSide::Ai, CK_AI, AiLevel);
 		int32 Score = 0, Steps = 0;
@@ -407,19 +407,24 @@ TArray<FBestiaFilm::FCandidate> FBestiaFilm::Pick(FBestiaMatch& M, int32 N, uint
 			for (int32 I = 0; I < 2; ++I)
 			{
 				const int32 Ev = S.f[I].event;
-				if (Ev == EV_COUNTER || Ev == EV_LAUNCH)
+				if (Ev == EV_COUNTER || Ev == EV_LAUNCH || Ev == EV_WALL || Ev == EV_CRUMPLE || Ev == EV_GUARDBREAK)
 				{
-					Score += Ev == EV_LAUNCH ? 6 : 4;
+					Score += Ev == EV_COUNTER ? 4 : 6;
 					C.SlowFrames.Add(static_cast<int32>(M.Frames));
 				}
 				else if (Ev == EV_HIT)
 				{
 					Score += FMath::Min(S.f[I].combo_hits, 6);
 				}
-				else if (Ev == EV_THROWN)
+				else if (Ev == EV_THROWN || Ev == EV_GROUND)
 				{
 					Score += 3;
 				}
+			}
+			if (S.cine == CI_POWER && S.cine_t == CINE_POWER)
+			{
+				Score += 8;
+				C.SlowFrames.Add(static_cast<int32>(M.Frames));
 			}
 		}
 		const MatchState& S = M.State;

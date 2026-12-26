@@ -216,6 +216,19 @@ UAnimSequence* FBestiaClipSet::ForKey(FName Key) const
 	return Find(Key.ToString());
 }
 
+UAnimSequence* FBestiaClipSet::ForKeys(std::initializer_list<const TCHAR*> Keys, FName& Key) const
+{
+	for (const TCHAR* K : Keys)
+	{
+		if (UAnimSequence* S = ForKey(FName(K)))
+		{
+			Key = FName(K);
+			return S;
+		}
+	}
+	return nullptr;
+}
+
 FBestiaClipPick FBestiaClipSet::Pick(const MatchState& S, const GameData& D, int32 I, const FBestiaAnimContext& Ctx) const
 {
 	const FighterState& F = S.f[I];
@@ -226,6 +239,7 @@ FBestiaClipPick FBestiaClipSet::Pick(const MatchState& S, const GameData& D, int
 	float Frame = static_cast<float>(F.sf);
 	FName Key = TEXT("idle");
 	auto Normalized = [&](FName K) { Key = K; Mode = ETime::Normalized; };
+	TArray<FName, TInlineAllocator<3>> Alt; // fallbacks: M5a clip names first, then the M4 set
 
 	if (Ctx.EndFrames >= 0 && F.health == 0)
 	{
@@ -252,47 +266,105 @@ FBestiaClipPick FBestiaClipSet::Pick(const MatchState& S, const GameData& D, int
 		case FS_THROWING:
 		{
 			const MoveDef& M = Def.moves[FMath::Clamp(F.move, 0, Def.nmoves - 1)];
-			Key = FName(ShortName(M.id));
+			const FString Short = ShortName(M.id);
+			Key = FName(Short);
 			Frame = static_cast<float>(F.state == FS_ATTACK ? F.mf - 1 : F.sf);
 			P.Instance = S.t - (F.state == FS_ATTACK ? F.mf : F.sf);
+			if (F.state == FS_THROWING && M.reaction == RE_THROW)
+			{
+				// paired throw (M5a): throw_hit from the grab, the victim's thrown plays from the same frame
+				Alt = {Key};
+				Key = TEXT("throw_hit");
+			}
+			else if (F.state == FS_ATTACK && !F.connected && F.mf > M.startup + M.active - 1)
+			{
+				// a move that missed: its whiff recovery from the first recovery frame
+				const FName Whiff(*(TEXT("whiff_") + Short));
+				if (ForKey(Whiff) || (M.ctx == CTX_POWER && ForKey(TEXT("whiff_power"))))
+				{
+					Key = ForKey(Whiff) ? Whiff : FName(TEXT("whiff_power"));
+					Frame = static_cast<float>(F.mf - (M.startup + M.active));
+					P.Instance = S.t - F.mf + M.startup + M.active;
+				}
+			}
 			break;
 		}
 		case FS_STAND:
 			Mode = ETime::Loop;
 			Frame = static_cast<float>(Ctx.GameFrame);
 			if (F.held & IN_FORWARD) Key = TEXT("walk_fwd");
-			else if (F.held & IN_BACK) Key = TEXT("walk_back");
-			else if (F.held & IN_BLOCK) { Key = TEXT("block"); Mode = ETime::Last; }
+			else if (F.held & IN_BACK) { Key = TEXT("walk_back"); }
+			else if (F.held & IN_BLOCK) { Key = TEXT("guard"); Alt = {TEXT("block")}; }
 			break;
 		case FS_CROUCH:
-			Key = (F.held & (IN_BACK | IN_BLOCK)) ? FName(TEXT("block_crouch")) : FName(TEXT("crouch"));
-			Mode = Key == TEXT("crouch") ? ETime::Loop : ETime::Last;
+			if (F.held & (IN_BACK | IN_BLOCK)) { Key = TEXT("guard_crouch"); Alt = {TEXT("block_crouch")}; Mode = ETime::Loop; }
+			else { Key = TEXT("crouch"); Mode = ETime::Loop; }
 			Frame = static_cast<float>(Ctx.GameFrame);
 			break;
 		case FS_DASH: Normalized(TEXT("dash")); break;
 		case FS_BACKDASH: Normalized(TEXT("backdash")); break;
-		case FS_SIDESTEP: Normalized(TEXT("sidestep")); break;
-		case FS_JUMP: Key = TEXT("jump"); break;
+		case FS_SIDESTEP: Normalized(F.sdir == -1 ? FName(TEXT("sidestep_r")) : FName(TEXT("sidestep"))); Alt = {TEXT("sidestep")}; break;
+		case FS_JUMP: Key = F.vf > 0 ? FName(TEXT("jump_fwd")) : (F.vf < 0 ? FName(TEXT("jump_back")) : FName(TEXT("jump"))); Alt = {TEXT("jump")}; break;
 		case FS_LAND: Normalized(TEXT("land")); break;
 		case FS_HITSTUN:
-			Normalized(Ctx.HitLevel == LV_LOW ? FName(TEXT("hit_low")) : (Ctx.HitLevel == LV_MID ? FName(TEXT("hit_mid")) : FName(TEXT("hit_high"))));
+		{
+			// zone of the contact and weight of the reaction (M5a); side hits for light mid hits
+			const int32 Zone = F.hit_zone;
+			if (Zone == HZ_MID && !Ctx.bHeavyHit && F.hit_side != 0)
+			{
+				Normalized(F.hit_side > 0 ? FName(TEXT("hit_side_l")) : FName(TEXT("hit_side_r")));
+				Alt = {TEXT("hit_mid")};
+			}
+			else if (Zone == HZ_HIGH) { Normalized(Ctx.bHeavyHit ? FName(TEXT("hit_high_heavy")) : FName(TEXT("hit_high"))); Alt = {TEXT("hit_high")}; }
+			else if (Zone == HZ_LOW) { Normalized(Ctx.bHeavyHit ? FName(TEXT("hit_low_heavy")) : FName(TEXT("hit_low"))); Alt = {TEXT("hit_low")}; }
+			else { Normalized(Ctx.bHeavyHit ? FName(TEXT("hit_mid")) : FName(TEXT("hit_mid_light"))); Alt = {TEXT("hit_mid")}; }
 			P.Instance = S.t - F.sf;
 			break;
+		}
 		case FS_BLOCKSTUN:
 			Normalized(F.crouch_block ? FName(TEXT("block_crouch")) : FName(TEXT("block")));
 			P.Instance = S.t - F.sf;
 			break;
+		case FS_GUARDBREAK: Normalized(TEXT("guard_break")); Alt = {TEXT("hit_high_heavy"), TEXT("hit_high")}; P.Instance = S.t - F.sf; break;
+		case FS_WALL: Normalized(TEXT("wall")); Alt = {TEXT("hit_high_heavy"), TEXT("hit_high")}; P.Instance = S.t - F.sf; break;
+		case FS_CRUMPLE: Normalized(F.power_hit ? FName(TEXT("power_victim")) : FName(TEXT("crumple"))); Alt = {TEXT("crumple"), TEXT("knockdown"), TEXT("hit_mid")}; P.Instance = S.t - F.sf; break;
 		case FS_THROWN: Normalized(TEXT("thrown")); break;
-		case FS_AIR: Key = F.health == 0 ? FName(TEXT("ko")) : FName(TEXT("launch")); break;
-		case FS_DOWN: Key = TEXT("down"); Mode = ETime::Last; break;
-		case FS_GETUP: Normalized(TEXT("getup")); break;
-		case FS_ROLL: Normalized(TEXT("roll")); break;
-		case FS_RECOVER: Normalized(TEXT("recover")); break;
-		case FS_KO: Key = TEXT("ko"); Frame = static_cast<float>(FMath::Max(Ctx.EndFrames, 0)); break;
+		case FS_AIR:
+			if (F.health == 0) { Key = TEXT("ko"); }
+			else if (Ctx.bTrip) { Key = TEXT("trip"); Alt = {TEXT("knockdown"), TEXT("launch")}; }
+			else if (F.juggle > 0) { Key = TEXT("hit_air"); Alt = {TEXT("launch")}; }
+			else { Key = TEXT("launch"); }
+			break;
+		case FS_DOWN:
+			if (Ctx.GroundHit >= 0 && Ctx.GameFrame - Ctx.GroundHit < 40)
+			{
+				Key = TEXT("down_hit");
+				Frame = static_cast<float>(Ctx.GameFrame - Ctx.GroundHit);
+				P.Instance = static_cast<int32>(Ctx.GroundHit);
+				Alt = {TEXT("down")};
+			}
+			else
+			{
+				Key = F.face_down ? FName(TEXT("fall_face")) : FName(TEXT("down"));
+				Alt = {TEXT("down")};
+				Mode = ETime::Last;
+			}
+			break;
+		case FS_GETUP: Normalized(F.face_down ? FName(TEXT("getup_face")) : FName(TEXT("getup"))); Alt = {TEXT("getup")}; break;
+		case FS_ROLL: Normalized(F.sdir == 1 ? FName(TEXT("getup_roll_fwd")) : FName(TEXT("getup_roll"))); Alt = {TEXT("roll"), TEXT("getup_roll")}; break;
+		case FS_RECOVER: Normalized(TEXT("recover")); Alt = {TEXT("throw_break")}; break;
+		case FS_KO: Key = F.face_down ? FName(TEXT("ko_face")) : FName(TEXT("ko")); Alt = {TEXT("ko")}; Frame = static_cast<float>(FMath::Max(Ctx.EndFrames, 0)); break;
 		default: break;
 		}
 	}
 	UAnimSequence* Clip = ForKey(Key);
+	for (int32 A = 0; !Clip && A < Alt.Num(); ++A)
+	{
+		if ((Clip = ForKey(Alt[A])) != nullptr)
+		{
+			Key = Alt[A];
+		}
+	}
 	if (!Clip)
 	{
 		Clip = ForKey(TEXT("idle"));

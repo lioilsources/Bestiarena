@@ -32,6 +32,9 @@ struct FBestiaClipPick
 struct FBestiaAnimContext
 {
 	int32 HitLevel = 0;     // level of the last move that hit this fighter (bestia::LV_*)
+	bool bHeavyHit = false; // the last move that hit this fighter has a heavy reaction (M5a clip choice)
+	bool bTrip = false;     // knocked down by a low knockdown move: the trip clip
+	int32 GroundHit = -1;   // game frame of the last hit on the floor (EV_GROUND): down_hit plays from it
 	bool bIntro = false;    // round intro
 	bool bWinner = false;   // won the round that just ended
 	int64 GameFrame = 0;    // free-running frame counter for loops
@@ -89,6 +92,8 @@ private:
 	TArray<FString> MissingNames;
 
 	UAnimSequence* ForKey(FName Key) const;
+	/** The first key of the list with a clip; Key is set to it (M5a names first, then the M4 clips). */
+	UAnimSequence* ForKeys(std::initializer_list<const TCHAR*> Keys, FName& Key) const;
 	UAnimSequence* LoadClip(const FString& Name);
 };
 

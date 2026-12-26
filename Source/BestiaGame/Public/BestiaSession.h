@@ -144,10 +144,14 @@ public:
 	int32 ArenaSel = 0;
 	int32 LadderStep = 0;
 	int32 KoCount = 0;
+	double LastAliveLog = 0.0;
 	/** Switches the arena dressing (geometry by tag, textures of the art style, light, music, reverb). */
 	void ApplyArena(int32 Index, bool bForce = false);
 	/** Applies the settings: key bindings, volumes, art style. */
 	void ApplySettings();
+	/** Core arena index (Data/arenas, rules) of a presentation arena and back, matched by name. */
+	int32 CoreArena(int32 PresentIndex) const;
+	int32 PresentArena(int32 CoreIndex) const;
 
 protected:
 	UPROPERTY(EditAnywhere, Category = "Bestia")

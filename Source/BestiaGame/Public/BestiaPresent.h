@@ -8,7 +8,7 @@
 
 #include "BestiaMatch.h"
 
-/** One arena: Data/arenas/<id>.json. */
+/** One arena: Data/anim/arenas/<id>.json (look; the rules, radius and walls, are in Data/arenas). */
 struct FBestiaArena
 {
 	FString Id, Name, Music;
@@ -40,7 +40,7 @@ struct FBestiaMoveRow
 	bool bBig = false;
 };
 
-/** Data/anim/present.json, Data/arenas, Data/texts/endings.json. */
+/** Data/anim/present.json, Data/anim/arenas, Data/texts/endings.json. */
 struct BESTIAGAME_API FBestiaPresentConfig
 {
 	TMap<FString, FBestiaCalloutDef> Callouts;
@@ -120,5 +120,5 @@ struct BESTIAGAME_API FBestiaFilm
 		TArray<int32> SlowFrames;  // match frames with a big moment: counters, launches, KOs
 	};
 	/** Plays N matches with the core (no rendering) and returns them best first. */
-	static TArray<FCandidate> Pick(FBestiaMatch& Scratch, int32 N, uint64 FirstSeed, int32 P1, int32 P2, int32 AiLevel);
+	static TArray<FCandidate> Pick(FBestiaMatch& Scratch, int32 N, uint64 FirstSeed, int32 P1, int32 P2, int32 AiLevel, int32 Arena = 0);
 };

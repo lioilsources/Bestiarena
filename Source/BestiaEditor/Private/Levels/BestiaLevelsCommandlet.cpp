@@ -27,6 +27,7 @@
 #include "Materials/MaterialInstanceConstant.h"
 #include "Components/PointLightComponent.h"
 #include "Engine/PointLight.h"
+#include "Misc/FileHelper.h"
 #include "Misc/PackageName.h"
 #include "Misc/Paths.h"
 #include "Misc/RunResult.h"
@@ -35,6 +36,26 @@
 
 #include "BestiaGameMode.h"
 #include "BestiaSim/Match.h"
+
+namespace
+{
+/** radius_mm of Data/arenas/<id>.json (the core's rule, M5a) in cm, or the default. */
+float LevelArenaRadiusCm(const TCHAR* Id, float DefaultCm)
+{
+	FString Text;
+	if (!FFileHelper::LoadFileToString(Text, *(FPaths::ProjectDir() / TEXT("Data/arenas") / (FString(Id) + TEXT(".json")))))
+	{
+		return DefaultCm;
+	}
+	const int32 At = Text.Find(TEXT("\"radius_mm\""));
+	if (At == INDEX_NONE)
+	{
+		return DefaultCm;
+	}
+	const int32 Colon = Text.Find(TEXT(":"), ESearchCase::CaseSensitive, ESearchDir::FromStart, At);
+	return Colon == INDEX_NONE ? DefaultCm : FCString::Atoi(*Text.Mid(Colon + 1, 12).TrimStart()) * 0.1f;
+}
+} // namespace
 
 DEFINE_LOG_CATEGORY_STATIC(LogBestiaLevels, Log, All);
 
@@ -372,19 +393,22 @@ namespace
 		// A rooftop landing pad at dusk: the pad, a steel lip, glass railings with warning lights right behind the edge
 		// line, the city as a backdrop cylinder far below and around, a few dark towers with lit windows in between.
 		GArenaTag = TEXT("arena_roof");
+		{
+		// the roof is smaller and walled (Data/arenas/roof.json): the railing is the wall the core splats against
+		const float RoofEdge = LevelArenaRadiusCm(TEXT("roof"), 450.f) + 70.f;
 		GPartTag = TEXT("part_floor");
-		Shape(World, Cylinder, FloorTex, FVector(0, 0, -5), FVector((EdgeR + 60.f) / 50.f, (EdgeR + 60.f) / 50.f, 0.1f));
+		Shape(World, Cylinder, FloorTex, FVector(0, 0, -5), FVector((RoofEdge + 60.f) / 50.f, (RoofEdge + 60.f) / 50.f, 0.1f));
 		GPartTag = NAME_None;
-		Shape(World, Cylinder, Steel, FVector(0, 0, -60), FVector((EdgeR + 140.f) / 50.f, (EdgeR + 140.f) / 50.f, 1.1f));
-		Ring(EdgeR, 0.6f, 96, 8.f, 1.2f, 0.92f, Warn);
+		Shape(World, Cylinder, Steel, FVector(0, 0, -60), FVector((RoofEdge + 140.f) / 50.f, (RoofEdge + 140.f) / 50.f, 1.1f));
+		Ring(RoofEdge, 0.6f, 96, 8.f, 1.2f, 0.92f, Warn);
 		GPartTag = TEXT("part_wall");
-		Ring(EdgeR + 60.f, 55.f, 40, 6.f, 110.f, 0.9f, WallTex);
+		Ring(RoofEdge + 10.f, 55.f, 40, 6.f, 110.f, 0.9f, WallTex);
 		GPartTag = NAME_None;
-		Ring(EdgeR + 60.f, 112.f, 40, 12.f, 6.f, 1.f, Steel);
+		Ring(RoofEdge + 10.f, 112.f, 40, 12.f, 6.f, 1.f, Steel);
 		for (int32 K = 0; K < 8; ++K)
 		{
 			const float A = 2.f * PI * (K + 0.5f) / 8;
-			Shape(World, Sphere, Warn, FVector(FMath::Cos(A) * (EdgeR + 60.f), FMath::Sin(A) * (EdgeR + 60.f), 122.f), FVector(0.12f));
+			Shape(World, Sphere, Warn, FVector(FMath::Cos(A) * (RoofEdge + 10.f), FMath::Sin(A) * (RoofEdge + 10.f), 122.f), FVector(0.12f));
 		}
 		for (int32 K = 0; K < 18; ++K)
 		{
@@ -399,18 +423,21 @@ namespace
 		GPartTag = TEXT("part_backdrop");
 		Shape(World, Cylinder, SkyTex, FVector(0, 0, -600.f), FVector(6000.f / 50.f, 6000.f / 50.f, 3400.f / 100.f));
 		GPartTag = NAME_None;
+		}
 
 		// --------------------------------------------------------------------------------------------------- grove
 		// A flooded stone court of an invented jungle temple at night: flagstones, a stone kerb as the edge, still dark
 		// water around, broken pillars and roots, glowing moss and mushrooms, the jungle as a backdrop cylinder.
 		GArenaTag = TEXT("arena_grove");
+		{
+		const float GroveEdge = LevelArenaRadiusCm(TEXT("grove"), 650.f) + 70.f;
 		GPartTag = TEXT("part_floor");
-		Shape(World, Cylinder, FloorTex, FVector(0, 0, -5), FVector((EdgeR + 40.f) / 50.f, (EdgeR + 40.f) / 50.f, 0.1f));
+		Shape(World, Cylinder, FloorTex, FVector(0, 0, -5), FVector((GroveEdge + 40.f) / 50.f, (GroveEdge + 40.f) / 50.f, 0.1f));
 		GPartTag = NAME_None;
 		Shape(World, Cylinder, Water, FVector(0, 0, -25), FVector(3200.f / 50.f, 3200.f / 50.f, 0.1f));
-		Ring(EdgeR, 0.6f, 96, 8.f, 1.2f, 0.92f, Moss);
+		Ring(GroveEdge, 0.6f, 96, 8.f, 1.2f, 0.92f, Moss);
 		GPartTag = TEXT("part_wall");
-		Ring(EdgeR + 45.f, 20.f, 28, 40.f, 50.f, 0.8f, WallTex);
+		Ring(GroveEdge + 45.f, 20.f, 28, 40.f, 50.f, 0.8f, WallTex);
 		GPartTag = NAME_None;
 		for (int32 K = 0; K < 10; ++K)
 		{
@@ -435,6 +462,7 @@ namespace
 		GPartTag = TEXT("part_backdrop");
 		Shape(World, Cylinder, SkyTex, FVector(0, 0, 900.f), FVector(4500.f / 50.f, 4500.f / 50.f, 2600.f / 100.f));
 		GPartTag = NAME_None;
+		}
 		GArenaTag = NAME_None;
 
 		APointLight* Fill = World->SpawnActor<APointLight>(FVector(0, 0, 1100), FRotator::ZeroRotator);

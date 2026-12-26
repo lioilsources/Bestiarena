@@ -29,7 +29,7 @@ public:
 	bool HasData() const { return GameData->nfighters > 0; }
 
 	/** A new match. Kind/AiLevel follow bestia::init_controller; the seed seeds both controllers like play_match. */
-	void Start(int32 P1, int32 P2, uint64 Seed);
+	void Start(int32 P1, int32 P2, uint64 Seed, int32 Arena = 0);
 	void SetSide(int32 Side, EBestiaSide Who, int32 Kind = bestia::CK_AI, int32 AiLevel = -1);
 	/** Plays a replay from its first frame; both sides become Replay. */
 	bool StartReplay(const FString& Text, FString& Error);

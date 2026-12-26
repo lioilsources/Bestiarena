@@ -1,0 +1,129 @@
+{
+ "clip": "mia_throw_break",
+ "about": "Throw escape: both palms shove the grabbing arms off, she steps back into guard. Lasts BREAK_RECOVER of the core.",
+ "frames_from": "sim.BREAK_RECOVER",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    -20,
+    -70
+   ],
+   "bones": {
+    "upperarm_l": [
+     -35,
+     0,
+     -65
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -100
+    ],
+    "upperarm_r": [
+     -40,
+     0,
+     62
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     105
+    ]
+   }
+  },
+  {
+   "at": 5,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    -40,
+    -75
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -5,
+     0
+    ],
+    "spine_02": [
+     6,
+     0,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -15
+    ],
+    "upperarm_l": [
+     -18,
+     0,
+     -74
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -60
+    ],
+    "hand_l": [
+     30,
+     0,
+     0
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     15
+    ],
+    "upperarm_r": [
+     -20,
+     0,
+     72
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     60
+    ],
+    "hand_r": [
+     30,
+     0,
+     0
+    ],
+    "bx_sash_01": [
+     15,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": 10,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    30,
+    -75
+   ],
+   "bones": {
+    "spine_02": [
+     -2,
+     0,
+     0
+    ],
+    "bx_sash_01": [
+     -15,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "guard"
+  }
+ ]
+}

@@ -1,0 +1,378 @@
+{
+ "clip": "mia_knockdown",
+ "about": "Knockdown: the blow folds her back, knees give, the feet leave the floor and the legs fly up as she falls on her back and bounces once; ends lying (pose down, held by FS_DOWN). The pelvis offset turns the body about the heels, not the root. Lasts the hitstun of bestie.st_rk.",
+ "frames_from": "bestie.st_rk.hitstun",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "guard"
+  },
+  {
+   "at": 4,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    40,
+    -110
+   ],
+   "bones": {
+    "pelvis": [
+     -12,
+     -15,
+     0
+    ],
+    "spine_02": [
+     -12,
+     0,
+     0
+    ],
+    "spine_04": [
+     -8,
+     0,
+     0
+    ],
+    "head": [
+     -20,
+     15,
+     0
+    ]
+   }
+  },
+  {
+   "at": 8,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    -4,
+    -199
+   ],
+   "bones": {
+    "pelvis": [
+     -14,
+     -10,
+     0
+    ],
+    "spine_02": [
+     -12,
+     0,
+     0
+    ],
+    "head": [
+     -10,
+     15,
+     0
+    ],
+    "upperarm_l": [
+     -30,
+     0,
+     -30
+    ],
+    "upperarm_r": [
+     -30,
+     0,
+     30
+    ],
+    "root": [
+     -10,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": 10,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    -20,
+    -211
+   ],
+   "bones": {
+    "pelvis": [
+     -14,
+     -10,
+     0
+    ],
+    "spine_02": [
+     -12,
+     0,
+     0
+    ],
+    "head": [
+     -10,
+     15,
+     0
+    ],
+    "upperarm_l": [
+     -30,
+     0,
+     -30
+    ],
+    "upperarm_r": [
+     -30,
+     0,
+     30
+    ],
+    "thigh_l": [
+     -50,
+     0,
+     -5
+    ],
+    "calf_l": [
+     80,
+     0,
+     0
+    ],
+    "thigh_r": [
+     -40,
+     0,
+     5
+    ],
+    "calf_r": [
+     80,
+     0,
+     0
+    ],
+    "root": [
+     -16,
+     0,
+     0
+    ]
+   },
+   "feet": {
+    "leg_l": [
+     110,
+     -170,
+     170
+    ],
+    "leg_r": [
+     -120,
+     190,
+     170
+    ]
+   },
+   "foot_lock": {
+    "leg_l": 0.6,
+    "leg_r": 0.6
+   }
+  },
+  {
+   "at": 15,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    -82,
+    -247
+   ],
+   "bones": {
+    "pelvis": [
+     -14,
+     -10,
+     0
+    ],
+    "spine_02": [
+     -12,
+     0,
+     0
+    ],
+    "head": [
+     -10,
+     15,
+     0
+    ],
+    "upperarm_l": [
+     -20,
+     0,
+     -25
+    ],
+    "upperarm_r": [
+     -20,
+     0,
+     25
+    ],
+    "thigh_l": [
+     -50,
+     0,
+     -5
+    ],
+    "calf_l": [
+     40,
+     0,
+     0
+    ],
+    "thigh_r": [
+     -30,
+     0,
+     5
+    ],
+    "calf_r": [
+     30,
+     0,
+     0
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -70
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     70
+    ],
+    "root": [
+     -38,
+     0,
+     0
+    ]
+   },
+   "feet": {
+    "leg_l": [
+     72,
+     -365,
+     560
+    ],
+    "leg_r": [
+     -228,
+     -328,
+     332
+    ]
+   },
+   "foot_lock": {
+    "leg_l": 0,
+    "leg_r": 0
+   }
+  },
+  {
+   "at": 18,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    -160,
+    -259
+   ],
+   "bones": {
+    "pelvis": [
+     -10,
+     -10,
+     0
+    ],
+    "spine_02": [
+     -10,
+     0,
+     0
+    ],
+    "head": [
+     20,
+     15,
+     0
+    ],
+    "thigh_l": [
+     -50,
+     0,
+     -5
+    ],
+    "calf_l": [
+     40,
+     0,
+     0
+    ],
+    "thigh_r": [
+     -30,
+     0,
+     5
+    ],
+    "calf_r": [
+     30,
+     0,
+     0
+    ],
+    "upperarm_l": [
+     -10,
+     0,
+     -20
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -50
+    ],
+    "upperarm_r": [
+     -10,
+     0,
+     20
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     50
+    ],
+    "bx_sash_01": [
+     20,
+     0,
+     0
+    ],
+    "bx_hair_back": [
+     20,
+     0,
+     0
+    ],
+    "root": [
+     -56,
+     0,
+     0
+    ]
+   },
+   "feet": {
+    "leg_l": [
+     69,
+     -352,
+     592
+    ],
+    "leg_r": [
+     -227,
+     -326,
+     332
+    ]
+   },
+   "foot_lock": {
+    "leg_l": 0,
+    "leg_r": 0
+   }
+  },
+  {
+   "at": 23,
+   "pose": "down"
+  },
+  {
+   "at": 26,
+   "pose": "down",
+   "pelvis_mm": [
+    0,
+    -180,
+    -130
+   ],
+   "bones": {
+    "head": [
+     20,
+     15,
+     0
+    ],
+    "bx_sash_01": [
+     -10,
+     0,
+     0
+    ],
+    "root": [
+     -90,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "down"
+  }
+ ]
+}

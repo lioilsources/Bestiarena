@@ -1,0 +1,14 @@
+{
+ "clip": "bestie_walk_back",
+ "about": "Backward walk (lateral sequence reversed in time) at the fighter's walk_back_mm. Stance paws fixed in the world by the gait generator; the head stays up and the tail low.",
+ "frames": 32,
+ "loop": true,
+ "gait": {"speed_from": "walk_back_mm", "direction": -1, "phase": {"back_l": 0.0, "front_r": 0.25, "back_r": 0.5, "front_l": 0.75}, "duty": 0.65, "lift_mm": 80},
+ "keys": [
+  {"at":"start","pose":"stand","pelvis_mm":[0,0,-90],"bones":{"spine_02":[2,0,3],"neck_01":[-18,0,0],"bx_tail_01":[10.6,0,1.8],"bx_tail_02":[6.8,0,1.5],"bx_tail_03":[3.0,0,1.2],"bx_tail_04":[-0.8,0,1.0],"bx_tail_05":[-0.7,0,0.9],"bx_tail_06":[-4.6,0,0.8],"bx_tail_07":[-0.5,0,0.6],"bx_tail_08":[-6.4,0,0.5],"bx_tail_09":[-0.4,0,0.5],"bx_tail_10":[-8.3,0,0.4],"bx_tail_club":[-0.2,0,0.2]}},
+  {"at":"25%","pose":"stand","pelvis_mm":[0,0,-78],"bones":{"spine_02":[2,0,0],"neck_01":[-16,0,0]}},
+  {"at":"50%","pose":"stand","pelvis_mm":[0,0,-90],"bones":{"spine_02":[2,0,-3],"neck_01":[-18,0,0],"bx_tail_01":[10.6,0,-1.8],"bx_tail_02":[6.8,0,-1.5],"bx_tail_03":[3.0,0,-1.2],"bx_tail_04":[-0.8,0,-1.0],"bx_tail_05":[-0.7,0,-0.9],"bx_tail_06":[-4.6,0,-0.8],"bx_tail_07":[-0.5,0,-0.6],"bx_tail_08":[-6.4,0,-0.5],"bx_tail_09":[-0.4,0,-0.5],"bx_tail_10":[-8.3,0,-0.4],"bx_tail_club":[-0.2,0,-0.2]}},
+  {"at":"75%","pose":"stand","pelvis_mm":[0,0,-78],"bones":{"spine_02":[2,0,0],"neck_01":[-16,0,0]}},
+  {"at":"end+1","pose":"stand","pelvis_mm":[0,0,-90],"bones":{"spine_02":[2,0,3],"neck_01":[-18,0,0],"bx_tail_01":[10.6,0,1.8],"bx_tail_02":[6.8,0,1.5],"bx_tail_03":[3.0,0,1.2],"bx_tail_04":[-0.8,0,1.0],"bx_tail_05":[-0.7,0,0.9],"bx_tail_06":[-4.6,0,0.8],"bx_tail_07":[-0.5,0,0.6],"bx_tail_08":[-6.4,0,0.5],"bx_tail_09":[-0.4,0,0.5],"bx_tail_10":[-8.3,0,0.4],"bx_tail_club":[-0.2,0,0.2]}}
+ ]
+}

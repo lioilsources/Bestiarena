@@ -1,0 +1,146 @@
+{
+ "clip": "mia_sidestep",
+ "about": "Sidestep to her left (+X, into the screen for player 1): root = the core's sidestep; the lead foot steps out first, the rear foot crosses after it.",
+ "frames_from": "fighter.sidestep.frames",
+ "root_motion": {
+  "burst": "sidestep"
+ },
+ "feet_space": "world",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "guard"
+  },
+  {
+   "at": 3,
+   "pose": "guard",
+   "pelvis_mm": [
+    -20,
+    0,
+    -90
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -25,
+     -6
+    ],
+    "spine_02": [
+     6,
+     0,
+     6
+    ]
+   },
+   "feet": {
+    "leg_l": [
+     200,
+     -170,
+     130
+    ],
+    "leg_r": [
+     -90,
+     190,
+     110
+    ]
+   }
+  },
+  {
+   "at": 7,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    0,
+    -70
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -20,
+     -4
+    ],
+    "bx_sash_01": [
+     0,
+     0,
+     -20
+    ],
+    "bx_hair_r": [
+     0,
+     0,
+     15
+    ]
+   },
+   "feet": {
+    "leg_l": [
+     580,
+     -170,
+     150
+    ],
+    "leg_r": [
+     80,
+     190,
+     160
+    ]
+   }
+  },
+  {
+   "at": 11,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    0,
+    -95
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -25,
+     4
+    ]
+   },
+   "feet": {
+    "leg_l": [
+     798,
+     -170,
+     85
+    ],
+    "leg_r": [
+     400,
+     190,
+     130
+    ]
+   }
+  },
+  {
+   "at": 15,
+   "pose": "guard",
+   "feet": {
+    "leg_l": [
+     798,
+     -170,
+     85
+    ],
+    "leg_r": [
+     568,
+     190,
+     85
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "guard",
+   "feet": {
+    "leg_l": [
+     798,
+     -170,
+     85
+    ],
+    "leg_r": [
+     568,
+     190,
+     85
+    ]
+   }
+  }
+ ]
+}

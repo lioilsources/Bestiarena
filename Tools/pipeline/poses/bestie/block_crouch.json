@@ -1,0 +1,11 @@
+{
+ "clip": "bestie_block_crouch",
+ "about": "Low block from the prowl: arms planted down in front like a fence, head low behind them; the impact rocks it back. Lasts the blockstun of mia.cr_lk.",
+ "frames_from": "mia.cr_lk.blockstun",
+ "keys": [
+  {"at":"start","pose":"prowl","bones":{"pelvis":[-2,0,0],"spine_02":[4,0,0],"spine_03":[4,0,0],"neck_01":[0,0,0],"neck_02":[4,0,0],"head":[14,0,0],"bx_arm_upper_l":[88,0,20],"bx_arm_lower_l":[10,0,25],"bx_claw_l":[20,0,0],"bx_arm_upper_r":[88,0,-20],"bx_arm_lower_r":[10,0,-25],"bx_claw_r":[20,0,0],"bx_tail_01":[4,0,0],"bx_tail_02":[4,0,0],"bx_tail_03":[2,0,0],"bx_tail_05":[-2,0,0],"bx_tail_07":[-4,0,0],"bx_tail_09":[-4,0,0]}},
+  {"at":3,"pose":"prowl","pelvis_mm":[0,100,-270],"bones":{"pelvis":[-6,0,0],"spine_02":[4,0,0],"spine_03":[4,0,0],"neck_01":[0,0,0],"neck_02":[4,0,0],"head":[14,0,0],"bx_arm_upper_l":[88,0,20],"bx_arm_lower_l":[10,0,25],"bx_claw_l":[20,0,0],"bx_arm_upper_r":[88,0,-20],"bx_arm_lower_r":[10,0,-25],"bx_claw_r":[20,0,0],"bx_tail_01":[4,0,0],"bx_tail_02":[4,0,0],"bx_tail_03":[2,0,0],"bx_tail_05":[-2,0,0],"bx_tail_07":[-4,0,0],"bx_tail_09":[-4,0,0]}},
+  {"at":7,"pose":"prowl","pelvis_mm":[0,60,-265],"bones":{"pelvis":[-2,0,0],"spine_02":[4,0,0],"spine_03":[4,0,0],"neck_01":[0,0,0],"neck_02":[4,0,0],"head":[14,0,0],"bx_arm_upper_l":[88,0,20],"bx_arm_lower_l":[10,0,25],"bx_claw_l":[20,0,0],"bx_arm_upper_r":[88,0,-20],"bx_arm_lower_r":[10,0,-25],"bx_claw_r":[20,0,0],"bx_tail_01":[4,0,0],"bx_tail_02":[4,0,0],"bx_tail_03":[2,0,0],"bx_tail_05":[-2,0,0],"bx_tail_07":[-4,0,0],"bx_tail_09":[-4,0,0]}},
+  {"at":"end","pose":"prowl","bones":{"pelvis":[-2,0,0],"spine_02":[4,0,0],"spine_03":[4,0,0],"neck_01":[0,0,0],"neck_02":[4,0,0],"head":[14,0,0],"bx_arm_upper_l":[88,0,20],"bx_arm_lower_l":[10,0,25],"bx_claw_l":[20,0,0],"bx_arm_upper_r":[88,0,-20],"bx_arm_lower_r":[10,0,-25],"bx_claw_r":[20,0,0],"bx_tail_01":[4,0,0],"bx_tail_02":[4,0,0],"bx_tail_03":[2,0,0],"bx_tail_05":[-2,0,0],"bx_tail_07":[-4,0,0],"bx_tail_09":[-4,0,0]}}
+ ]
+}

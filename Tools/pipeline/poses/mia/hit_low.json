@@ -1,0 +1,108 @@
+{
+ "clip": "mia_hit_low",
+ "about": "Hit reaction low: the lead knee buckles, hips drop and twist, she catches herself. Lasts the hitstun of bestie.pr_lk.",
+ "frames_from": "bestie.pr_lk.hitstun",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "guard"
+  },
+  {
+   "at": 3,
+   "pose": "guard",
+   "pelvis_mm": [
+    20,
+    20,
+    -130
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -30,
+     8
+    ],
+    "spine_02": [
+     6,
+     0,
+     -6
+    ]
+   }
+  },
+  {
+   "at": 6,
+   "pose": "guard",
+   "pelvis_mm": [
+    20,
+    40,
+    -190
+   ],
+   "bones": {
+    "pelvis": [
+     4,
+     -27,
+     8
+    ],
+    "spine_02": [
+     10,
+     0,
+     -10
+    ],
+    "spine_04": [
+     8,
+     -5,
+     -6
+    ],
+    "head": [
+     -14,
+     25,
+     6
+    ],
+    "upperarm_l": [
+     -40,
+     0,
+     -45
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -100
+    ],
+    "upperarm_r": [
+     -50,
+     0,
+     30
+    ],
+    "bx_sash_01": [
+     0,
+     0,
+     20
+    ]
+   }
+  },
+  {
+   "at": 11,
+   "pose": "guard",
+   "pelvis_mm": [
+    20,
+    25,
+    -140
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -28,
+     6
+    ],
+    "spine_02": [
+     6,
+     0,
+     -4
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "guard"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "clip": "bestie_throw_break",
+ "about": "Throw break: both bony arms shove straight out, the head jerks back, then it recovers to the stance. Lasts BREAK_RECOVER of the core.",
+ "frames_from": "sim.BREAK_RECOVER",
+ "keys": [
+  {"at":"start","pose":"stand","pelvis_mm":[0,-40,-100],"bones":{"bx_arm_upper_l":[60,0,10],"bx_arm_upper_r":[60,0,-10],"bx_arm_lower_l":[-50,0,0],"bx_arm_lower_r":[-50,0,0]}},
+  {"at":5,"pose":"stand","pelvis_mm":[0,60,-60],"bones":{"pelvis":[-8,0,0],"neck_01":[-26,0,0],"bx_jaw":[20,0,0],"bx_arm_upper_l":[72,0,-10],"bx_arm_lower_l":[-58,0,-4],"bx_claw_l":[-22,0,0],"bx_arm_upper_r":[72,0,10],"bx_arm_lower_r":[-58,0,4],"bx_claw_r":[-22,0,0],"bx_tail_01":[14.1,0,0.0],"bx_tail_02":[9.8,0,0.0],"bx_tail_03":[5.5,0,0.0],"bx_tail_04":[1.2,0,0.0],"bx_tail_05":[1.1,0,0.0],"bx_tail_06":[-3.1,0,0.0],"bx_tail_07":[0.7,0,0.0],"bx_tail_08":[-5.4,0,0.0],"bx_tail_09":[0.6,0,0.0],"bx_tail_10":[-7.5,0,0.0],"bx_tail_club":[0.3,0,0.0]}},
+  {"at":10,"pose":"stand","pelvis_mm":[0,30,-70],"bones":{"neck_01":[-18,0,0],"bx_arm_upper_l":[55,0,0],"bx_arm_upper_r":[55,0,0],"bx_arm_lower_l":[-40,0,0],"bx_arm_lower_r":[-40,0,0],"bx_tail_01":[13.1,0,0.0],"bx_tail_02":[8.9,0,0.0],"bx_tail_03":[4.8,0,0.0],"bx_tail_04":[0.6,0,0.0],"bx_tail_05":[0.5,0,0.0],"bx_tail_06":[-3.5,0,0.0],"bx_tail_07":[0.4,0,0.0],"bx_tail_08":[-5.7,0,0.0],"bx_tail_09":[0.3,0,0.0],"bx_tail_10":[-7.8,0,0.0],"bx_tail_club":[0.2,0,0.0]}},
+  {"at":"end","pose":"stand"}
+ ]
+}

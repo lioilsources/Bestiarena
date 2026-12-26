@@ -1,0 +1,132 @@
+{
+ "clip": "mia_block_crouch",
+ "about": "Crouching block: low, forearms close to the knees and face, pushed back by the hit. Lasts the blockstun of bestie.pr_lk (a low move).",
+ "frames_from": "bestie.pr_lk.blockstun",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "crouch"
+  },
+  {
+   "at": 3,
+   "pose": "crouch",
+   "pelvis_mm": [
+    0,
+    45,
+    -410
+   ],
+   "bones": {
+    "pelvis": [
+     10,
+     -20,
+     0
+    ],
+    "spine_02": [
+     14,
+     0,
+     0
+    ],
+    "spine_04": [
+     10,
+     -2,
+     0
+    ],
+    "neck_01": [
+     0,
+     5,
+     0
+    ],
+    "head": [
+     0,
+     10,
+     0
+    ],
+    "upperarm_l": [
+     -50,
+     0,
+     -75
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -140
+    ],
+    "upperarm_r": [
+     -55,
+     0,
+     70
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     145
+    ]
+   }
+  },
+  {
+   "at": 6,
+   "pose": "crouch",
+   "pelvis_mm": [
+    0,
+    60,
+    -400
+   ],
+   "bones": {
+    "pelvis": [
+     10,
+     -20,
+     0
+    ],
+    "spine_02": [
+     8,
+     0,
+     0
+    ],
+    "spine_04": [
+     10,
+     -2,
+     0
+    ],
+    "neck_01": [
+     0,
+     5,
+     0
+    ],
+    "head": [
+     0,
+     10,
+     0
+    ],
+    "upperarm_l": [
+     -50,
+     0,
+     -75
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -140
+    ],
+    "upperarm_r": [
+     -55,
+     0,
+     70
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     145
+    ],
+    "bx_sash_01": [
+     -25,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "crouch"
+  }
+ ]
+}

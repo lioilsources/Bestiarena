@@ -267,6 +267,10 @@ namespace
 		C->SetStaticMesh(Mesh);
 		C->SetMaterial(0, Mat);
 		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		if (GPartTag == TEXT("part_backdrop"))
+		{
+			C->SetCastShadow(false); // a closed backdrop cylinder would shade the whole arena from the sun
+		}
 		A->SetActorScale3D(Scale);
 		return A;
 	}
@@ -283,8 +287,6 @@ namespace
 		UMaterial* Lit = NodeMaterial(TEXT("M_Arena"), false, bOk);
 		NodeMaterial(TEXT("M_Glow"), true, bOk); // hit sparks (ABestiaSession)
 		const FLinearColor NoGlow = FLinearColor::Black;
-		UMaterialInterface* Floor = Inst(Lit, TEXT("MI_Floor"), FLinearColor(0.20f, 0.21f, 0.23f), 0.42f, 0.55f, NoGlow, bOk);
-		UMaterialInterface* Inlay = Inst(Lit, TEXT("MI_Inlay"), FLinearColor(0.08f, 0.09f, 0.10f), 0.5f, 0.3f, NoGlow, bOk);
 		UMaterialInterface* Outer = Inst(Lit, TEXT("MI_Outer"), FLinearColor(0.06f, 0.06f, 0.07f), 0.7f, 0.2f, NoGlow, bOk);
 		UMaterialInterface* Edge = Inst(Lit, TEXT("MI_Edge"), FLinearColor(0.9f, 0.4f, 0.1f), 0.4f, 0.f, FLinearColor(6.f, 2.2f, 0.4f), bOk);
 		UMaterialInterface* Cyan = Inst(Lit, TEXT("MI_Strip"), FLinearColor(0.1f, 0.5f, 0.7f), 0.4f, 0.f, FLinearColor(0.4f, 2.4f, 4.f), bOk);
@@ -346,8 +348,7 @@ namespace
 		Shape(World, Cylinder, FloorTex, FVector(0, 0, -5), FVector((EdgeR + 40.f) / 50.f, (EdgeR + 40.f) / 50.f, 0.1f));
 		GPartTag = NAME_None;
 		Shape(World, Cylinder, Outer, FVector(0, 0, -12), FVector(WallR / 50.f, WallR / 50.f, 0.1f));
-		Shape(World, Cylinder, Inlay, FVector(0, 0, -4.6f), FVector(R * 0.42f / 50.f, R * 0.42f / 50.f, 0.1f));
-		Shape(World, Cylinder, Floor, FVector(0, 0, -4.3f), FVector(R * 0.40f / 50.f, R * 0.40f / 50.f, 0.1f));
+		// M5b: no plain centre plate any more, the generated floor texture shows across the whole fight area
 		Ring(EdgeR, 0.6f, 96, 8.f, 1.2f, 0.92f, Edge);     // the edge line
 		Ring(R * 0.42f, 0.8f, 48, 3.f, 0.8f, 0.6f, Cyan);  // decor ring around the centre
 		Shape(World, Cylinder, Edge, FVector(0, 0, 0.2f), FVector(0.25f, 0.25f, 0.01f)); // centre mark

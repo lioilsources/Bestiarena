@@ -300,7 +300,7 @@ func (e engine) perf(args []string) error {
 	fmt.Printf("ue perf: %d frames at %dx%d (%s, %s): p50 %.2f ms, p95 %.2f ms, p99 %.2f ms, max %.1f ms; GPU p95 %.2f ms, game p95 %.2f, render p95 %.2f\n",
 		p.Frames, resX, resY, p.RHI, map[bool]string{true: "packaged", false: "editor -game"}[packaged], p.P50Ms, p.P95Ms, p.P99Ms, p.MaxMs, p.GpuP95Ms, p.GameP95Ms, p.RendP95Ms)
 	labMetrics = map[string]any{"frames": p.Frames, "res": fmt.Sprintf("%dx%d", resX, resY), "p50_ms": p.P50Ms, "p95_ms": p.P95Ms, "p99_ms": p.P99Ms,
-		"max_ms": p.MaxMs, "gpu_p95_ms": p.GpuP95Ms, "game_p95_ms": p.GameP95Ms, "render_p95_ms": p.RendP95Ms, "rhi": p.RHI, "packaged": packaged}
+		"max_ms": p.MaxMs, "gpu_p95_ms": p.GpuP95Ms, "game_p95_ms": p.GameP95Ms, "render_p95_ms": p.RendP95Ms, "rhi": p.RHI, "packaged": packaged, "arena": flag(args, "--arena")}
 	metricErr := metricsAdd(fmt.Sprintf("ue_perf_p95_ms_%dx%d_%s", resX, resY, map[bool]string{true: "packaged", false: "editor"}[packaged]),
 		strconv.FormatFloat(p.P95Ms, 'f', 2, 64))
 	if metricErr != nil {
@@ -396,10 +396,15 @@ func summarizeEvents(path string) {
 
 // execArg passes --exec "cvar value, cvar value" to the game as -ExecCmds (experiments with renderer settings).
 func execArg(args []string) []string {
+	var out []string
 	if x := flag(args, "--exec"); x != "" {
-		return []string{"-ExecCmds=" + x}
+		out = append(out, "-ExecCmds="+x)
 	}
-	return nil
+	// --arena dome|roof|grove: the arena of the match (M5b); perf of the heaviest arena
+	if a := flag(args, "--arena"); a != "" {
+		out = append(out, "-BestiaArena="+a)
+	}
+	return out
 }
 
 // sheet renders the silhouette sheet of every move on the real mesh in the game (-BestiaSilhouettes) and checks that
@@ -474,12 +479,7 @@ func (e engine) soak(args []string) error {
 	start := time.Now()
 	out, runErr := e.runGame(gameRun{name: "ue-soak", resX: resX, resY: resY, packaged: packaged, limit: 3 * time.Hour,
 		args: []string{"-BestiaMode=demo", "-BestiaSeed=9", fmt.Sprintf("-BestiaKOs=%d", kos), "-BestiaSpeed=" + speed, "-BestiaEvents=" + events, "-BestiaFixedStep"}})
-	var got int
-	for _, line := range strings.Split(string(out), "\n") {
-		if i := strings.Index(line, "BESTIA_KOS "); i >= 0 {
-			fmt.Sscanf(line[i+len("BESTIA_KOS "):], "%d", &got)
-		}
-	}
+	got := soakKOs(out)
 	matches := bytes.Count(mustRead(events), []byte(`"kind":"match_end"`))
 	labMetrics = map[string]any{"kos": got, "matches": matches, "seconds": roundTo(time.Since(start).Seconds(), 1), "packaged": packaged}
 	if got < kos || !bytes.Contains(out, []byte("BESTIA_SESSION_DONE")) {
@@ -492,4 +492,15 @@ func (e engine) soak(args []string) error {
 func mustRead(p string) []byte {
 	b, _ := os.ReadFile(p)
 	return b
+}
+
+// soakKOs reads the KO count of the last BESTIA_KOS line of a soak log (0 without one).
+func soakKOs(out []byte) int {
+	got := 0
+	for _, line := range strings.Split(string(out), "\n") {
+		if i := strings.Index(line, "BESTIA_KOS "); i >= 0 {
+			fmt.Sscanf(line[i+len("BESTIA_KOS "):], "%d", &got)
+		}
+	}
+	return got
 }

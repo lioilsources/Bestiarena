@@ -581,7 +581,7 @@ void ABestiaSession::ShotCamera(EBestiaShot S, const MatchState& St, FVector& Po
 	case EBestiaShot::Ending:
 	case EBestiaShot::Select:
 	{
-		const float Dist = S == EBestiaShot::Winner ? Present.WinDist : (S == EBestiaShot::Select ? Present.IntroDist + 60.f : Present.WinDist + 80.f);
+		const float Dist = S == EBestiaShot::Winner ? Present.WinDist : (S == EBestiaShot::Select ? Present.IntroDist + 180.f : Present.WinDist + 80.f);
 		const float A = FMath::DegreesToRadians((S == EBestiaShot::Select ? 25.f : 35.f) - (S == EBestiaShot::Select ? 0.f : 0.12f * T));
 		const FVector Dir = (Fwd * FMath::Cos(A) + Side * FMath::Sin(A)).GetSafeNormal();
 		Look = Me + FVector(0, 0, Chest);

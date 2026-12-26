@@ -11,7 +11,7 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 | M0 | 14 / 14 | 0 | 0 | 0 |
 | M1 | 4 / 4 | 0 | 0 | 0 |
 | M2 | 0 / 4 | 0 | 0 | 4 |
-| M3 | 7 / 15 | 0 | 8 | 0 |
+| M3 | 9 / 15 | 0 | 6 | 0 |
 | M4 | 0 / 4 | 0 | 0 | 4 |
 | M5 | 0 / 4 | 0 | 0 | 4 |
 | M6 | 0 / 2 | 0 | 0 | 2 |
@@ -28,7 +28,7 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 ## Tempo
 
 - 2026-12-25: 13 bodů
-- 2026-12-26: 12 bodů
+- 2026-12-26: 14 bodů
 
 ## Položky
 
@@ -52,7 +52,7 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 | M3-4 | měřicí brána klipů a archy snímků a siluet | M | hotovo | 2026-12-26 | go run ./Tools/bestia anim check (12/12); run/assets/sheets/ |
 | M3-5 | cesta A: herecká videa Wan 2.2 na SPARKu (3 údery × 2 záběry); GVHMR na L40S | M | wip |  | run/assets/pathA/mia/; handoff/M3-5-l40s-pathA.md |
 | M3-6 | bestia lab log s poli model, tool, vram, cost, ref; benchmark SPARK proti L40S | S | hotovo | 2026-12-26 | go test ./Tools/bestia (TestParseLabLog); docs/lab/benchmark.md |
-| M3-7 | síť z L40S (TRELLIS + UniRig) navázaná na naši kostru: mia hotová, bestie čeká na síť v klidové póze | M | wip |  | Tools/pipeline/conform_mesh.py; run/assets/mesh/mia/mia_mesh.fbx |
+| M3-7 | síť z L40S (TRELLIS + UniRig) navázaná na naši kostru: mia a bestie (mapování čtyřnožce, paže ze sítě) | M | hotovo | 2026-12-26 | Tools/pipeline/conform_mesh.py; run/assets/mesh/{mia,bestie}/; run/assets/sheets/bestie_mesh/ (0 vrcholů bez váhy, anim check 12/12) |
 | M4-1 | dvě postavy, MVP, pak STOP | L | todo |  |  |
 | M5-1 | plná šíře | L | todo |  |  |
 | M6-1 | vydání | M | todo |  |  |

@@ -4,7 +4,9 @@
 
 Our skeleton (Data/skeleton/<char>.json) stays the source of truth:
   1. map the UniRig joints to our bones by topology (humanoid: root with a spine chain and two legs, a chest with
-     a neck and two arms; left = +X), scale the mesh to height_mm with the feet on the ground;
+     a neck and two arms; quadruped: hip hub with spine, hind legs and tail, shoulder hub with neck and front legs,
+     bone arms found in the mesh; left = +X), scale the mesh (humanoid: to height_mm, quadruped: leg joints to their
+     JSON height) with the feet on the ground;
   2. build our hierarchy with its rest joints at the mesh joints, bind the mesh with automatic weights;
   3. pose that armature onto our rest pose (bone directions and lengths of the JSON) and apply the deformation, so
      the mesh now stands in our rest pose;
@@ -12,7 +14,7 @@ Our skeleton (Data/skeleton/<char>.json) stays the source of truth:
      fails on vertices split at UV seams, so vertices are welded first (merge by distance 0.0005); vertices still
      without a weight get the nearest deforming bone.
 Output: FBX with armature + textured mesh (default run/assets/mesh/<char>/<char>_mesh.fbx) and a JSON report.
-Only the humanoid mapping exists; a quadruped needs its own mapping (see handoff in docs/pipeline.md).
+Two mappings: humanoid (mia) and quadruped (any skeleton with four `legs`, bestie: map_quadruped + find_arms).
 """
 import json
 import sys
@@ -76,6 +78,188 @@ def map_humanoid(U):
     return J
 
 
+def map_quadruped(U):
+    """UniRig quadruped -> joints {name: world point}, by topology only.
+
+    Hip hub (first bone of the root chain with 3+ children): two lateral children are the hind legs, the central
+    child pointing forward (-Y) the spine and the one pointing back the tail (the tail may also hang off the root).
+    The spine runs to the shoulder hub (3+ children): lateral = front legs, central = neck. The neck ends in the
+    head bone; its central child is the jaw, lateral children the horns. UniRig gives no chain for the extra
+    bone arms: they are found in the mesh (find_arms).
+    """
+    W = U.matrix_world
+    pos = lambda b: W @ b.head_local  # noqa: E731
+    end = lambda b: W @ b.tail_local  # noqa: E731
+    root = next(b for b in U.data.bones if b.parent is None)
+    path = [root]
+    while len(path[-1].children) < 3:
+        if len(path[-1].children) == 0:
+            raise RuntimeError("no hip hub with legs, spine and tail")
+        path.append(max(path[-1].children, key=lambda c: len(c.children_recursive)))
+    hub = path[-1]
+    cand = list(hub.children) + [c for a in path[:-1] for c in a.children if c not in path]
+    lateral = lambda c, ref: abs(pos(c).x - ref.x) > 0.25 * abs(pos(c).y - ref.y) + 0.01 and abs(end(c).x - ref.x) > 0.02  # noqa: E731
+    hx = pos(hub)
+    hind = [c for c in cand if lateral(c, hx)]
+    central = sorted((c for c in cand if c not in hind), key=lambda c: pos(c).y + end(c).y)
+    if len(hind) != 2 or len(central) < 2:
+        raise RuntimeError(f"hip hub: {len(hind)} lateral, {len(central)} central children")
+    spine_start, tail_start = central[0], central[-1]
+    J = {"pelvis": pos(path[0])}
+    spine = [b for b in path[1:]]
+    b = spine_start
+    while len(b.children) == 1:
+        spine.append(b)
+        b = b.children[0]
+    spine.append(b)
+    shoulder = b
+    if len(shoulder.children) < 3:
+        raise RuntimeError("no shoulder hub with neck and two front legs")
+    sx = pos(shoulder)
+    front = [c for c in shoulder.children if lateral(c, sx) or abs(end(c).x - sx.x) > 0.03]
+    neck = [c for c in shoulder.children if c not in front]
+    if len(front) != 2 or len(neck) != 1:
+        raise RuntimeError(f"shoulder hub: {len(front)} front legs, {len(neck)} necks")
+    J["_spine_poly"] = [pos(x) for x in spine]
+    nchain, head = chain(neck[0])
+    if len(head.children) > 1 or len(nchain) == 1:
+        nb = nchain[:-1] if len(nchain) > 1 else nchain
+    else:
+        nb, head = nchain[:-1], nchain[-1]
+    J["neck_01"] = pos(nb[0])
+    J["head"] = pos(head)
+    J["neck_02"] = pos(nb[1]) if len(nb) > 1 else (J["neck_01"] + J["head"]) / 2
+    J["_head_tip"] = end(head)
+    hk = list(head.children)
+    for c in hk:
+        cc, last = chain(c)
+        if abs(pos(c).x - pos(head).x) < 0.01:
+            J["_jaw_tip"] = end(last)
+        else:
+            sd = "l" if pos(c).x > pos(head).x else "r"
+            J[f"bx_horn_{sd}"], J[f"_horn_tip_{sd}"] = pos(c), end(last)
+    for c in front:
+        sd = "l" if pos(c).x + end(c).x > 2 * sx.x else "r"
+        cc, last = chain(c)
+        if len(cc) < 4:
+            raise RuntimeError(f"front leg {sd} has {len(cc)} bones")
+        J[f"leg_front_upper_{sd}"], J[f"leg_front_lower_{sd}"], J[f"paw_front_{sd}"] = (pos(x) for x in cc[1:4])
+    for c in hind:
+        sd = "l" if pos(c).x > hx.x else "r"
+        cc, last = chain(c)
+        if len(cc) < 4:
+            raise RuntimeError(f"hind leg {sd} has {len(cc)} bones")
+        (J[f"leg_back_upper_{sd}"], J[f"leg_back_lower_{sd}"], J[f"leg_back_hock_{sd}"],
+         J[f"paw_back_{sd}"]) = (pos(x) for x in cc[:4])
+    tc, last = chain(tail_start)
+    J["_tail_poly"] = [pos(x) for x in tc] + [end(last)]
+    return J
+
+
+def find_arms(mesh, J, above=0.25, inner=0.12, reach=0.15):
+    """The two bone arms rise above the carapace: vertices more than `above` m over the highest spine joint, behind the
+    neck and more than `inner` m off the midline, split by side. Each cluster gives a centre polyline along its main
+    axis (12 bins), extended `reach` m down into the shoulder; the root end is the lower one."""
+    import numpy as np
+    zt = max(p.z for p in J["_spine_poly"]) + above
+    arms = {}
+    for sd, sign in (("l", 1), ("r", -1)):
+        pts = np.array([tuple(v.co) for v in mesh.data.vertices
+                        if v.co.z > zt and v.co.y > J["neck_01"].y and sign * v.co.x > inner])
+        if len(pts) < 50:
+            raise RuntimeError(f"arm {sd}: only {len(pts)} vertices above the carapace")
+        c = pts.mean(axis=0)
+        axis = np.linalg.svd(pts - c)[2][0]
+        t = (pts - c) @ axis
+        if pts[t < np.percentile(t, 10)][:, 2].mean() > pts[t > np.percentile(t, 90)][:, 2].mean():
+            axis, t = -axis, -t
+        edges = np.linspace(t.min(), t.max(), 13)
+        poly = [Vector(pts[(t >= a) & (t <= b)].mean(axis=0)) for a, b in zip(edges, edges[1:]) if ((t >= a) & (t <= b)).any()]
+        d = (poly[1] - poly[0]).normalized()
+        arms[sd] = dict(poly=[poly[0] - d * reach] + poly, verts=len(pts))
+    return arms
+
+
+def fit_quadruped(J, mesh, sk):
+    """Rest heads and tails of every bone of our hierarchy in the mesh pose (quadruped).
+
+    Mapped joints come from UniRig and the arm polylines; chains with more of our bones than UniRig joints (spine,
+    tail, arms) are split at the arc-length fractions of our rest chain. Paw tips are the front-most low vertex
+    under each paw. Unmapped bones (scapulae, jaw, carapace) keep their JSON offset to the parent, turned back by the
+    parent's rest-to-mesh rotation, so posing onto our rest moves them rigidly with the parent.
+    """
+    bones = {b["name"]: b for b in sk["bones"]}
+    jh = lambda n: C.mm(bones[n]["head"])  # noqa: E731
+    jt = lambda n: C.mm(bones[n]["tail"])  # noqa: E731
+    heads, tails = {}, {}
+    # spine: pelvis .. neck_01
+    names = ["pelvis", "spine_01", "spine_02", "spine_03", "neck_01"]
+    fr = arc_fractions([jh(n) for n in names])
+    poly = [J["pelvis"]] + J["_spine_poly"] + [J["neck_01"]]
+    for n, f in zip(names, fr):
+        heads[n] = along(poly, f)
+    heads["neck_02"], heads["head"] = J["neck_02"], J["head"]
+    # tail: bx_tail_01 .. bx_tail_club and its tip
+    names = [f"bx_tail_{i:02d}" for i in range(1, 11)] + ["bx_tail_club"]
+    fr = arc_fractions([jh(n) for n in names] + [jt("bx_tail_club")])
+    for n, f in zip(names, fr):
+        heads[n] = along(J["_tail_poly"], f)
+    tails["bx_tail_club"] = J["_tail_poly"][-1]
+    # arms from the mesh
+    arms = find_arms(mesh, J)
+    for sd in "lr":
+        names = [f"bx_arm_upper_{sd}", f"bx_arm_lower_{sd}", f"bx_claw_{sd}"]
+        fr = arc_fractions([jh(n) for n in names] + [jt(names[-1])])
+        for n, f in zip(names, fr):
+            heads[n] = along(arms[sd]["poly"], f)
+        tails[names[-1]] = arms[sd]["poly"][-1]
+    for k, v in J.items():
+        if not k.startswith("_") and k not in heads:
+            heads[k] = v
+    verts = [v.co for v in mesh.data.vertices]
+    ground = min(v.z for v in verts)
+    for paw in ("paw_front_l", "paw_front_r", "paw_back_l", "paw_back_r"):
+        p = heads[paw]
+        low = [v for v in verts if abs(v.x - p.x) < 0.12 and abs(v.y - p.y) < 0.25 and v.z < ground + 0.06]
+        tails[paw] = Vector((p.x, min(v.y for v in low), ground + 0.02)) if low else p + jt(paw) - jh(paw)
+    tails["head"] = Vector((J["_head_tip"].x, min(v.y for v in verts) + 0.03, J["_head_tip"].z))
+    for sd in "lr":
+        if f"_horn_tip_{sd}" in J:
+            tails[f"bx_horn_{sd}"] = J[f"_horn_tip_{sd}"]
+    nxt = {"pelvis": "spine_01", "spine_01": "spine_02", "spine_02": "spine_03", "spine_03": "neck_01",
+           "neck_01": "neck_02", "neck_02": "head"}
+    for i in range(1, 10):
+        nxt[f"bx_tail_{i:02d}"] = f"bx_tail_{i + 1:02d}"
+    nxt["bx_tail_10"] = "bx_tail_club"
+    for sd in "lr":
+        nxt.update({f"leg_front_upper_{sd}": f"leg_front_lower_{sd}", f"leg_front_lower_{sd}": f"paw_front_{sd}",
+                    f"leg_back_upper_{sd}": f"leg_back_lower_{sd}", f"leg_back_lower_{sd}": f"leg_back_hock_{sd}",
+                    f"leg_back_hock_{sd}": f"paw_back_{sd}", f"bx_arm_upper_{sd}": f"bx_arm_lower_{sd}",
+                    f"bx_arm_lower_{sd}": f"bx_claw_{sd}", f"scapula_{sd}": f"leg_front_upper_{sd}"})
+    for n, m in nxt.items():
+        tails.setdefault(n, heads[m])
+    rot = {}  # rest -> mesh rotation per bone
+    for b in sk["bones"]:
+        n, p = b["name"], b["parent"]
+        if n not in heads:
+            if n.startswith("scapula_"):  # the scapula hangs above the front leg it carries
+                child = "leg_front_upper_" + n[-1]
+                heads[n] = heads[child] + rot[p] @ (jh(n) - jh(child))
+            elif p:
+                heads[n] = heads[p] + rot[p] @ (jh(n) - jh(p))
+            else:
+                heads[n] = jh(n)
+        if n not in tails:
+            if n == "bx_jaw" and "_jaw_tip" in J:
+                tails[n] = J["_jaw_tip"]
+            else:
+                tails[n] = heads[n] + (rot[p] if p else Matrix()) @ (jt(n) - jh(n))
+        want, have = jt(n) - jh(n), tails[n] - heads[n]
+        rot[n] = want.rotation_difference(have).to_matrix() if have.length > 1e-6 else Matrix.Identity(3)
+    extra = dict(arm_verts={sd: arms[sd]["verts"] for sd in arms}, mapped=sorted(k for k in J if not k.startswith("_")))
+    return heads, tails, extra
+
+
 def weld(mesh):
     bm = bmesh.new()
     bm.from_mesh(mesh.data)
@@ -117,21 +301,18 @@ def bind(mesh, arm):
     return fixed
 
 
-def main():
-    t0 = time.time()
-    args = C.script_args()
-    char, glb = args[0], args[1]
-    out = Path(args[2]) if len(args) > 2 else C.env_out(f"mesh/{char}/{char}_mesh.fbx")
-    sk = C.skeleton(char)
-    C.reset_scene()
+def load_rigged(glb):
+    """Import the UniRig GLB; return (UniRig armature, the largest mesh); smaller helper meshes are dropped."""
     bpy.ops.import_scene.gltf(filepath=glb)
     U = next(o for o in bpy.data.objects if o.type == "ARMATURE")
     meshes = sorted((o for o in bpy.data.objects if o.type == "MESH"), key=lambda o: len(o.data.vertices))
-    mesh = meshes[-1]
     for o in meshes[:-1]:
         bpy.data.objects.remove(o)
-    J = map_humanoid(U)
-    # world-space mesh, unparented, scaled to the skeleton height with the feet on the ground
+    return U, meshes[-1]
+
+
+def free_mesh(mesh, U):
+    """World-space mesh, unparented, without the UniRig armature, modifiers or groups."""
     mw = mesh.matrix_world.copy()
     mesh.parent = None
     mesh.matrix_world = mw
@@ -143,32 +324,28 @@ def main():
     mesh.select_set(True)
     bpy.context.view_layer.objects.active = mesh
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+
+
+def scale_to(mesh, J, s, centre):
+    """Scale mesh and joints by s about centre (x, y), with the lowest vertex on the ground."""
     zs = [v.co.z for v in mesh.data.vertices]
-    s = sk["height_mm"] / 1000 / (max(zs) - min(zs))
-    off = Vector((-J["pelvis"].x, -J["pelvis"].y, -min(zs)))
-    M = Matrix.Diagonal((s, s, s, 1)) @ Matrix.Translation(off)
+    M = Matrix.Diagonal((s, s, s, 1)) @ Matrix.Translation(Vector((-centre.x, -centre.y, -min(zs))))
     mesh.data.transform(M)
     for k, v in list(J.items()):
         J[k] = [M @ p for p in v] if isinstance(v, list) else M @ v
-    welded = weld(mesh)
+    return M
+
+
+def fit_humanoid(J, sk):
+    """Rest heads and tails of every bone of our hierarchy in the mesh pose (humanoid)."""
+    bones = {b["name"]: b for b in sk["bones"]}
     # spine_01..05 along the UniRig spine polyline, at the fractions of our rest spine
     poly = J.pop("_spine_poly") + [J["neck_01"]]
-    lens = [(b - a).length for a, b in zip(poly, poly[1:])]
-    total = sum(lens)
-    bones = {b["name"]: b for b in sk["bones"]}
     z0, z1 = bones["pelvis"]["head"][2], bones["neck_01"]["head"][2]
-
-    def along(fr):
-        d = fr * total
-        for (a, b), ln in zip(zip(poly, poly[1:]), lens):
-            if d <= ln:
-                return a.lerp(b, d / ln if ln else 0)
-            d -= ln
-        return poly[-1]
     for i in range(1, 6):
         n = f"spine_{i:02d}"
-        J[n] = along((bones[n]["head"][2] - z0) / (z1 - z0))
-    # rest heads of every bone of our hierarchy in the mesh pose; unmapped bones keep their JSON offset to the parent
+        J[n] = along(poly, (bones[n]["head"][2] - z0) / (z1 - z0))
+    # unmapped bones keep their JSON offset to the parent
     heads = {}
     for b in sk["bones"]:
         if b["name"] in J:
@@ -185,14 +362,69 @@ def main():
         nxt.update({f"clavicle_{sd}": f"upperarm_{sd}", f"upperarm_{sd}": f"lowerarm_{sd}", f"lowerarm_{sd}": f"hand_{sd}",
                     f"thigh_{sd}": f"calf_{sd}", f"calf_{sd}": f"foot_{sd}", f"foot_{sd}": f"ball_{sd}"})
         tips[f"ball_{sd}"] = J[f"ball_{sd}"] + (C.mm(bones[f"ball_{sd}"]["tail"]) - C.mm(bones[f"ball_{sd}"]["head"]))
+    tails = {}
+    for name in heads:
+        if name in nxt:
+            tails[name] = heads[nxt[name]]
+        elif name in tips:
+            tails[name] = tips[name]
+        else:
+            tails[name] = heads[name] + C.mm(bones[name]["tail"]) - C.mm(bones[name]["head"])
+    return heads, tails
+
+
+def along(poly, fr):
+    """Point at arc-length fraction fr of a polyline."""
+    lens = [(b - a).length for a, b in zip(poly, poly[1:])]
+    d = fr * sum(lens)
+    for (a, b), ln in zip(zip(poly, poly[1:]), lens):
+        if d <= ln:
+            return a.lerp(b, d / ln if ln else 0)
+        d -= ln
+    return poly[-1].copy()
+
+
+def arc_fractions(points):
+    lens = [(b - a).length for a, b in zip(points, points[1:])]
+    total, acc, out = sum(lens), 0.0, [0.0]
+    for ln in lens:
+        acc += ln
+        out.append(acc / total)
+    return out
+
+
+def main():
+    t0 = time.time()
+    args = C.script_args()
+    char, glb = args[0], args[1]
+    out = Path(args[2]) if len(args) > 2 else C.env_out(f"mesh/{char}/{char}_mesh.fbx")
+    sk = C.skeleton(char)
+    quad = len(sk.get("legs", {})) == 4
+    C.reset_scene()
+    U, mesh = load_rigged(glb)
+    extra = {}
+    if quad:
+        J = map_quadruped(U)
+        free_mesh(mesh, U)
+        # scale: mean height of the four leg joints above the ground = the JSON value
+        zmin = min(v.co.z for v in mesh.data.vertices)
+        legs = [f"leg_{e}_upper_{sd}" for e in ("front", "back") for sd in "lr"]
+        want = sum(b["head"][2] for b in sk["bones"] if b["name"] in legs) / 4000
+        s = want / (sum(J[n].z for n in legs) / 4 - zmin)
+        scale_to(mesh, J, s, J["pelvis"])
+        welded = weld(mesh)
+        heads, tails, extra = fit_quadruped(J, mesh, sk)
+    else:
+        J = map_humanoid(U)
+        free_mesh(mesh, U)
+        zs = [v.co.z for v in mesh.data.vertices]
+        s = sk["height_mm"] / 1000 / (max(zs) - min(zs))
+        scale_to(mesh, J, s, J["pelvis"])
+        welded = weld(mesh)
+        heads, tails = fit_humanoid(J, sk)
 
     def tail_of(name):
-        if name in nxt:
-            return heads[nxt[name]]
-        if name in tips:
-            return tips[name]
-        b = bones[name]
-        return heads[name] + C.mm(b["tail"]) - C.mm(b["head"])
+        return tails[name]
     # 2. armature in the mesh pose, mesh bound to it
     P = C.build_armature(sk, name="PoseFit")
     bpy.ops.object.mode_set(mode="EDIT")
@@ -230,7 +462,7 @@ def main():
         apply_scale_options="FBX_SCALE_NONE", add_leaf_bones=False, primary_bone_axis="Y", secondary_bone_axis="X",
         armature_nodetype="NULL", bake_anim=False, path_mode="COPY", embed_textures=True, mesh_smooth_type="FACE")
     zs = [(mesh.matrix_world @ v.co).z for v in mesh.data.vertices]
-    rep = dict(char=char, source=glb, fbx=str(out), verts=len(mesh.data.vertices), welded=welded,
+    rep = dict(char=char, source=glb, mapping="quadruped" if quad else "humanoid", **extra, fbx=str(out), verts=len(mesh.data.vertices), welded=welded,
                unweighted_fixed_fit=fixed_fit, unweighted_fixed=fixed, groups=len(mesh.vertex_groups),
                height_mm=round((max(zs) - min(zs)) * 1000), scale=round(s, 4), blender=C.blender_version(),
                seconds=round(time.time() - t0, 1), peak_rss_mb=C.peak_rss_mb())

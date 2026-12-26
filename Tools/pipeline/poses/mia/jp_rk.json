@@ -1,0 +1,349 @@
+{
+ "clip": "mia_jp_rk",
+ "about": "Jumping right kick (air): the clip plays on top of the jump, legs tucked high, the rear leg snaps out forward-down at the hit and tucks again.",
+ "move": "mia.jp_rk",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "guard",
+   "root_mm": [
+    0,
+    0,
+    380
+   ],
+   "feet": {
+    "leg_l": [
+     110,
+     -250,
+     380
+    ],
+    "leg_r": [
+     -120,
+     60,
+     300
+    ]
+   },
+   "foot_lock": {
+    "leg_l": 0,
+    "leg_r": 0
+   },
+   "bones": {
+    "spine_02": [
+     10,
+     0,
+     0
+    ],
+    "head": [
+     -10,
+     20,
+     0
+    ]
+   }
+  },
+  {
+   "at": "hit-6",
+   "pose": "guard",
+   "root_mm": [
+    0,
+    0,
+    395
+   ],
+   "feet": {
+    "leg_l": [
+     110,
+     -220,
+     400
+    ],
+    "leg_r": [
+     -130,
+     -40,
+     500
+    ]
+   },
+   "foot_lock": {
+    "leg_l": 0,
+    "leg_r": 0
+   },
+   "bones": {
+    "pelvis": [
+     -4,
+     0,
+     0
+    ],
+    "spine_02": [
+     6,
+     0,
+     0
+    ],
+    "head": [
+     -8,
+     20,
+     0
+    ]
+   }
+  },
+  {
+   "at": "hit-3",
+   "pose": "guard",
+   "root_mm": [
+    0,
+    0,
+    400
+   ],
+   "feet": {
+    "leg_l": [
+     110,
+     -160,
+     440
+    ],
+    "leg_r": [
+     -135,
+     -430,
+     520
+    ]
+   },
+   "foot_lock": {
+    "leg_l": 0,
+    "leg_r": 0
+   },
+   "bones": {
+    "pelvis": [
+     -15,
+     18,
+     0
+    ],
+    "spine_02": [
+     -3,
+     0,
+     0
+    ],
+    "head": [
+     0,
+     5,
+     0
+    ],
+    "upperarm_r": [
+     -52,
+     0,
+     30
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     100
+    ]
+   }
+  },
+  {
+   "at": "hit",
+   "pose": "guard",
+   "root_mm": [
+    0,
+    0,
+    400
+   ],
+   "feet": {
+    "leg_l": [
+     110,
+     -100,
+     470
+    ],
+    "leg_r": [
+     -140,
+     -780,
+     470
+    ]
+   },
+   "foot_lock": {
+    "leg_l": 0,
+    "leg_r": 0
+   },
+   "bones": {
+    "pelvis": [
+     -25,
+     35,
+     0
+    ],
+    "spine_02": [
+     -10,
+     0,
+     0
+    ],
+    "spine_04": [
+     -6,
+     -10,
+     0
+    ],
+    "head": [
+     6,
+     -10,
+     0
+    ],
+    "thigh_l": [
+     -60,
+     0,
+     0
+    ],
+    "calf_l": [
+     120,
+     0,
+     0
+    ],
+    "upperarm_r": [
+     -50,
+     0,
+     15
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     80
+    ],
+    "upperarm_l": [
+     -40,
+     0,
+     -70
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -100
+    ],
+    "bx_sash_01": [
+     40,
+     0,
+     0
+    ],
+    "bx_hair_back": [
+     25,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "active_end",
+   "pose": "guard",
+   "root_mm": [
+    0,
+    0,
+    400
+   ],
+   "feet": {
+    "leg_l": [
+     110,
+     -100,
+     470
+    ],
+    "leg_r": [
+     -140,
+     -790,
+     450
+    ]
+   },
+   "foot_lock": {
+    "leg_l": 0,
+    "leg_r": 0
+   },
+   "bones": {
+    "pelvis": [
+     -25,
+     35,
+     0
+    ],
+    "spine_02": [
+     -10,
+     0,
+     0
+    ],
+    "spine_04": [
+     -6,
+     -10,
+     0
+    ],
+    "head": [
+     6,
+     -10,
+     0
+    ],
+    "thigh_l": [
+     -60,
+     0,
+     0
+    ],
+    "calf_l": [
+     120,
+     0,
+     0
+    ],
+    "upperarm_r": [
+     -50,
+     0,
+     15
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     80
+    ],
+    "upperarm_l": [
+     -40,
+     0,
+     -70
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -100
+    ],
+    "bx_sash_01": [
+     42,
+     0,
+     0
+    ],
+    "bx_hair_back": [
+     25,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "guard",
+   "root_mm": [
+    0,
+    0,
+    380
+   ],
+   "feet": {
+    "leg_l": [
+     110,
+     -240,
+     360
+    ],
+    "leg_r": [
+     -120,
+     80,
+     280
+    ]
+   },
+   "foot_lock": {
+    "leg_l": 0,
+    "leg_r": 0
+   },
+   "bones": {
+    "spine_02": [
+     10,
+     0,
+     0
+    ],
+    "head": [
+     -10,
+     20,
+     0
+    ]
+   }
+  }
+ ]
+}

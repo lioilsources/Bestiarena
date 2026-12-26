@@ -1,0 +1,13 @@
+{
+ "clip": "bestie_crouch",
+ "about": "Prowl (the crouch context): low stalking stance, slow breathing, tail sways along the floor. Loop.",
+ "frames": 40,
+ "loop": true,
+ "keys": [
+  {"at":"start","pose":"prowl"},
+  {"at":"25%","pose":"prowl","pelvis_mm":[0,30,-270],"bones":{"neck_01":[-6,0,3],"head":[8,0,3],"bx_jaw":[5,0,0],"bx_tail_01":[4.0,0,2.8],"bx_tail_02":[4.0,0,2.4],"bx_tail_03":[2.0,0,2.0],"bx_tail_04":[0.0,0,1.6],"bx_tail_05":[-2.0,0,1.4],"bx_tail_06":[0.0,0,1.2],"bx_tail_07":[-4.0,0,1.0],"bx_tail_08":[0.0,0,0.8],"bx_tail_09":[-4.0,0,0.8],"bx_tail_10":[0.0,0,0.6],"bx_tail_club":[0.0,0,0.4]}},
+  {"at":"50%","pose":"prowl"},
+  {"at":"75%","pose":"prowl","pelvis_mm":[0,30,-270],"bones":{"neck_01":[-6,0,-3],"head":[8,0,-3],"bx_tail_01":[4.0,0,-2.8],"bx_tail_02":[4.0,0,-2.4],"bx_tail_03":[2.0,0,-2.0],"bx_tail_04":[0.0,0,-1.6],"bx_tail_05":[-2.0,0,-1.4],"bx_tail_06":[0.0,0,-1.2],"bx_tail_07":[-4.0,0,-1.0],"bx_tail_08":[0.0,0,-0.8],"bx_tail_09":[-4.0,0,-0.8],"bx_tail_10":[0.0,0,-0.6],"bx_tail_club":[0.0,0,-0.4]}},
+  {"at":"end+1","pose":"prowl"}
+ ]
+}

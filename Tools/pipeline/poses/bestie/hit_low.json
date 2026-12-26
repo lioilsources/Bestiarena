@@ -1,0 +1,12 @@
+{
+ "clip": "bestie_hit_low",
+ "about": "Hit reaction low: the struck left foreleg buckles and lifts, the front of the body drops and the head dips. Lasts the hitstun of mia.cr_lk.",
+ "frames_from": "mia.cr_lk.hitstun",
+ "keys": [
+  {"at":"start","pose":"stand"},
+  {"at":3,"pose":"stand","pelvis_mm":[0,20,-110],"bones":{"pelvis":[4,0,0],"spine_03":[8,0,4],"neck_01":[-6,0,0],"bx_tail_01":[12.3,0,0.0],"bx_tail_02":[8.3,0,0.0],"bx_tail_03":[4.2,0,0.0],"bx_tail_04":[0.2,0,0.0],"bx_tail_05":[0.2,0,0.0],"bx_tail_06":[-3.9,0,0.0],"bx_tail_07":[0.1,0,0.0],"bx_tail_08":[-5.9,0,0.0],"bx_tail_09":[0.1,0,0.0],"bx_tail_10":[-7.9,0,0.0],"bx_tail_club":[0.1,0,0.0]}},
+  {"at":6,"pose":"stand","pelvis_mm":[20,40,-170],"bones":{"pelvis":[8,0,0],"spine_03":[12,0,8],"neck_01":[2,0,6],"head":[16,0,4],"bx_jaw":[20,0,0],"bx_tail_01":[13.4,0,-1.4],"bx_tail_02":[9.2,0,-1.2],"bx_tail_03":[5.0,0,-1.0],"bx_tail_04":[0.8,0,-0.8],"bx_tail_05":[0.7,0,-0.7],"bx_tail_06":[-3.4,0,-0.6],"bx_tail_07":[0.5,0,-0.5],"bx_tail_08":[-5.6,0,-0.4],"bx_tail_09":[0.4,0,-0.4],"bx_tail_10":[-7.7,0,-0.3],"bx_tail_club":[0.2,0,-0.2]},"feet":{"front_l":[330,-380,240]}},
+  {"at":11,"pose":"stand","pelvis_mm":[0,20,-100],"bones":{"pelvis":[2,0,0],"spine_03":[8,0,2],"head":[12,0,0],"bx_tail_01":[12.7,0,0.7],"bx_tail_02":[8.6,0,0.6],"bx_tail_03":[4.5,0,0.5],"bx_tail_04":[0.4,0,0.4],"bx_tail_05":[0.4,0,0.4],"bx_tail_06":[-3.7,0,0.3],"bx_tail_07":[0.2,0,0.2],"bx_tail_08":[-5.8,0,0.2],"bx_tail_09":[0.2,0,0.2],"bx_tail_10":[-7.8,0,0.2],"bx_tail_club":[0.1,0,0.1]},"feet":{"front_l":[310,-400,150]}},
+  {"at":"end","pose":"stand"}
+ ]
+}

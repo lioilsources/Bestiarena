@@ -28,3 +28,4 @@ bin/
 # local tool state
 /run
 /Tools/bestia/local.yaml
+__pycache__/

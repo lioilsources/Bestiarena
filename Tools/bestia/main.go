@@ -33,7 +33,7 @@ const usage = `usage: go run ./Tools/bestia <command>
                              append a run made outside bestia to docs/lab/runs.jsonl
   lab report                 docs/lab/runs.jsonl -> docs/lab/summary.md (build, test, package runs log themselves)
   metrics add <key> <value>  append to docs/metrics.yaml
-  anim rig | clips | sheets [char...] [--mesh FBX]
+  anim rig | clips | sheets [char...] [--mesh FBX|auto]
                              Blender without a window (Tools/pipeline): reference FBX, clips from poses, contact and
                              silhouette sheets; outputs in run/assets, rows in Assets/MANIFEST.yaml
   anim check                 measurement gate of all clips (python3 -I Tools/pipeline/anim_check.py)

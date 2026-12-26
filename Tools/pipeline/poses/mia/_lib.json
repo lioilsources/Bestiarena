@@ -1,17 +1,359 @@
 {
-  "about": "Mia pose library. Rotations: local Euler XYZ degrees (see Data/skeleton/mia.json). Spine/pelvis/head: +x bend forward, +y turn left, +z lean right. upperarm_l: +x raise, -z forward; upperarm_r: +x raise, +z forward. lowerarm_l flex -z, lowerarm_r flex +z. thigh: -x lift forward. feet: ankle targets in root space, mm (forward is -Y).",
-  "feet": {"leg_l": [110, -170, 85], "leg_r": [-120, 190, 85]},
-  "poses": {
-    "guard": {
-      "pelvis_mm": [0, 0, -60],
-      "fist": ["l", "r"],
-      "feet_rot": {"leg_r": [0, 0, -30]},
-      "bones": {
-        "pelvis": [0, -25, 0], "spine_02": [4, 0, 0], "spine_04": [4, -5, 0], "neck_01": [0, 10, 0], "head": [-6, 20, 0],
-        "clavicle_l": [0, 0, -5], "upperarm_l": [-55, 0, -55], "lowerarm_l": [0, 0, -125], "hand_l": [0, 0, 0],
-        "clavicle_r": [0, 0, 5], "upperarm_r": [-62, 0, 45], "lowerarm_r": [0, 0, 135], "hand_r": [0, 0, 0],
-        "bx_sash_01": [0, 0, 0]
-      }
-    }
+ "about": "Mia pose library. Rotations: local Euler XYZ degrees (see Data/skeleton/mia.json). Spine/pelvis/head: +x bend forward, +y turn left, +z lean right. upperarm_l: +x raise, -z forward; upperarm_r: +x raise, +z forward. lowerarm_l flex -z, lowerarm_r flex +z. thigh: -x lift forward. feet: ankle targets in root space, mm (forward is -Y).",
+ "feet": {
+  "leg_l": [
+   110,
+   -170,
+   85
+  ],
+  "leg_r": [
+   -120,
+   190,
+   85
+  ]
+ },
+ "poses": {
+  "guard": {
+   "pelvis_mm": [
+    0,
+    0,
+    -60
+   ],
+   "fist": [
+    "l",
+    "r"
+   ],
+   "feet_rot": {
+    "leg_r": [
+     0,
+     0,
+     -30
+    ]
+   },
+   "bones": {
+    "pelvis": [
+     0,
+     -25,
+     0
+    ],
+    "spine_02": [
+     4,
+     0,
+     0
+    ],
+    "spine_04": [
+     4,
+     -5,
+     0
+    ],
+    "neck_01": [
+     0,
+     10,
+     0
+    ],
+    "head": [
+     -6,
+     20,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -5
+    ],
+    "upperarm_l": [
+     -55,
+     0,
+     -55
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -125
+    ],
+    "hand_l": [
+     0,
+     0,
+     0
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     5
+    ],
+    "upperarm_r": [
+     -62,
+     0,
+     45
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     135
+    ],
+    "hand_r": [
+     0,
+     0,
+     0
+    ],
+    "bx_sash_01": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "crouch": {
+   "pelvis_mm": [
+    0,
+    20,
+    -390
+   ],
+   "fist": [
+    "l",
+    "r"
+   ],
+   "feet_rot": {
+    "leg_r": [
+     30,
+     0,
+     -30
+    ]
+   },
+   "feet": {
+    "leg_r": [
+     -142,
+     151,
+     143
+    ]
+   },
+   "bones": {
+    "pelvis": [
+     8,
+     -25,
+     0
+    ],
+    "spine_02": [
+     8,
+     0,
+     0
+    ],
+    "spine_04": [
+     6,
+     -5,
+     0
+    ],
+    "neck_01": [
+     -8,
+     10,
+     0
+    ],
+    "head": [
+     -14,
+     20,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -5
+    ],
+    "upperarm_l": [
+     -50,
+     0,
+     -60
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -125
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     5
+    ],
+    "upperarm_r": [
+     -58,
+     0,
+     50
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     135
+    ],
+    "bx_sash_01": [
+     -20,
+     0,
+     0
+    ]
+   }
+  },
+  "down": {
+   "about": "lying on her back: root turned -90 deg about X (head toward +Y, face up), pelvis offset lifts the body 130 mm, legs FK with knees up",
+   "pelvis_mm": [
+    0,
+    -130,
+    -130
+   ],
+   "ik": {
+    "leg_l": 0,
+    "leg_r": 0
+   },
+   "fist": [
+    "l",
+    "r"
+   ],
+   "feet": {
+    "leg_l": [
+     205,
+     92,
+     185
+    ],
+    "leg_r": [
+     -217,
+     -10,
+     150
+    ]
+   },
+   "foot_lock": {
+    "leg_l": 0,
+    "leg_r": 0
+   },
+   "bones": {
+    "root": [
+     -90,
+     0,
+     0
+    ],
+    "pelvis": [
+     0,
+     0,
+     0
+    ],
+    "spine_02": [
+     -4,
+     0,
+     0
+    ],
+    "head": [
+     10,
+     15,
+     0
+    ],
+    "upperarm_l": [
+     -45,
+     0,
+     5
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -40
+    ],
+    "upperarm_r": [
+     -45,
+     0,
+     -5
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     40
+    ],
+    "thigh_l": [
+     -35,
+     0,
+     -8
+    ],
+    "calf_l": [
+     60,
+     0,
+     0
+    ],
+    "foot_l": [
+     10,
+     0,
+     0
+    ],
+    "thigh_r": [
+     -15,
+     0,
+     8
+    ],
+    "calf_r": [
+     25,
+     0,
+     0
+    ],
+    "foot_r": [
+     10,
+     0,
+     0
+    ],
+    "bx_sash_01": [
+     -30,
+     0,
+     0
+    ],
+    "bx_hair_back": [
+     -25,
+     0,
+     0
+    ]
+   }
+  },
+  "relaxed": {
+   "pelvis_mm": [
+    0,
+    0,
+    -15
+   ],
+   "feet_rot": {
+    "leg_r": [
+     0,
+     0,
+     -30
+    ]
+   },
+   "bones": {
+    "pelvis": [
+     0,
+     -15,
+     0
+    ],
+    "neck_01": [
+     0,
+     5,
+     0
+    ],
+    "head": [
+     0,
+     10,
+     0
+    ],
+    "upperarm_l": [
+     -72,
+     0,
+     -8
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -20
+    ],
+    "upperarm_r": [
+     -72,
+     0,
+     8
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     20
+    ]
+   }
   }
+ }
 }

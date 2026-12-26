@@ -1,0 +1,11 @@
+{
+ "clip": "bestie_launch",
+ "about": "Launched: the hit pops the body up and back, legs dangle, the head snaps up, arms flail; it ends airborne (the core's air state takes over).",
+ "frames_from": "mia.cr_rp.hitstun",
+ "keys": [
+  {"at":"start","pose":"stand"},
+  {"at":4,"pose":"stand","pelvis_mm":[0,40,-40],"root_mm":[0,30,90],"bones":{"pelvis":[-14,0,0],"neck_01":[-30,0,0],"head":[-10,0,0],"bx_jaw":[26,0,0],"bx_tail_01":[10.9,0,0.0],"bx_tail_02":[7.1,0,0.0],"bx_tail_03":[3.2,0,0.0],"bx_tail_04":[-0.6,0,0.0],"bx_tail_05":[-0.5,0,0.0],"bx_tail_06":[-4.5,0,0.0],"bx_tail_07":[-0.4,0,0.0],"bx_tail_08":[-6.3,0,0.0],"bx_tail_09":[-0.3,0,0.0],"bx_tail_10":[-8.2,0,0.0],"bx_tail_club":[-0.2,0,0.0]},"feet":{"front_l":[310,-400,170],"front_r":[-310,-400,170],"back_l":[280,500,110],"back_r":[-280,500,110]}},
+  {"at":14,"pose":"stand","pelvis_mm":[0,40,0],"root_mm":[0,120,330],"bones":{"pelvis":[-30,0,0],"spine_02":[-10,0,0],"spine_03":[-10,0,0],"neck_01":[-36,0,6],"neck_02":[-20,0,0],"head":[-20,0,8],"bx_jaw":[34,0,0],"bx_arm_upper_l":[-40,0,-30],"bx_arm_lower_l":[-60,0,0],"bx_arm_upper_r":[-30,0,-40],"bx_arm_lower_r":[-40,0,0],"bx_tail_01":[8.5,0,1.8],"bx_tail_02":[5.0,0,1.5],"bx_tail_03":[1.5,0,1.2],"bx_tail_04":[-2.0,0,1.0],"bx_tail_05":[-1.8,0,0.9],"bx_tail_06":[-5.5,0,0.8],"bx_tail_07":[-1.2,0,0.6],"bx_tail_08":[-7.0,0,0.5],"bx_tail_09":[-1.0,0,0.5],"bx_tail_10":[-8.8,0,0.4],"bx_tail_club":[-0.5,0,0.2]},"feet":{"front_l":[330,-560,160],"front_r":[-330,-520,120],"back_l":[300,560,200],"back_r":[-300,600,160]}},
+  {"at":"end","pose":"stand","pelvis_mm":[0,40,0],"root_mm":[0,200,470],"bones":{"pelvis":[-34,0,0],"spine_02":[-12,0,0],"spine_03":[-12,0,0],"neck_01":[-30,0,10],"neck_02":[-16,0,0],"head":[-14,0,10],"bx_jaw":[20,0,0],"bx_arm_upper_l":[-50,0,-40],"bx_arm_lower_l":[-80,0,0],"bx_arm_upper_r":[-40,0,-50],"bx_arm_lower_r":[-60,0,0],"bx_tail_01":[7.1,0,-1.0],"bx_tail_02":[3.8,0,-0.9],"bx_tail_03":[0.5,0,-0.8],"bx_tail_04":[-2.8,0,-0.6],"bx_tail_05":[-2.5,0,-0.5],"bx_tail_06":[-6.1,0,-0.4],"bx_tail_07":[-1.7,0,-0.4],"bx_tail_08":[-7.4,0,-0.3],"bx_tail_09":[-1.4,0,-0.3],"bx_tail_10":[-9.1,0,-0.2],"bx_tail_club":[-0.7,0,-0.2]},"feet":{"front_l":[330,-600,160],"front_r":[-330,-580,140],"back_l":[300,600,200],"back_r":[-300,620,180]}}
+ ]
+}

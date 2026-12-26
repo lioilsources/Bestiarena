@@ -1,0 +1,15 @@
+{
+ "clip": "bestie_getup_roll",
+ "about": "Back roll out of the down pose: it scrambles backwards and up, paws re-planting a roll's distance behind. Root = the core's roll (ROLL_MM in ROLL_FRAMES, fastest first); paws are world positions.",
+ "frames_from": "sim.ROLL_FRAMES",
+ "root_motion": {"burst": "roll"},
+ "feet_space": "world",
+ "keys": [
+  {"at":"start","pose":"down"},
+  {"at":4,"pose":"down","pelvis_mm":[0,60,-460],"bones":{"pelvis":[-10,0,0],"spine_02":[2,0,0],"spine_03":[0,0,0],"neck_01":[-24,0,0],"neck_02":[4,0,0],"head":[16,0,6],"bx_jaw":[10,0,0],"bx_arm_upper_l":[70,0,-30],"bx_arm_lower_l":[-60,0,0],"bx_claw_l":[-30,0,0],"bx_arm_upper_r":[70,0,30],"bx_arm_lower_r":[-60,0,0],"bx_claw_r":[-30,0,0],"bx_tail_01":[22,0,0],"bx_tail_02":[6,0,6],"bx_tail_03":[0,0,10],"bx_tail_04":[-4,0,10],"bx_tail_05":[-6,0,10],"bx_tail_06":[-6,0,8],"bx_tail_07":[-4,0,6],"bx_tail_08":[-2,0,4]},"feet":{"front_l":[360,-960,250],"front_r":[-360,-960,250],"back_l":[380,400,220],"back_r":[-380,400,220]}},
+  {"at":9,"pose":"stand","pelvis_mm":[0,60,-300],"bones":{"pelvis":[-14,0,0],"neck_01":[-28,0,0],"bx_arm_upper_l":[50,0,-15],"bx_arm_lower_l":[-45,0,0],"bx_claw_l":[-24,0,0],"bx_arm_upper_r":[50,0,15],"bx_arm_lower_r":[-45,0,0],"bx_claw_r":[-24,0,0],"bx_tail_01":[17.0,0.0,0.0],"bx_tail_02":[7.0,0.0,3.0],"bx_tail_03":[2.0,0.0,5.0],"bx_tail_04":[-2.0,0.0,5.0],"bx_tail_05":[-3.0,0.0,5.0],"bx_tail_06":[-5.0,0.0,4.0],"bx_tail_07":[-2.0,0.0,3.0],"bx_tail_08":[-4.0,0.0,2.0],"bx_tail_09":[0.0,0.0,0.0],"bx_tail_10":[-4.0,0.0,0.0],"bx_tail_club":[0.0,0.0,0.0]},"feet":{"front_l":[340,-300,320],"front_r":[-340,-300,320],"back_l":[300,900,220],"back_r":[-300,900,220]}},
+  {"at":14,"pose":"stand","pelvis_mm":[0,20,-140],"bones":{"neck_01":[-20,0,0],"bx_tail_01":[13.5,0.0,0.0],"bx_tail_02":[7.7,0.0,0.9],"bx_tail_03":[3.4,0.0,1.5],"bx_tail_04":[-0.6,0.0,1.5],"bx_tail_05":[-0.9,0.0,1.5],"bx_tail_06":[-4.3,0.0,1.2],"bx_tail_07":[-0.6,0.0,0.9],"bx_tail_08":[-5.4,0.0,0.6],"bx_tail_09":[0.0,0.0,0.0],"bx_tail_10":[-6.8,0.0,0.0],"bx_tail_club":[0.0,0.0,0.0]},"feet":{"back_l":[280,1187,80],"back_r":[-280,1187,80],"front_l":[310,227,300],"front_r":[-310,227,300]}},
+  {"at":18,"pose":"stand","feet":{"front_l":[310,287,140],"front_r":[-310,287,140],"back_l":[280,1187,80],"back_r":[-280,1187,80]}},
+  {"at":"end","pose":"stand","feet":{"front_l":[310,287,140],"front_r":[-310,287,140],"back_l":[280,1187,80],"back_r":[-280,1187,80]}}
+ ]
+}

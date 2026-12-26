@@ -14,6 +14,7 @@ Reads <assets>/clips/<char>/<char>_<clip>.bake.json (sampled from the exported F
             in the plane while it stays down
   spikes    effector speed change per frame under max_dv_mm_f, speed under max_speed_mm_f (loops: across the seam)
   walk      root speed of a gait clip == walk speed of the fighter (Data/fighters) within walk_speed_tolerance
+  root      a clip with "root_motion" (dash, sidestep, roll, jump) travels what the core travels, within 5 mm
 Exit code 1 when any clip fails. Standard library only.
 """
 import argparse
@@ -23,6 +24,8 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script directory out
+import clip_timing as T  # noqa: E402
 LIMIT_TOL = 1.0
 REST_TOL = 2.0
 
@@ -32,16 +35,9 @@ def load(p):
         return json.load(f)
 
 
-def expected_frames(spec):
-    if "move" in spec:
-        char, name = spec["move"].split(".", 1)
-        fr = load(REPO / "Data" / "moves" / char / f"{name}.json")["frames"]
-        return fr["startup"] + fr["active"] - 1 + fr["recovery"], fr["startup"]
-    if "frames_from" in spec:
-        mid, field = spec["frames_from"].rsplit(".", 1)
-        char, name = mid.split(".", 1)
-        return int(load(REPO / "Data" / "moves" / char / f"{name}.json")[field]), None
-    return int(spec["frames"]), None
+def expected_frames(char, spec):
+    total, anchors = T.clip_frames(char, spec)
+    return total, (anchors["hit"] if "move" in spec else None)
 
 
 def wrap(a):
@@ -57,7 +53,7 @@ def check_clip(bake, sk, spec):
     gate = sk["gate"]
     frames = bake["frames"]
     n = len(frames)
-    exp, hit = expected_frames(spec)
+    exp, hit = expected_frames(bake["char"], spec)
     res["metrics"]["frames"] = n
     res["metrics"]["frames_expected"] = exp
     if n != exp or bake["frame_range"] != [1, exp]:
@@ -155,6 +151,15 @@ def check_clip(bake, sk, spec):
         res["metrics"]["walk_mm_f_data"] = want
         if abs(got - want) > want * gate["walk_speed_tolerance"]:
             res["fails"].append(f"walk: root {got:.1f} mm/frame, data {want}")
+
+    want_root = T.root_total(bake["char"], spec)
+    if want_root:  # dash, backdash, sidestep, roll: the clip travels what the core travels
+        r0, r1 = frames[0]["pos"]["root"], frames[-1]["pos"]["root"]
+        got = [r1[i] - r0[i] for i in range(3)]
+        err = dist(got, want_root)
+        res["metrics"]["root_err_mm"] = round(err, 1)
+        if err > 5:
+            res["fails"].append(f"root: travels {[round(x) for x in got]} mm, the core {want_root}")
 
     if hit and "move" in spec:
         move = load(REPO / "Data" / "moves" / bake["char"] / f"{spec['move'].split('.', 1)[1]}.json")

@@ -1,0 +1,218 @@
+{
+ "clip": "mia_block",
+ "about": "Standing block: forearms snap up in front of the face, the impact pushes her back a little, then guard. Lasts the blockstun of bestie.st_rp.",
+ "frames_from": "bestie.st_rp.blockstun",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "guard"
+  },
+  {
+   "at": 3,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    25,
+    -75
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -20,
+     0
+    ],
+    "spine_02": [
+     8,
+     0,
+     0
+    ],
+    "spine_04": [
+     8,
+     -2,
+     0
+    ],
+    "neck_01": [
+     6,
+     5,
+     0
+    ],
+    "head": [
+     10,
+     10,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -12
+    ],
+    "upperarm_l": [
+     -25,
+     0,
+     -80
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -145
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     12
+    ],
+    "upperarm_r": [
+     -30,
+     0,
+     75
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     148
+    ]
+   }
+  },
+  {
+   "at": 6,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    45,
+    -80
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -20,
+     0
+    ],
+    "spine_02": [
+     2,
+     0,
+     0
+    ],
+    "spine_04": [
+     8,
+     -2,
+     0
+    ],
+    "neck_01": [
+     6,
+     5,
+     0
+    ],
+    "head": [
+     4,
+     10,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -12
+    ],
+    "upperarm_l": [
+     -25,
+     0,
+     -80
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -145
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     12
+    ],
+    "upperarm_r": [
+     -30,
+     0,
+     75
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     148
+    ],
+    "bx_sash_01": [
+     -15,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": 11,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    25,
+    -70
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -20,
+     0
+    ],
+    "spine_02": [
+     8,
+     0,
+     0
+    ],
+    "spine_04": [
+     8,
+     -2,
+     0
+    ],
+    "neck_01": [
+     6,
+     5,
+     0
+    ],
+    "head": [
+     10,
+     10,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -12
+    ],
+    "upperarm_l": [
+     -25,
+     0,
+     -80
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -145
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     12
+    ],
+    "upperarm_r": [
+     -30,
+     0,
+     75
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     148
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "guard"
+  }
+ ]
+}

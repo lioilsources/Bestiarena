@@ -98,7 +98,7 @@ func anim(sub string, rest []string) error {
 	steps := map[string][]string{"rig": {"rig"}, "clips": {"clips"}, "sheets": {"sheets"}, "check": {"check"},
 		"all": {"rig", "clips", "check", "sheets"}}[sub]
 	if steps == nil {
-		return fmt.Errorf("usage: anim rig|clips|sheets|check|all [char...] [--mesh FBX]")
+		return fmt.Errorf("usage: anim rig|clips|sheets|check|all [char...] [--mesh FBX|auto]")
 	}
 	var checkErr error
 	for _, s := range steps {
@@ -140,8 +140,12 @@ func animBlender(sub string, chars []string, mesh string) error {
 	peak := 0
 	for _, c := range chars {
 		args := []string{c}
-		if mesh != "" {
-			args = append(args, "--mesh", mesh)
+		m := meshFor(mesh, c)
+		if m != "" {
+			args = append(args, "--mesh", m)
+			if sub == "sheets" { // sheets on the real mesh go next to the proxy ones: sheets/<char>_mesh/
+				args = append(args, "--out", assetsDir+"/sheets/"+c+"_mesh")
+			}
 		}
 		res, err := runBlender(script, args...)
 		for _, r := range res {
@@ -155,12 +159,20 @@ func animBlender(sub string, chars []string, mesh string) error {
 			return err
 		}
 		fmt.Printf("anim %s %s: ok\n", sub, c)
-		if err := manifestFor(sub, c, mesh); err != nil {
+		if err := manifestFor(sub, c, m); err != nil {
 			return err
 		}
 	}
 	labMetrics, labPeakRSS = metrics, peak
 	return nil
+}
+
+// meshFor resolves --mesh: "auto" is the conformed mesh of each character (run/assets/mesh/<char>/<char>_mesh.fbx).
+func meshFor(mesh, char string) string {
+	if mesh == "auto" {
+		return assetsDir + "/mesh/" + char + "/" + char + "_mesh.fbx"
+	}
+	return mesh
 }
 
 // manifestFor records what one pipeline step wrote for a character.
@@ -177,10 +189,12 @@ func manifestFor(sub, char, mesh string) error {
 	case "clips":
 		globs = []string{assetsDir + "/clips/" + char + "/" + char + "_*.fbx"}
 	case "sheets":
-		globs = []string{assetsDir + "/sheets/" + char + "/" + char + "_contact.png", assetsDir + "/sheets/" + char + "/" + char + "_silhouettes.png"}
+		dir := assetsDir + "/sheets/" + char
 		if mesh != "" {
+			dir += "_mesh"
 			src += ", mesh " + mesh
 		}
+		globs = []string{dir + "/" + char + "_contact.png", dir + "/" + char + "_silhouettes.png"}
 	}
 	var rows []assetRow
 	for _, g := range globs {

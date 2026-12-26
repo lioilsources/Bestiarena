@@ -1,0 +1,193 @@
+{
+ "clip": "mia_hit_mid",
+ "about": "Hit reaction mid_heavy: doubles over at the stomach, hips pushed back, arms clutch in, slow recovery. Lasts the hitstun of bestie.st_rp.",
+ "frames_from": "bestie.st_rp.hitstun",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "guard"
+  },
+  {
+   "at": 3,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    50,
+    -90
+   ],
+   "bones": {
+    "pelvis": [
+     -10,
+     -20,
+     0
+    ],
+    "spine_02": [
+     14,
+     0,
+     0
+    ],
+    "spine_04": [
+     10,
+     0,
+     0
+    ],
+    "head": [
+     0,
+     15,
+     0
+    ]
+   }
+  },
+  {
+   "at": 8,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    110,
+    -150
+   ],
+   "bones": {
+    "pelvis": [
+     -14,
+     -15,
+     0
+    ],
+    "spine_01": [
+     12,
+     0,
+     0
+    ],
+    "spine_02": [
+     20,
+     0,
+     0
+    ],
+    "spine_03": [
+     16,
+     0,
+     0
+    ],
+    "spine_04": [
+     14,
+     0,
+     0
+    ],
+    "neck_01": [
+     10,
+     5,
+     0
+    ],
+    "head": [
+     10,
+     10,
+     0
+    ],
+    "upperarm_l": [
+     -65,
+     0,
+     -35
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -110
+    ],
+    "upperarm_r": [
+     -68,
+     0,
+     35
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     115
+    ],
+    "bx_sash_01": [
+     -30,
+     0,
+     0
+    ],
+    "bx_hair_front": [
+     20,
+     0,
+     0
+    ],
+    "bx_hair_back": [
+     -20,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": 16,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    80,
+    -130
+   ],
+   "bones": {
+    "pelvis": [
+     -10,
+     -18,
+     0
+    ],
+    "spine_01": [
+     8,
+     0,
+     0
+    ],
+    "spine_02": [
+     16,
+     0,
+     0
+    ],
+    "spine_03": [
+     10,
+     0,
+     0
+    ],
+    "spine_04": [
+     10,
+     0,
+     0
+    ],
+    "neck_01": [
+     4,
+     5,
+     0
+    ],
+    "head": [
+     0,
+     15,
+     0
+    ],
+    "upperarm_l": [
+     -62,
+     0,
+     -40
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -115
+    ],
+    "upperarm_r": [
+     -66,
+     0,
+     38
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     120
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "guard"
+  }
+ ]
+}

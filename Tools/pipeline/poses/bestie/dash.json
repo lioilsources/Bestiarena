@@ -1,0 +1,15 @@
+{
+ "clip": "bestie_dash",
+ "about": "Forward dash: a low bound. The root travels the core's dash (fighter.dash, fastest first); paws are world positions: the front pair reaches first, the hind pair follows, all re-plant a dash ahead.",
+ "frames_from": "fighter.dash.frames",
+ "root_motion": {"burst": "dash"},
+ "feet_space": "world",
+ "keys": [
+  {"at":"start","pose":"stand"},
+  {"at":4,"pose":"stand","pelvis_mm":[0,10,-130],"bones":{"spine_03":[10,0,0],"neck_01":[-6,0,0],"bx_arm_upper_l":[38,0,0],"bx_arm_upper_r":[38,0,0],"bx_tail_01":[9.9,0,0.0],"bx_tail_02":[6.2,0,0.0],"bx_tail_03":[2.5,0,0.0],"bx_tail_04":[-1.2,0,0.0],"bx_tail_05":[-1.1,0,0.0],"bx_tail_06":[-4.9,0,0.0],"bx_tail_07":[-0.7,0,0.0],"bx_tail_08":[-6.6,0,0.0],"bx_tail_09":[-0.6,0,0.0],"bx_tail_10":[-8.5,0,0.0],"bx_tail_club":[-0.3,0,0.0]},"feet":{"front_l":[310,-520,250],"front_r":[-310,-520,250],"back_l":[280,460,190],"back_r":[-280,460,190]}},
+  {"at":8,"pose":"stand","pelvis_mm":[0,-40,-10],"bones":{"pelvis":[-5,0,0],"spine_03":[3,0,0],"neck_01":[-14,0,0],"bx_arm_upper_l":[50,0,0],"bx_arm_upper_r":[50,0,0],"bx_arm_lower_l":[-35,0,0],"bx_arm_lower_r":[-35,0,0],"bx_tail_01":[8.5,0,0.0],"bx_tail_02":[5.0,0,0.0],"bx_tail_03":[1.5,0,0.0],"bx_tail_04":[-2.0,0,0.0],"bx_tail_05":[-1.8,0,0.0],"bx_tail_06":[-5.5,0,0.0],"bx_tail_07":[-1.2,0,0.0],"bx_tail_08":[-7.0,0,0.0],"bx_tail_09":[-1.0,0,0.0],"bx_tail_10":[-8.8,0,0.0],"bx_tail_club":[-0.5,0,0.0]},"feet":{"front_l":[310,-1400,310],"front_r":[-310,-1400,310],"back_l":[280,80,300],"back_r":[-280,80,300]}},
+  {"at":12,"pose":"stand","pelvis_mm":[0,0,-110],"bones":{"spine_03":[8,0,0],"neck_01":[-10,0,0],"bx_tail_01":[11.3,0,0.0],"bx_tail_02":[7.4,0,0.0],"bx_tail_03":[3.5,0,0.0],"bx_tail_04":[-0.4,0,0.0],"bx_tail_05":[-0.4,0,0.0],"bx_tail_06":[-4.3,0,0.0],"bx_tail_07":[-0.2,0,0.0],"bx_tail_08":[-6.2,0,0.0],"bx_tail_09":[-0.2,0,0.0],"bx_tail_10":[-8.2,0,0.0],"bx_tail_club":[-0.1,0,0.0]},"feet":{"front_l":[310,-1386,140],"front_r":[-310,-1386,140],"back_l":[280,-336,200],"back_r":[-280,-336,200]}},
+  {"at":15,"pose":"stand","pelvis_mm":[0,0,-80],"feet":{"front_l":[310,-1386,140],"front_r":[-310,-1386,140],"back_l":[280,-486,80],"back_r":[-280,-486,80]}},
+  {"at":"end","pose":"stand","feet":{"front_l":[310,-1386,140],"front_r":[-310,-1386,140],"back_l":[280,-486,80],"back_r":[-280,-486,80]}}
+ ]
+}

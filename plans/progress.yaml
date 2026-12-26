@@ -37,5 +37,6 @@ items:
   - {id: M3-6, milestone: M3, name: "bestia lab log s poli model, tool, vram, cost, ref; benchmark SPARK proti L40S", size: S, status: hotovo, done: 2026-12-26, evidence: "go test ./Tools/bestia (TestParseLabLog); docs/lab/benchmark.md"}
   - {id: M3-7, milestone: M3, name: "síť z L40S (TRELLIS + UniRig) navázaná na naši kostru: mia a bestie (mapování čtyřnožce, paže ze sítě)", size: M, status: hotovo, done: 2026-12-26, evidence: "Tools/pipeline/conform_mesh.py; run/assets/mesh/{mia,bestie}/; run/assets/sheets/bestie_mesh/ (0 vrcholů bez váhy, anim check 12/12)"}
   - {id: M4-1, milestone: M4, name: "dvě postavy, MVP, pak STOP", size: L, status: todo}
+  - {id: M4a, milestone: M4, name: "assety: 29 klipů na postavu cestou C (8 úderů, pohyb, obrana, reakce, vstávání, prezentace), siluety pod 0,75, zvuky zásahu ze SPARKu", size: M, status: hotovo, done: 2026-12-26, evidence: "go run ./Tools/bestia anim check (58/58); run/assets/sheets/{mia,bestie}_mesh/ (max 0,651 a 0,609); run/assets/sfx/ (27 zvuků, 50 souborů, assets verify); handoff/M4-assets.md"}
   - {id: M5-1, milestone: M5, name: "plná šíře", size: L, status: todo}
   - {id: M6-1, milestone: M6, name: "vydání", size: M, status: todo}

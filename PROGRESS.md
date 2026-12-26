@@ -12,7 +12,7 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 | M1 | 4 / 4 | 0 | 0 | 0 |
 | M2 | 8 / 8 | 0 | 0 | 0 |
 | M3 | 9 / 15 | 0 | 6 | 0 |
-| M4 | 0 / 4 | 0 | 0 | 4 |
+| M4 | 2 / 6 | 0 | 0 | 4 |
 | M5 | 0 / 4 | 0 | 0 | 4 |
 | M6 | 0 / 2 | 0 | 0 | 2 |
 
@@ -29,7 +29,7 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 ## Tempo
 
 - 2026-12-25: 13 bodů
-- 2026-12-26: 22 bodů
+- 2026-12-26: 24 bodů
 
 ## Položky
 
@@ -60,5 +60,6 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 | M3-6 | bestia lab log s poli model, tool, vram, cost, ref; benchmark SPARK proti L40S | S | hotovo | 2026-12-26 | go test ./Tools/bestia (TestParseLabLog); docs/lab/benchmark.md |
 | M3-7 | síť z L40S (TRELLIS + UniRig) navázaná na naši kostru: mia a bestie (mapování čtyřnožce, paže ze sítě) | M | hotovo | 2026-12-26 | Tools/pipeline/conform_mesh.py; run/assets/mesh/{mia,bestie}/; run/assets/sheets/bestie_mesh/ (0 vrcholů bez váhy, anim check 12/12) |
 | M4-1 | dvě postavy, MVP, pak STOP | L | todo |  |  |
+| M4a | assety: 29 klipů na postavu cestou C (8 úderů, pohyb, obrana, reakce, vstávání, prezentace), siluety pod 0,75, zvuky zásahu ze SPARKu | M | hotovo | 2026-12-26 | go run ./Tools/bestia anim check (58/58); run/assets/sheets/{mia,bestie}_mesh/ (max 0,651 a 0,609); run/assets/sfx/ (27 zvuků, 50 souborů, assets verify); handoff/M4-assets.md |
 | M5-1 | plná šíře | L | todo |  |  |
 | M6-1 | vydání | M | todo |  |  |

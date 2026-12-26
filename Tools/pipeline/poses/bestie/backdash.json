@@ -1,0 +1,15 @@
+{
+ "clip": "bestie_backdash",
+ "about": "Backdash: hops back on the hind legs, front paws lift and land behind. Root = the core's backdash (fastest first); paws are world positions.",
+ "frames_from": "fighter.backdash.frames",
+ "root_motion": {"burst": "backdash"},
+ "feet_space": "world",
+ "keys": [
+  {"at":"start","pose":"stand"},
+  {"at":3,"pose":"stand","pelvis_mm":[0,40,-40],"bones":{"pelvis":[-10,0,0],"neck_01":[-24,0,0],"head":[2,0,0],"bx_arm_upper_l":[18,0,-8],"bx_arm_upper_r":[18,0,-8],"bx_tail_01":[14.8,0,0.0],"bx_tail_02":[10.4,0,0.0],"bx_tail_03":[6.0,0,0.0],"bx_tail_04":[1.6,0,0.0],"bx_tail_05":[1.4,0,0.0],"bx_tail_06":[-2.8,0,0.0],"bx_tail_07":[1.0,0,0.0],"bx_tail_08":[-5.2,0,0.0],"bx_tail_09":[0.8,0,0.0],"bx_tail_10":[-7.4,0,0.0],"bx_tail_club":[0.4,0,0.0]},"feet":{"back_l":[280,560,200],"back_r":[-280,560,200],"front_l":[310,-340,300],"front_r":[-310,-340,300]}},
+  {"at":8,"pose":"stand","pelvis_mm":[0,60,0],"bones":{"pelvis":[-14,0,0],"neck_01":[-26,0,0],"bx_arm_upper_l":[10,0,-14],"bx_arm_upper_r":[10,0,-14],"bx_tail_01":[16.9,0,0.0],"bx_tail_02":[12.2,0,0.0],"bx_tail_03":[7.5,0,0.0],"bx_tail_04":[2.8,0,0.0],"bx_tail_05":[2.5,0,0.0],"bx_tail_06":[-1.9,0,0.0],"bx_tail_07":[1.7,0,0.0],"bx_tail_08":[-4.6,0,0.0],"bx_tail_09":[1.4,0,0.0],"bx_tail_10":[-6.9,0,0.0],"bx_tail_club":[0.7,0,0.0]},"feet":{"back_l":[280,1060,260],"back_r":[-280,1060,260],"front_l":[310,-20,440],"front_r":[-310,-20,440]}},
+  {"at":13,"pose":"stand","pelvis_mm":[0,20,-100],"bones":{"pelvis":[-2,0,0],"neck_01":[-16,0,0],"bx_tail_01":[13.4,0,0.0],"bx_tail_02":[9.2,0,0.0],"bx_tail_03":[5.0,0,0.0],"bx_tail_04":[0.8,0,0.0],"bx_tail_05":[0.7,0,0.0],"bx_tail_06":[-3.4,0,0.0],"bx_tail_07":[0.5,0,0.0],"bx_tail_08":[-5.6,0,0.0],"bx_tail_09":[0.4,0,0.0],"bx_tail_10":[-7.7,0,0.0],"bx_tail_club":[0.2,0,0.0]},"feet":{"back_l":[280,1235,80],"back_r":[-280,1235,80],"front_l":[310,275,280],"front_r":[-310,275,280]}},
+  {"at":17,"pose":"stand","pelvis_mm":[0,0,-80],"feet":{"front_l":[310,335,140],"front_r":[-310,335,140],"back_l":[280,1235,80],"back_r":[-280,1235,80]}},
+  {"at":"end","pose":"stand","feet":{"front_l":[310,335,140],"front_r":[-310,335,140],"back_l":[280,1235,80],"back_r":[-280,1235,80]}}
+ ]
+}

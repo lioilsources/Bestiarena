@@ -7,13 +7,14 @@
 #include "UObject/UObjectGlobals.h"
 
 #include "BestiaData.h"
+#include "BestiaInput.h"
 #include "BestiaSim/Tourney.h"
 #include "Templates/UniquePtr.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogBestia, Log, All);
 
 /**
- * Game runtime. In M0 it only reports to the agent harness: native -game runs print no UE_RUN READY by themselves,
+ * Game runtime (the session, puppets, camera and HUD live in ABestiaSession). The module reports to the agent harness: native -game runs print no UE_RUN READY by themselves,
  * so the game prints it once the first map is up, with the core's hash of one golden run (seed1). With -BestiaQuitAfterFrames=<n>
  * it ends itself n frames later (-ExitTimeout stays a failure limit).
  */
@@ -31,6 +32,7 @@ class FBestiaGameModule : public FDefaultGameModuleImpl
 	virtual void ShutdownModule() override
 	{
 		FCoreUObjectDelegates::PostLoadMapWithWorld.Remove(MapLoaded);
+		FBestiaInput::Uninstall();
 		if (Ticker.IsValid())
 		{
 			FTSTicker::RemoveTicker(Ticker);

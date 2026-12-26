@@ -22,7 +22,7 @@ type metric struct {
 
 // commands whose duration is measured (plan M0: times go to docs/metrics.yaml)
 var timed = map[string]bool{"ue build": true, "ue test": true, "ue levels": true, "ue package": true, "ue smoke": true,
-	"ue mcp": true, "sim test": true}
+	"ue mcp": true, "sim test": true, "ue record": true}
 
 func recordDuration(args []string, d time.Duration) error {
 	if len(args) < 2 || !timed[args[0]+" "+args[1]] || hasFlag(args, "--update") {

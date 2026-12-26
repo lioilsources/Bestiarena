@@ -10,7 +10,7 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 |---|---|---|---|---|
 | M0 | 14 / 14 | 0 | 0 | 0 |
 | M1 | 4 / 4 | 0 | 0 | 0 |
-| M2 | 0 / 4 | 0 | 0 | 4 |
+| M2 | 8 / 8 | 0 | 0 | 0 |
 | M3 | 9 / 15 | 0 | 6 | 0 |
 | M4 | 0 / 4 | 0 | 0 | 4 |
 | M5 | 0 / 4 | 0 | 0 | 4 |
@@ -23,12 +23,13 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 - M1: 8 úderů na postavu = 4 údery, 2 ze skrčení nebo plížení, 1 ze skoku, hod (vstávací útok až s ležícím soupeřem). Kosti jsou zatím tabulka póz v datech postavy, generated.hit_track je nahradí po ue bake.
 - M1: mez bestie vs mia 45 až 55 % platí od 700 zápasů na úroveň (turnaj 100 000); 10 000 zápasů dá jen asi 80 na úroveň (±11 %), proto tam turnaj mez jen ukáže.
 - M3: linka bez enginu a L40S je v docs/pipeline.md: kostry v Data/skeleton, klipy cestou C, brána anim check, archy a siluety; brána měří FBX po zpětném importu.
+- M2: šedé figury jsou procedurální (kapsle z kostry, IK, dosah úderu), UAnimInstance s klipy přijde v M4. TSR nahradilo TAA kvůli rozpočtu snímku na M1 Pro.
 - M1: engine test a BestiaToolset čtou Data/ přes BestiaLoadData, ale bez enginu nejsou přeložené (ue byl v M1 zakázaný); ověří je M0-6.
 
 ## Tempo
 
 - 2026-12-25: 13 bodů
-- 2026-12-26: 14 bodů
+- 2026-12-26: 22 bodů
 
 ## Položky
 
@@ -45,7 +46,12 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 | M0-10 | laboratoř: každý build, test a balíček do docs/lab/runs.jsonl, bestia lab log a lab report | S | hotovo | 2026-12-25 | docs/lab/runs.jsonl; go test ./Tools/bestia (TestLabReport) |
 | M0-9 | docs/overeni.md (OVĚŘ z kap. 2.4) a docs/metrics.yaml | S | hotovo | 2026-12-26 | docs/overeni.md; docs/metrics.yaml |
 | M1-1 | jádro boje bez enginu (kap. 5, M1) | L | hotovo | 2026-12-25 | go run ./Tools/bestia sim test (259 scénářů); go run ./Tools/bestia sim tourney --matches 100000 --strict; docs/jadro.md |
-| M2-1 | šedý Unreal, pak STOP | L | todo |  |  |
+| M2-1 | figury z kapslí podle kostry řízené jádrem, šedá aréna z commandletu, kamera bojovky | M | hotovo | 2026-12-26 | go run ./Tools/bestia ue levels; ue test (Bestia.Game.Rig: 0 kapslí pod podlahou) |
+| M2-2 | vstup: klávesnice dvou hráčů a pady přes IInputProcessor, InputKey pro MCP, skript vstupu | S | hotovo | 2026-12-26 | go run ./Tools/bestia ue play; ue mcp game; pad fyzicky ověří Olin |
+| M2-3 | obrazovky, HUD, trénink s kapslemi a snímkovými daty, ukázka, přehrání záznamu | M | hotovo | 2026-12-26 | docs/hra.md; ue test: 20/20 záznamů simcli končí stejným otiskem ve smyčce hry |
+| M2-4 | výkon p95 < 16,7 ms při 1920x1200 a video bez okna (ue perf, ue record) | S | hotovo | 2026-12-26 | ue perf --packaged p95 10,37 ms (TAA místo TSR); ue record 60 s, 3600 snímků; docs/overeni.md |
+| M2-5 | BestiaToolset: GetMatchState, LoadReplay, StepFrames, CaptureShot, FrameStats, ReloadData | S | hotovo | 2026-12-26 | go run ./Tools/bestia ue mcp game |
+| M2-6 | balíček pro Mac se šedou hrou, smoke a zpráva čerstvého hráče, pak STOP (Olin hraje a hodnotí) | S | hotovo | 2026-12-26 | ue package --platform mac + ue smoke; docs/builds/b001/playtest.json |
 | M3-1 | linka assetů na jednom řezu, pak STOP | L | wip |  |  |
 | M3-2 | Blender bez okna, kostry mia a bestie jako text, referenční FBX s kapslovou sítí | M | hotovo | 2026-12-26 | Data/skeleton/*.json; go run ./Tools/bestia anim rig |
 | M3-3 | cesta C: pózy z textu, přečasování na data, FBX na klip (stoj, chůze, 3 údery, reakce na postavu) | M | hotovo | 2026-12-26 | Tools/pipeline/poses/; go run ./Tools/bestia anim clips |

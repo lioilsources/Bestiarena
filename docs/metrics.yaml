@@ -9,10 +9,34 @@ ue_build_s:
     - value: "275.0"
       at: 2026-12-26T14:07
       commit: 6d2e67f
+    - value: "18.1"
+      at: 2026-12-26T14:38
+      commit: 83aca1c
+    - value: "7.0"
+      at: 2026-12-26T14:41
+      commit: 83aca1c
+    - value: "7.4"
+      at: 2026-12-26T14:42
+      commit: 83aca1c
+    - value: "7.2"
+      at: 2026-12-26T14:43
+      commit: 83aca1c
+    - value: "48.0"
+      at: 2026-12-26T14:48
+      commit: 83aca1c
+    - value: "243.5"
+      at: 2026-12-26T15:38
+      commit: 4d15a48
+    - value: "235.6"
+      at: 2026-12-26T18:06
+      commit: 4d15a48
 ue_levels_s:
     - value: "2023.8"
       at: 2026-12-25T20:01
       commit: 4a54c47
+    - value: "97.6"
+      at: 2026-12-26T14:40
+      commit: 83aca1c
 ue_mcp_s:
     - value: "292.4"
       at: 2026-12-26T13:56
@@ -27,6 +51,15 @@ ue_mcp_start_s:
     - value: "292.2"
       at: 2026-12-26T13:56
       commit: 1a51221
+    - value: "315.5"
+      at: 2026-12-26T15:55
+      commit: 4d15a48
+    - value: "233.5"
+      at: 2026-12-26T16:01
+      commit: 4d15a48
+    - value: "215.9"
+      at: 2026-12-26T16:07
+      commit: 4d15a48
 ue_package_mac_s:
     - value: "1469.9"
       at: 2026-12-25T20:45
@@ -34,6 +67,40 @@ ue_package_mac_s:
     - value: "1343.1"
       at: 2026-12-26T13:51
       commit: 1a51221
+    - value: "551.1"
+      at: 2026-12-26T15:48
+      commit: 4d15a48
+ue_perf_p95_ms_960x600_editor:
+    - value: "9.18"
+      at: 2026-12-26T15:19
+      commit: 83aca1c
+ue_perf_p95_ms_1920x1200_editor:
+    - value: "16.79"
+      at: 2026-12-26T14:55
+      commit: 83aca1c
+    - value: "16.85"
+      at: 2026-12-26T15:23
+      commit: 83aca1c
+    - value: "9.01"
+      at: 2026-12-26T15:26
+      commit: 4d15a48
+    - value: "16.58"
+      at: 2026-12-26T15:28
+      commit: 4d15a48
+    - value: "9.18"
+      at: 2026-12-26T15:29
+      commit: 4d15a48
+    - value: "8.97"
+      at: 2026-12-26T15:31
+      commit: 4d15a48
+ue_perf_p95_ms_1920x1200_packaged:
+    - value: "10.37"
+      at: 2026-12-26T15:48
+      commit: 4d15a48
+ue_record_s:
+    - value: "143.8"
+      at: 2026-12-26T15:34
+      commit: 4d15a48
 ue_smoke_s:
     - value: "3.6"
       at: 2026-12-26T13:51
@@ -42,3 +109,6 @@ ue_test_s:
     - value: "296.2"
       at: 2026-12-25T20:06
       commit: 4a54c47
+    - value: "26.6"
+      at: 2026-12-26T14:44
+      commit: 83aca1c

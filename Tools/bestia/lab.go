@@ -51,7 +51,7 @@ var (
 // logged commands: everything that builds, tests or packages
 var labbed = map[string]bool{"test": true, "sim build": true, "sim test": true, "data check": true, "ue build": true,
 	"ue test": true, "ue levels": true, "ue package": true, "ue smoke": true, "ue mcp": true, "sim tourney": true, "sim replay": true,
-	"sim match": true, "assets verify": true}
+	"sim match": true, "assets verify": true, "ue record": true, "ue perf": true, "ue play": true}
 
 func labKey(args []string) string {
 	key := args[0]

@@ -1,0 +1,99 @@
+{
+  "rubric": "playtest",
+  "prompt_version": "play-1",
+  "judge": "claude-opus-5-5",
+  "build": "b001",
+  "minutes_played": 19,
+  "matches": { "played": 9, "won": 0 },
+  "fun": { "score": 2, "why": "Všechny obrazovky fungují a údery sedí, ale v zápase proti počítači stojí moje Mia vpravo, i když má lištu vlevo, takže D mě vede pryč od soupeře. Nevyhrál jsem ani jeden z 9 zápasů a mačkání jednoho tlačítka, couvání i držení krytu prohrávají i na lehkou." },
+  "defects": [
+    {
+      "id": "b001-01",
+      "category": "camera",
+      "severity": "major",
+      "title": "V zápase proti počítači stojí P1 na pravé straně obrazovky, ale jeho lišta a jméno jsou vlevo",
+      "steps": "Titul > Versus CPU > P1 MIA, P2 BESTIE, CPU EASY > START. Od začátku kola držet D.",
+      "expected": "P1 (MIA, lišta vlevo) stojí vlevo jako v ukázce a D ho vede k soupeři.",
+      "actual": "Mia stojí od začátku 1. kola vpravo a bestie vlevo. D vede Miu pryč od soupeře a zápas začíná couváním. Stejné je to v tréninku i na střední a těžké obtížnosti. V ukázce (Demo) stojí Mia vlevo.",
+      "repro_input": "run/builds/b001/playtest/b001-01.input.txt",
+      "shot": "run/builds/b001/playtest/b001-01.png"
+    },
+    {
+      "id": "b001-02",
+      "category": "camera",
+      "severity": "minor",
+      "title": "Strana obrazovky se mezi koly mění a stejný směr pak znamená opak",
+      "steps": "Versus CPU EASY, Mia proti bestii, celý zápas držet jen D (couvat). 1. kolo skončí na čas, začne 2. kolo.",
+      "expected": "Na začátku každého kola stojí P1 na stejné straně a D pořád znamená stejný směr.",
+      "actual": "V 1. kole stojí Mia vpravo a D vede pryč od soupeře. Ve 2. kole stojí vlevo a stejné D ji vede do soupeře. V jiném zápase (střední) stála ve 2. kole zase vpravo.",
+      "repro_input": "run/builds/b001/playtest/b001-02.input.txt",
+      "shot": "run/builds/b001/playtest/b001-02.png"
+    },
+    {
+      "id": "b001-03",
+      "category": "rules",
+      "severity": "minor",
+      "title": "Po K.O. dostává poražený zásah v každém snímku asi 1 sekundu",
+      "steps": "Versus CPU MEDIUM, vstupy podle skriptu, dokud CPU neudělá K.O. (snímek 2154).",
+      "expected": "Po K.O. už žádné další zásahy.",
+      "actual": "Od K.O. se v záznamu objevuje zásah (counter) na ležící Miu v každém snímku, asi 60 snímků za sebou. Stalo se to v obou kolech a na těžké obtížnosti taky.",
+      "repro_input": "run/builds/b001/playtest/b001-03.input.txt",
+      "shot": "run/builds/b001/playtest/b001-03.png"
+    },
+    {
+      "id": "b001-04",
+      "category": "ai",
+      "severity": "minor",
+      "title": "Lehký CPU honí couvajícího hráče dokola po kraji arény a skoro neútočí",
+      "steps": "Versus CPU EASY, Mia proti bestii, celý zápas jen držet D (couvat).",
+      "expected": "CPU couvajícího hráče dožene a zaútočí.",
+      "actual": "Oba obíhají kraj arény. V 1. kole CPU od 42. do 0. sekundy nezasáhl ani jednou, ve 2. kole od 44. sekundy do konce taky ne. Obě kola skončila na čas a CPU je vyhrál jen na zdraví.",
+      "repro_input": "run/builds/b001/playtest/b001-04.input.txt",
+      "shot": "run/builds/b001/playtest/b001-04.png"
+    },
+    {
+      "id": "b001-05",
+      "category": "other",
+      "severity": "minor",
+      "title": "Bojovník stojí za žlutými značkami okraje arény",
+      "steps": "Versus CPU EASY, Mia proti bestii, celý zápas jen držet L (kryt). CPU Miu dotlačí ke kraji.",
+      "expected": "Bojovník zůstane uvnitř vyznačeného kruhu.",
+      "actual": "Kolem 12. sekundy 1. kola stojí Mia za žlutými značkami okraje, na šedé ploše venku. Kamera je u ní blízko a kraj arény jde šikmo přes záběr.",
+      "repro_input": "run/builds/b001/playtest/b001-05.input.txt",
+      "shot": "run/builds/b001/playtest/b001-05.png"
+    },
+    {
+      "id": "b001-06",
+      "category": "animation",
+      "severity": "minor",
+      "title": "Mia prochází tělem bestie",
+      "steps": "Versus CPU EASY, celý zápas držet D. Na začátku 2. kola jde Mia do bestie.",
+      "expected": "Postavy se odstrčí, nevnoří se do sebe.",
+      "actual": "Miina noha a trup jsou uvnitř hlavy a hrudi bestie (59. sekunda 2. kola).",
+      "repro_input": "run/builds/b001/playtest/b001-06.input.txt",
+      "shot": "run/builds/b001/playtest/b001-06.png"
+    },
+    {
+      "id": "b001-07",
+      "category": "animation",
+      "severity": "minor",
+      "title": "Bestie má při pohybu zadní nohy složené pod tělem a břicho a ocas táhne po zemi",
+      "steps": "Versus CPU EASY, Mia proti bestii, držet D. Sledovat bestii, jak jde za Miou (kolem 57. sekundy).",
+      "expected": "Bestie jde po čtyřech nohách s tělem nad zemí.",
+      "actual": "Zadní část těla leží na zemi, zadní nohy jsou zkroucené pod břichem a bestie se sune dopředu jen na předních nohách. Je to vidět opakovaně (také 35. sekunda, začátek 2. kola na střední).",
+      "repro_input": "run/builds/b001/playtest/b001-07.input.txt",
+      "shot": "run/builds/b001/playtest/b001-07.png"
+    },
+    {
+      "id": "b001-08",
+      "category": "ui",
+      "severity": "minor",
+      "title": "Při mačkání U zmizí výsledková obrazovka za 0,4 s a hned začne odveta",
+      "steps": "Versus CPU EASY, celý zápas mačkat jen U. Konec zápasu (snímek 5645).",
+      "expected": "Výsledek („BESTIE WINS“) chvíli zůstane a mačkání útoku z boje ho hned nepotvrdí.",
+      "actual": "Výsledková obrazovka je vidět 25 snímků. Pak ji potvrdí U z mačkání a začne odveta, takže hráč výsledek skoro nepostřehne.",
+      "repro_input": "run/builds/b001/playtest/b001-08.input.txt",
+      "shot": "run/builds/b001/playtest/b001-08.png"
+    }
+  ]
+}

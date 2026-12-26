@@ -22,7 +22,7 @@ const (
 	localConfig = "Tools/bestia/local.yaml" // not in git: engine: <path>
 	mapPackage  = "/Game/Maps/Empty"
 	mapFile     = "Content/Maps/Empty.umap"
-	levelsOK    = "BESTIA_LEVELS_OK " + mapPackage // the commandlet's own success marker; its exit code is not trusted
+	levelsOK    = "BESTIA_LEVELS_OK " // the commandlet's own success marker per map; its exit code is not trusted
 	mcpPort     = "8018"
 	// tests and commandlets need no MCP server, and an open editor may hold its port
 	mcpOff = "-ini:EditorPerProjectUserSettings:[/Script/ModelContextProtocol.ModelContextProtocolSettings]:bAutoStartServer=False"
@@ -136,8 +136,14 @@ func ue(sub string, args []string) error {
 		return e.smoke()
 	case "mcp":
 		return e.mcp(args)
+	case "record":
+		return e.record(args)
+	case "perf":
+		return e.perf(args)
+	case "play":
+		return e.play(args)
 	}
-	return errors.New("usage: ue build | test | levels | package --platform mac|win64|linux | smoke | mcp")
+	return errors.New("usage: ue build | test | levels | package --platform mac|win64|linux | smoke | mcp | record | perf | play")
 }
 
 // logged runs a command with a time limit, copying its output to the terminal and to run/<name>.log.
@@ -186,21 +192,26 @@ func (e engine) build() error {
 func (e engine) levels() error {
 	out, runErr := logged("ue-levels", 15*time.Minute, e.editor+"-Cmd", e.project, "-run=BestiaLevels", "-AgentMode", "-nullrhi",
 		"-stdout", "-ExitTimeout=600", "-NoProgressTimeout=300", mcpOff)
-	if !bytes.Contains(out, []byte(levelsOK)) {
-		return fmt.Errorf("ue levels: marker %q missing, see run/ue-levels.log: %w", levelsOK, errors.Join(runErr))
-	}
-	if _, err := os.Stat(mapFile); err != nil {
-		return fmt.Errorf("ue levels: marker printed but %s missing: %w", mapFile, err)
+	maps := map[string]string{mapPackage: mapFile, arenaMap: arenaFile}
+	for pkg, file := range maps {
+		if !bytes.Contains(out, []byte(levelsOK+pkg+"\n")) && !bytes.Contains(out, []byte(levelsOK+pkg+"\"")) && !bytes.Contains(out, []byte(levelsOK+pkg+" ")) {
+			return fmt.Errorf("ue levels: marker %q missing, see run/ue-levels.log: %w", levelsOK+pkg, errors.Join(runErr))
+		}
+		if _, err := os.Stat(file); err != nil {
+			return fmt.Errorf("ue levels: marker printed but %s missing: %w", file, err)
+		}
 	}
 	if runErr != nil {
-		fmt.Println("ue levels: map saved (marker found); the editor's own exit status was:", runErr)
+		fmt.Println("ue levels: maps saved (markers found); the editor's own exit status was:", runErr)
 	}
-	fmt.Println("ue levels: ok,", mapPackage)
+	fmt.Println("ue levels: ok,", mapPackage, arenaMap)
 	return nil
 }
 
 func (e engine) ensureLevels() error {
-	if _, err := os.Stat(mapFile); err == nil {
+	_, errEmpty := os.Stat(mapFile)
+	_, errArena := os.Stat(arenaFile)
+	if errEmpty == nil && errArena == nil {
 		return nil
 	}
 	return e.levels()
@@ -218,6 +229,10 @@ func (e engine) test() error {
 	if err := os.RemoveAll(report); err != nil {
 		return err
 	}
+	replays, err := writeReplays()
+	if err != nil {
+		return err
+	}
 	out, runErr := logged("ue-test", 30*time.Minute, e.editor+"-Cmd", e.project, "-ExecCmds=Automation RunTests Bestia; Quit",
 		"-unattended", "-nopause", "-nosplash", "-nullrhi", "-stdout", "-FullStdOutLogOutput", "-ReportExportPath="+report, mcpOff)
 	data, err := os.ReadFile(filepath.Join(report, "index.json"))
@@ -232,7 +247,7 @@ func (e engine) test() error {
 	if passed == 0 || failed+notRun > 0 {
 		return errors.New("engine tests failed, see run/ue-test.log")
 	}
-	return compareHashes(out)
+	return errors.Join(compareHashes(out), compareReplays(out, replays))
 }
 
 func readReport(data []byte) (passed, failed, notRun int, err error) {

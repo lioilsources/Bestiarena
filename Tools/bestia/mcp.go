@@ -228,8 +228,14 @@ func (e engine) mcp(args []string) error {
 		}
 		err := mcpSmoke()
 		return errors.Join(err, mcpStop())
+	case "game":
+		if err := e.mcpStart(); err != nil {
+			return err
+		}
+		err := mcpGame()
+		return errors.Join(err, mcpStop())
 	}
-	return errors.New("usage: ue mcp start | stop | list | call <tool> <json> | smoke")
+	return errors.New("usage: ue mcp start | stop | list | call <tool> <json> | smoke | game")
 }
 
 // mcpStart starts the editor in its own process group with MCP on port 8018 and waits for initialize.
@@ -245,7 +251,11 @@ func (e engine) mcpStart() error {
 	if err != nil {
 		return err
 	}
-	cmd := exec.Command(e.editor, e.project, mapPackage, "-AgentMode", "-stdout", "-HangTimeout=0", "-ModelContextProtocolPort="+mcpPort)
+	startMap := mapPackage
+	if _, err := os.Stat(arenaFile); err == nil {
+		startMap = arenaMap // the game's map: PIE runs the session there
+	}
+	cmd := exec.Command(e.editor, e.project, startMap, "-AgentMode", "-stdout", "-HangTimeout=0", "-ModelContextProtocolPort="+mcpPort)
 	cmd.Stdout, cmd.Stderr = log, log
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
 	if err := cmd.Start(); err != nil {

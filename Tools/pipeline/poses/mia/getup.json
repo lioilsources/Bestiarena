@@ -1,0 +1,297 @@
+{
+ "clip": "mia_getup",
+ "about": "Getting up in place (FS_GETUP): sits up about the hips, draws the feet in and plants them, rocks forward through a crouch into guard. GETUP_FRAMES of the core.",
+ "frames_from": "sim.GETUP_FRAMES",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "down"
+  },
+  {
+   "at": 5,
+   "pose": "down",
+   "pelvis_mm": [
+    0,
+    112,
+    -239
+   ],
+   "bones": {
+    "spine_02": [
+     20,
+     0,
+     0
+    ],
+    "spine_04": [
+     15,
+     0,
+     0
+    ],
+    "head": [
+     10,
+     10,
+     0
+    ],
+    "upperarm_l": [
+     -47,
+     0,
+     10
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -35
+    ],
+    "upperarm_r": [
+     -47,
+     0,
+     -10
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     35
+    ],
+    "thigh_l": [
+     -80,
+     0,
+     -8
+    ],
+    "calf_l": [
+     120,
+     0,
+     0
+    ],
+    "thigh_r": [
+     -75,
+     0,
+     8
+    ],
+    "calf_r": [
+     115,
+     0,
+     0
+    ],
+    "root": [
+     -68,
+     0,
+     0
+    ]
+   },
+   "ik": {
+    "leg_l": 1,
+    "leg_r": 1
+   },
+   "feet": {
+    "leg_l": [
+     158,
+     292,
+     153
+    ],
+    "leg_r": [
+     -163,
+     260,
+     132
+    ]
+   }
+  },
+  {
+   "at": 10,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    -45,
+    -292
+   ],
+   "bones": {
+    "spine_02": [
+     22,
+     0,
+     0
+    ],
+    "spine_04": [
+     18,
+     0,
+     0
+    ],
+    "head": [
+     10,
+     10,
+     0
+    ],
+    "upperarm_l": [
+     -60,
+     0,
+     -10
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -60
+    ],
+    "upperarm_r": [
+     -60,
+     0,
+     10
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     60
+    ],
+    "thigh_l": [
+     -46.2,
+     -5.6,
+     -7.2
+    ],
+    "calf_l": [
+     106.7,
+     0,
+     0
+    ],
+    "thigh_r": [
+     -28.9,
+     6.0,
+     10.6
+    ],
+    "calf_r": [
+     117.6,
+     0,
+     0
+    ],
+    "root": [
+     -30,
+     0,
+     0
+    ]
+   },
+   "feet": {
+    "leg_l": [
+     110,
+     -170,
+     160
+    ],
+    "leg_r": [
+     -142,
+     151,
+     200
+    ]
+   },
+   "feet_rot": {
+    "leg_r": [
+     30,
+     0,
+     -30
+    ]
+   },
+   "foot_lock": {
+    "leg_l": 0.5,
+    "leg_r": 0.5
+   }
+  },
+  {
+   "at": 12,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    -25,
+    -322
+   ],
+   "bones": {
+    "spine_02": [
+     20,
+     0,
+     0
+    ],
+    "spine_04": [
+     15,
+     0,
+     0
+    ],
+    "upperarm_l": [
+     -58,
+     0,
+     -40
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -100
+    ],
+    "upperarm_r": [
+     -60,
+     0,
+     35
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     105
+    ],
+    "thigh_l": [
+     -54.2,
+     -5.6,
+     -7.2
+    ],
+    "calf_l": [
+     106.7,
+     0,
+     0
+    ],
+    "thigh_r": [
+     -36.9,
+     6.0,
+     10.6
+    ],
+    "calf_r": [
+     117.6,
+     0,
+     0
+    ],
+    "root": [
+     -22,
+     0,
+     0
+    ]
+   },
+   "feet": {
+    "leg_r": [
+     -142,
+     151,
+     143
+    ]
+   },
+   "feet_rot": {
+    "leg_r": [
+     30,
+     0,
+     -30
+    ]
+   }
+  },
+  {
+   "at": 15,
+   "pose": "crouch",
+   "pelvis_mm": [
+    0,
+    -1,
+    -387
+   ],
+   "bones": {
+    "spine_02": [
+     16,
+     0,
+     0
+    ],
+    "root": [
+     -6,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "guard"
+  }
+ ]
+}

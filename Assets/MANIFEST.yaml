@@ -1,24 +1,176 @@
 # Source assets kept outside git (run/assets on the external disk), one row per file.
 # Written by bestia (anim rig|clips|sheets, assets add); checked by `bestia assets verify`.
 assets:
-    - path: run/assets/clips/bestie/bestie_hit_high.fbx
-      sha256: db1381ccda6a2c18e57b6eae87c87ceae46107e0304305510b722d2f2c41c1fb
+    - path: run/assets/clips/bestie/bestie_backdash.fbx
+      sha256: 91a9a1049abda947e233c93c5b19983902ee0a09022aa98c43f4ee9bc9575c1a
+      bytes: 617132
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_block.fbx
+      sha256: 1625f2195e2ec861d4eb2fbb2fcd560b1c9dfcde0c003a1aac2d712fb8040580
+      bytes: 585660
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_block_crouch.fbx
+      sha256: 2288d31fbbffe08b2c33704a1f2a88930219c525820733a3c2c7945cce63a5f8
+      bytes: 575292
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_crouch.fbx
+      sha256: ad905821b78f0f8fff6ca87f43cd27c440c1ec2dd6f7b1ae5489f978979fb559
+      bytes: 654620
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_dash.fbx
+      sha256: 6b3fab153c51cd58dd761a324ffe1f29915f513a2d02fca5b34569dc8f7a8481
       bytes: 599932
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_getup.fbx
+      sha256: 4b868b34a0cb7cdd5004c960f510d2c44db42a0afbb46e758fc7fe221f1d17e6
+      bytes: 608524
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_getup_roll.fbx
+      sha256: 56e790b991c15df250b5e5f3493400e908609abb8bd49ebf33d5c3d2b39ec708
+      bytes: 617212
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_hit_high.fbx
+      sha256: 37855c1da734c696b5f6b9577d1145009037bfb50b25c701b5d698940420c23e
+      bytes: 599932
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_hit_low.fbx
+      sha256: da78a3cfabc548fa713bdd0eabad40ccb9557ec496f1980f7d36f8b8feb272fe
+      bytes: 601196
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_hit_mid.fbx
+      sha256: 7d732f7e8621b0fdac0b72d72dd5c90873b6b0718ce3c22e00a7cfe4dea2f121
+      bytes: 617196
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
     - path: run/assets/clips/bestie/bestie_idle.fbx
-      sha256: 9b79e02af9009bbef552533b8d430e51e23f3f06be7cbaad04cac7e157efa8a8
-      bytes: 724908
+      sha256: ceee4f43095bb342f7679b9ef503fcee7b6828798f2a3ec3ba3c5e713c9482e4
+      bytes: 724892
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_intro.fbx
+      sha256: 0e84685f9e3b7c086fda261d7f20a15b09e14ab7c5f901c56ce0e2b9952622ba
+      bytes: 811708
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_jump.fbx
+      sha256: e7b9153238b3af6f3e292832675c03e6c70bdc01d237a85e8c7ff05bec75a204
+      bytes: 656060
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_knockdown.fbx
+      sha256: 3ca739a1f886c312a9a76ad2b0409505f7cd4a4a20f34f0a77de554bf6594764
+      bytes: 617180
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_ko.fbx
+      sha256: 8bb321a8006ccc541559fbdb8d5b80b962ab496da6624bdef6c0a47bf86d4a26
+      bytes: 705292
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_launch.fbx
+      sha256: d153d13deb04b392a15cdf588271424280e0fc8f0bd73df8b8917b976abdbee2
+      bytes: 652156
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_maul.fbx
+      sha256: 7e67a9de4a8bc043d765dd18912b578409a45b4b78f4b2b3c5687383eafb3e0d
+      bytes: 670092
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_po_rk.fbx
+      sha256: 0aafb2baa1d8a1330a584479456300016201f1886aa8bc7bf3a69d470ed42911
+      bytes: 647820
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_pr_lk.fbx
+      sha256: e621c491e75741ebf8e191137807f07ac00a8817fa11461525c81136ba92b459
+      bytes: 657980
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_pr_rp.fbx
+      sha256: 4b07aea7039f2681fb4055bfd7afc2c4417916777d28841e4c43575e8fc69447
+      bytes: 685708
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_sidestep.fbx
+      sha256: a48ed488bbb7da4c46df829cf9e67c582cd8842a0e5ae0aa7200b578817b841b
+      bytes: 608540
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/clips/bestie/bestie_st_lk.fbx
-      sha256: 5f998e34fa43ee528669f514a453ccf60dfda367d494cd7cbf892ffb16f79281
+      sha256: 64834b71f5943ff75029b5e2d13fe798aac0e276b30b4a4fdec6c18561ca41ca
       bytes: 684956
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
@@ -26,72 +178,288 @@ assets:
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/clips/bestie/bestie_st_lp.fbx
-      sha256: 6c6bf64deb733751aefff3c8fed8579bda0b68b9da1462f868cb535e7f097ddd
-      bytes: 656012
+      sha256: 99fd9a2e3b7eb68ec5825c52190a6be4c0c4d2e2271ea17ed54213e4465a4839
+      bytes: 656060
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_st_rk.fbx
+      sha256: 235d03f0ee19fcecd0517a2beca64504c4bc24759effd8ec951b3a794692d9fa
+      bytes: 698748
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/clips/bestie/bestie_st_rp.fbx
-      sha256: 1e73ecc996c6a38f157eaf7820a519c0ba14c879699c34541deaa9bc117f42e6
-      bytes: 663228
+      sha256: 8cccf63b7a72ab6dbd1e11b70f289996381300e6c99f3c0af7a929e5d8f7c91d
+      bytes: 663164
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_throw_break.fbx
+      sha256: 95b920a110208a3371ddcf824322d7325d3de4a5994738d768afe7460fc73457
+      bytes: 590812
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_walk_back.fbx
+      sha256: 68d3de49c20dce03ecbe85e10c11044808515da47b332a32b1bce060f9d62c77
+      bytes: 660364
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/clips/bestie/bestie_walk_fwd.fbx
-      sha256: 6f5d045577df0804436844f1aa4ab303922376cd36d714b9ea4e08e634df1634
-      bytes: 643500
+      sha256: 135445e18e052a11b2c0d6d9ba578d06e7b121a9a110c13d07e8c138f016cb0b
+      bytes: 643532
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_win.fbx
+      sha256: e1367477213d96ee85a76b4f9ce5043cee49e46fce8a5b4c7f165e1a79f5a850
+      bytes: 853916
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_backdash.fbx
+      sha256: cf50ce166d14ab2469b30b27a3853795e4b27a3ba02a95730a1e41afa4f009fa
+      bytes: 898460
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_block.fbx
+      sha256: 6bdee85ed1cc60eb83ebc6102b94f38c7b8c4fbdd0d4f6d90c85d3f6828897a9
+      bytes: 877900
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_block_crouch.fbx
+      sha256: b643d092e910041866372c1a524fcabdbb043be34ad299610d248d16bf9a5a2c
+      bytes: 852188
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_cr_lk.fbx
+      sha256: da598d4b143a694dc53ba7100b81fe81d3275d3a83362e474ddb5af03819157a
+      bytes: 976716
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_cr_rp.fbx
+      sha256: 1f62827f90baa52f931a8ddf4da2291d14f952ef344b3450d8ffecddfde3e4ec
+      bytes: 1013228
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_crouch.fbx
+      sha256: 3411b07b3fa8554101806837009951503dd2067fbae9efb5908f56513eb69e56
+      bytes: 977452
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_dash.fbx
+      sha256: 88f348c5abebed379b1df2fd26174e826e51a201f2ea413279599428d42d2762
+      bytes: 886412
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_getup.fbx
+      sha256: 8a2cdfeeda65cc6b50cd08d87d4bc28ca344b62e28c9bb4ebc5645581ef0f336
+      bytes: 898524
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_getup_roll.fbx
+      sha256: 6262e30f04f023411106a4be6c02fcd465277f857eb2c958ace2335b43ede118
+      bytes: 912732
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
     - path: run/assets/clips/mia/mia_hit_high.fbx
-      sha256: 11961bc571c53719dab4bae9023af4ceab38d462c710e07de0875614def252fa
-      bytes: 912700
+      sha256: 16dd6c534d5620f2c460cd711d31984616573ada28f9710f6ce8c9da6bd6dbcf
+      bytes: 912684
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_hit_low.fbx
+      sha256: 35859cedc0ba341725d89d159a02d1011d649ae479640b3e2384050d30bf13de
+      bytes: 886428
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_hit_mid.fbx
+      sha256: ffe51e730a34940084bb1e39e132f651185a690e6eac0e775ff0c965ba86d83d
+      bytes: 941084
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/clips/mia/mia_idle.fbx
-      sha256: 18ddcd2d2360df0367fe497a0bfe779097dd5d4ef5fba1b3200ba04b83cde664
-      bytes: 1021052
+      sha256: 3a716ec159a2c0e8fb0704d374e1e99d40cea96193900d173412216f8a53514b
+      bytes: 1021004
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_intro.fbx
+      sha256: 0a6698a09d7482331903b8a297cd018059d1f89e99d84cb5da6696fb1e9457af
+      bytes: 1189100
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_jp_rk.fbx
+      sha256: 96d7a8b6477bd65b74b9bb4153fc40d30c64f3013de8db352e98203e0bf69d7e
+      bytes: 934092
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_jump.fbx
+      sha256: 35691a47cafab2f83d2c427743b05e58203a1237e13a6a95da17b615b5051b6f
+      bytes: 951548
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_knockdown.fbx
+      sha256: e04e73b3eb85e7fa4184cecf1a31092bfb6c3433fc1b0b50a32e057334151389
+      bytes: 956044
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_ko.fbx
+      sha256: ab080fa59e1080619a1666804f3767b78e4fa42ebe4f1a1263295848343b0abc
+      bytes: 1061068
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_launch.fbx
+      sha256: edd98466abd3c5217ef0347812923972d721a4d7633129dc73bfb9cca8b756d1
+      bytes: 970284
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_sidestep.fbx
+      sha256: 55b3a02dc861e0b42e8ca0c2230afd3a1d1006464bbe11a7736b7401322ebc48
+      bytes: 884220
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_st_lk.fbx
+      sha256: 1d36c61a7b4521d4db900d90c4e50283064469b3343512c398efcbcfba7b799f
+      bytes: 950204
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/clips/mia/mia_st_lp.fbx
-      sha256: e6013197d3f40d5db6eb6211ff59e13de29807cacd0de6381023c1c66e70959f
-      bytes: 920572
+      sha256: 46393a150adbd1e50b9a6a8845c6e3695b3155dd2e7984a67e0c43facb616c68
+      bytes: 920492
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/clips/mia/mia_st_rk.fbx
-      sha256: 66696f78ad0f4fba65611368f03f0606ea570013b264057602d8fba3fc7f69a8
-      bytes: 986892
+      sha256: 23f1e0eb31921edafa17df84c99a9e7e9b245c47c0d6b30086212af6fd614efb
+      bytes: 986940
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/clips/mia/mia_st_rp.fbx
-      sha256: 452f6c0b6ff7e1a329dfd6d9875440c0ec06156495f730d150cfed80a4ea1470
-      bytes: 963212
+      sha256: caaf98699283e27a29f56cb6ab898f30fb5f0b5e460bc7d9914cdbd2aa831f8d
+      bytes: 963164
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_throw.fbx
+      sha256: 70822f80d645dfe46be3760ed227227620e5c746ffc3a3dd3ae7f9f83d097f5f
+      bytes: 983036
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_throw_break.fbx
+      sha256: 70e304aa249e7a75b3b01b4bd507d9a5169685001014de809e898e64c57254ef
+      bytes: 869372
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_walk_back.fbx
+      sha256: 5b87094f3f1e65c1bfa5b5f2fc18c8c63462f22d9efc21e56e5a8ab13f6e0922
+      bytes: 927628
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/clips/mia/mia_walk_fwd.fbx
-      sha256: c2f1e59eb3db7cf9d4cb1b173432a26fdab7b25ac4624a52b5c6b72f9dbcf6d6
-      bytes: 927708
+      sha256: 163dfddad1741a9a7c89ebb4e2e4cd6100bf357e35e70ffa3b76c07427b21864
+      bytes: 927580
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_win.fbx
+      sha256: 5fe915ceb8f10db6d2f4e3703cded4e43b31dde307493d821bfe03c1b32b2068
+      bytes: 1364172
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
@@ -334,82 +702,639 @@ assets:
       by: SPARK
       date: "2026-12-26"
     - path: run/assets/rig/bestie/bestie_ref.fbx
-      sha256: 6437501a1550d8c9f6bb45c7300613c3340d066c75371b088d926ba383cbbf59
-      bytes: 293836
+      sha256: df7ad01928f60f54c5f8dfe2af0d2e8335ef882206d787bff766d231c3d0bd40
+      bytes: 293820
       tool: blender 5.3.1
       source: Tools/pipeline/build_rig.py, Data/skeleton/bestie.json
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/rig/mia/mia_ref.fbx
-      sha256: 554bf40cfb2aa5daa2ac3552d2cdcebe9dcca29d1c08522856e51d3c88752dcd
-      bytes: 378940
+      sha256: 5673cb0ddbe9d15c359c2b9656db4f0995808f63d34c96549ed9e88f4b1d168f
+      bytes: 379052
       tool: blender 5.3.1
       source: Tools/pipeline/build_rig.py, Data/skeleton/mia.json
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
+    - path: run/assets/sfx/bestie_hurt_1.wav
+      sha256: b735df8d5f00e7a494d43f4f447e785f644aed82896b74d1bb6de5eaece4c7ca
+      bytes: 95600
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: alien beast pained howl after being hit, short guttural yelp, single sound effect, close mic, dry, no music, no speech
+      seed: "26146"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/bestie_hurt_2.wav
+      sha256: ff4148ecdb96d9ebb94e97a007c0c2c824c52061e636d2fec25016d90f401fe6
+      bytes: 94196
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: alien beast pained howl after being hit, short guttural yelp, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26646"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/bestie_roar_1.wav
+      sha256: 3ee25b19babe3933817e271f573b19745e19f83ff4376ad73bf4a04dd59688e8
+      bytes: 239602
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: huge alien beast roaring, deep guttural monstrous roar, single sound effect, close mic, dry, no music, no speech
+      seed: "26144"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/bestie_roar_2.wav
+      sha256: 7b65ddda1de97f0ddabc0bf11713ebc110f8d7c1df1927a622fc20d9e02d5ef4
+      bytes: 239602
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: huge alien beast roaring, deep guttural monstrous roar, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26644"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/bestie_snarl_1.wav
+      sha256: 7b88cca60f5f6b2b8e4b66135e6c83b4c25a1fdaf24349525d50bbecd805e7fe
+      bytes: 94182
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: alien beast short aggressive snarl while attacking, single sound effect, close mic, dry, no music, no speech
+      seed: "26145"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/bestie_snarl_2.wav
+      sha256: 3f45c7fc6c61485ccbaa218dc058c335eb0c48bb9719a348ac5254e0d0e3e600
+      bytes: 72052
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: alien beast short aggressive snarl while attacking, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26645"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/bite_1.wav
+      sha256: e640f653abc32f528b9536380b3b57a8db31790abdf4c3ab9b7490fa9bed55d9
+      bytes: 114322
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: monster jaws snapping shut on a body, wet crunching bite, single sound effect, close mic, dry, no music, no speech
+      seed: "26128"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/bite_2.wav
+      sha256: a6bd775ffd55ed04ae47bf5942512cca548114b4db9c3209b2c188a4d1fa3ee6
+      bytes: 114324
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: monster jaws snapping shut on a body, wet crunching bite, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26628"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/block_1.wav
+      sha256: 7f7bde656d9c50fb5d6b305a241bded01af5d42118e46c56cde6bb8a61b0d70f
+      bytes: 19914
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: attack blocked by forearms, dull muffled guard impact with a short knock, single sound effect, close mic, dry, no music, no speech
+      seed: "26135"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/claw_heavy_1.wav
+      sha256: 49ebc1e21bd82b4cdf3c40c0cee4c85df1222be8ca7e8f5eb5bb26dae11b5a70
+      bytes: 11900
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: huge bony claw strike hitting a body, heavy tearing impact, single sound effect, close mic, dry, no music, no speech
+      seed: "26125"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/claw_heavy_2.wav
+      sha256: dda4e75b75cad1b12927a4d6d2ad2499abfb6e171242231329bf25a3fabc8f49
+      bytes: 31380
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: huge bony claw strike hitting a body, heavy tearing impact, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26625"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/claw_light_1.wav
+      sha256: 14cdd5f4d8adea55c4b00d49dd82af87cbeb3958827a99fa69c81aeb15ec4d7c
+      bytes: 59530
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: bony claw slash hitting flesh, quick scratching swipe impact, single sound effect, close mic, dry, no music, no speech
+      seed: "26124"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/claw_light_2.wav
+      sha256: fb7be5ab35c9990485dec722148dc892115aec5b5f3b56377a2bcc61faa7756d
+      bytes: 80486
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: bony claw slash hitting flesh, quick scratching swipe impact, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26624"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/footstep_bestie_1.wav
+      sha256: 631562fc26d9e220d0219d59a6aa234dddbdddbac148a398c73a8313f3854efa
+      bytes: 76388
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: single heavy clawed footstep of a large beast on a hard arena floor, single sound effect, close mic, dry, no music, no speech
+      seed: "26140"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/footstep_bestie_2.wav
+      sha256: e931a6d8a84b5fa673c2aba0f69b122c1a1eb8a722c529120c8bbd61350467bd
+      bytes: 23770
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: single heavy clawed footstep of a large beast on a hard arena floor, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26640"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/footstep_mia_1.wav
+      sha256: 8ba9da5bfa7205b2163107cfe8d24de6a6ef10eacaf8352f34ce066c287703d5
+      bytes: 6104
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: single light footstep of a barefoot fighter on a hard arena floor, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26639"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/headbutt_1.wav
+      sha256: 2040092c514ebba2aea8d5a8089bfecf76c47cc1b7a1f120810bb00cf788d204
+      bytes: 99080
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: horned monster head ramming a body, hard bony thud, single sound effect, close mic, dry, no music, no speech
+      seed: "26129"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/headbutt_2.wav
+      sha256: fd4335015a42c49195e31724045083d0124fb8ea45ede25f015e2c8d7a6087c9
+      bytes: 98668
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: horned monster head ramming a body, hard bony thud, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26629"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/hit_heavy_1.wav
+      sha256: 1cf18a52f69639a90e15b96f49972c3903fa65095eeb14d4084eb51ee43bd122
+      bytes: 44358
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: heavy body hit impact for a fighting game, deep bass punch with crunch, single sound effect, close mic, dry, no music, no speech
+      seed: "26134"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/hit_heavy_2.wav
+      sha256: 0c8579ce6a50833f0f6bb5932fd7c41d6253f225626f39053cb29ebfa777cb9b
+      bytes: 39234
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: heavy body hit impact for a fighting game, deep bass punch with crunch, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26634"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/hit_light_1.wav
+      sha256: f93e1acdc39ab8148376f0dc59bf95b39d630f931710b8771dbbbe066f0e5559
+      bytes: 16034
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: light body hit impact for a fighting game, short punchy smack, single sound effect, close mic, dry, no music, no speech
+      seed: "26133"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/hit_light_2.wav
+      sha256: d22c3dea01904e8d831756fb9399999d5a345addb46be862d58419b92b6b511a
+      bytes: 9894
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: light body hit impact for a fighting game, short punchy smack, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26633"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/kick_heavy_1.wav
+      sha256: 7e0e6aa271220035c444267027d8d5fe65759f7e37d5af19326fbfe42a6d2fd4
+      bytes: 39280
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: powerful kick hitting a body, heavy deep impact with a whip crack, single sound effect, close mic, dry, no music, no speech
+      seed: "26123"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/kick_heavy_2.wav
+      sha256: 9089b1f19aae1d2e8993a6609d59ae96b06ce11d528b334672b702c95ec68a80
+      bytes: 35670
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: powerful kick hitting a body, heavy deep impact with a whip crack, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26623"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/kick_light_1.wav
+      sha256: f8e0168a483f1710c338754dc0359bdeee3526f9def5262946e942f92273541f
+      bytes: 11140
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: fast light kick hitting a body, sharp slap and thud, single sound effect, close mic, dry, no music, no speech
+      seed: "26122"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/kick_light_2.wav
+      sha256: 47b88c638adb70bebb160c06fb5c23282bde9e7ea242974a6002593a54994fc9
+      bytes: 9890
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: fast light kick hitting a body, sharp slap and thud, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26622"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/ko_1.wav
+      sha256: 3a90da7d511823e53a39dec1ddae5fc1150d376bc457969ccd6a8d8ceccb4a72
+      bytes: 239328
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: knockout, body collapsing heavily onto a hard arena floor, deep thud with low boom, single sound effect, close mic, dry, no music, no speech
+      seed: "26138"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/ko_2.wav
+      sha256: 42a776a74f1a7b7d3eaf0a2b59eb98c635f09e7e2508fa50fa126ee8345337b1
+      bytes: 115690
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: knockout, body collapsing heavily onto a hard arena floor, deep thud with low boom, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26638"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/maul_1.wav
+      sha256: 99001680dd9b6c515543aed72be39ce9ffa3e5bf5fc88527bc1083c934931af8
+      bytes: 190368
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: beast grabbing and shaking a body in its jaws, growl and crunching thrashing, single sound effect, close mic, dry, no music, no speech
+      seed: "26131"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/maul_2.wav
+      sha256: 1fe86cc70c29fc12cb8d334beb89cd16d043142b18a593c5beff905e97d31695
+      bytes: 190374
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: beast grabbing and shaking a body in its jaws, growl and crunching thrashing, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26631"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/mia_grunt_attack_1.wav
+      sha256: 9244bc1ef212ed23d6af31369918c958ea268fec6be104a230ffe615213eca2f
+      bytes: 67668
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: young woman martial artist short sharp kiai shout while striking, effort grunt, single sound effect, close mic, dry, no music, no speech
+      seed: "26141"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/mia_grunt_effort_1.wav
+      sha256: 9fc8b9c7b9b01f0fa747e99b5ccc3b5c8db194c4f1a6e82db0a45d9acee5d082
+      bytes: 66726
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: young woman exhaling hard with effort, short breathy grunt, single sound effect, close mic, dry, no music, no speech
+      seed: "26142"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/mia_grunt_effort_2.wav
+      sha256: e3390a033ef2cc158ed149791420629792b30b89d04c928716681b321cb1ef3b
+      bytes: 66726
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: young woman exhaling hard with effort, short breathy grunt, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26642"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/mia_hurt_1.wav
+      sha256: 47354bb7cd58c468505763f0aba813a1f91e4e04ede5acd26e7c23fa5d549444
+      bytes: 70132
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: young woman short pained grunt after being hit, single sound effect, close mic, dry, no music, no speech
+      seed: "26143"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/pounce_1.wav
+      sha256: 084d57a1f583c2b4b7ad2cab209afbd44281ab58275a6a52dd103b791f1d4fbe
+      bytes: 130348
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: large beast pouncing and landing claws first on a body, heavy impact, single sound effect, close mic, dry, no music, no speech
+      seed: "26130"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/pounce_2.wav
+      sha256: d9e012f47889f563e0a6b64d7562fc7377d43d6b671bbf12f4c991699672df53
+      bytes: 133736
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: large beast pouncing and landing claws first on a body, heavy impact, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26630"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/punch_heavy_1.wav
+      sha256: a3d95233ec9a302390b4dfa07b28d4a2bd6af224a22756c7058cae291dab6172
+      bytes: 26506
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: heavy punch impact on a body, deep meaty thump with a crack, single sound effect, close mic, dry, no music, no speech
+      seed: "26121"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/punch_heavy_2.wav
+      sha256: 83b7f4e1bd4afdd00825e89fd6c75515f648e6727c346b8169b8f527942452ef
+      bytes: 26086
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: heavy punch impact on a body, deep meaty thump with a crack, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26621"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/punch_light_1.wav
+      sha256: daa5ef1a0582ca4545787d5bdc7b9e27ea0c52944fdae80960fc26594697054d
+      bytes: 18408
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: quick light punch impact on a body, short snappy thud with cloth slap, single sound effect, close mic, dry, no music, no speech
+      seed: "26120"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/punch_light_2.wav
+      sha256: ec173ae166d3e7020e6ff8250a3b74cdf61c7389f641257ad853cf43a018348e
+      bytes: 10396
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: quick light punch impact on a body, short snappy thud with cloth slap, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26620"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/sfx.json
+      sha256: cf1fdadb83ae7e37c5e7accee4a874c72910a88ebee0f80cba9d3e604e87e1f4
+      bytes: 13645
+      tool: Tools/pipeline/gen_sfx.py
+      licence: own
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/tail_sweep_1.wav
+      sha256: af4f2deedd45145119ea78d0029f1664d767f15029ab4747578a4b60fe58c6d5
+      bytes: 21838
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: heavy armored tail sweeping low and hitting legs, swoosh and thump, single sound effect, close mic, dry, no music, no speech
+      seed: "26127"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/tail_sweep_2.wav
+      sha256: 62d9032c1a72173c47809cd55647dbedbb23fab5d4ca8fed454659892e936292
+      bytes: 21786
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: heavy armored tail sweeping low and hitting legs, swoosh and thump, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26627"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/tail_whip_1.wav
+      sha256: bc30cab8cbb7753f500cbea77197a819c30faaa547f2e04fea4dad55a18e2b5f
+      bytes: 17400
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: heavy armored tail whip cracking against a body, whoosh then hard crack, single sound effect, close mic, dry, no music, no speech
+      seed: "26126"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/tail_whip_2.wav
+      sha256: fbec75b354d7a985be16d20a877b3c5eb05b54663bf7bfbeecbe6192abbc4352
+      bytes: 9078
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: heavy armored tail whip cracking against a body, whoosh then hard crack, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26626"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/throw_1.wav
+      sha256: 9c382cd6e3012fe8ccc4ca4d3436f5c111edf88f8088585439c814e8d2c0b1cc
+      bytes: 149318
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: martial artist throwing a body to the floor, grab rustle then heavy body slam, single sound effect, close mic, dry, no music, no speech
+      seed: "26132"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/throw_2.wav
+      sha256: 08e49db0a169a356e73e79b826b1030a89198f864497121fcabf2db3395c9f69
+      bytes: 152706
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: martial artist throwing a body to the floor, grab rustle then heavy body slam, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26632"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/whoosh_heavy_1.wav
+      sha256: a3fff761511062dd3ebd1ca64d1c87d4d1833f106ca3d5752ca54ca671ba3537
+      bytes: 51142
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: heavy limb swinging through the air, long deep whoosh, single sound effect, close mic, dry, no music, no speech
+      seed: "26137"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/whoosh_heavy_2.wav
+      sha256: f83d7366a776ee646ca02d68bfb653e624ced519075dc703f1c103f688a79507
+      bytes: 33508
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: heavy limb swinging through the air, long deep whoosh, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26637"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/whoosh_light_1.wav
+      sha256: d9243ad9b9c28bd83d4cb9f7ed1b14a24d26f370b941544cd60bee6da5f9acb2
+      bytes: 14702
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: fast fist swinging through the air, short whoosh, single sound effect, close mic, dry, no music, no speech
+      seed: "26136"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sfx/whoosh_light_2.wav
+      sha256: c101359fa8bcf1ea5e0cd5d7986aebaf7e8bdbbeed91bb1e7fe4294d994f41ab
+      bytes: 66486
+      tool: AiStack ai-audio, Tools/pipeline/gen_sfx.py (ffmpeg cut, -1 dBFS)
+      model: moss-soundeffect-v2
+      source: SPARK sparkctl exec bestiarena audio-sfx
+      prompt: fast fist swinging through the air, short whoosh, another take, slightly different timbre and pitch, single sound effect, close mic, dry, no music, no speech
+      seed: "26636"
+      licence: Apache-2.0 (model), output ours
+      by: Pohyb (agent)
+      date: "2026-12-26"
     - path: run/assets/sheets/bestie/bestie_contact.png
-      sha256: f52097ccdcca41b2fc0d26e2f59a8636577f87f31e0a53f92c8ab47b92b65e84
-      bytes: 4222634
+      sha256: ec1da89f42c0299eb927c402e38cdd4e8a25867e3e3d3340f5d8b339ef39eb7a
+      bytes: 20396936
       tool: blender 5.3.1
       source: Tools/pipeline/render_sheets.py (Workbench)
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/sheets/bestie/bestie_silhouettes.png
-      sha256: 2f3886bbdea7a77f2961ee045ba12e733e3c214bef836177fb1afc9f28df8578
-      bytes: 394163
+      sha256: 27ff66e661acdc201f68478a9258617e1066d57cc81f5fc6da64385685329938
+      bytes: 1046916
       tool: blender 5.3.1
       source: Tools/pipeline/render_sheets.py (Workbench)
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/sheets/bestie_mesh/bestie_contact.png
-      sha256: dc1356c7416cdc5cb4fb7ae37d01647040eef31167c368420056a26f25ca8a81
-      bytes: 4031608
-      tool: blender 5.3.1, Tools/pipeline/render_sheets.py --mesh
-      source: run/assets/mesh/bestie/bestie_mesh.fbx
-      licence: own work
+      sha256: 0c385ff16c867359b94a67421d5e04f3b78ecf24c76c96ff439274d6ba139a6e
+      bytes: 19547211
+      tool: blender 5.3.1
+      source: Tools/pipeline/render_sheets.py (Workbench), mesh run/assets/mesh/bestie/bestie_mesh.fbx
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/sheets/bestie_mesh/bestie_silhouettes.png
-      sha256: 9989fdb8b4bf24caf0b2b2a0b9dec9d1dc9828e05fef40951f0888ae460de0e1
-      bytes: 404969
-      tool: blender 5.3.1, Tools/pipeline/render_sheets.py --mesh
-      source: run/assets/mesh/bestie/bestie_mesh.fbx
-      licence: own work
+      sha256: 38b8fe509222e28b93f4ba4650e9d549e13c613669953c7208eef79ae8ff712a
+      bytes: 1080426
+      tool: blender 5.3.1
+      source: Tools/pipeline/render_sheets.py (Workbench), mesh run/assets/mesh/bestie/bestie_mesh.fbx
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/sheets/mia/mia_contact.png
-      sha256: 8837065c2618b173ecbac178f40c4a511e4448ca23521efab65706f948d61034
-      bytes: 4211385
+      sha256: 97603fc1510ffccb9dd018adf46be55970b34e43015579e8a660c663f7b898db
+      bytes: 20973192
       tool: blender 5.3.1
       source: Tools/pipeline/render_sheets.py (Workbench)
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/sheets/mia/mia_silhouettes.png
-      sha256: a5d11f6e07e41a1b2c158e3cd994559bbd9d32264d852844527c3c02d0d27fe1
-      bytes: 407936
+      sha256: 79dcfa0d1ae39e33a5fd6559d8c1ccf8ec6cc76bee992a445ed2c8b41d747b5c
+      bytes: 1093105
       tool: blender 5.3.1
       source: Tools/pipeline/render_sheets.py (Workbench)
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/sheets/mia_mesh/mia_contact.png
-      sha256: ce0102a69c9793cd122d408936fa5f6f884f2152e6262347855779515c579ba7
-      bytes: 4333687
-      tool: blender 5.3.1, Tools/pipeline/render_sheets.py --mesh
-      source: run/assets/mesh/mia/mia_mesh.fbx
-      licence: own work
+      sha256: 7ccbfe1171d97e7b2adc2bebf81242763ab994f1ed4923931f0c6b2ff29d338f
+      bytes: 21280290
+      tool: blender 5.3.1
+      source: Tools/pipeline/render_sheets.py (Workbench), mesh run/assets/mesh/mia/mia_mesh.fbx
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/sheets/mia_mesh/mia_silhouettes.png
-      sha256: a20d8c635c59b4eb775ed5a18f2d62ed43128f808342cd6ffb03586b135215fd
-      bytes: 406894
-      tool: blender 5.3.1, Tools/pipeline/render_sheets.py --mesh
-      source: run/assets/mesh/mia/mia_mesh.fbx
-      licence: own work
+      sha256: 2ff320155e36944101385b23e04fa402bf372329c3c70f4949d48777e7f07530
+      bytes: 1086828
+      tool: blender 5.3.1
+      source: Tools/pipeline/render_sheets.py (Workbench), mesh run/assets/mesh/mia/mia_mesh.fbx
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
       date: "2026-12-26"

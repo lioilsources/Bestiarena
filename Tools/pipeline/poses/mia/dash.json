@@ -1,0 +1,20 @@
+{
+  "clip": "mia_dash",
+  "about": "Forward dash: a low skip in guard. The root travels the core's dash (fighter.dash, fastest first); feet are world positions, the lead foot reaches first and the rear foot follows, both land a dash ahead.",
+  "frames_from": "fighter.dash.frames",
+  "root_motion": {"burst": "dash"},
+  "feet_space": "world",
+  "keys": [
+    {"at": "start", "pose": "guard"},
+    {"at": 3, "pose": "guard", "pelvis_mm": [0, -20, -90], "bones": {"spine_02": [10, 0, 0], "spine_04": [8, -5, 0]},
+     "feet": {"leg_l": [110, -230, 150], "leg_r": [-120, 150, 120]}},
+    {"at": 7, "pose": "guard", "pelvis_mm": [0, -30, -60], "bones": {"spine_02": [12, 0, 0], "spine_04": [8, -5, 0], "bx_sash_01": [20, 0, 0], "bx_hair_back": [15, 0, 0]},
+     "feet": {"leg_l": [110, -700, 160], "leg_r": [-120, -200, 190]}},
+    {"at": 11, "pose": "guard", "pelvis_mm": [0, -20, -100], "bones": {"spine_02": [8, 0, 0], "bx_sash_01": [10, 0, 0]},
+     "feet": {"leg_l": [110, -1056, 85], "leg_r": [-120, -560, 140]}},
+    {"at": 14, "pose": "guard", "pelvis_mm": [0, 0, -75],
+     "feet": {"leg_l": [110, -1056, 85], "leg_r": [-120, -696, 85]}},
+    {"at": "end", "pose": "guard",
+     "feet": {"leg_l": [110, -1056, 85], "leg_r": [-120, -696, 85]}}
+  ]
+}

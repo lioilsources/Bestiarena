@@ -7,7 +7,7 @@ v `run/assets/` (mimo git, externí disk) a každý má řádek v `Assets/MANIFE
 
 ```
 go run ./Tools/bestia anim all                 # rig + clips + check + sheets pro mia a bestie (asi 50 s)
-go run ./Tools/bestia anim rig|clips|sheets [mia|bestie] [--mesh FBX]
+go run ./Tools/bestia anim rig|clips|sheets [mia|bestie] [--mesh FBX|auto]   # auto: síť postavy, archy do sheets/<postava>_mesh/
 go run ./Tools/bestia anim check               # měřicí brána, totéž: python3 -I Tools/pipeline/anim_check.py
 go run ./Tools/bestia assets verify            # každý řádek manifestu: soubor existuje, sha256 sedí
 go run ./Tools/bestia assets add <soubor> --tool T --licence L [--model M] [--prompt P] [--seed N]
@@ -27,6 +27,8 @@ Log Blenderu: `run/logs/anim-*.log`. Python vždy s `-I`.
 | `Tools/pipeline/bp_common.py` | sdílené: kostra z JSON, kapslová síť s automatickými vahami, FBX ven a zpět, render |
 | `Tools/pipeline/build_rig.py` | referenční FBX (kostra + kapsle) → `run/assets/rig/<postava>/` |
 | `Tools/pipeline/build_clips.py` | cesta C: pózy → klip FBX → zpětný import → `<klip>.bake.json` pro bránu |
+| `Tools/pipeline/clip_timing.py` | délka klipu a pohyb kořene jádra z dat, sdílí ho `build_clips.py` i brána |
+| `Tools/pipeline/gen_sfx.py` | zvuky zásahu, kroky a hlasy ze SPARKu (`sparkctl exec … audio-sfx`) → `run/assets/sfx/` |
 | `Tools/pipeline/poses/<postava>/` | `_lib.json` pojmenované pózy, jeden JSON na klip |
 | `Tools/pipeline/anim_check.py` | měřicí brána (jen standardní knihovna) |
 | `Tools/pipeline/render_sheets.py` | arch 8 snímků na klip, arch siluet v okamžiku zásahu a jejich překryv |
@@ -40,7 +42,10 @@ lokální Z nahoru. Póza = lokální Euler XYZ ve stupních nad klidovou pózou
 `sim_bones` převádí kosti z dat úderů (`hand_l`, `claw_l`, `tail`, `jaw`) na kosti kostry.
 
 **Pózy a klip.** Klip má buď `move` (snímky z `Data/moves`), `frames_from` (reakce trvá hitstun úderu, který ji
-vyvolá, např. `bestie.st_lp.hitstun`), nebo `frames` + `loop`. Klíče mají čas jako kotvu na data:
+vyvolá, např. `bestie.st_lp.hitstun`; dál `fighter.dash.frames` z dat postavy, `sim.GETUP_FRAMES` z `Match.h`
+a `jump.airtime` = doba ve vzduchu skoku jádra), nebo `frames` + `loop`. `root_motion` přehraje pohyb kořene jádra
+přesně po snímcích (`burst` dash, backdash, sidestep, roll; `arc` jump) a brána ověří, že klip urazí totéž (±5 mm).
+`feet_space: world` dělá z klíčů `feet` polohy ve světě: stojící chodidlo je jedna opakovaná hodnota, takže neklouže. Klíče mají čas jako kotvu na data:
 `start` = 1, `hit` = první aktivní snímek (= startup), `active_end`, `end` = startup + active − 1 + recovery,
 s posunem (`hit-3`) nebo procentem smyčky (`50%`). Klíč = pojmenovaná póza + přepsané kosti, `pelvis_mm`,
 `feet` (kotník v prostoru rootu), `feet_rot`, `ik`, `foot_lock`. Proložení je monotónní kubika (bez překmitu,
@@ -87,6 +92,32 @@ bestie lp/rp 0,68, lk/rp 0,65, lk/lp 0,59. Nejbližší jsou dva údery paží b
 
 Archy: `run/assets/sheets/<postava>/<postava>_contact.png` a `_silhouettes.png` (+ `_silhouettes.json`),
 na skutečné síti `run/assets/sheets/mia_mesh/` a `run/assets/sheets/bestie_mesh/`.
+
+## M4a: 29 klipů na postavu a zvuky (26. 12.)
+
+Sada MVP podle plánu kap. 1.4, stejné kódy u obou postav (seznam, délky a mapování na stavy jádra:
+`handoff/M4-assets.md`): pohyb 8 (`idle walk_fwd walk_back dash backdash sidestep crouch jump`), údery 8 (data
+`Data/moves`, žádná změna dat ani otisků), obrana 3 (`block block_crouch throw_break`), reakce 6 (`hit_high hit_mid
+hit_low launch knockdown ko`), vstávání 2 (`getup getup_roll`), prezentace 2 (`intro win`).
+
+- `anim check`: **58 z 58** klipů projde. Na hraně: bestie `hit_mid` dv 158 a `dash` 157 (mez 160), bestie `walk_back`
+  skluz 28,8 mm (mez 30), mia `knockdown` dv 120 (mez 120), mia `dash` klouby +0,92° (tolerance 1°).
+- Siluety (8 úderů, 28 dvojic, mez 0,75): síť mia nejvýš `cr_rp`/`st_lp` 0,651, bestie `st_lp`/`st_rp` 0,609;
+  kapsle mia 0,599, bestie 0,68. Archy `run/assets/sheets/{mia,bestie}{,_mesh}/`.
+- Autorství: pózy psal agent (cesta C) s pomocným generátorem, mia 40 min, bestie 11 min (`docs/lab/runs.jsonl`).
+- Pasti: Blenderova IK nohou přeskočí na druhou stranu, když je kořen otočený víc než asi 60° nebo koleno hodně složené;
+  pády proto drží cíle nohou tam, kde nohy leží v FK, a `getup_roll` mia je kolébka (celý kotoul se do 22 snímků jádra
+  nevejde pod mez dv). Pózy `down` a `crouch` v `_lib.json` nesou čísla nohou, na která spoléhají pády a vstávání.
+  Brána hlídá zem jen u chodidel: v `down` může ocas nebo břicho sítě bestie zajet pod podlahu.
+
+**Zvuky.** `gen_sfx.py` přes `sparkctl exec bestiarena audio-sfx`, model MOSS-SoundEffect v2 (služba ai-audio):
+27 zvuků, 23 ve dvou variantách a 4 v jedné (50 souborů), WAV mono 48 kHz, `run/assets/sfx/` + `sfx.json` (prompt, seed, doba). Jména událostí z dat
+(`punch_light` …) jsou jména souborů. Měření: 55 s na požadavek s `variations: 2`, ale obě varianty byly bitově stejné,
+a stejné i s jiným seedem; jeden požadavek (`variations: 1`) trvá 28 s, druhá varianta proto mění znění promptu.
+Krátké zvuky občas vrátí prázdný výstup z dodatečné úpravy služby (`ffprobe … N/A`, i po dvou zněních u `block`,
+`mia_grunt_attack`, `mia_hurt`), nebo skoro ticho (`footstep_mia` −53 dBFS); skript zkusí jiné znění a tichý
+výsledek zahodí.
+Výstupy jsou krátké (úder 0,1 až 0,4 s), služba ořízne ticho sama.
 
 ## Síť z L40S
 

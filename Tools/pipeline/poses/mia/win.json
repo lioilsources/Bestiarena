@@ -1,0 +1,197 @@
+{
+ "clip": "mia_win",
+ "about": "Win pose: drops the guard, right fist thrust up over the head, left hand on the hip, a confident sway.",
+ "frames": 120,
+ "keys": [
+  {
+   "at": "start",
+   "pose": "guard"
+  },
+  {
+   "at": 18,
+   "pose": "relaxed"
+  },
+  {
+   "at": 36,
+   "pose": "relaxed",
+   "pelvis_mm": [
+    0,
+    0,
+    -10
+   ],
+   "fist": [
+    "r"
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -10,
+     4
+    ],
+    "spine_02": [
+     -4,
+     0,
+     0
+    ],
+    "head": [
+     -10,
+     5,
+     0
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     20
+    ],
+    "upperarm_r": [
+     75,
+     0,
+     15
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     25
+    ],
+    "upperarm_l": [
+     -60,
+     0,
+     30
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -100
+    ],
+    "hand_l": [
+     0,
+     0,
+     20
+    ]
+   }
+  },
+  {
+   "at": 80,
+   "pose": "relaxed",
+   "pelvis_mm": [
+    0,
+    0,
+    -20
+   ],
+   "fist": [
+    "r"
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -14,
+     6
+    ],
+    "spine_02": [
+     -5,
+     0,
+     0
+    ],
+    "head": [
+     -12,
+     10,
+     0
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     20
+    ],
+    "upperarm_r": [
+     78,
+     0,
+     12
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     20
+    ],
+    "upperarm_l": [
+     -60,
+     0,
+     30
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -100
+    ],
+    "hand_l": [
+     0,
+     0,
+     20
+    ],
+    "bx_hair_back": [
+     10,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "relaxed",
+   "pelvis_mm": [
+    0,
+    0,
+    -10
+   ],
+   "fist": [
+    "r"
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -10,
+     4
+    ],
+    "spine_02": [
+     -4,
+     0,
+     0
+    ],
+    "head": [
+     -10,
+     5,
+     0
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     20
+    ],
+    "upperarm_r": [
+     75,
+     0,
+     15
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     25
+    ],
+    "upperarm_l": [
+     -60,
+     0,
+     30
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -100
+    ],
+    "hand_l": [
+     0,
+     0,
+     20
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "clip": "bestie_hit_mid",
+ "about": "Hit reaction mid_heavy: the body buckles around the chest, back hunches, head drops, arms fold in, tail lashes. Lasts the hitstun of mia.st_lk.",
+ "frames_from": "mia.st_lk.hitstun",
+ "keys": [
+  {"at":"start","pose":"stand"},
+  {"at":3,"pose":"stand","pelvis_mm":[0,60,-90],"bones":{"spine_02":[10,0,0],"spine_03":[14,0,0],"neck_01":[-6,0,0],"bx_tail_01":[12.7,0,0.0],"bx_tail_02":[8.6,0,0.0],"bx_tail_03":[4.5,0,0.0],"bx_tail_04":[0.4,0,0.0],"bx_tail_05":[0.4,0,0.0],"bx_tail_06":[-3.7,0,0.0],"bx_tail_07":[0.2,0,0.0],"bx_tail_08":[-5.8,0,0.0],"bx_tail_09":[0.2,0,0.0],"bx_tail_10":[-7.8,0,0.0],"bx_tail_club":[0.1,0,0.0]}},
+  {"at":7,"pose":"stand","pelvis_mm":[0,140,-130],"bones":{"pelvis":[-6,0,0],"spine_02":[18,0,0],"spine_03":[22,0,0],"neck_01":[6,0,0],"neck_02":[8,0,0],"head":[20,0,0],"bx_jaw":[26,0,0],"bx_arm_upper_l":[50,0,30],"bx_arm_lower_l":[-70,0,20],"bx_arm_upper_r":[50,0,-30],"bx_arm_lower_r":[-70,0,-20],"bx_tail_01":[14.1,0,2.1],"bx_tail_02":[9.8,0,1.8],"bx_tail_03":[5.5,0,1.5],"bx_tail_04":[1.2,0,1.2],"bx_tail_05":[1.1,0,1.1],"bx_tail_06":[-3.1,0,0.9],"bx_tail_07":[0.7,0,0.7],"bx_tail_08":[-5.4,0,0.6],"bx_tail_09":[0.6,0,0.6],"bx_tail_10":[-7.5,0,0.5],"bx_tail_club":[0.3,0,0.3]}},
+  {"at":14,"pose":"stand","pelvis_mm":[0,80,-100],"bones":{"spine_02":[8,0,0],"spine_03":[12,0,0],"neck_01":[-6,0,0],"head":[14,0,0],"bx_jaw":[8,0,0],"bx_tail_01":[13.1,0,-1.0],"bx_tail_02":[8.9,0,-0.9],"bx_tail_03":[4.8,0,-0.8],"bx_tail_04":[0.6,0,-0.6],"bx_tail_05":[0.5,0,-0.5],"bx_tail_06":[-3.5,0,-0.4],"bx_tail_07":[0.4,0,-0.4],"bx_tail_08":[-5.7,0,-0.3],"bx_tail_09":[0.3,0,-0.3],"bx_tail_10":[-7.8,0,-0.2],"bx_tail_club":[0.2,0,-0.2]}},
+  {"at":"end","pose":"stand"}
+ ]
+}

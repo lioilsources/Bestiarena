@@ -12,6 +12,8 @@ Per frame, every channel is interpolated with a monotone cubic (no overshoot pas
 Legs are IK chains whose ankle targets come from the keys ("feet", in root space) or from a gait generator
 (walk: stance feet fixed in the world, so no sliding by construction). The visual result is baked to FK
 (local rotations every frame), exported as FBX, imported back, and sampled into <clip>.bake.json for the gate.
+Clip length and the core's root motion (dash, backdash, sidestep, roll, jump arc) come from clip_timing.py.
+"feet_space": "world" makes the "feet" keys world positions (dash, roll: a planted foot repeats one value).
 """
 import json
 import math
@@ -22,6 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bp_common as C  # noqa: E402
+import clip_timing as T  # noqa: E402
 import bpy  # noqa: E402
 from mathutils import Euler, Matrix, Vector  # noqa: E402
 
@@ -29,27 +32,8 @@ POSES = C.REPO / "Tools" / "pipeline" / "poses"
 
 
 # ------------------------------------------------------------------ timing --
-def move_data(move_id):
-    char, name = move_id.split(".", 1)
-    return C.load_json(C.REPO / "Data" / "moves" / char / f"{name}.json")
-
-
 def fighter(char):
-    return C.load_json(C.REPO / "Data" / "fighters" / f"{char}.json")
-
-
-def clip_frames(spec):
-    """Expected clip length and anchors, straight from the data (the gate recomputes the same independently)."""
-    if "move" in spec:
-        fr = move_data(spec["move"])["frames"]
-        total = fr["startup"] + fr["active"] - 1 + fr["recovery"]
-        return total, {"start": 1, "hit": fr["startup"], "active_end": fr["startup"] + fr["active"] - 1, "end": total}
-    if "frames_from" in spec:  # e.g. "bestie.st_lp.hitstun": a reaction lasts the hitstun of the move that causes it
-        mid, field = spec["frames_from"].rsplit(".", 1)
-        total = int(move_data(mid)[field])
-        return total, {"start": 1, "hit": 1, "active_end": 1, "end": total}
-    total = int(spec["frames"])
-    return total, {"start": 1, "hit": 1, "active_end": 1, "end": total}
+    return T.fighter(char)
 
 
 def resolve_time(at, anchors, total):
@@ -228,7 +212,9 @@ def build_clip(char, clip, out, preview=False):
     sk = C.skeleton(char)
     lib = C.load_json(POSES / char / "_lib.json")
     spec = C.load_json(POSES / char / f"{clip}.json")
-    total, anchors = clip_frames(spec)
+    total, anchors = T.clip_frames(char, spec)
+    root_off = T.root_offsets(char, spec, total)
+    feet_world = spec.get("feet_space") == "world"
     keys = []
     for k in spec["keys"]:
         e = expand_pose(lib, k)
@@ -268,6 +254,8 @@ def build_clip(char, clip, out, preview=False):
             arm.pose.bones[n].rotation_euler = Euler([math.radians(a) for a in v])
         root = channel(keys, f, lambda k: k["root_mm"], [0, 0, 0])
         root[1] -= speed * (f - 1)  # root motion toward -Y (forward)
+        if root_off:  # the core's own root motion (dash, sidestep, jump arc), exact per frame
+            root = [root[i] + root_off[f - 1][i] for i in range(3)]
         arm.pose.bones["root"].location = root_rest.inverted() @ (Vector(root) / 1000)
         pel = channel(keys, f, lambda k: k["pelvis_mm"], [0, 0, 0])
         arm.pose.bones["pelvis"].location = pelvis_rest.inverted() @ (Vector(pel) / 1000)
@@ -276,7 +264,8 @@ def build_clip(char, clip, out, preview=False):
                 p = gfeet[leg][f - 1]
             else:
                 p = channel(keys, f, lambda k: k["feet"].get(leg), base_feet[leg])
-            tgt.location = (Vector(p) + Vector(root)) / 1000
+            # "feet_space": "world": ankle targets are world positions, so a planted foot is one repeated value
+            tgt.location = (Vector(p) if feet_world else Vector(p) + Vector(root)) / 1000
             rr = channel(keys, f, lambda k: k["feet_rot"].get(leg), [0, 0, 0])
             rot = Euler([math.radians(a) for a in rr]).to_matrix()
             tgt.rotation_euler = (rot @ rest_rot).to_euler()

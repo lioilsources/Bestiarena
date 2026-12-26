@@ -1,15 +1,9 @@
 {
-  "about": "Bestie pose library. Local Euler XYZ degrees (Data/skeleton/bestie.json). Spine, neck, head, jaw: +x tip down (jaw open), +z tip turns right. Tail: +x raise, +z swing right. Extra arms: bx_arm_upper +x forward (left +z inward, right +z outward), bx_arm_lower and bx_claw +x back / -x forward. Legs are IK; feet are ankle (paw joint) targets in root space, mm.",
-  "feet": {"front_l": [310, -400, 140], "front_r": [-310, -400, 140], "back_l": [280, 500, 80], "back_r": [-280, 500, 80]},
-  "poses": {
-    "stand": {
-      "pelvis_mm": [0, 0, -60],
-      "bones": {
-        "pelvis": [-4, 0, 0], "spine_02": [2, 0, 0], "spine_03": [6, 0, 0], "neck_01": [-14, 0, 0], "neck_02": [-4, 0, 0], "head": [10, 0, 0],
-        "bx_arm_upper_l": [28, 0, 0], "bx_arm_lower_l": [-25, 0, 0], "bx_claw_l": [-15, 0, 0],
-        "bx_arm_upper_r": [28, 0, 0], "bx_arm_lower_r": [-25, 0, 0], "bx_claw_r": [-15, 0, 0],
-        "bx_tail_01": [12, 0, 0], "bx_tail_02": [8, 0, 0], "bx_tail_03": [4, 0, 0], "bx_tail_06": [-4, 0, 0], "bx_tail_08": [-6, 0, 0], "bx_tail_10": [-8, 0, 0]
-      }
-    }
-  }
+ "about": "Bestie pose library. Local Euler XYZ degrees (Data/skeleton/bestie.json). Spine, neck, head, jaw: +x tip down (jaw open), +z tip turns right. Tail: +x raise, +z swing right. Extra arms: bx_arm_upper +x forward (left +z inward, right +z outward), bx_arm_lower and bx_claw +x back / -x forward. Legs are IK; feet are ankle (paw joint) targets in root space, mm.",
+ "feet": {"front_l": [310, -400, 140], "front_r": [-310, -400, 140], "back_l": [280, 500, 80], "back_r": [-280, 500, 80]},
+ "poses": {
+  "stand": {"pelvis_mm": [0, 0, -60], "bones": {"pelvis": [-4, 0, 0], "spine_02": [2, 0, 0], "spine_03": [6, 0, 0], "neck_01": [-14, 0, 0], "neck_02": [-4, 0, 0], "head": [10, 0, 0], "bx_arm_upper_l": [28, 0, 0], "bx_arm_lower_l": [-25, 0, 0], "bx_claw_l": [-15, 0, 0], "bx_arm_upper_r": [28, 0, 0], "bx_arm_lower_r": [-25, 0, 0], "bx_claw_r": [-15, 0, 0], "bx_tail_01": [12, 0, 0], "bx_tail_02": [8, 0, 0], "bx_tail_03": [4, 0, 0], "bx_tail_06": [-4, 0, 0], "bx_tail_08": [-6, 0, 0], "bx_tail_10": [-8, 0, 0]}},
+  "prowl": {"pelvis_mm": [0, 30, -260], "bones": {"pelvis": [-2, 0, 0], "spine_02": [4, 0, 0], "spine_03": [4, 0, 0], "neck_01": [-4, 0, 0], "neck_02": [-2, 0, 0], "head": [6, 0, 0], "bx_arm_upper_l": [55, 0, 8], "bx_arm_lower_l": [-30, 0, 0], "bx_claw_l": [-20, 0, 0], "bx_arm_upper_r": [55, 0, 8], "bx_arm_lower_r": [-30, 0, 0], "bx_claw_r": [-20, 0, 0], "bx_tail_01": [4, 0, 0], "bx_tail_02": [4, 0, 0], "bx_tail_03": [2, 0, 0], "bx_tail_05": [-2, 0, 0], "bx_tail_07": [-4, 0, 0], "bx_tail_09": [-4, 0, 0]}},
+  "down": {"pelvis_mm": [0, 60, -560], "bones": {"pelvis": [-4, 0, 0], "spine_02": [2, 0, 0], "spine_03": [0, 0, 0], "neck_01": [-10, 0, 0], "neck_02": [4, 0, 0], "head": [16, 0, 6], "bx_jaw": [10, 0, 0], "bx_arm_upper_l": [70, 0, -30], "bx_arm_lower_l": [-60, 0, 0], "bx_claw_l": [-30, 0, 0], "bx_arm_upper_r": [70, 0, 30], "bx_arm_lower_r": [-60, 0, 0], "bx_claw_r": [-30, 0, 0], "bx_tail_01": [22, 0, 0], "bx_tail_02": [6, 0, 6], "bx_tail_03": [0, 0, 10], "bx_tail_04": [-4, 0, 10], "bx_tail_05": [-6, 0, 10], "bx_tail_06": [-6, 0, 8], "bx_tail_07": [-4, 0, 6], "bx_tail_08": [-2, 0, 4]}, "feet": {"front_l": [360, -1050, 130], "front_r": [-360, -1050, 130], "back_l": [380, 250, 120], "back_r": [-380, 250, 120]}}
+ }
 }

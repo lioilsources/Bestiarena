@@ -1,0 +1,210 @@
+{
+ "clip": "mia_cr_lk",
+ "about": "Crouching left low kick: from the crouch the lead leg shoots out flat along the floor at the shin, the body leans away over the rear leg.",
+ "move": "mia.cr_lk",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "crouch"
+  },
+  {
+   "at": "hit-7",
+   "pose": "crouch",
+   "pelvis_mm": [
+    -20,
+    60,
+    -380
+   ],
+   "feet": {
+    "leg_l": [
+     110,
+     -200,
+     160
+    ]
+   },
+   "foot_lock": {
+    "leg_l": 0.4
+   },
+   "bones": {
+    "pelvis": [
+     4,
+     -20,
+     -4
+    ]
+   }
+  },
+  {
+   "at": "hit",
+   "pose": "crouch",
+   "pelvis_mm": [
+    -40,
+    110,
+    -370
+   ],
+   "bones": {
+    "pelvis": [
+     -4,
+     -10,
+     -8
+    ],
+    "spine_02": [
+     4,
+     0,
+     -6
+    ],
+    "spine_04": [
+     2,
+     -5,
+     -4
+    ],
+    "head": [
+     -10,
+     25,
+     0
+    ],
+    "upperarm_l": [
+     -30,
+     0,
+     -40
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -90
+    ],
+    "upperarm_r": [
+     -75,
+     0,
+     30
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     120
+    ],
+    "bx_sash_01": [
+     0,
+     0,
+     20
+    ]
+   },
+   "feet": {
+    "leg_l": [
+     170,
+     -760,
+     110
+    ]
+   },
+   "feet_rot": {
+    "leg_l": [
+     -30,
+     0,
+     0
+    ]
+   },
+   "foot_lock": {
+    "leg_l": 0
+   }
+  },
+  {
+   "at": "active_end",
+   "pose": "crouch",
+   "pelvis_mm": [
+    -40,
+    110,
+    -370
+   ],
+   "bones": {
+    "pelvis": [
+     -4,
+     -10,
+     -8
+    ],
+    "spine_02": [
+     4,
+     0,
+     -6
+    ],
+    "spine_04": [
+     2,
+     -5,
+     -4
+    ],
+    "head": [
+     -10,
+     25,
+     0
+    ],
+    "upperarm_l": [
+     -30,
+     0,
+     -40
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -90
+    ],
+    "upperarm_r": [
+     -75,
+     0,
+     30
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     120
+    ],
+    "bx_sash_01": [
+     0,
+     0,
+     22
+    ]
+   },
+   "feet": {
+    "leg_l": [
+     170,
+     -770,
+     110
+    ]
+   },
+   "feet_rot": {
+    "leg_l": [
+     -30,
+     0,
+     0
+    ]
+   },
+   "foot_lock": {
+    "leg_l": 0
+   }
+  },
+  {
+   "at": "active_end+7",
+   "pose": "crouch",
+   "pelvis_mm": [
+    -20,
+    60,
+    -385
+   ],
+   "feet": {
+    "leg_l": [
+     120,
+     -300,
+     150
+    ]
+   },
+   "foot_lock": {
+    "leg_l": 0.4
+   }
+  },
+  {
+   "at": "end-3",
+   "pose": "crouch"
+  },
+  {
+   "at": "end",
+   "pose": "crouch"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "clip": "mia_crouch",
+ "about": "Crouching guard, breathing loop (FS_CROUCH). Feet stay where the standing guard has them.",
+ "frames": 40,
+ "loop": true,
+ "keys": [
+  {
+   "at": "start",
+   "pose": "crouch"
+  },
+  {
+   "at": "50%",
+   "pose": "crouch",
+   "pelvis_mm": [
+    0,
+    20,
+    -405
+   ],
+   "bones": {
+    "spine_02": [
+     10,
+     0,
+     0
+    ],
+    "head": [
+     -16,
+     20,
+     0
+    ],
+    "upperarm_l": [
+     -48,
+     0,
+     -62
+    ]
+   }
+  },
+  {
+   "at": "end+1",
+   "pose": "crouch"
+  }
+ ]
+}

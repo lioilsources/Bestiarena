@@ -13,4 +13,5 @@ než výstup modelu vstoupí do hry. **OVĚŘ** = licence převzatá z popisu mo
 | TRELLIS image-large | L40S | obrázek → síť (hrubý model) | MIT | zatím jen hrubý model |
 | UniRig (VAST-AI) articulation-xl | L40S | auto-rig sítě z TRELLIS | MIT | ne (kostru nahrazuje naše) |
 | BiRefNet | L40S | výřez pozadí konceptu pro TRELLIS | MIT **OVĚŘ** | ne |
+| MOSS-SoundEffect v2.0 (AiStack ai-audio) | SPARK, doplněk `audio-sfx` | zvuky zásahu, kroky, hlasy (`Tools/pipeline/gen_sfx.py`) | Apache-2.0 (podle služby) **OVĚŘ** | ano |
 | GVHMR, WHAM (plán) | L40S | video → pohyb | kód volný, tělové modely SMPL/SMPL-X jen nekomerčně | až po zápisu sem |

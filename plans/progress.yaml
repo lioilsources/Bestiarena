@@ -40,4 +40,9 @@ items:
   - {id: M4-1, milestone: M4, name: "dvě postavy, MVP, pak STOP", size: L, status: hotovo, done: 2026-12-26, evidence: "go run ./Tools/bestia ue assets (58 klipů, 50 zvuků); ue test (Bestia.Game.Anim); ue sheet (max 0,637 a 0,642 < 0,75); sim tourney --matches 100000 (meze kap. 2.6); docs/builds/b002.md (hráč b002: 4 z 5 opraveno); ue perf --packaged p95 8,9 ms; ue smoke pass. STOP: pad a dva lidi zkouší Olin."}
   - {id: M4a, milestone: M4, name: "assety: 29 klipů na postavu cestou C (8 úderů, pohyb, obrana, reakce, vstávání, prezentace), siluety pod 0,75, zvuky zásahu ze SPARKu", size: M, status: hotovo, done: 2026-12-26, evidence: "go run ./Tools/bestia anim check (58/58); run/assets/sheets/{mia,bestie}_mesh/ (max 0,651 a 0,609); run/assets/sfx/ (27 zvuků, 50 souborů, assets verify); handoff/M4-assets.md"}
   - {id: M5-1, milestone: M5, name: "plná šíře", size: L, status: todo}
+  - {id: M5b-1, milestone: M5, name: "obrazovky: výběr arény, proti, nástupy, stránky vítěze, výsledky, seznam úderů s galerií klipů, nastavení, přemapování kláves obou hráčů, klávesy v pauze", size: M, status: wip}
+  - {id: M5b-2, milestone: M5, name: "režimy: žebřík tří soubojů se závěrem postavy, filmařský režim (nejlepší z N, bez HUD, zpomalení)", size: S, status: wip}
+  - {id: M5b-3, milestone: M5, name: "kamery hodu, velkého úderu, zpomaleného KO a vítěze; hlášky z událostí jádra; ohnutí v témže snímku; stopy za končetinami", size: M, status: wip}
+  - {id: M5b-4, milestone: M5, name: "zvuk ze SPARKu: hlasatel, hudba na arénu, tón řetězu, zvuky rozhraní; dozvuk arény", size: S, status: wip}
+  - {id: M5b-5, milestone: M5, name: "arény dome, roof, grove s generovaným uměním (Qwen-Image) ve třech vzhledech", size: M, status: wip}
   - {id: M6-1, milestone: M6, name: "vydání", size: M, status: todo}

@@ -64,6 +64,14 @@ public:
 
 	static FString ControlsText();
 
+	/** Fight keys of the keyboard per player (M5b key rebinding), order of EBestiaBind: left right up down LP RP LK RK block. */
+	TArray<FKey> Bind[2];
+	void SetBindings(const TArray<FKey>& P1, const TArray<FKey>& P2);
+	/** A keyboard key that went down since the previous BeginFrame, or an invalid key (rebinding waits for one). */
+	FKey AnyKeyPressed() const { return FrameDown.Num() > 0 ? *FrameDown.CreateConstIterator() : FKey(); }
+	/** The current keys of a player as text for the pause screen. */
+	FString KeysText(int32 Player) const;
+
 private:
 	TMap<TPair<int32, FKey>, bool> Keys;
 	TSet<FKey> DownSince, FrameDown;
@@ -75,6 +83,6 @@ private:
 
 	int32 PlayerOfDevice(int32 Device, bool bAssign);
 	void Recompute();
-	static uint32 KeyboardBits(const FKey& Key, int32 Player);
+	uint32 KeyboardBits(const FKey& Key, int32 Player) const;
 	static uint32 PadBits(const FKey& Key);
 };

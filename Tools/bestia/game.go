@@ -20,10 +20,10 @@ import (
 )
 
 const (
-	arenaMap    = "/Game/Maps/Arena"
-	arenaFile   = "Content/Maps/Arena.umap"
-	engineReplayDir   = "Saved/BestiaReplays" // the engine test reads them here (internal disk, next to the project)
-	replayCount = 20
+	arenaMap        = "/Game/Maps/Arena"
+	arenaFile       = "Content/Maps/Arena.umap"
+	engineReplayDir = "Saved/BestiaReplays" // the engine test reads them here (internal disk, next to the project)
+	replayCount     = 20
 )
 
 // replaySpec is one simcli match of the engine replay set: fighters, controllers and a seed.
@@ -172,15 +172,28 @@ func (e engine) record(args []string) error {
 	}
 	n := seconds * 60
 	start := time.Now()
+	// --showcase: the autopilot tour (M5) from the title through the move list, settings and the ladder to the ending
+	// and film mode; it quits by itself, --seconds is then only the upper bound
+	showcase := hasFlag(args, "--showcase")
+	gameArgs := []string{"-BestiaMode=demo", "-BestiaSeed=" + seed, "-BestiaRecord=" + frames, fmt.Sprintf("-BestiaFrames=%d", n),
+		"-BestiaEvents=" + filepath.Join(dir, "events.jsonl")}
+	name := "demo"
+	if showcase {
+		gameArgs[0] = "-BestiaMode=title"
+		gameArgs = append(gameArgs, "-BestiaShowcase")
+		name = "showcase"
+	}
 	out, runErr := e.runGame(gameRun{name: "ue-record", resX: resX, resY: resY, packaged: packaged, limit: time.Duration(seconds*12+300) * time.Second,
-		args: []string{"-BestiaMode=demo", "-BestiaSeed=" + seed, "-BestiaRecord=" + frames, fmt.Sprintf("-BestiaFrames=%d", n),
-			"-BestiaEvents=" + filepath.Join(dir, "events.jsonl")}})
+		args: gameArgs})
 	capture := time.Since(start)
 	got, _ := filepath.Glob(filepath.Join(frames, "frame_*.jpg"))
+	if showcase && len(got) > 0 {
+		n = len(got)
+	}
 	if !bytes.Contains(out, []byte("BESTIA_SESSION_DONE")) || len(got) < n {
 		return fmt.Errorf("ue record: %d of %d frames, no BESTIA_SESSION_DONE (see run/ue-record.log): %v", len(got), n, runErr)
 	}
-	mp4 := filepath.Join(dir, fmt.Sprintf("demo-%ds.mp4", seconds))
+	mp4 := filepath.Join(dir, fmt.Sprintf("%s-%ds.mp4", name, n/60))
 	enc := time.Now()
 	if err := encodeVideo(frames, mp4); err != nil {
 		return err
@@ -202,7 +215,7 @@ func (e engine) record(args []string) error {
 	if err := os.WriteFile("run/record/latest.txt", []byte(mp4+"\n"), 0o644); err != nil {
 		return err
 	}
-	if dur < float64(seconds)-0.5 {
+	if dur < float64(n/60)-0.5 {
 		return fmt.Errorf("ue record: video is %.1f s, wanted %d s", dur, seconds)
 	}
 	return nil
@@ -433,4 +446,50 @@ func (e engine) sheet(args []string) error {
 	}
 	fmt.Printf("ue sheet: ok, no pair at or above %.2f\n", r.Threshold)
 	return nil
+}
+
+// soak: CPU against CPU with the whole presentation (intros, KO replays, winner pages, results) until --kos KO rounds
+// (plan M5: 100 KOs without a crash). Several presentation ticks per rendered frame keep it short.
+func (e engine) soak(args []string) error {
+	kos := 100
+	if s := flag(args, "--kos"); s != "" {
+		kos, _ = strconv.Atoi(s)
+	}
+	speed := "8"
+	if s := flag(args, "--speed"); s != "" {
+		speed = s
+	}
+	resX, resY, packaged, err := gameFlags(args, 1280, 720)
+	if err != nil {
+		return err
+	}
+	events, err := filepath.Abs("run/soak/events.jsonl")
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(events), 0o755); err != nil {
+		return err
+	}
+	_ = os.Remove(events)
+	start := time.Now()
+	out, runErr := e.runGame(gameRun{name: "ue-soak", resX: resX, resY: resY, packaged: packaged, limit: 3 * time.Hour,
+		args: []string{"-BestiaMode=demo", "-BestiaSeed=9", fmt.Sprintf("-BestiaKOs=%d", kos), "-BestiaSpeed=" + speed, "-BestiaEvents=" + events, "-BestiaFixedStep"}})
+	var got int
+	for _, line := range strings.Split(string(out), "\n") {
+		if i := strings.Index(line, "BESTIA_KOS "); i >= 0 {
+			fmt.Sscanf(line[i+len("BESTIA_KOS "):], "%d", &got)
+		}
+	}
+	matches := bytes.Count(mustRead(events), []byte(`"kind":"match_end"`))
+	labMetrics = map[string]any{"kos": got, "matches": matches, "seconds": roundTo(time.Since(start).Seconds(), 1), "packaged": packaged}
+	if got < kos || !bytes.Contains(out, []byte("BESTIA_SESSION_DONE")) {
+		return fmt.Errorf("ue soak: %d of %d KOs, %d matches (see run/ue-soak.log): %v", got, kos, matches, runErr)
+	}
+	fmt.Printf("ue soak: %d KOs in %d matches without a crash, %.0f s\n", got, matches, time.Since(start).Seconds())
+	return nil
+}
+
+func mustRead(p string) []byte {
+	b, _ := os.ReadFile(p)
+	return b
 }

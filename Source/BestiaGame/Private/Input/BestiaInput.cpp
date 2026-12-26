@@ -14,6 +14,8 @@ TSharedPtr<FBestiaInput> FBestiaInput::Install()
 	if (!GInput.IsValid())
 	{
 		GInput = MakeShared<FBestiaInput>();
+		GInput->Bind[0] = {EKeys::A, EKeys::D, EKeys::W, EKeys::S, EKeys::U, EKeys::I, EKeys::J, EKeys::K, EKeys::L};
+		GInput->Bind[1] = {EKeys::Left, EKeys::Right, EKeys::Up, EKeys::Down, EKeys::NumPadFour, EKeys::NumPadFive, EKeys::NumPadOne, EKeys::NumPadTwo, EKeys::NumPadZero};
 		if (FSlateApplication::IsInitialized())
 		{
 			FSlateApplication::Get().RegisterInputPreProcessor(GInput, 0);
@@ -45,38 +47,47 @@ FString FBestiaInput::ControlsText()
 		TEXT("Training: F1 capsules, F2 dummy action, F3 frame data, R reset positions");
 }
 
-uint32 FBestiaInput::KeyboardBits(const FKey& Key, int32 Player)
+uint32 FBestiaInput::KeyboardBits(const FKey& Key, int32 Player) const
 {
+	static const EBestiaAction Actions[] = {EBestiaAction::Left, EBestiaAction::Right, EBestiaAction::Up, EBestiaAction::Down, EBestiaAction::LP,
+		EBestiaAction::RP, EBestiaAction::LK, EBestiaAction::RK, EBestiaAction::Block};
 	uint32 B = 0;
+	const TArray<FKey>& Bound = Bind[Player];
+	for (int32 K = 0; K < Bound.Num() && K < UE_ARRAY_COUNT(Actions); ++K)
+	{
+		if (Key == Bound[K])
+		{
+			B |= Bit(Actions[K]);
+		}
+	}
 	if (Player == 0)
 	{
-		if (Key == EKeys::A) B |= Bit(EBestiaAction::Left);
-		if (Key == EKeys::D) B |= Bit(EBestiaAction::Right);
-		if (Key == EKeys::W) B |= Bit(EBestiaAction::Up);
-		if (Key == EKeys::S) B |= Bit(EBestiaAction::Down);
-		if (Key == EKeys::U) B |= Bit(EBestiaAction::LP) | Bit(EBestiaAction::Confirm);
-		if (Key == EKeys::I) B |= Bit(EBestiaAction::RP);
-		if (Key == EKeys::J) B |= Bit(EBestiaAction::LK);
-		if (Key == EKeys::K) B |= Bit(EBestiaAction::RK);
-		if (Key == EKeys::L) B |= Bit(EBestiaAction::Block);
+		// menus: P1's left punch confirms too (U by default), the fixed menu keys never move
+		if (Bound.Num() > 4 && Key == Bound[4]) B |= Bit(EBestiaAction::Confirm);
 		if (Key == EKeys::Enter || Key == EKeys::SpaceBar) B |= Bit(EBestiaAction::Confirm);
 		if (Key == EKeys::Escape) B |= Bit(EBestiaAction::Pause) | Bit(EBestiaAction::Back);
 		if (Key == EKeys::BackSpace) B |= Bit(EBestiaAction::Back);
 		if (Key == EKeys::P) B |= Bit(EBestiaAction::Pause);
 	}
-	else
-	{
-		if (Key == EKeys::Left) B |= Bit(EBestiaAction::Left);
-		if (Key == EKeys::Right) B |= Bit(EBestiaAction::Right);
-		if (Key == EKeys::Up) B |= Bit(EBestiaAction::Up);
-		if (Key == EKeys::Down) B |= Bit(EBestiaAction::Down);
-		if (Key == EKeys::NumPadFour) B |= Bit(EBestiaAction::LP);
-		if (Key == EKeys::NumPadFive) B |= Bit(EBestiaAction::RP);
-		if (Key == EKeys::NumPadOne) B |= Bit(EBestiaAction::LK);
-		if (Key == EKeys::NumPadTwo) B |= Bit(EBestiaAction::RK);
-		if (Key == EKeys::NumPadZero) B |= Bit(EBestiaAction::Block);
-	}
 	return B;
+}
+
+void FBestiaInput::SetBindings(const TArray<FKey>& P1, const TArray<FKey>& P2)
+{
+	Bind[0] = P1;
+	Bind[1] = P2;
+	Recompute();
+}
+
+FString FBestiaInput::KeysText(int32 Player) const
+{
+	static const TCHAR* const Names[] = {TEXT("left"), TEXT("right"), TEXT("up"), TEXT("down"), TEXT("LP"), TEXT("RP"), TEXT("LK"), TEXT("RK"), TEXT("block")};
+	FString Out;
+	for (int32 K = 0; K < Bind[Player].Num() && K < UE_ARRAY_COUNT(Names); ++K)
+	{
+		Out += FString::Printf(TEXT("%s%s %s"), K ? TEXT("   ") : TEXT(""), Names[K], *Bind[Player][K].GetDisplayName(false).ToString());
+	}
+	return Out;
 }
 
 uint32 FBestiaInput::PadBits(const FKey& Key)

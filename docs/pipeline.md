@@ -34,6 +34,8 @@ Log Blenderu: `run/logs/anim-*.log`. Python vždy s `-I`.
 | `Tools/pipeline/render_sheets.py` | arch 8 snímků na klip, arch siluet v okamžiku zásahu a jejich překryv |
 | `Tools/pipeline/conform_mesh.py` | síť z L40S (TRELLIS + UniRig) převedená na naši kostru a znovu navážená (člověk i čtyřnožec) |
 | `Tools/pipeline/spark_actor.py` | cesta A: herecká videa Wan 2.2 na SPARKu |
+| `Tools/pipeline/gen_arena.py` | arény M5: pozadí, podlaha a stěna každé arény ve třech vzhledech (anime, pbr, lowpoly), Qwen-Image na SPARKu → `run/assets/arenas/<aréna>/<vzhled>/` |
+| `Tools/pipeline/gen_audio.py` | hudba (ACE-Step), hlasatel (Kokoro) a zvuky rozhraní a řetězu (MOSS) ze SPARKu → `run/assets/audio/{music,announcer,ui}/` |
 
 **Kostra v JSON.** Souřadnice v mm, osy Blenderu: Z nahoru, postava hledí do −Y, levá strana je +X.
 Natočení kostí (`roll`) je automatické: lokální X je boční pant (svět +X) u všech kostí mimo osu X, paže mají

@@ -1,4 +1,4 @@
-# Hra (M2 šedá, M4 postavy)
+# Hra (M2 šedá, M4 postavy, M5 plná šíře)
 
 Hra běží v mapě `/Game/Maps/Arena`, kterou staví `ue levels` (commandlet, nic ručně). Boj počítá jádro,
 Unreal jen kreslí, čte vstup a měří. Kód: `Source/BestiaGame/` (`BestiaSession` smyčka a obrazovky,
@@ -16,6 +16,35 @@ počítadla), pohyb kořene klipu se zahodí, tělo stojí tam, kde ho má jádr
 Aréna `dome`: kruhová hala, svítící hrana kousek vně okraje jádra (tělo nikdy nepřesáhne čáru), stěna s pásy světla,
 kopule z žeber. Zásah = jiskry a záblesk (oranžová zásah, žlutá kontra, modrá kryt) z místa úderu, zvuk úderu, zásahu
 a hlasu; výsledek kola nejde odmáčknout dřív než po 1,5 s.
+
+## Plná šíře (M5b)
+
+Kód: `BestiaFlow.cpp` (obrazovky, autopilot přehlídky, HUD), `BestiaCinema.cpp` (arény, zvuk, hlášky, kamery,
+zpomalené KO, ohnutí, stopy), `BestiaPresent.h` (data prezentace, nastavení a klávesy, filmařský režim). Data:
+`Data/anim/present.json` (hlášky, kamery, ohnutí, stopy, velké údery, žebřík, film), `Data/arenas/*.json` (světlo,
+mlha, dozvuk, hudba, dlaždice textur), `Data/texts/endings.json` (závěry a hlášky vítěze). Jádro nic z toho nečte.
+
+- **Obrazovky:** titul → výběr postav (a obtížnosti) → výběr arény a vzhledu (aréna se mění naživo) → „proti“ →
+  nástupy obou bojovníků s vlastní kamerou (potvrzení přeskočí) → boj → stránka vítěze (klip výhry, kamera, hláška)
+  → výsledky se statistikou (zásahy, kryty, protiúdery, vyhození, hody, nejdelší řetěz). Seznam úderů čte přímo
+  `Data/moves` (nový úder se ukáže bez kódu) a potvrzením pouští galerii všech klipů postavy. Nastavení: hlasitosti,
+  hlasatel, tlačítko krytu (rozhodnutí 5), zpomalené KO, stopy, vzhled arén (rozhodnutí 4: anime, pbr, lowpoly),
+  obtížnost; přemapování kláves obou hráčů (potvrdit, stisknout klávesu, Esc zruší, kolize se prohodí). Ukládá se do
+  `Saved/Bestia/settings.json`. Pauza ukazuje klávesy obou hráčů.
+- **Režimy:** žebřík tří soubojů (`present.json`: soupeř, obtížnost, aréna), prohra = opakovat, po třetí výhře závěr
+  postavy. Filmařský režim: odsimuluje 16 zápasů CPU, vybere nejdramatičtější (řetězy, protiúdery, vyhození, těsný
+  konec), přehraje ho bez HUD s pruhy, velké okamžiky zpomalí; podklad pro trailer (M6). Proti CPU, dva hráči,
+  trénink, ukázka a přehrávání zůstaly.
+- **Kamery:** nástup, hod (nízko z boku), velký úder (přes rameno, `big_moves` nebo kontext `power`), poslední úder
+  KO zpomaleně třikrát s vlastní kamerou z historie kola, vítěz, výběr, prohlídka arény, závěr. Přechody se prolínají.
+- **Hlášky a ohnutí:** COUNTER, LAUNCH, CLEAN HIT (zásah na konci dosahu úderu, čtení enginu), THROW BREAK, WALL HIT
+  a GUARD BREAK (napojí se na události jádra z M5a) přijedou ze strany útočníka; zasažený se ohne v páteři v témže
+  snímku (vysoký zásah dozadu, střední a nízký dopředu), pak se ohnutí vytratí.
+- **Zvuk a efekty:** hlasatel (kola, boj, KO, čas, perfect, vítěz, hlášky), hudba na arénu a pro titul a závěr,
+  tón stoupající s každým zásahem řetězu, dozvuk podle arény, stopy za končetinou během úderu.
+- **Arény:** `dome` (karanténní hala), `roof` (přistávací plocha na střeše nad vymyšleným městem za soumraku),
+  `grove` (zatopený kamenný dvůr chrámu v džungli v noci). Geometrie z `ue levels` s tagem `arena_<id>`, textury
+  ve třech vzhledech z `ue assets` (`/Game/Arenas/<id>/T_<id>_<vzhled>_<část>`), vše vlastní návrh.
 
 ## Ovládání
 
@@ -55,10 +84,14 @@ go run ./Tools/bestia ue perf [--res 1920x1200] [--packaged] # čas snímku p50/
 go run ./Tools/bestia ue play skript.txt [--out DIR]  # skriptovaný vstup se snímky (soudce hráč)
 go run ./Tools/bestia ue sheet [--packaged]          # arch siluet úderů na meshi, brána: žádná dvojice nad 0,75 -> run/sheet/
 go run ./Tools/bestia ue mcp game                     # BestiaToolset v PIE: stav, kroky, záznam, snímek
+go run ./Tools/bestia ue record --showcase [--seconds N]  # přehlídka M5: titul, seznam úderů s galerií klipů, nastavení,
+                                                      # žebřík až po závěr, film; konec sama -> run/record/<čas>/showcase-*.mp4
+go run ./Tools/bestia ue soak [--kos 100] [--speed 8] # CPU proti CPU s celou prezentací do 100 KO bez pádu
 ```
 
 Hra bez okna: `-AgentMode` (render mimo obrazovku) a přepínače `-Bestia…` popsané v `BestiaSession.h`
-(`-BestiaMode=title|vs|versus|training|demo|replay`, `-BestiaReplay=`, `-BestiaScript=`, `-BestiaEvents=`,
+(`-BestiaMode=title|vs|versus|training|demo|replay|ladder|film`, `-BestiaArena=`, `-BestiaStyle=`, `-BestiaShowcase`,
+`-BestiaKOs=`, `-BestiaSpeed=`, `-BestiaNoIntro`, `-BestiaReplay=`, `-BestiaScript=`, `-BestiaEvents=`,
 `-BestiaRecord=`, `-BestiaPerf=`, `-BestiaFrames=`, `-BestiaFixedStep`, `-BestiaQuitOnMatchEnd`).
 
 ## Skript vstupu (`ue play`)

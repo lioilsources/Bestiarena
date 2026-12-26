@@ -4,8 +4,11 @@
 #include "AnimationRuntime.h"
 #include "Dom/JsonObject.h"
 #include "Engine/SkeletalMesh.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Animation/Skeleton.h"
 #include "Misc/PackageName.h"
+#include "AssetRegistry/AssetRegistryModule.h"
+#include "AssetRegistry/IAssetRegistry.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
 
@@ -141,6 +144,21 @@ bool FBestiaClipSet::Load(const FighterDef& Def, const FBestiaAnimConfig& InConf
 			MissingNames.Add(Name);
 		}
 	}
+	// every clip in the fighter's folder, also those no state names (selection, taunts, extra reactions: M5 has 83)
+	{
+		TArray<FAssetData> Found;
+		IAssetRegistry& Reg = FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry")).Get();
+		Reg.GetAssetsByPath(FName(*FString::Printf(TEXT("/Game/Fighters/%s/Anims"), *Code)), Found, false);
+		const FString Prefix = Code + TEXT("_");
+		for (const FAssetData& A : Found)
+		{
+			const FString Name = A.AssetName.ToString();
+			if (Name.StartsWith(Prefix))
+			{
+				LoadClip(Name.Mid(Prefix.Len()));
+			}
+		}
+	}
 	for (const auto& Kv : InConfig.States)
 	{
 		bool bAny = false;
@@ -167,6 +185,14 @@ void FBestiaClipSet::Collect(TArray<TObjectPtr<UObject>>& Out) const
 	{
 		Out.Add(Kv.Value);
 	}
+}
+
+TArray<FString> FBestiaClipSet::ClipNames() const
+{
+	TArray<FString> Out;
+	Clips.GetKeys(Out);
+	Out.Sort();
+	return Out;
 }
 
 UAnimSequence* FBestiaClipSet::Find(const FString& Name) const
@@ -283,6 +309,10 @@ FBestiaClipPick FBestiaClipSet::Pick(const MatchState& S, const GameData& D, int
 		case ETime::Last: Frame = Frames - 1.f; break;
 		default: break;
 		}
+		if (Mode != ETime::Last && Mode != ETime::Normalized)
+		{
+			Frame += Ctx.SubFrame;
+		}
 		P.Frame = FMath::Clamp(Frame, 0.f, Frames - 1.f);
 	}
 	P.Clip = Clip;
@@ -313,6 +343,37 @@ void UBestiaAnimInstance::Show(const FBestiaClipPick& Pick, int32 BlendFrames)
 	Alpha = PrevClip ? 1.f - static_cast<float>(FadeLeft) / FadeLen : 1.f;
 }
 
+void UBestiaAnimInstance::SetupBend(const TArray<FName>& Bones, const TArray<float>& Weights)
+{
+	BendBones.Reset();
+	BendAxes.Reset();
+	BendWeights.Reset();
+	const USkeletalMeshComponent* Comp = GetSkelMeshComponent();
+	const USkeletalMesh* Mesh = Comp ? Comp->GetSkeletalMeshAsset() : nullptr;
+	if (!Mesh)
+	{
+		return;
+	}
+	const FReferenceSkeleton& Ref = Mesh->GetRefSkeleton();
+	for (int32 K = 0; K < Bones.Num(); ++K)
+	{
+		const int32 Index = Ref.FindBoneIndex(Bones[K]);
+		if (Index == INDEX_NONE)
+		{
+			continue;
+		}
+		// the bone's reference rotation in component space; the mesh faces +Y, so its side axis is X
+		FQuat Cs = FQuat::Identity;
+		for (int32 B = Index; B != INDEX_NONE; B = Ref.GetParentIndex(B))
+		{
+			Cs = Ref.GetRefBonePose()[B].GetRotation() * Cs;
+		}
+		BendBones.Add(Bones[K]);
+		BendAxes.Add(Cs.Inverse().RotateVector(FVector(1, 0, 0)).GetSafeNormal());
+		BendWeights.Add(Weights.IsValidIndex(K) ? Weights[K] : 0.3f);
+	}
+}
+
 FAnimInstanceProxy* UBestiaAnimInstance::CreateAnimInstanceProxy()
 {
 	return new FBestiaAnimProxy(this);
@@ -327,6 +388,13 @@ void FBestiaAnimProxy::PreUpdate(UAnimInstance* InAnimInstance, float DeltaSecon
 	CurFrame = A->CurFrame;
 	PrevFrame = A->PrevFrame;
 	Alpha = A->Alpha;
+	BendDeg = A->BendDeg;
+	if (BendBones.Num() != A->BendBones.Num())
+	{
+		BendBones = A->BendBones;
+		BendAxes = A->BendAxes;
+		BendWeights = A->BendWeights;
+	}
 }
 
 bool FBestiaAnimProxy::Evaluate(FPoseContext& Output)
@@ -363,6 +431,27 @@ bool FBestiaAnimProxy::Evaluate(FPoseContext& Output)
 		FAnimationPoseData MixedData(Mixed);
 		FAnimationRuntime::BlendTwoPosesTogether(FAnimationPoseData(Output), FAnimationPoseData(Old), Alpha, MixedData);
 		Output = Mixed;
+	}
+	// hit bend: the spine gives way the frame the hit lands (plan ch. 1.3), on top of whatever the clip shows
+	if (FMath::Abs(BendDeg) > 0.01f)
+	{
+		const FBoneContainer& Bones = Output.Pose.GetBoneContainer();
+		const FReferenceSkeleton& Ref = Bones.GetReferenceSkeleton();
+		for (int32 K = 0; K < BendBones.Num(); ++K)
+		{
+			const int32 MeshIndex = Ref.FindBoneIndex(BendBones[K]);
+			if (MeshIndex == INDEX_NONE)
+			{
+				continue;
+			}
+			const FCompactPoseBoneIndex C = Bones.MakeCompactPoseIndex(FMeshPoseBoneIndex(MeshIndex));
+			if (!C.IsValid())
+			{
+				continue;
+			}
+			FTransform& T = Output.Pose[C];
+			T.SetRotation((T.GetRotation() * FQuat(BendAxes[K], FMath::DegreesToRadians(BendDeg * BendWeights[K]))).GetNormalized());
+		}
 	}
 	return true;
 }

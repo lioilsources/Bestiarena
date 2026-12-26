@@ -23,6 +23,9 @@ sim_test_s:
     - value: "8.7"
       at: 2026-12-26T21:23
       commit: 2ff58c2
+    - value: "8.6"
+      at: 2026-12-26T22:43
+      commit: 782cb55
 ue_build_s:
     - value: "1881.8"
       at: 2026-12-25T19:27
@@ -99,6 +102,9 @@ ue_build_s:
     - value: "41.4"
       at: 2026-12-26T22:01
       commit: 2ff58c2
+    - value: "44.9"
+      at: 2026-12-26T23:13
+      commit: 782cb55
 ue_levels_s:
     - value: "2023.8"
       at: 2026-12-25T20:01
@@ -115,6 +121,9 @@ ue_levels_s:
     - value: "137.0"
       at: 2026-12-26T21:52
       commit: 2ff58c2
+    - value: "112.6"
+      at: 2026-12-26T23:15
+      commit: 782cb55
 ue_mcp_s:
     - value: "292.4"
       at: 2026-12-26T13:56
@@ -214,3 +223,6 @@ ue_test_s:
     - value: "105.5"
       at: 2026-12-26T22:05
       commit: 2ff58c2
+    - value: "62.6"
+      at: 2026-12-26T23:17
+      commit: 782cb55

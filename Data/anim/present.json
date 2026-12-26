@@ -1,0 +1,32 @@
+{
+  "about": "Presentation (M5b): callouts, announcer lines, cameras, hit bend, trails, music and the ladder. Visual and audio only: nothing here reaches the fight core. Events are the core's (state names in BestiaSession.cpp); clean is judged by the engine (a hit at the far end of the move's reach).",
+  "callouts": {
+    "counter": { "text": "COUNTER", "color": [1.0, 0.85, 0.2], "line": "counter" },
+    "launch": { "text": "LAUNCH", "color": [0.35, 0.85, 1.0], "line": "launch" },
+    "wall": { "text": "WALL HIT", "color": [1.0, 0.45, 0.3], "line": "wall" },
+    "clean": { "text": "CLEAN HIT", "color": [0.6, 1.0, 0.5], "line": "clean" },
+    "break": { "text": "THROW BREAK", "color": [0.85, 0.85, 1.0], "line": "" },
+    "guard_break": { "text": "GUARD BREAK", "color": [1.0, 0.35, 0.6], "line": "great" }
+  },
+  "clean_reach_pct": 82,
+  "announcer_gap_frames": 50,
+  "bend": {
+    "bones": ["spine_02", "spine_03", "neck_01"],
+    "weights": [0.5, 0.35, 0.25],
+    "degrees": { "light": 14, "heavy": 24 },
+    "frames": 12
+  },
+  "trails": { "frames": 9, "mia": [0.3, 1.6, 4.0], "bestie": [4.0, 0.6, 2.4] },
+  "camera": {
+    "throw_dist": 360, "big_dist": 300, "ko_dist": 330, "win_dist": 280, "intro_dist": 260,
+    "ko_replay_frames": 42, "ko_slowmo": 3, "blend_frames": 12
+  },
+  "big_moves": ["mia.st_rk", "bestie.maul"],
+  "music": { "title": "title", "ending": "ending", "volume": 0.45 },
+  "ladder": [
+    { "opponent": "other", "ai": "easy", "arena": "dome" },
+    { "opponent": "mirror", "ai": "medium", "arena": "roof" },
+    { "opponent": "other", "ai": "hard", "arena": "grove" }
+  ],
+  "film": { "candidates": 16, "max_matches": 1, "slowmo": 2 }
+}

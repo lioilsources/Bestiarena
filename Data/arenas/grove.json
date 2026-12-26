@@ -1,0 +1,15 @@
+{
+  "id": "grove",
+  "name": "Glowroot Court",
+  "about": "Flooded stone courtyard of an invented jungle temple at night, glowing moss and roots (M5). Visual only.",
+  "music": "grove",
+  "floor_tile": 3.0,
+  "wall_tile": 1.0,
+  "backdrop_tile": [6.0, 1.0],
+  "light": {
+    "sun_pitch": -35, "sun_yaw": 120, "sun_intensity": 1.6, "sun_color": [0.55, 0.7, 1.0],
+    "sky_intensity": 0.5, "fill_intensity": 320, "fill_color": [0.4, 1.0, 0.8],
+    "fog_density": 0.035, "fog_color": [0.05, 0.14, 0.14]
+  },
+  "reverb": { "decay_s": 1.8, "density": 0.6, "diffusion": 1.0, "gain": 0.32, "send": 0.3 }
+}

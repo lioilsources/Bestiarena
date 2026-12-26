@@ -998,6 +998,12 @@ void ABestiaSession::StepOnce()
 		return;
 	}
 	MatchState& S = Match.State;
+	// a KO stays on screen: the core's short pause waits here first, no input reaches it meanwhile (b002-02)
+	if (KoHold > 0)
+	{
+		--KoHold;
+		return;
+	}
 	const int32 RoundBefore = S.round;
 	const bool bPauseBefore = S.pause > 0;
 	InputMask P1 = HumanMask(0);
@@ -1014,6 +1020,10 @@ void ABestiaSession::StepOnce()
 	const MatchState Before = S;
 	Match.Step(P1, P2);
 	AudioVisualEvents(Before);
+	if (Before.pause == 0 && S.pause > 0)
+	{
+		KoHold = KoHoldFrames;
+	}
 	if (FBestiaInput* In = FBestiaInput::Get())
 	{
 		In->ConsumeLatches();
@@ -1141,6 +1151,13 @@ void ABestiaSession::UpdatePuppets()
 {
 	const GameData& D = Match.Data();
 	const MatchState& St = Match.State;
+	// frames since the round ended: the core stands still in its pause and after the match, the KO and win clips do not
+	const bool bRoundOver = St.pause > 0 || St.winner >= 0;
+	if (bRoundOver && !bWasOver)
+	{
+		EndStart = GameFrame;
+	}
+	bWasOver = bRoundOver;
 	for (int32 I = 0; I < 2; ++I)
 	{
 		const int32 Def = St.f[I].def;
@@ -1171,7 +1188,9 @@ void ABestiaSession::UpdatePuppets()
 			Body->SetWorldScale3D(FVector(Fc.Scale));
 			AnimCtx[I].GameFrame = GameFrame;
 			AnimCtx[I].bIntro = IntroFrames > 0;
-			AnimCtx[I].bWinner = St.pause > 0 && (St.round_winner == I);
+			const bool bOver = St.pause > 0 || St.winner >= 0;
+			AnimCtx[I].bWinner = bOver && (St.winner >= 0 ? St.winner == I : St.round_winner == I);
+			AnimCtx[I].EndFrames = bOver ? static_cast<int32>(GameFrame - EndStart) : -1;
 			UBestiaAnimInstance* Anim = Cast<UBestiaAnimInstance>(Body->GetAnimInstance());
 			if (Anim)
 			{
@@ -1617,7 +1636,8 @@ void ABestiaSession::DrawFightHud(UCanvas* C, float S)
 			const float PX = I == 0 ? X + BarW - (K + 1) * 26.f * S : X + K * 26.f * S + 6 * S;
 			Box(C, PX, Top + BarH + 10 * S, 18 * S, 18 * S, K < F.wins ? FLinearColor(1.f, 0.75f, 0.2f) : FLinearColor(0.2f, 0.2f, 0.2f, 0.8f));
 		}
-		if (F.combo_hits >= 2)
+		// the combo count belongs to the fight: not over the KO pause or the result (b002-03)
+		if (F.combo_hits >= 2 && Phase == EBestiaPhase::Fight && Match.State.pause == 0 && Match.State.winner < 0 && KoHold == 0)
 		{
 			Text(C, FString::Printf(TEXT("%d HITS"), F.combo_hits), I == 0 ? W - 60.f * S : 60.f * S, H * 0.3f, 1.3f * S, FLinearColor(1.f, 0.6f, 0.2f), I == 0 ? 1.f : 0.f);
 		}

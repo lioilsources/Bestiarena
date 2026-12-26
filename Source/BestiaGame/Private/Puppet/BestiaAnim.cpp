@@ -201,10 +201,16 @@ FBestiaClipPick FBestiaClipSet::Pick(const MatchState& S, const GameData& D, int
 	FName Key = TEXT("idle");
 	auto Normalized = [&](FName K) { Key = K; Mode = ETime::Normalized; };
 
-	if (S.pause > 0 && Ctx.bWinner && F.state != FS_KO && F.state != FS_DOWN)
+	if (Ctx.EndFrames >= 0 && F.health == 0)
+	{
+		// the loser falls and stays down while the core waits (b002-01)
+		Key = TEXT("ko");
+		Frame = static_cast<float>(Ctx.EndFrames);
+	}
+	else if (Ctx.EndFrames >= 0 && Ctx.bWinner && F.state != FS_KO && F.state != FS_DOWN)
 	{
 		Key = TEXT("win");
-		Frame = static_cast<float>(ROUND_PAUSE - S.pause);
+		Frame = static_cast<float>(FMath::Max(0, Ctx.EndFrames - 20));
 	}
 	else if (Ctx.bIntro)
 	{
@@ -256,7 +262,7 @@ FBestiaClipPick FBestiaClipSet::Pick(const MatchState& S, const GameData& D, int
 		case FS_GETUP: Normalized(TEXT("getup")); break;
 		case FS_ROLL: Normalized(TEXT("roll")); break;
 		case FS_RECOVER: Normalized(TEXT("recover")); break;
-		case FS_KO: Key = TEXT("ko"); Frame = static_cast<float>(F.sf + 20); break;
+		case FS_KO: Key = TEXT("ko"); Frame = static_cast<float>(FMath::Max(Ctx.EndFrames, 0)); break;
 		default: break;
 		}
 	}
@@ -334,6 +340,19 @@ bool FBestiaAnimProxy::Evaluate(FPoseContext& Output)
 		FAnimationPoseData Data(Into);
 		const double Time = FMath::Clamp(static_cast<double>(Frame) / 60.0, 0.0, static_cast<double>(Seq->GetPlayLength()));
 		Seq->GetAnimationPose(Data, FAnimExtractContext(Time, false));
+		// the core moves the fighter: the clip's root travel (walk, dash, the jump arc) is dropped so the body stays
+		// on the core's spot. The root's turn since the clip's first frame stays (a KO topples the whole body over the
+		// root, b002-01), applied on top of the mesh's own root (the import may give it an axis turn).
+		if (Into.Pose.GetNumBones() > 0)
+		{
+			const FCompactPoseBoneIndex Root(0);
+			FTransform First;
+			Seq->GetBoneTransform(First, FSkeletonPoseBoneIndex(0), FAnimExtractContext(0.0, false), false);
+			const FQuat Turn = Into.Pose[Root].GetRotation() * First.GetRotation().Inverse();
+			FTransform Out = Into.Pose.GetRefPose(Root);
+			Out.SetRotation((Turn * Out.GetRotation()).GetNormalized());
+			Into.Pose[Root] = Out;
+		}
 	};
 	Sample(Cur, CurFrame, Output);
 	if (Prev && Alpha < 1.f)
@@ -344,12 +363,6 @@ bool FBestiaAnimProxy::Evaluate(FPoseContext& Output)
 		FAnimationPoseData MixedData(Mixed);
 		FAnimationRuntime::BlendTwoPosesTogether(FAnimationPoseData(Output), FAnimationPoseData(Old), Alpha, MixedData);
 		Output = Mixed;
-	}
-	// the core moves the fighter: the clip's root travel (walk, dash) is dropped so the body stays on the core's spot
-	if (Output.Pose.GetNumBones() > 0)
-	{
-		const FCompactPoseBoneIndex RootIndex(0);
-		Output.Pose[RootIndex] = Output.Pose.GetRefPose(RootIndex);
 	}
 	return true;
 }

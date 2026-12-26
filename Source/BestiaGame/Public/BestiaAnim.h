@@ -35,6 +35,7 @@ struct FBestiaAnimContext
 	bool bIntro = false;    // round intro
 	bool bWinner = false;   // won the round that just ended
 	int64 GameFrame = 0;    // free-running frame counter for loops
+	int32 EndFrames = -1;   // game frames since the round ended (KO, win), -1 while it runs
 };
 
 /** Settings of Data/anim/clips.json shared by all fighters. */

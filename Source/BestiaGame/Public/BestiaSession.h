@@ -168,6 +168,10 @@ private:
 	bool bManualStep = false;
 	int32 IntroFrames = 0;
 	int32 ResultFrames = 0;
+	int32 KoHold = 0;                     // game frames the KO stays before the core's pause runs
+	static constexpr int32 KoHoldFrames = 90;
+	int64 EndStart = 0;                   // game frame the round ended (KO and win clips run from it)
+	bool bWasOver = false;
 	int32 Flash[2] = {0, 0};
 	int32 FlashKind[2] = {0, 0};
 	int32 LastEventFrame[2] = {-1000, -1000};

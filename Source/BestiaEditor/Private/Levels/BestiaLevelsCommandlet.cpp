@@ -203,7 +203,8 @@ namespace
 		Ring(R * 0.42f, 0.8f, 48, 3.f, 0.8f, 0.6f, Cyan);  // decor ring around the centre
 		Shape(World, Cylinder, Edge, FVector(0, 0, 0.2f), FVector(0.25f, 0.25f, 0.01f)); // centre mark
 		// barrier ring with gaps, the wall of panels, light strips
-		Ring(EdgeR + 380.f, 40.f, 24, 25.f, 80.f, 0.8f, Barrier);
+		// the barrier stands right behind the edge line: the edge of the fight reads as a wall, not as open floor (b002-04)
+		Ring(EdgeR + 45.f, 30.f, 32, 20.f, 60.f, 0.86f, Barrier);
 		for (int32 K = 0; K < 36; ++K)
 		{
 			const float A = 2.f * PI * K / 36, A2 = 2.f * PI * (K + 0.5f) / 36;

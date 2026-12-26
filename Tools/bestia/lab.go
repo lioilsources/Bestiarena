@@ -83,7 +83,7 @@ func labRecord(args []string, d time.Duration, runErr error) {
 		r.Engine = engineVersion()
 	}
 	if runErr != nil {
-		r.Error = firstLine(runErr.Error())
+		r.Error = publicText(firstLine(runErr.Error()))
 	}
 	if err := appendJSONLine(labRuns, r); err != nil {
 		fmt.Fprintln(os.Stderr, "bestia: lab log:", err)
@@ -125,6 +125,18 @@ func repoRelative(v any) any {
 func roundTo(v float64, digits int) float64 {
 	f, _ := strconv.ParseFloat(strconv.FormatFloat(v, 'f', digits, 64), 64)
 	return f
+}
+
+// publicText drops the checkout and home paths from a message: the run log is in a public repo.
+func publicText(s string) string {
+	if wd, err := os.Getwd(); err == nil {
+		s = strings.ReplaceAll(s, wd+"/", "")
+		s = strings.ReplaceAll(s, wd, ".")
+	}
+	if home, err := os.UserHomeDir(); err == nil && home != "" {
+		s = strings.ReplaceAll(s, home, "~")
+	}
+	return s
 }
 
 func firstLine(s string) string {

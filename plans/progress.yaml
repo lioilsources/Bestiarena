@@ -14,9 +14,9 @@ items:
   - {id: M0-1, milestone: M0, name: "repo, konvence, CLAUDE.md, README, CI na Linuxu pro sim test", size: S, status: hotovo, done: 2026-12-25, evidence: ".github/workflows/ci.yml; go run ./Tools/bestia sim test"}
   - {id: M0-2, milestone: M0, name: "jádro BestiaSim (pevný krok, otisk stavu) a simcli", size: S, status: hotovo, done: 2026-12-25, evidence: "go run ./Tools/bestia sim test"}
   - {id: M0-3, milestone: M0, name: "bestia: doctor, data check, sim, ue, test, progress; čekání na cizí engine", size: M, status: hotovo, done: 2026-12-25, evidence: "go test ./Tools/bestia; go run ./Tools/bestia doctor"}
-  - {id: M0-4, milestone: M0, name: "projekt z textu, tři moduly, ue build bez okna", size: M, status: todo}
-  - {id: M0-5, milestone: M0, name: "prázdná mapa z commandletu s vlastní značkou", size: S, status: todo}
-  - {id: M0-6, milestone: M0, name: "ue test: automation test a shoda otisků se simcli", size: S, status: todo}
+  - {id: M0-4, milestone: M0, name: "projekt z textu, tři moduly, ue build bez okna", size: M, status: hotovo, done: 2026-12-25, evidence: "go run ./Tools/bestia ue build (1882 s první překlad, docs/lab/runs.jsonl)"}
+  - {id: M0-5, milestone: M0, name: "prázdná mapa z commandletu s vlastní značkou", size: S, status: hotovo, done: 2026-12-25, evidence: "go run ./Tools/bestia ue levels (BESTIA_LEVELS_OK)"}
+  - {id: M0-6, milestone: M0, name: "ue test: automation test a shoda otisků se simcli", size: S, status: hotovo, done: 2026-12-25, evidence: "go run ./Tools/bestia ue test (2 prošly, 5/5 otisků = simcli)"}
   - {id: M0-7, milestone: M0, name: "balíček pro Mac, běh s -AgentMode do result.json", size: M, status: todo}
   - {id: M0-8, milestone: M0, name: "MCP na 8018: nástroje, krychle, snímek, klávesa", size: M, status: todo}
   - {id: M0-10, milestone: M0, name: "laboratoř: každý build, test a balíček do docs/lab/runs.jsonl, bestia lab log a lab report", size: S, status: hotovo, done: 2026-12-25, evidence: "docs/lab/runs.jsonl; go test ./Tools/bestia (TestLabReport)"}

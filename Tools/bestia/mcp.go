@@ -27,6 +27,7 @@ type mcpClient struct {
 	session, proto string
 	next           int
 	http           *http.Client
+	direct         map[string]bool // tool names tools/list shows, filled on first toolsetTool call
 }
 
 func newMCPClient() *mcpClient {

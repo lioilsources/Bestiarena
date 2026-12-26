@@ -5,6 +5,8 @@
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Animation/AnimSequence.h"
+#include "Animation/Skeleton.h"
+#include "Engine/SkeletalMesh.h"
 
 #include "BestiaAnim.h"
 #include "BestiaMatch.h"
@@ -38,6 +40,7 @@ bool FBestiaAnimTest::RunTest(const FString&)
 		if (Sets[F].Load(D.fighters[F], Config))
 		{
 			++WithMesh;
+			TestNotNull(FString(UTF8_TO_TCHAR(D.fighters[F].code)) + TEXT(" mesh has its skeleton"), Sets[F].Mesh()->GetSkeleton());
 			TestEqual(FString(UTF8_TO_TCHAR(D.fighters[F].code)) + TEXT(" clips missing: ") + FString::Join(Sets[F].Missing(), TEXT(", ")), Sets[F].Missing().Num(), 0);
 		}
 	}

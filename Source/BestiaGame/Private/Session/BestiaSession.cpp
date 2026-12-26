@@ -6,6 +6,8 @@
 #include "CanvasItem.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Animation/AnimSequence.h"
+#include "Animation/Skeleton.h"
 #include "Kismet/GameplayStatics.h"
 #include "Sound/SoundBase.h"
 #include "DrawDebugHelpers.h"
@@ -173,7 +175,6 @@ void ABestiaSession::CreateVisuals()
 			(Kind == 0 ? Cylinders : Spheres).Add(C);
 		}
 		USkeletalMeshComponent* Body = NewObject<USkeletalMeshComponent>(this);
-		Body->SetAnimInstanceClass(UBestiaAnimInstance::StaticClass());
 		Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		Body->SetupAttachment(RootComponent);
 		Body->SetVisibility(false);
@@ -293,7 +294,7 @@ void ABestiaSession::SpawnHit(const FVector& At, int32 Kind, float Strength)
 	Fl.bFlash = true;
 	Fl.MaxLife = Fl.Life = 8;
 	Fl.Kind = Kind;
-	Fl.Size = 0.25f + 0.35f * Strength;
+	Fl.Size = 0.1f + 0.1f * Strength;
 	Sparks.Add(Fl);
 	if (Sparks.Num() > 256)
 	{
@@ -321,7 +322,7 @@ void ABestiaSession::UpdateSparks()
 		const float T = static_cast<float>(Sp.Life) / Sp.MaxLife;
 		if (Sp.bFlash)
 		{
-			Balls[Sp.Kind].Add(FTransform(FQuat::Identity, Sp.Pos, FVector(Sp.Size * (1.6f - T))));
+			Balls[Sp.Kind].Add(FTransform(FQuat::Identity, Sp.Pos, FVector(Sp.Size * (0.6f + 1.4f * (1.f - T)))));
 		}
 		else
 		{
@@ -1148,8 +1149,10 @@ void ABestiaSession::UpdatePuppets()
 			USkeletalMeshComponent* Body = Bodies[I];
 			if (Body->GetSkeletalMeshAsset() != Set.Mesh())
 			{
-				Body->SetSkeletalMesh(Set.Mesh());
+				Body->SetSkeletalMesh(Set.Mesh(), true);
+				Body->SetAnimationMode(EAnimationMode::AnimationBlueprint, false);
 				Body->SetAnimInstanceClass(UBestiaAnimInstance::StaticClass());
+				Body->InitAnim(true);
 			}
 			const FVector Facing = FVector(F.fx, -F.fz, 0).GetSafeNormal();
 			const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(Facing.Y, Facing.X)) + Fc.YawDeg;
@@ -1158,9 +1161,13 @@ void ABestiaSession::UpdatePuppets()
 			AnimCtx[I].GameFrame = GameFrame;
 			AnimCtx[I].bIntro = IntroFrames > 0;
 			AnimCtx[I].bWinner = St.pause > 0 && (St.round_winner == I);
-			if (UBestiaAnimInstance* Anim = Cast<UBestiaAnimInstance>(Body->GetAnimInstance()))
+			UBestiaAnimInstance* Anim = Cast<UBestiaAnimInstance>(Body->GetAnimInstance());
+			if (Anim)
 			{
 				Anim->Show(Set.Pick(St, D, I, AnimCtx[I]), AnimConfig.BlendFrames);
+				// the pose follows the core this frame, whatever the component's own tick decided
+				Body->TickAnimation(1.f / 60.f, false);
+				Body->RefreshBoneTransforms();
 			}
 			continue;
 		}

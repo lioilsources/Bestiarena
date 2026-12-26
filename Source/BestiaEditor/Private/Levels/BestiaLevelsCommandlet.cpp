@@ -97,6 +97,7 @@ namespace
 			M->GetExpressionCollection().AddExpression(V);
 			return V;
 		};
+		M->bUsedWithInstancedStaticMeshes = true;
 		if (bUnlit)
 		{
 			M->SetShadingModel(MSM_Unlit);

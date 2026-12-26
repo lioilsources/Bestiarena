@@ -16,6 +16,9 @@
 #include "Misc/Paths.h"
 #include "Misc/RunResult.h"
 #include "Sound/SoundWave.h"
+#include "UObject/Package.h"
+#include "UObject/SavePackage.h"
+#include "UObject/UObjectIterator.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogBestiaAssets, Log, All);
 
@@ -34,6 +37,37 @@ namespace
 		Task->Factory = Factory;
 		Task->Options = Options;
 		return Task;
+	}
+
+	/**
+	 * The import task saves only the asset it names; the skeleton, physics asset, materials and textures it made on
+	 * the way stay dirty in memory (the game then finds a mesh without a skeleton). Saves every dirty package under Dir.
+	 */
+	int32 SaveDirty(const FString& Dir, int32& Errors)
+	{
+		int32 Saved = 0;
+		for (TObjectIterator<UPackage> It; It; ++It)
+		{
+			UPackage* Package = *It;
+			if (!Package->IsDirty() || !Package->GetName().StartsWith(Dir))
+			{
+				continue;
+			}
+			UObject* Asset = Package->FindAssetInPackage();
+			const FString File = FPackageName::LongPackageNameToFilename(Package->GetName(), FPackageName::GetAssetPackageExtension());
+			FSavePackageArgs Args;
+			Args.TopLevelFlags = RF_Public | RF_Standalone;
+			if (Asset && UPackage::SavePackage(Package, Asset, *File, Args))
+			{
+				++Saved;
+			}
+			else
+			{
+				UE_LOG(LogBestiaAssets, Error, TEXT("BESTIA_ASSETS_FAILED save %s"), *Package->GetName());
+				++Errors;
+			}
+		}
+		return Saved;
 	}
 
 	template <typename T>
@@ -135,6 +169,8 @@ int32 UBestiaAssetsCommandlet::Main(const FString& Params)
 			UE_LOG(LogBestiaAssets, Display, TEXT("BESTIA_ASSETS clip %s frames=%d"), *Seq->GetPathName(), Seq->GetNumberOfSampledKeys());
 			Imported.Add(FString::Printf(TEXT("\"%s\""), *Seq->GetPathName()));
 		}
+		const int32 Extra = SaveDirty(Dir, Errors);
+		UE_LOG(LogBestiaAssets, Display, TEXT("BESTIA_ASSETS %s saved %d more packages (skeleton %s)"), *Code, Extra, *Skeleton->GetPathName());
 		Report.Add(FString::Printf(TEXT("{\"fighter\":\"%s\",\"mesh\":\"%s\",\"bones\":%d,\"clips\":[%s]}"), *Code, *Mesh->GetPathName(),
 			Skeleton->GetReferenceSkeleton().GetNum(), *FString::Join(Imported, TEXT(","))));
 	}

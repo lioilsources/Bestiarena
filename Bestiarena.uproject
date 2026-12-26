@@ -20,6 +20,7 @@
 		{ "Name": "BlueprintToolsets", "Enabled": true, "TargetAllowList": [ "Editor" ] },
 		{ "Name": "InputToolset", "Enabled": true, "TargetAllowList": [ "Editor" ] },
 		{ "Name": "EnhancedInput", "Enabled": true },
-		{ "Name": "Cascade", "Enabled": true }
+		{ "Name": "Cascade", "Enabled": true },
+		{ "Name": "ACLPlugin", "Enabled": true }
 	]
 }

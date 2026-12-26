@@ -28,8 +28,8 @@
     "win": ["win", "idle"]
   },
   "fighters": {
-    "mia": { "yaw_deg": 0, "scale": 1.0, "forward_cm": 0 },
-    "bestie": { "yaw_deg": 0, "scale": 1.0, "forward_cm": 0 }
+    "mia": { "yaw_deg": -90, "scale": 1.0, "forward_cm": 0 },
+    "bestie": { "yaw_deg": -90, "scale": 0.9, "forward_cm": -30 }
   },
   "sounds": {
     "hit_light": ["hit_light_1", "hit_light_2"],

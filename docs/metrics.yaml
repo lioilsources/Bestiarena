@@ -48,6 +48,39 @@ ue_build_s:
     - value: "235.6"
       at: 2026-12-26T18:06
       commit: 4d15a48
+    - value: "284.4"
+      at: 2026-12-26T19:20
+      commit: cd0ff44
+    - value: "15.0"
+      at: 2026-12-26T19:24
+      commit: cd0ff44
+    - value: "130.5"
+      at: 2026-12-26T19:31
+      commit: cd0ff44
+    - value: "34.6"
+      at: 2026-12-26T19:33
+      commit: cd0ff44
+    - value: "33.2"
+      at: 2026-12-26T19:35
+      commit: cd0ff44
+    - value: "32.7"
+      at: 2026-12-26T19:37
+      commit: cd0ff44
+    - value: "34.0"
+      at: 2026-12-26T19:40
+      commit: cd0ff44
+    - value: "34.3"
+      at: 2026-12-26T19:44
+      commit: cd0ff44
+    - value: "33.3"
+      at: 2026-12-26T19:46
+      commit: cd0ff44
+    - value: "49.3"
+      at: 2026-12-26T19:49
+      commit: cd0ff44
+    - value: "116.4"
+      at: 2026-12-26T19:58
+      commit: cd0ff44
 ue_levels_s:
     - value: "2023.8"
       at: 2026-12-25T20:01
@@ -55,6 +88,12 @@ ue_levels_s:
     - value: "97.6"
       at: 2026-12-26T14:40
       commit: 83aca1c
+    - value: "11.3"
+      at: 2026-12-26T19:24
+      commit: cd0ff44
+    - value: "38.0"
+      at: 2026-12-26T19:58
+      commit: cd0ff44
 ue_mcp_s:
     - value: "292.4"
       at: 2026-12-26T13:56
@@ -130,3 +169,6 @@ ue_test_s:
     - value: "26.6"
       at: 2026-12-26T14:44
       commit: 83aca1c
+    - value: "47.3"
+      at: 2026-12-26T19:59
+      commit: cd0ff44

@@ -215,6 +215,13 @@ func (e engine) levels() error {
 func (e engine) assets() error {
 	report := "Saved/BestiaAssets.json"
 	_ = os.Remove(report)
+	// a fresh import every time: replacing existing clips goes through the reimport path (Interchange), which loses
+	// the skeleton of animation-only files; the folders hold only generated assets
+	for _, dir := range []string{"Content/Fighters", "Content/Audio"} {
+		if err := os.RemoveAll(dir); err != nil {
+			return err
+		}
+	}
 	out, runErr := logged("ue-assets", 30*time.Minute, e.editor+"-Cmd", e.project, "-run=BestiaAssets", "-AgentMode", "-nullrhi",
 		"-unattended", "-stdout", "-ExitTimeout=1800", "-NoProgressTimeout=600", mcpOff)
 	data, err := os.ReadFile(report)

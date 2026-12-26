@@ -11,7 +11,7 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 | M0 | 5 / 14 | 0 | 1 | 8 |
 | M1 | 4 / 4 | 0 | 0 | 0 |
 | M2 | 0 / 4 | 0 | 0 | 4 |
-| M3 | 0 / 4 | 0 | 0 | 4 |
+| M3 | 7 / 15 | 0 | 8 | 0 |
 | M4 | 0 / 4 | 0 | 0 | 4 |
 | M5 | 0 / 4 | 0 | 0 | 4 |
 | M6 | 0 / 2 | 0 | 0 | 2 |
@@ -22,11 +22,13 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 - align-repo.sh nezná stack Unreal: použitý stack go, pravidla Unrealu jsou ručně v .gitignore.
 - M1: 8 úderů na postavu = 4 údery, 2 ze skrčení nebo plížení, 1 ze skoku, hod (vstávací útok až s ležícím soupeřem). Kosti jsou zatím tabulka póz v datech postavy, generated.hit_track je nahradí po ue bake.
 - M1: mez bestie vs mia 45 až 55 % platí od 700 zápasů na úroveň (turnaj 100 000); 10 000 zápasů dá jen asi 80 na úroveň (±11 %), proto tam turnaj mez jen ukáže.
+- M3: linka bez enginu a L40S je v docs/pipeline.md: kostry v Data/skeleton, klipy cestou C, brána anim check, archy a siluety; brána měří FBX po zpětném importu.
 - M1: engine test a BestiaToolset čtou Data/ přes BestiaLoadData, ale bez enginu nejsou přeložené (ue byl v M1 zakázaný); ověří je M0-6.
 
 ## Tempo
 
 - 2026-12-25: 9 bodů
+- 2026-12-26: 7 bodů
 
 ## Položky
 
@@ -44,7 +46,13 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 | M0-9 | docs/overeni.md (OVĚŘ z kap. 2.4) a docs/metrics.yaml | S | wip |  |  |
 | M1-1 | jádro boje bez enginu (kap. 5, M1) | L | hotovo | 2026-12-25 | go run ./Tools/bestia sim test (259 scénářů); go run ./Tools/bestia sim tourney --matches 100000 --strict; docs/jadro.md |
 | M2-1 | šedý Unreal, pak STOP | L | todo |  |  |
-| M3-1 | linka assetů na jednom řezu, pak STOP | L | todo |  |  |
+| M3-1 | linka assetů na jednom řezu, pak STOP | L | wip |  |  |
+| M3-2 | Blender bez okna, kostry mia a bestie jako text, referenční FBX s kapslovou sítí | M | hotovo | 2026-12-26 | Data/skeleton/*.json; go run ./Tools/bestia anim rig |
+| M3-3 | cesta C: pózy z textu, přečasování na data, FBX na klip (stoj, chůze, 3 údery, reakce na postavu) | M | hotovo | 2026-12-26 | Tools/pipeline/poses/; go run ./Tools/bestia anim clips |
+| M3-4 | měřicí brána klipů a archy snímků a siluet | M | hotovo | 2026-12-26 | go run ./Tools/bestia anim check (12/12); run/assets/sheets/ |
+| M3-5 | cesta A: herecká videa Wan 2.2 na SPARKu (3 údery × 2 záběry); GVHMR na L40S | M | wip |  | run/assets/pathA/mia/; handoff/M3-5-l40s-pathA.md |
+| M3-6 | bestia lab log s poli model, tool, vram, cost, ref; benchmark SPARK proti L40S | S | hotovo | 2026-12-26 | go test ./Tools/bestia (TestParseLabLog); docs/lab/benchmark.md |
+| M3-7 | síť z L40S (TRELLIS + UniRig) navázaná na naši kostru: mia hotová, bestie čeká na síť v klidové póze | M | wip |  | Tools/pipeline/conform_mesh.py; run/assets/mesh/mia/mia_mesh.fbx |
 | M4-1 | dvě postavy, MVP, pak STOP | L | todo |  |  |
 | M5-1 | plná šíře | L | todo |  |  |
 | M6-1 | vydání | M | todo |  |  |

@@ -1,0 +1,15 @@
+{
+  "about": "Bestie pose library. Local Euler XYZ degrees (Data/skeleton/bestie.json). Spine, neck, head, jaw: +x tip down (jaw open), +z tip turns right. Tail: +x raise, +z swing right. Extra arms: bx_arm_upper +x forward (left +z inward, right +z outward), bx_arm_lower and bx_claw +x back / -x forward. Legs are IK; feet are ankle (paw joint) targets in root space, mm.",
+  "feet": {"front_l": [310, -400, 140], "front_r": [-310, -400, 140], "back_l": [280, 500, 80], "back_r": [-280, 500, 80]},
+  "poses": {
+    "stand": {
+      "pelvis_mm": [0, 0, -60],
+      "bones": {
+        "pelvis": [-4, 0, 0], "spine_02": [2, 0, 0], "spine_03": [6, 0, 0], "neck_01": [-14, 0, 0], "neck_02": [-4, 0, 0], "head": [10, 0, 0],
+        "bx_arm_upper_l": [28, 0, 0], "bx_arm_lower_l": [-25, 0, 0], "bx_claw_l": [-15, 0, 0],
+        "bx_arm_upper_r": [28, 0, 0], "bx_arm_lower_r": [-25, 0, 0], "bx_claw_r": [-15, 0, 0],
+        "bx_tail_01": [12, 0, 0], "bx_tail_02": [8, 0, 0], "bx_tail_03": [4, 0, 0], "bx_tail_06": [-4, 0, 0], "bx_tail_08": [-6, 0, 0], "bx_tail_10": [-8, 0, 0]
+      }
+    }
+  }
+}

@@ -1,0 +1,674 @@
+{
+ "clip": "mia_st_rk",
+ "about": "Right roundhouse kick, high. The kicking ankle follows an IK path (lift, chamber at the side, arc to the target, chamber, down); the FK rotations of the leg only seed the solver so the knee stays outside. The lead foot pivots on its ball.",
+ "move": "mia.st_rk",
+ "pivot_on_ball": [
+  "leg_l"
+ ],
+ "keys": [
+  {
+   "at": "start",
+   "pose": "guard"
+  },
+  {
+   "at": "hit-15",
+   "pose": "guard",
+   "pelvis_mm": [
+    15,
+    -25,
+    -55
+   ],
+   "feet": {
+    "leg_r": [
+     -120,
+     185,
+     115
+    ]
+   },
+   "bones": {
+    "pelvis": [
+     0,
+     -18,
+     0
+    ],
+    "thigh_r": [
+     -10,
+     0,
+     5
+    ],
+    "calf_r": [
+     40,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "hit-12",
+   "pose": "guard",
+   "pelvis_mm": [
+    30,
+    -50,
+    -48
+   ],
+   "feet": {
+    "leg_r": [
+     -140,
+     110,
+     300
+    ]
+   },
+   "foot_lock": {
+    "leg_r": 0.4
+   },
+   "feet_rot": {
+    "leg_l": [
+     0,
+     0,
+     10
+    ]
+   },
+   "bones": {
+    "pelvis": [
+     0,
+     5,
+     -3
+    ],
+    "thigh_r": [
+     -30,
+     0,
+     15
+    ],
+    "calf_r": [
+     85,
+     0,
+     0
+    ],
+    "foot_r": [
+     15,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "hit-8",
+   "pose": "guard",
+   "pelvis_mm": [
+    45,
+    -65,
+    -38
+   ],
+   "feet": {
+    "leg_r": [
+     -330,
+     -120,
+     680
+    ]
+   },
+   "foot_lock": {
+    "leg_r": 0
+   },
+   "feet_rot": {
+    "leg_l": [
+     0,
+     0,
+     28
+    ]
+   },
+   "bones": {
+    "pelvis": [
+     -8,
+     32,
+     -6
+    ],
+    "spine_02": [
+     -2,
+     0,
+     -4
+    ],
+    "spine_04": [
+     2,
+     4,
+     -4
+    ],
+    "head": [
+     -4,
+     -12,
+     0
+    ],
+    "thigh_r": [
+     -55,
+     0,
+     55
+    ],
+    "calf_r": [
+     120,
+     0,
+     0
+    ],
+    "foot_r": [
+     25,
+     0,
+     0
+    ],
+    "upperarm_r": [
+     -72,
+     0,
+     10
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     70
+    ]
+   }
+  },
+  {
+   "at": "hit-3",
+   "pose": "guard",
+   "pelvis_mm": [
+    50,
+    -70,
+    -30
+   ],
+   "feet": {
+    "leg_r": [
+     -320,
+     -600,
+     910
+    ]
+   },
+   "foot_lock": {
+    "leg_r": 0
+   },
+   "feet_rot": {
+    "leg_l": [
+     0,
+     0,
+     45
+    ]
+   },
+   "bones": {
+    "pelvis": [
+     -20,
+     58,
+     -8
+    ],
+    "spine_02": [
+     2,
+     0,
+     -6
+    ],
+    "spine_04": [
+     4,
+     -4,
+     -4
+    ],
+    "head": [
+     4,
+     -30,
+     6
+    ],
+    "thigh_r": [
+     -38,
+     0,
+     72
+    ],
+    "calf_r": [
+     70,
+     0,
+     0
+    ],
+    "foot_r": [
+     35,
+     0,
+     0
+    ],
+    "upperarm_r": [
+     -78,
+     0,
+     -10
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     40
+    ]
+   }
+  },
+  {
+   "at": "hit",
+   "pose": "guard",
+   "pelvis_mm": [
+    55,
+    -70,
+    -25
+   ],
+   "feet": {
+    "leg_r": [
+     -40,
+     -880,
+     1020
+    ]
+   },
+   "foot_lock": {
+    "leg_r": 0
+   },
+   "feet_rot": {
+    "leg_l": [
+     0,
+     0,
+     55
+    ]
+   },
+   "bones": {
+    "pelvis": [
+     -32,
+     70,
+     -8
+    ],
+    "spine_02": [
+     8,
+     0,
+     -6
+    ],
+    "spine_04": [
+     8,
+     -8,
+     -4
+    ],
+    "head": [
+     10,
+     -40,
+     8
+    ],
+    "thigh_r": [
+     -22,
+     0,
+     80
+    ],
+    "calf_r": [
+     8,
+     0,
+     0
+    ],
+    "foot_r": [
+     40,
+     0,
+     0
+    ],
+    "upperarm_r": [
+     -80,
+     0,
+     -20
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     30
+    ],
+    "bx_sash_01": [
+     -20,
+     0,
+     25
+    ],
+    "bx_sash_02": [
+     -10,
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "at": "active_end",
+   "pose": "guard",
+   "pelvis_mm": [
+    55,
+    -70,
+    -25
+   ],
+   "feet": {
+    "leg_r": [
+     100,
+     -850,
+     1000
+    ]
+   },
+   "foot_lock": {
+    "leg_r": 0
+   },
+   "feet_rot": {
+    "leg_l": [
+     0,
+     0,
+     56
+    ]
+   },
+   "bones": {
+    "pelvis": [
+     -32,
+     72,
+     -8
+    ],
+    "spine_02": [
+     8,
+     0,
+     -6
+    ],
+    "spine_04": [
+     8,
+     -8,
+     -4
+    ],
+    "head": [
+     10,
+     -40,
+     8
+    ],
+    "thigh_r": [
+     -20,
+     0,
+     80
+    ],
+    "calf_r": [
+     10,
+     0,
+     0
+    ],
+    "foot_r": [
+     40,
+     0,
+     0
+    ],
+    "upperarm_r": [
+     -80,
+     0,
+     -22
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     30
+    ],
+    "bx_sash_01": [
+     -22,
+     0,
+     28
+    ],
+    "bx_sash_02": [
+     -12,
+     0,
+     12
+    ]
+   }
+  },
+  {
+   "at": "active_end+4",
+   "pose": "guard",
+   "pelvis_mm": [
+    50,
+    -65,
+    -30
+   ],
+   "feet": {
+    "leg_r": [
+     300,
+     -650,
+     820
+    ]
+   },
+   "foot_lock": {
+    "leg_r": 0
+   },
+   "feet_rot": {
+    "leg_l": [
+     0,
+     0,
+     55
+    ]
+   },
+   "bones": {
+    "pelvis": [
+     -25,
+     70,
+     -8
+    ],
+    "spine_02": [
+     2,
+     0,
+     -6
+    ],
+    "spine_04": [
+     4,
+     -4,
+     -4
+    ],
+    "head": [
+     4,
+     -30,
+     6
+    ],
+    "thigh_r": [
+     -30,
+     0,
+     70
+    ],
+    "calf_r": [
+     50,
+     0,
+     0
+    ],
+    "foot_r": [
+     35,
+     0,
+     0
+    ],
+    "upperarm_r": [
+     -78,
+     0,
+     -10
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     40
+    ]
+   }
+  },
+  {
+   "at": "active_end+6",
+   "pose": "guard",
+   "pelvis_mm": [
+    45,
+    -60,
+    -34
+   ],
+   "feet": {
+    "leg_r": [
+     250,
+     -560,
+     580
+    ]
+   },
+   "foot_lock": {
+    "leg_r": 0
+   },
+   "feet_rot": {
+    "leg_l": [
+     0,
+     0,
+     42
+    ]
+   },
+   "bones": {
+    "pelvis": [
+     -15,
+     50,
+     -6
+    ],
+    "spine_02": [
+     0,
+     0,
+     -5
+    ],
+    "head": [
+     0,
+     -20,
+     4
+    ],
+    "thigh_r": [
+     -45,
+     0,
+     45
+    ],
+    "calf_r": [
+     70,
+     0,
+     0
+    ],
+    "foot_r": [
+     30,
+     0,
+     0
+    ],
+    "upperarm_r": [
+     -75,
+     0,
+     0
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     60
+    ]
+   }
+  },
+  {
+   "at": "active_end+9",
+   "pose": "guard",
+   "pelvis_mm": [
+    40,
+    -50,
+    -38
+   ],
+   "feet": {
+    "leg_r": [
+     -60,
+     -320,
+     440
+    ]
+   },
+   "foot_lock": {
+    "leg_r": 0
+   },
+   "feet_rot": {
+    "leg_l": [
+     0,
+     0,
+     25
+    ]
+   },
+   "bones": {
+    "pelvis": [
+     -8,
+     25,
+     -5
+    ],
+    "spine_02": [
+     -2,
+     0,
+     -4
+    ],
+    "head": [
+     -6,
+     -5,
+     0
+    ],
+    "thigh_r": [
+     -55,
+     0,
+     20
+    ],
+    "calf_r": [
+     95,
+     0,
+     0
+    ],
+    "foot_r": [
+     25,
+     0,
+     0
+    ],
+    "upperarm_r": [
+     -72,
+     0,
+     10
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     80
+    ]
+   }
+  },
+  {
+   "at": "end-7",
+   "pose": "guard",
+   "pelvis_mm": [
+    10,
+    0,
+    -55
+   ],
+   "feet": {
+    "leg_r": [
+     -120,
+     190,
+     230
+    ]
+   },
+   "foot_lock": {
+    "leg_r": 0.5
+   },
+   "feet_rot": {
+    "leg_l": [
+     0,
+     0,
+     8
+    ]
+   },
+   "bones": {
+    "pelvis": [
+     0,
+     -15,
+     0
+    ],
+    "thigh_r": [
+     -25,
+     0,
+     5
+    ],
+    "calf_r": [
+     60,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "end-3",
+   "pose": "guard",
+   "feet": {
+    "leg_r": [
+     -120,
+     190,
+     85
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "guard"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "clip": "bestie_idle",
+  "about": "Menacing stance: slow breathing, tail sway, claws flex. Loop: frame end+1 equals frame 1.",
+  "frames": 64,
+  "loop": true,
+  "keys": [
+    {"at": "start", "pose": "stand"},
+    {"at": "25%", "pose": "stand", "pelvis_mm": [0, 0, -70],
+     "bones": {"spine_03": [8, 0, 0], "neck_01": [-16, 0, 2], "head": [12, 0, 3], "bx_jaw": [6, 0, 0],
+               "bx_tail_03": [4, 0, 8], "bx_tail_05": [0, 0, 8], "bx_tail_07": [0, 0, 8], "bx_tail_09": [0, 0, 6],
+               "bx_arm_lower_l": [-30, 0, 0], "bx_claw_l": [-22, 0, 0], "bx_arm_lower_r": [-22, 0, 0]}},
+    {"at": "50%", "pose": "stand"},
+    {"at": "75%", "pose": "stand", "pelvis_mm": [0, 0, -70],
+     "bones": {"spine_03": [8, 0, 0], "neck_01": [-16, 0, -2], "head": [12, 0, -3], "bx_jaw": [4, 0, 0],
+               "bx_tail_03": [4, 0, -8], "bx_tail_05": [0, 0, -8], "bx_tail_07": [0, 0, -8], "bx_tail_09": [0, 0, -6],
+               "bx_arm_lower_r": [-30, 0, 0], "bx_claw_r": [-22, 0, 0], "bx_arm_lower_l": [-22, 0, 0]}},
+    {"at": "end+1", "pose": "stand"}
+  ]
+}

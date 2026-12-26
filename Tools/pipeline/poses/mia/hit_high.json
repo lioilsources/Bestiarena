@@ -1,0 +1,158 @@
+{
+ "clip": "mia_hit_high",
+ "about": "Hit reaction high_light: head snaps back, chest recoils, back to guard. Lasts the hitstun of bestie.st_lp (a high_light hit Mia takes).",
+ "frames_from": "bestie.st_lp.hitstun",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "guard"
+  },
+  {
+   "at": 2,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    15,
+    -65
+   ],
+   "bones": {
+    "pelvis": [
+     -2,
+     -24,
+     0
+    ],
+    "spine_04": [
+     -3,
+     -4,
+     2
+    ],
+    "head": [
+     -8,
+     22,
+     2
+    ]
+   }
+  },
+  {
+   "at": 5,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    55,
+    -78
+   ],
+   "bones": {
+    "pelvis": [
+     -8,
+     -20,
+     0
+    ],
+    "spine_02": [
+     -10,
+     0,
+     0
+    ],
+    "spine_04": [
+     -12,
+     4,
+     6
+    ],
+    "neck_01": [
+     -10,
+     10,
+     0
+    ],
+    "head": [
+     -28,
+     30,
+     8
+    ],
+    "upperarm_l": [
+     -45,
+     0,
+     -40
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -110
+    ],
+    "upperarm_r": [
+     -52,
+     0,
+     35
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     120
+    ],
+    "bx_sash_01": [
+     15,
+     0,
+     0
+    ],
+    "bx_hair_front": [
+     -20,
+     0,
+     0
+    ],
+    "bx_hair_back": [
+     20,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": 10,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    35,
+    -72
+   ],
+   "bones": {
+    "pelvis": [
+     -3,
+     -23,
+     0
+    ],
+    "spine_02": [
+     -4,
+     0,
+     0
+    ],
+    "spine_04": [
+     -4,
+     -2,
+     2
+    ],
+    "head": [
+     -14,
+     24,
+     3
+    ],
+    "upperarm_l": [
+     -48,
+     0,
+     -45
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -115
+    ],
+    "bx_sash_01": [
+     -8,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "guard"
+  }
+ ]
+}

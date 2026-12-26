@@ -1,0 +1,17 @@
+{
+  "about": "Mia pose library. Rotations: local Euler XYZ degrees (see Data/skeleton/mia.json). Spine/pelvis/head: +x bend forward, +y turn left, +z lean right. upperarm_l: +x raise, -z forward; upperarm_r: +x raise, +z forward. lowerarm_l flex -z, lowerarm_r flex +z. thigh: -x lift forward. feet: ankle targets in root space, mm (forward is -Y).",
+  "feet": {"leg_l": [110, -170, 85], "leg_r": [-120, 190, 85]},
+  "poses": {
+    "guard": {
+      "pelvis_mm": [0, 0, -60],
+      "fist": ["l", "r"],
+      "feet_rot": {"leg_r": [0, 0, -30]},
+      "bones": {
+        "pelvis": [0, -25, 0], "spine_02": [4, 0, 0], "spine_04": [4, -5, 0], "neck_01": [0, 10, 0], "head": [-6, 20, 0],
+        "clavicle_l": [0, 0, -5], "upperarm_l": [-55, 0, -55], "lowerarm_l": [0, 0, -125], "hand_l": [0, 0, 0],
+        "clavicle_r": [0, 0, 5], "upperarm_r": [-62, 0, 45], "lowerarm_r": [0, 0, 135], "hand_r": [0, 0, 0],
+        "bx_sash_01": [0, 0, 0]
+      }
+    }
+  }
+}

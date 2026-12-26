@@ -12,13 +12,14 @@ go run ./Tools/bestia test        # data check + sim test + ue test (bez enginu 
 go test ./Tools/bestia
 go run ./Tools/bestia doctor      # stroj, engine, Metal, běžící procesy enginu
 ```
-Další: `ue build | levels | package --platform mac|win64|linux | smoke | mcp smoke`, `progress`, `lab report`.
+Další: `ue build | levels | package --platform mac|win64|linux | smoke | mcp smoke|game | record | perf | play`, `progress`, `lab report`.
 Každý build, test a balíček se sám zapíše do `docs/lab/runs.jsonl` (projekt je laboratoř) a časy do `docs/metrics.yaml`.
 
 ## Mapa
 - `Source/BestiaSim/` čisté C++20 jádro boje, bez enginu; tytéž zdrojáky překládá `Tools/simcli`.
   Pravidla boje, AI, příkazy (`sim tourney`, `sim replay`, `data report`): `docs/jadro.md`.
 - `Source/BestiaGame/` běh hry a automation testy (`Bestia.*`); `Source/BestiaEditor/` commandlety a `BestiaToolset` (MCP).
+  Šedá hra, ovládání, `ue record | perf | play`, skript vstupu: `docs/hra.md`.
 - `Tools/bestia/` Go, jediný vstupní bod. `Tools/simcli/` program nad jádrem a `golden.txt` s otisky.
 - `Data/` JSON (údery, postavy, AI, arény). `docs/overeni.md` výsledky míst OVĚŘ, `docs/metrics.yaml` časy.
 - `Data/skeleton/` kostry jako text, `Tools/pipeline/` Blender bez okna a měření klipů (`bestia anim …`): `docs/pipeline.md`.

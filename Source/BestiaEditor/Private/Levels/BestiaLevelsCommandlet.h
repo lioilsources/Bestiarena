@@ -4,7 +4,7 @@
 
 #include "BestiaLevelsCommandlet.generated.h"
 
-/** Builds every map from nothing (plan B5): bestia ue levels. M0: one empty map. */
+/** Builds every map from nothing (plan B5): bestia ue levels. The empty map (smoke) and the grey arena (M2). */
 UCLASS()
 class UBestiaLevelsCommandlet : public UCommandlet
 {

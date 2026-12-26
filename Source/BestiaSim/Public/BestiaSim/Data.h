@@ -110,8 +110,8 @@ struct GameData {
 	int32_t nai = 0;
 	AiDef ai[MAX_AI];
 	uint64_t hash = 0;         // hash of every data file, whitespace outside strings ignored: part of a replay
-	int32_t fighter(const char* code) const;
-	int32_t ai_level(const char* name) const;
+	BESTIA_API int32_t fighter(const char* code) const;
+	BESTIA_API int32_t ai_level(const char* name) const;
 };
 
 /** One file of Data/: path relative to Data/ with forward slashes, and its text. */

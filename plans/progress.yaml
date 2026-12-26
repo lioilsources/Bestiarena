@@ -8,6 +8,7 @@ notes:
   - "M1: 8 úderů na postavu = 4 údery, 2 ze skrčení nebo plížení, 1 ze skoku, hod (vstávací útok až s ležícím soupeřem). Kosti jsou zatím tabulka póz v datech postavy, generated.hit_track je nahradí po ue bake."
   - "M1: mez bestie vs mia 45 až 55 % platí od 700 zápasů na úroveň (turnaj 100 000); 10 000 zápasů dá jen asi 80 na úroveň (±11 %), proto tam turnaj mez jen ukáže."
   - "M3: linka bez enginu a L40S je v docs/pipeline.md: kostry v Data/skeleton, klipy cestou C, brána anim check, archy a siluety; brána měří FBX po zpětném importu."
+  - "M2: šedé figury jsou procedurální (kapsle z kostry, IK, dosah úderu), UAnimInstance s klipy přijde v M4. TSR nahradilo TAA kvůli rozpočtu snímku na M1 Pro."
   - "M1: engine test a BestiaToolset čtou Data/ přes BestiaLoadData, ale bez enginu nejsou přeložené (ue byl v M1 zakázaný); ověří je M0-6."
 
 items:
@@ -22,7 +23,12 @@ items:
   - {id: M0-10, milestone: M0, name: "laboratoř: každý build, test a balíček do docs/lab/runs.jsonl, bestia lab log a lab report", size: S, status: hotovo, done: 2026-12-25, evidence: "docs/lab/runs.jsonl; go test ./Tools/bestia (TestLabReport)"}
   - {id: M0-9, milestone: M0, name: "docs/overeni.md (OVĚŘ z kap. 2.4) a docs/metrics.yaml", size: S, status: hotovo, done: 2026-12-26, evidence: "docs/overeni.md; docs/metrics.yaml"}
   - {id: M1-1, milestone: M1, name: "jádro boje bez enginu (kap. 5, M1)", size: L, status: hotovo, done: 2026-12-25, evidence: "go run ./Tools/bestia sim test (259 scénářů); go run ./Tools/bestia sim tourney --matches 100000 --strict; docs/jadro.md"}
-  - {id: M2-1, milestone: M2, name: "šedý Unreal, pak STOP", size: L, status: todo}
+  - {id: M2-1, milestone: M2, name: "figury z kapslí podle kostry řízené jádrem, šedá aréna z commandletu, kamera bojovky", size: M, status: hotovo, done: 2026-12-26, evidence: "go run ./Tools/bestia ue levels; ue test (Bestia.Game.Rig: 0 kapslí pod podlahou)"}
+  - {id: M2-2, milestone: M2, name: "vstup: klávesnice dvou hráčů a pady přes IInputProcessor, InputKey pro MCP, skript vstupu", size: S, status: hotovo, done: 2026-12-26, evidence: "go run ./Tools/bestia ue play; ue mcp game; pad fyzicky ověří Olin"}
+  - {id: M2-3, milestone: M2, name: "obrazovky, HUD, trénink s kapslemi a snímkovými daty, ukázka, přehrání záznamu", size: M, status: hotovo, done: 2026-12-26, evidence: "docs/hra.md; ue test: 20/20 záznamů simcli končí stejným otiskem ve smyčce hry"}
+  - {id: M2-4, milestone: M2, name: "výkon p95 < 16,7 ms při 1920x1200 a video bez okna (ue perf, ue record)", size: S, status: hotovo, done: 2026-12-26, evidence: "ue perf --packaged p95 10,37 ms (TAA místo TSR); ue record 60 s, 3600 snímků; docs/overeni.md"}
+  - {id: M2-5, milestone: M2, name: "BestiaToolset: GetMatchState, LoadReplay, StepFrames, CaptureShot, FrameStats, ReloadData", size: S, status: hotovo, done: 2026-12-26, evidence: "go run ./Tools/bestia ue mcp game"}
+  - {id: M2-6, milestone: M2, name: "balíček pro Mac se šedou hrou, smoke a zpráva čerstvého hráče, pak STOP (Olin hraje a hodnotí)", size: S, status: hotovo, done: 2026-12-26, evidence: "ue package --platform mac + ue smoke; docs/builds/b001/playtest.json"}
   - {id: M3-1, milestone: M3, name: "linka assetů na jednom řezu, pak STOP", size: L, status: wip}
   - {id: M3-2, milestone: M3, name: "Blender bez okna, kostry mia a bestie jako text, referenční FBX s kapslovou sítí", size: M, status: hotovo, done: 2026-12-26, evidence: "Data/skeleton/*.json; go run ./Tools/bestia anim rig"}
   - {id: M3-3, milestone: M3, name: "cesta C: pózy z textu, přečasování na data, FBX na klip (stoj, chůze, 3 údery, reakce na postavu)", size: M, status: hotovo, done: 2026-12-26, evidence: "Tools/pipeline/poses/; go run ./Tools/bestia anim clips"}

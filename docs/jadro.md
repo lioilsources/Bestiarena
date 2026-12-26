@@ -50,6 +50,12 @@ ví hned, a snímková data úderů zná ze zkušenosti: po krytu trestá údere
 Pamatuje si, v jaké výšce soupeř útočí, a proti samým vysokým se krčí a útočí ze skrčení.
 Kryje na místě tlačítkem krytu, aby necouvala z ringu. Boti: Novice, Masher, Spammer (LP), Turtle (jen kryt), Runner.
 
+Úrovně (M4, `Data/ai/*.json`) se liší reakcí, krytem a trestáním a dvěma poli navíc: `chase_pm` (jak ochotně
+dohání couvajícího soupeře úskokem nebo chůzí) a `sloppy_pm` (bere libovolný úder, který dosáhne, místo
+nejlepšího). Kryje ve stoje a krčí se jen proti právě přicházejícímu spodnímu úderu nebo proti soupeři, který třikrát
+za sebou zopakoval stejný vysoký úder. Proti krytu hází (`adapt_pm`). Novice je začátečník: zdálky jde vpřed, zblízka
+mačká náhodné údery a občas couvne.
+
 ## Příkazy
 
 ```
@@ -70,3 +76,14 @@ go run ./Tools/bestia data report                    # snímková data úderů
 - `bestie` proti `mia` (100 000 zápasů, seed 1): lehká 52,4 %, střední 48,7 %, těžká 53,3 % (±3,5).
 - Slabiny k ladění v M4: Masher bere střední AI 87 %, Novice proti lehké 0 % (cíl 60 až 85 %),
   čas rozhoduje 59 % kol (táhnou to Turtle a Runner).
+
+## Výsledky M4 (100 000 zápasů, seed 1)
+
+- Proti střední AI: Spammer 5,1 %, Turtle 0 %, Runner 0 %. Masher střední 68 %, těžkou 31 % (dřív 87 a 53 %).
+- `bestie` proti `mia`: lehká 54,2 %, střední 49,2 %, těžká 52,8 % (±3,5); strana P1 50,0 %. Bestie má 140 zdraví (dřív 158).
+- Novice proti lehké 64,5 % (cíl 60 až 85), proti těžké 0,2 % (mez < 10).
+- Mezi úrovněmi AI a Novicem: kolo průměrně 28,7 s (cíl 25 až 60), čas rozhoduje 0,8 % kol (mez < 10 %).
+  Páry botů Turtle a Runner proti sobě táhnou na čas z podstaty (jen kryt nebo útěk), proto se do mezí nepočítají
+  (AI proti botům 23,5 % na čas, celá soupiska 45,0 s a 52,7 %).
+- `sim tourney --matches 2000 --strict` projde; meze strany, souboje postav a Novice potřebují větší vzorek a při
+  2000 zápasech se ukážou jako „?“.

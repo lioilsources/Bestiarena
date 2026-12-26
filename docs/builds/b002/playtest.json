@@ -1,0 +1,69 @@
+{
+  "rubric": "playtest",
+  "prompt_version": "play-1",
+  "judge": "claude-opus-5-5",
+  "build": "b002",
+  "minutes_played": 21,
+  "matches": { "played": 8, "won": 2 },
+  "fun": {
+    "score": 3,
+    "why": "Údery mají znát zásah a počítač na medium a hard trestá kryt hody, ale po K.O. Mia zůstane stát a další kolo začne skoro hned, takže prohra ani výhra nemá žádnou váhu."
+  },
+  "defects": [
+    {
+      "id": "b002-01",
+      "category": "animation",
+      "severity": "major",
+      "title": "Mia po K.O. neupadne, stojí v gardě s 0 HP",
+      "steps": "Titul > Versus CPU > CPU HARD > START, celý zápas jen držet L (kryt). Bestie Miu dvakrát porazí, na obrazovce výsledku je Mia s 0 HP. Totéž při prohře na medium bez vstupu (b002-03.input.txt) i jen s couváním (b002-04.input.txt).",
+      "expected": "Poražená Mia leží nebo padá na zem, jako to dělá Bestie, když prohraje (viz b002-05.png).",
+      "actual": "Mia stojí vzpřímeně v bojovém postoji vedle nápisu BESTIE WINS, ukazatel ukazuje MIA 0. Stejné je to po K.O. úderem i hodem a na konci každého prohraného kola.",
+      "repro_input": "run/builds/b002/playtest/b002-01.input.txt",
+      "shot": "run/builds/b002/playtest/b002-01.png"
+    },
+    {
+      "id": "b002-02",
+      "category": "ui",
+      "severity": "minor",
+      "title": "Po K.O. začne další kolo za 1,3 s, K.O. skoro není vidět",
+      "steps": "Titul > Versus CPU > MEDIUM > START, nic nemačkat. K.O. v 1. kole přijde na snímku 1392, snímek pořízený na 1470 už ukazuje ROUND 2.",
+      "expected": "Po K.O. chvíli (aspoň pár sekund) vidět nápis K.O., poraženého a vítěze, pak teprve uvedení dalšího kola.",
+      "actual": "Nápis K.O. je vidět asi sekundu, za 78 snímků jsou oba bojovníci zpět na výchozích místech s plným zdravím a svítí ROUND 2.",
+      "repro_input": "run/builds/b002/playtest/b002-02.input.txt",
+      "shot": "run/builds/b002/playtest/b002-02.png"
+    },
+    {
+      "id": "b002-03",
+      "category": "ui",
+      "severity": "minor",
+      "title": "Počítadlo combo „2 HITS“ zůstane na obrazovce výsledku",
+      "steps": "Titul > Versus CPU > MEDIUM > START, nic nemačkat. Zápas skončí dvouúderovým combem Bestie (snímek 2463), počkat na obrazovku výsledku.",
+      "expected": "Počítadlo combo zmizí po skončení combo nebo nejpozději s koncem zápasu.",
+      "actual": "Vpravo nahoře svítí „2 HITS“ ještě 14 s po konci zápasu, přes obrazovku BESTIE WINS s nabídkou Rematch / Character select / Title.",
+      "repro_input": "run/builds/b002/playtest/b002-03.input.txt",
+      "shot": "run/builds/b002/playtest/b002-03.png"
+    },
+    {
+      "id": "b002-04",
+      "category": "other",
+      "severity": "minor",
+      "title": "Couvání se zastaví na volné ploše o neviditelnou zeď",
+      "steps": "Titul > Versus CPU > MEDIUM > START, držet jen A (vzad).",
+      "expected": "Postava couvá až k viditelné hranici arény (žluté bariéry), nebo je hranice vidět.",
+      "actual": "Mia se asi po 4 s couvání zastaví za světelným kruhem na otevřené šedé podlaze, žlutá bariéra je ještě daleko za ní. Dál couvat nejde a Bestie ji tam drží až do K.O.",
+      "repro_input": "run/builds/b002/playtest/b002-04.input.txt",
+      "shot": "run/builds/b002/playtest/b002-04.png"
+    },
+    {
+      "id": "b002-05",
+      "category": "ai",
+      "severity": "minor",
+      "title": "Easy jde porazit mačkáním jednoho tlačítka",
+      "steps": "Titul > Versus CPU > CPU EASY > START, celý zápas klepat jen I (pravá ruka) každých 12 snímků, bez pohybu a krytu.",
+      "expected": "Začátečník, který mačká jediné tlačítko, s easy aspoň občas prohraje; vyhrát by mělo jít, až když začne kombinovat údery, kryt a pohyb.",
+      "actual": "Mia vyhraje 2:1 (MIA WINS), počítač proti mačkání nic nedělá. Pro srovnání: proti hard totéž mačkání prohraje 0:2. Proti medium i hard prohraje i samotné couvání a samotný kryt (hody).",
+      "repro_input": "run/builds/b002/playtest/b002-05.input.txt",
+      "shot": "run/builds/b002/playtest/b002-05.png"
+    }
+  ]
+}

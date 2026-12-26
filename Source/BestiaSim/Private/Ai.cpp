@@ -150,19 +150,32 @@ int32_t pick_move(Controller& c, const GameData& d, const FighterState& me, cons
 }
 
 /** Guard against what the opponent is doing. stand is IN_BACK (walks away while guarding) or IN_BLOCK (holds the spot). */
-InputMask guard(const GameData& d, const FighterState& op, const Obs& ov, InputMask stand = IN_BACK) {
-	if (ov.state == FS_ATTACK && ov.move >= 0 && move_of(d, op, ov.move).level == LV_LOW) return static_cast<InputMask>(IN_BACK | IN_DOWN);
+/** The level of the opponent's move seen late, if that move can still hit now (its active frames are not over); else -1. */
+int32_t coming_level(const GameData& d, const FighterState& op, const Obs& ov, frame delay) {
+	if (ov.state != FS_ATTACK || ov.move < 0) return -1;
+	const MoveDef& m = move_of(d, op, ov.move);
+	return ov.mf + delay <= m.startup + m.active - 1 ? m.level : -1;
+}
+
+/** Guard against what the opponent is doing. stand is IN_BACK (walks away while guarding) or IN_BLOCK (holds the spot).
+ *  delay: how late the view is; a low seen late that is over by now does not make the guard crouch into the next mid. */
+InputMask guard(const GameData& d, const FighterState& op, const Obs& ov, InputMask stand = IN_BACK, frame delay = -1) {
+	const int32_t lv = delay < 0 ? (ov.state == FS_ATTACK && ov.move >= 0 ? move_of(d, op, ov.move).level : -1) : coming_level(d, op, ov, delay);
+	if (lv == LV_LOW) return static_cast<InputMask>(IN_BACK | IN_DOWN);
 	return stand;
 }
 
 /** Guard posture from memory: an opponent who mostly goes high (or throws) is met crouching, which ducks it. */
 InputMask posture(const Controller& c, const AiDef& a, const GameData& d, const FighterState& op, const Obs& ov) {
-	if (ov.state == FS_ATTACK && ov.move >= 0) {
-		const int32_t lv = move_of(d, op, ov.move).level;
-		if (lv == LV_LOW) return static_cast<InputMask>(IN_BACK | IN_DOWN);
-		if (lv == LV_MID) return IN_BLOCK;
+	const int32_t lv = coming_level(d, op, ov, a.reaction);
+	if (lv == LV_LOW) return static_cast<InputMask>(IN_BACK | IN_DOWN);
+	if (lv == LV_MID) return IN_BLOCK;
+	// the guard stands: it blocks highs and mids. Only an opponent who repeats one high move (memory of repetition,
+	// plan ch. 1.3) is met crouching, which ducks it; against a mixed one a crouching guard just eats the mids
+	if (a.adapt_pm > 0 && c.repeat_n >= 3 && c.repeat_move >= 0 && move_of(d, op, c.repeat_move).level != LV_MID &&
+		move_of(d, op, c.repeat_move).level != LV_LOW) {
+		return static_cast<InputMask>(IN_BACK | IN_DOWN);
 	}
-	if (a.adapt_pm > 0 && c.levels[0] > 2 * c.levels[1] + 4) return static_cast<InputMask>(IN_BACK | IN_DOWN);
 	// the AI guards on the spot with the block button: walking back would hand the opponent the ring
 	return IN_BLOCK;
 }
@@ -181,6 +194,8 @@ InputMask ai(Controller& c, const MatchState& s, const GameData& d) {
 	if (op.event == EV_HIT || op.event == EV_COUNTER || op.event == EV_LAUNCH) ++c.opp_hit;
 	// remember what levels the opponent attacks at (seen late, like everything about the opponent)
 	if (ov.state == FS_ATTACK && ov.move >= 0 && ov.move_start != c.last_opp_start) {
+		c.repeat_n = ov.move == c.repeat_move ? c.repeat_n + 1 : 1;
+		c.repeat_move = ov.move;
 		c.last_opp_start = ov.move_start;
 		const int32_t lv = move_of(d, op, ov.move).level;
 		for (int32_t& n : c.levels) n = n * 7 / 8;
@@ -191,13 +206,18 @@ InputMask ai(Controller& c, const MatchState& s, const GameData& d) {
 		const frame opp_rem = move_of(d, op, op.move).total - op.mf;
 		const frame adv = opp_rem - me.slen; // > 0: the opponent is still busy when I can act
 		c.punish_move = -1;
+		bool guard_next = adv <= 0;
 		if (me.event == EV_BLOCK && adv > 0 && c.rng.chance(a.punish_pm)) {
 			c.punish_move = pick_punish(d, me, op, distance(s), adv);
-			// nothing fast enough to punish: still take the turn, the opponent's next move starts later than mine
-			if (c.punish_move < 0) c.punish_move = fastest_reaching(d, me, op, distance(s));
-		} else if (adv <= 0 && c.rng.chance(a.block_pm)) {
-			c.guard_until = s.t + me.slen + me.freeze - adv + 6;
+			// nothing fast enough to punish: take the turn only with a move that beats the opponent's fastest answer
+			if (c.punish_move < 0) {
+				const int32_t mine = fastest_reaching(d, me, op, distance(s));
+				const int32_t theirs = fastest_reaching(d, op, me, distance(s));
+				if (mine >= 0 && (theirs < 0 || move_of(d, me, mine).startup < adv + move_of(d, op, theirs).startup)) c.punish_move = mine;
+				else guard_next = true;
+			}
 		}
+		if (guard_next && c.punish_move < 0 && c.rng.chance(a.block_pm)) c.guard_until = s.t + me.slen + me.freeze + imax(0, -adv) + 6;
 	}
 	if (c.punish_move >= 0 && (me.state == FS_BLOCKSTUN || actionable(me))) {
 		if (frames_to_act(s, d, c.me) <= 2) {
@@ -257,7 +277,7 @@ InputMask ai(Controller& c, const MatchState& s, const GameData& d) {
 	case FS_GETUP:
 	case FS_ROLL:
 	case FS_AIR:
-		return guard(d, op, ov, IN_BLOCK);
+		return guard(d, op, ov, IN_BLOCK, a.reaction);
 	default:
 		return c.hold & (IN_FORWARD | IN_BACK);
 	}
@@ -277,7 +297,7 @@ InputMask ai(Controller& c, const MatchState& s, const GameData& d) {
 			}
 			if (c.defend) {
 				if (om.level == LV_THROW) return IN_DOWN; // duck the throw
-				return guard(d, op, ov, IN_BLOCK);
+				return guard(d, op, ov, IN_BLOCK, a.reaction);
 			}
 		}
 		// 2. punish a move in its recovery
@@ -313,25 +333,54 @@ InputMask ai(Controller& c, const MatchState& s, const GameData& d) {
 	const bool walking_in = c.hold == IN_FORWARD && dist <= range;
 	if (s.t < c.next_think && !walking_in) return c.hold;
 	c.next_think = s.t + a.think + c.rng.below(a.think);
+	const mm prev_dist = c.last_dist;
+	c.last_dist = dist;
+	// an opponent who keeps the distance while I walk in, or dashes back, is running away
+	const bool retreating = ov.state == FS_BACKDASH || (c.hold == IN_FORWARD && dist + 20 >= ov.dist) || dist > prev_dist + 40;
 	if (dist > range + 50) {
+		// a runner, or an opponent at the edge, is chased with a dash, not followed on foot
+		const int64_t ox = op.x, oz = op.z;
+		const bool at_edge = isqrt(ox * ox + oz * oz) > ARENA_RADIUS - 1500;
+		if (dist > range + 300 && (retreating || at_edge) && c.rng.chance(a.chase_pm)) {
+			c.next_think = s.t + 6; // decide again right after the dash: attack on arrival
+			return double_tap(c, IN_FORWARD);
+		}
 		if (dist > range + 900 && c.rng.chance(a.dash_pm)) return double_tap(c, IN_FORWARD);
+		c.hold = IN_FORWARD;
+		return c.hold;
+	}
+	// an opponent who blocks most of what comes is thrown: walk in to throw range, then throw
+	if (c.opp_blocked > c.opp_hit + 2 && c.rng.chance(a.adapt_pm)) {
+		const int32_t t = pick_move(c, d, me, op, dist, LV_THROW);
+		if (t >= 0) {
+			c.hold = 0;
+			return press(c, move_mask(move_of(d, me, t)));
+		}
+		c.hold = IN_FORWARD;
+		return c.hold;
+	}
+	// against a retreating opponent a move started at the edge of its reach whiffs: close in further first
+	if (retreating && dist > range - 300 && c.rng.chance(a.chase_pm)) {
 		c.hold = IN_FORWARD;
 		return c.hold;
 	}
 	const int32_t r = c.rng.below(1000);
 	if (r < a.aggression_pm) {
+		// reach is judged where the bodies are now, with a margin against an opponent who walks away
+		const mm at = retreating ? dist + 250 : dist;
 		// a guarded opponent gets more lows and throws
 		const int32_t boost = c.opp_blocked > c.opp_hit + 2 ? a.adapt_pm : 0;
 		int32_t m = -1;
+		if (c.rng.chance(a.sloppy_pm)) m = pick_move(c, d, me, op, at, 0); // a sloppy AI picks any move that reaches, fast or slow
 		// against an opponent who mostly goes high, attack from a crouch: its highs pass over
 		const bool high_heavy = a.adapt_pm > 0 && c.levels[0] > 2 * c.levels[1] + 4;
-		if (high_heavy && c.rng.chance(a.adapt_pm + 400)) m = pick_move(c, d, me, op, ov.dist, -1);
-		if (m < 0 && c.rng.chance(a.throw_pm + boost)) m = pick_move(c, d, me, op, ov.dist, LV_THROW);
-		if (m < 0 && c.rng.chance(a.low_pm + boost)) m = pick_move(c, d, me, op, ov.dist, LV_LOW);
+		if (m < 0 && high_heavy && c.rng.chance(a.adapt_pm)) m = pick_move(c, d, me, op, at, -1);
+		if (m < 0 && c.rng.chance(a.throw_pm + boost)) m = pick_move(c, d, me, op, at, LV_THROW);
+		if (m < 0 && c.rng.chance(a.low_pm + boost)) m = pick_move(c, d, me, op, at, LV_LOW);
 		// inside the opponent's reach a slow move gets counter-hit: mostly pick one about as fast as theirs
-		const int32_t threat = fastest_reaching(d, op, me, ov.dist);
-		if (m < 0 && threat >= 0 && c.rng.chance(700)) m = pick_move(c, d, me, op, ov.dist, 0, move_of(d, op, threat).startup + 3);
-		if (m < 0) m = pick_move(c, d, me, op, ov.dist, 0);
+		const int32_t threat = fastest_reaching(d, op, me, dist);
+		if (m < 0 && threat >= 0 && c.rng.chance(700)) m = pick_move(c, d, me, op, at, 0, move_of(d, op, threat).startup + 3);
+		if (m < 0) m = pick_move(c, d, me, op, at, 0);
 		if (m >= 0) {
 			c.hold = 0;
 			return press(c, move_mask(move_of(d, me, m)));
@@ -340,23 +389,31 @@ InputMask ai(Controller& c, const MatchState& s, const GameData& d) {
 		return c.hold;
 	}
 	if (r < a.aggression_pm + a.sidestep_pm / 2) return sidestep(c, c.rng.chance(500));
-	c.hold = posture(c, a, d, op, ov);
+	// waiting: a careful AI waits in its guard, a careless one (low block_pm) just stands there
+	c.hold = a.block_pm >= 300 || c.rng.chance(a.block_pm) ? posture(c, a, d, op, ov) : 0;
 	return c.hold;
 }
 
+/** A beginner: walks in, and once close presses random buttons, sometimes holds back when it feels threatened. No reads,
+ *  no punishing, no spacing beyond "am I close". */
 InputMask novice(Controller& c, const MatchState& s, const GameData& d) {
 	const FighterState& me = s.f[c.me];
+	const FighterState& op = s.f[1 - c.me];
 	if (c.plan_len > 0) return plan_next(c);
 	if (s.t < c.next_think) return c.hold;
-	c.next_think = s.t + 15 + c.rng.below(16);
+	c.next_think = s.t + 12 + c.rng.below(13);
 	const int32_t r = c.rng.below(100);
-	if (r < 45) c.hold = IN_FORWARD;
-	else if (r < 70) {
+	if (distance(s) > poke_range(d, me, op) + 200) {
+		c.hold = r < 70 ? IN_FORWARD : (r < 85 ? 0 : IN_BACK);
+		return c.hold;
+	}
+	if (r < 55) {
 		const FighterDef& fd = d.fighters[me.def];
 		const MoveDef& m = fd.moves[c.rng.below(fd.nmoves)];
 		c.hold = 0;
 		if (ground_move(m)) return press(c, move_mask(m));
-	} else if (r < 85) c.hold = IN_BACK;
+	} else if (r < 75) c.hold = IN_BACK;
+	else if (r < 90) c.hold = IN_FORWARD;
 	else c.hold = 0;
 	return c.hold;
 }
@@ -422,7 +479,11 @@ void init_controller(Controller& c, int32_t kind, int32_t ai_level, int32_t me, 
 }
 
 InputMask control(Controller& c, const MatchState& s, const GameData& d) {
-	const Obs now = observe(s, 1 - c.me);
+	Obs now = observe(s, 1 - c.me);
+	// the move frame stands still in hit stop while time runs: keep the start of a move that is still going, or every
+	// frame of hit stop would look like a new move
+	const Obs& prev = c.ring[(s.t + OBS_RING - 1) % OBS_RING];
+	if (s.t > 0 && now.state == FS_ATTACK && prev.state == FS_ATTACK && prev.move == now.move && prev.mf <= now.mf) now.move_start = prev.move_start;
 	if (s.t == 0) {
 		for (Obs& o : c.ring) o = now;
 	}

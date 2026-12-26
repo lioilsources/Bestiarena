@@ -33,7 +33,9 @@ type tourneyOut struct {
 		Slot    string `json:"slot"`
 	} `json:"roster"`
 	Results [][3]int64 `json:"results"` // [a*len(roster)+b] = win, draw, loss of a against b
-	Replays []string   `json:"replays"`
+	// [a*len(roster)+b] = rounds, timeouts, frames of the matches a (P1) played against b (P2)
+	PairRounds [][3]int64 `json:"pair_rounds"`
+	Replays    []string   `json:"replays"`
 }
 
 // a fighter matchup per AI level needs this many matches before its 45-55 % band means anything (+-3.7 % at 95 %);
@@ -134,6 +136,27 @@ func slotIs(s string) func(string, string) bool {
 	return func(_, slot string) bool { return slot == s }
 }
 
+func playSlot(_, slot string) bool {
+	return slot == "easy" || slot == "medium" || slot == "hard" || slot == "Novice"
+}
+func aiSlot(_, slot string) bool  { return slot == "easy" || slot == "medium" || slot == "hard" }
+func botSlot(f, slot string) bool { return !aiSlot(f, slot) }
+
+// roundsOf sums rounds, timeouts and frames of the matches whose P1 and P2 pass the filters.
+func (t tourneyOut) roundsOf(p1, p2 func(fighter, slot string) bool) (rounds, timeouts, frames int64) {
+	r := len(t.Roster)
+	for a := 0; a < r; a++ {
+		for b := 0; b < r; b++ {
+			if a*r+b >= len(t.PairRounds) || !p1(t.Roster[a].Fighter, t.Roster[a].Slot) || !p2(t.Roster[b].Fighter, t.Roster[b].Slot) {
+				continue
+			}
+			pr := t.PairRounds[a*r+b]
+			rounds, timeouts, frames = rounds+pr[0], timeouts+pr[1], frames+pr[2]
+		}
+	}
+	return rounds, timeouts, frames
+}
+
 func pct(part, total int64) float64 {
 	if total == 0 {
 		return 0
@@ -204,15 +227,37 @@ func tourneySummary(t tourneyOut) (string, []string) {
 				fighters[0], fighters[1], lvl, score, ci, n)
 		}
 	}
-	b.WriteString("\nfor later milestones (not required in M1)\n")
-	side := pct(t.P1Wins, t.P1Wins+t.P2Wins)
-	fmt.Fprintf(&b, "  P1 side wins %.1f %% of decided non-mirror matches (48 to 52 %%)\n", side)
+	b.WriteString("\nbounds (plan ch. 2.6, M4)\n")
+	// a band is judged only on a sample whose 95 % interval is narrower than the band; a smaller tourney shows it
+	band := func(win, n int64, lo, hi float64, minN int64, what string) {
+		share := pct(win, n)
+		if n < minN {
+			fmt.Fprintf(&b, "  ?    %s %.1f %% from %d matches (%.0f to %.0f %%): too few, judge with --matches 100000\n", what, share, n, lo, hi)
+			return
+		}
+		bound(share >= lo && share <= hi, "%s %.1f %% from %d matches (%.0f to %.0f %%)", what, share, n, lo, hi)
+	}
+	band(t.P1Wins, t.P1Wins+t.P2Wins, 48, 52, 2400, "P1 side wins of decided non-mirror matches")
 	w, d, l := t.cell(slotIs("Novice"), slotIs("easy"))
-	fmt.Fprintf(&b, "  Novice vs easy %.1f %% (60 to 85 %%)\n", pct(w, w+d+l))
+	band(w, w+d+l, 60, 85, 300, "Novice wins against easy")
 	w, d, l = t.cell(slotIs("Novice"), slotIs("hard"))
-	fmt.Fprintf(&b, "  Novice vs hard %.1f %% (under 10 %%)\n", pct(w, w+d+l))
+	bound(pct(w, w+d+l) < 10, "Novice wins %.1f %% against hard (under 10 %%)", pct(w, w+d+l))
+	if len(t.PairRounds) > 0 {
+		// the round bounds are about real play: the AI levels and Novice among themselves. Pairs of test bots that
+		// cannot hurt each other (Turtle, Runner) time out every round and draw up to the round limit by design.
+		rounds, timeouts, frames := t.roundsOf(playSlot, playSlot)
+		avg := 0.0
+		if rounds > 0 {
+			avg = float64(frames) / float64(rounds) / 60
+		}
+		bound(avg >= 25 && avg <= 60, "average round %.1f s among AI levels and Novice (25 to 60 s)", avg)
+		bound(pct(timeouts, rounds) < 10, "timer decides %.1f %% of rounds among AI levels and Novice (under 10 %%)", pct(timeouts, rounds))
+		rounds, timeouts, _ = t.roundsOf(aiSlot, botSlot)
+		r2, t2, _ := t.roundsOf(botSlot, aiSlot)
+		fmt.Fprintf(&b, "  info AI levels against test bots: timer decides %.1f %% of rounds\n", pct(timeouts+t2, rounds+r2))
+	}
 	if t.Rounds > 0 {
-		fmt.Fprintf(&b, "  average round %.1f s, timer decides %.1f %% of rounds (25 to 60 s, under 10 %%)\n",
+		fmt.Fprintf(&b, "  info whole roster: average round %.1f s, timer decides %.1f %% of rounds\n",
 			float64(t.Frames)/float64(t.Rounds)/60, pct(t.Timeouts, t.Rounds))
 	}
 	b.WriteString("\n")

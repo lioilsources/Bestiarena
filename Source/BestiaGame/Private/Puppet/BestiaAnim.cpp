@@ -1,0 +1,368 @@
+#include "BestiaAnim.h"
+
+#include "Animation/AnimSequence.h"
+#include "AnimationRuntime.h"
+#include "Dom/JsonObject.h"
+#include "Engine/SkeletalMesh.h"
+#include "Animation/Skeleton.h"
+#include "Misc/PackageName.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
+
+using namespace bestia;
+
+DEFINE_LOG_CATEGORY_STATIC(LogBestiaAnim, Log, All);
+
+namespace
+{
+	TArray<FString> Strings(const TSharedPtr<FJsonObject>& O, const FString& Field)
+	{
+		TArray<FString> Out;
+		const TArray<TSharedPtr<FJsonValue>>* A = nullptr;
+		if (O->TryGetArrayField(Field, A))
+		{
+			for (const TSharedPtr<FJsonValue>& V : *A)
+			{
+				Out.Add(V->AsString());
+			}
+		}
+		return Out;
+	}
+
+	FString ShortName(const char* MoveId)
+	{
+		FString Id = UTF8_TO_TCHAR(MoveId);
+		int32 Dot = INDEX_NONE;
+		return Id.FindChar(TEXT('.'), Dot) ? Id.Mid(Dot + 1) : Id;
+	}
+}
+
+bool FBestiaAnimConfig::Parse(const FString& Json, FString& Error)
+{
+	TSharedPtr<FJsonObject> Root;
+	if (!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json), Root) || !Root.IsValid())
+	{
+		Error = TEXT("Data/anim/clips.json does not parse");
+		return false;
+	}
+	BlendFrames = static_cast<int32>(Root->GetNumberField(TEXT("blend_frames")));
+	const TSharedPtr<FJsonObject>* Obj = nullptr;
+	if (Root->TryGetObjectField(TEXT("states"), Obj))
+	{
+		for (const auto& Kv : (*Obj)->Values)
+		{
+			TArray<FString>& Names = States.Add(FName(Kv.Key));
+			for (const TSharedPtr<FJsonValue>& V : Kv.Value->AsArray())
+			{
+				Names.Add(V->AsString());
+			}
+		}
+	}
+	for (const FString& L : Strings(Root, TEXT("loops")))
+	{
+		Loops.Add(FName(L));
+	}
+	if (Root->TryGetObjectField(TEXT("fighters"), Obj))
+	{
+		for (const auto& Kv : (*Obj)->Values)
+		{
+			const TSharedPtr<FJsonObject> F = Kv.Value->AsObject();
+			FFighter& Out = Fighters.Add(FString(*Kv.Key));
+			F->TryGetNumberField(TEXT("yaw_deg"), Out.YawDeg);
+			F->TryGetNumberField(TEXT("scale"), Out.Scale);
+			F->TryGetNumberField(TEXT("forward_cm"), Out.ForwardCm);
+		}
+	}
+	if (Root->TryGetObjectField(TEXT("sounds"), Obj))
+	{
+		for (const auto& Kv : (*Obj)->Values)
+		{
+			TArray<FString>& Names = Sounds.Add(FName(Kv.Key));
+			for (const TSharedPtr<FJsonValue>& V : Kv.Value->AsArray())
+			{
+				Names.Add(V->AsString());
+			}
+		}
+	}
+	if (Root->TryGetObjectField(TEXT("move_sounds"), Obj))
+	{
+		for (const auto& Kv : (*Obj)->Values)
+		{
+			MoveSounds.Add(FString(*Kv.Key), FName(Kv.Value->AsString()));
+		}
+	}
+	return true;
+}
+
+const FBestiaAnimConfig::FFighter& FBestiaAnimConfig::Fighter(const FString& Code) const
+{
+	static const FFighter None;
+	const FFighter* F = Fighters.Find(Code);
+	return F ? *F : None;
+}
+
+UAnimSequence* FBestiaClipSet::LoadClip(const FString& Name)
+{
+	if (UAnimSequence* const* Have = Clips.Find(Name))
+	{
+		return *Have;
+	}
+	const FString Asset = FString::Printf(TEXT("%s_%s"), *Code, *Name);
+	const FString Package = FString::Printf(TEXT("/Game/Fighters/%s/Anims/%s"), *Code, *Asset);
+	UAnimSequence* Seq = nullptr;
+	if (FPackageName::DoesPackageExist(Package))
+	{
+		Seq = LoadObject<UAnimSequence>(nullptr, *(Package + TEXT(".") + Asset));
+	}
+	if (Seq)
+	{
+		Clips.Add(Name, Seq);
+	}
+	return Seq;
+}
+
+bool FBestiaClipSet::Load(const FighterDef& Def, const FBestiaAnimConfig& InConfig)
+{
+	Code = UTF8_TO_TCHAR(Def.code);
+	Config = &InConfig;
+	Clips.Reset();
+	MissingNames.Reset();
+	const FString MeshPackage = FString::Printf(TEXT("/Game/Fighters/%s/SK_%s"), *Code, *Code);
+	SkMesh = FPackageName::DoesPackageExist(MeshPackage) ? LoadObject<USkeletalMesh>(nullptr, *(MeshPackage + TEXT(".SK_") + Code)) : nullptr;
+	if (!SkMesh)
+	{
+		return false;
+	}
+	for (int32 M = 0; M < Def.nmoves; ++M)
+	{
+		const FString Name = ShortName(Def.moves[M].id);
+		if (!LoadClip(Name))
+		{
+			MissingNames.Add(Name);
+		}
+	}
+	for (const auto& Kv : InConfig.States)
+	{
+		bool bAny = false;
+		for (const FString& Name : Kv.Value)
+		{
+			bAny |= LoadClip(Name) != nullptr;
+		}
+		if (!bAny)
+		{
+			MissingNames.Add(Kv.Key.ToString());
+		}
+	}
+	UE_LOG(LogBestiaAnim, Display, TEXT("BestiaAnim %s: mesh %s, %d clips, missing [%s]"), *Code, *SkMesh->GetName(), Clips.Num(), *FString::Join(MissingNames, TEXT(", ")));
+	return true;
+}
+
+void FBestiaClipSet::Collect(TArray<TObjectPtr<UObject>>& Out) const
+{
+	if (SkMesh)
+	{
+		Out.Add(SkMesh);
+	}
+	for (const auto& Kv : Clips)
+	{
+		Out.Add(Kv.Value);
+	}
+}
+
+UAnimSequence* FBestiaClipSet::Find(const FString& Name) const
+{
+	UAnimSequence* const* Have = Clips.Find(Name);
+	return Have ? *Have : nullptr;
+}
+
+UAnimSequence* FBestiaClipSet::ForKey(FName Key) const
+{
+	if (const TArray<FString>* Names = Config ? Config->States.Find(Key) : nullptr)
+	{
+		for (const FString& N : *Names)
+		{
+			if (UAnimSequence* S = Find(N))
+			{
+				return S;
+			}
+		}
+	}
+	return Find(Key.ToString());
+}
+
+FBestiaClipPick FBestiaClipSet::Pick(const MatchState& S, const GameData& D, int32 I, const FBestiaAnimContext& Ctx) const
+{
+	const FighterState& F = S.f[I];
+	const FighterDef& Def = D.fighters[F.def];
+	FBestiaClipPick P;
+	enum class ETime : uint8 { Loop, Normalized, Clamp, Last };
+	ETime Mode = ETime::Clamp;
+	float Frame = static_cast<float>(F.sf);
+	FName Key = TEXT("idle");
+	auto Normalized = [&](FName K) { Key = K; Mode = ETime::Normalized; };
+
+	if (Ctx.EndFrames >= 0 && F.health == 0)
+	{
+		// the loser falls and stays down while the core waits (b002-01)
+		Key = TEXT("ko");
+		Frame = static_cast<float>(Ctx.EndFrames);
+	}
+	else if (Ctx.EndFrames >= 0 && Ctx.bWinner && F.state != FS_KO && F.state != FS_DOWN)
+	{
+		Key = TEXT("win");
+		Frame = static_cast<float>(FMath::Max(0, Ctx.EndFrames - 20));
+	}
+	else if (Ctx.bIntro)
+	{
+		Key = TEXT("intro");
+		Mode = ETime::Loop;
+		Frame = static_cast<float>(Ctx.GameFrame);
+	}
+	else
+	{
+		switch (F.state)
+		{
+		case FS_ATTACK:
+		case FS_THROWING:
+		{
+			const MoveDef& M = Def.moves[FMath::Clamp(F.move, 0, Def.nmoves - 1)];
+			Key = FName(ShortName(M.id));
+			Frame = static_cast<float>(F.state == FS_ATTACK ? F.mf - 1 : F.sf);
+			P.Instance = S.t - (F.state == FS_ATTACK ? F.mf : F.sf);
+			break;
+		}
+		case FS_STAND:
+			Mode = ETime::Loop;
+			Frame = static_cast<float>(Ctx.GameFrame);
+			if (F.held & IN_FORWARD) Key = TEXT("walk_fwd");
+			else if (F.held & IN_BACK) Key = TEXT("walk_back");
+			else if (F.held & IN_BLOCK) { Key = TEXT("block"); Mode = ETime::Last; }
+			break;
+		case FS_CROUCH:
+			Key = (F.held & (IN_BACK | IN_BLOCK)) ? FName(TEXT("block_crouch")) : FName(TEXT("crouch"));
+			Mode = Key == TEXT("crouch") ? ETime::Loop : ETime::Last;
+			Frame = static_cast<float>(Ctx.GameFrame);
+			break;
+		case FS_DASH: Normalized(TEXT("dash")); break;
+		case FS_BACKDASH: Normalized(TEXT("backdash")); break;
+		case FS_SIDESTEP: Normalized(TEXT("sidestep")); break;
+		case FS_JUMP: Key = TEXT("jump"); break;
+		case FS_LAND: Normalized(TEXT("land")); break;
+		case FS_HITSTUN:
+			Normalized(Ctx.HitLevel == LV_LOW ? FName(TEXT("hit_low")) : (Ctx.HitLevel == LV_MID ? FName(TEXT("hit_mid")) : FName(TEXT("hit_high"))));
+			P.Instance = S.t - F.sf;
+			break;
+		case FS_BLOCKSTUN:
+			Normalized(F.crouch_block ? FName(TEXT("block_crouch")) : FName(TEXT("block")));
+			P.Instance = S.t - F.sf;
+			break;
+		case FS_THROWN: Normalized(TEXT("thrown")); break;
+		case FS_AIR: Key = F.health == 0 ? FName(TEXT("ko")) : FName(TEXT("launch")); break;
+		case FS_DOWN: Key = TEXT("down"); Mode = ETime::Last; break;
+		case FS_GETUP: Normalized(TEXT("getup")); break;
+		case FS_ROLL: Normalized(TEXT("roll")); break;
+		case FS_RECOVER: Normalized(TEXT("recover")); break;
+		case FS_KO: Key = TEXT("ko"); Frame = static_cast<float>(FMath::Max(Ctx.EndFrames, 0)); break;
+		default: break;
+		}
+	}
+	UAnimSequence* Clip = ForKey(Key);
+	if (!Clip)
+	{
+		Clip = ForKey(TEXT("idle"));
+		Mode = ETime::Loop;
+		Frame = static_cast<float>(Ctx.GameFrame);
+	}
+	if (Clip)
+	{
+		const float Frames = FMath::Max(1.f, static_cast<float>(Clip->GetNumberOfSampledKeys()));
+		switch (Mode)
+		{
+		case ETime::Loop: Frame = FMath::Fmod(Frame, Frames); break;
+		case ETime::Normalized: Frame = F.slen > 0 ? FMath::Clamp(static_cast<float>(F.sf) / F.slen, 0.f, 1.f) * (Frames - 1.f) : Frame; break;
+		case ETime::Last: Frame = Frames - 1.f; break;
+		default: break;
+		}
+		P.Frame = FMath::Clamp(Frame, 0.f, Frames - 1.f);
+	}
+	P.Clip = Clip;
+	P.Key = Key;
+	return P;
+}
+
+void UBestiaAnimInstance::Show(const FBestiaClipPick& Pick, int32 BlendFrames)
+{
+	if (Pick.Key != CurKey || Pick.Instance != CurInstance)
+	{
+		if (CurClip)
+		{
+			PrevClip = CurClip;
+			PrevFrame = CurFrame;
+			FadeLen = FMath::Max(1, BlendFrames);
+			FadeLeft = FadeLen;
+		}
+		CurKey = Pick.Key;
+		CurInstance = Pick.Instance;
+	}
+	CurClip = Pick.Clip;
+	CurFrame = Pick.Frame;
+	if (FadeLeft > 0)
+	{
+		--FadeLeft;
+	}
+	Alpha = PrevClip ? 1.f - static_cast<float>(FadeLeft) / FadeLen : 1.f;
+}
+
+FAnimInstanceProxy* UBestiaAnimInstance::CreateAnimInstanceProxy()
+{
+	return new FBestiaAnimProxy(this);
+}
+
+void FBestiaAnimProxy::PreUpdate(UAnimInstance* InAnimInstance, float DeltaSeconds)
+{
+	FAnimInstanceProxy::PreUpdate(InAnimInstance, DeltaSeconds);
+	const UBestiaAnimInstance* A = CastChecked<UBestiaAnimInstance>(InAnimInstance);
+	Cur = A->CurClip;
+	Prev = A->Alpha < 1.f ? A->PrevClip.Get() : nullptr;
+	CurFrame = A->CurFrame;
+	PrevFrame = A->PrevFrame;
+	Alpha = A->Alpha;
+}
+
+bool FBestiaAnimProxy::Evaluate(FPoseContext& Output)
+{
+	if (!Cur)
+	{
+		Output.ResetToRefPose();
+		return true;
+	}
+	auto Sample = [](UAnimSequence* Seq, float Frame, FPoseContext& Into) {
+		FAnimationPoseData Data(Into);
+		const double Time = FMath::Clamp(static_cast<double>(Frame) / 60.0, 0.0, static_cast<double>(Seq->GetPlayLength()));
+		Seq->GetAnimationPose(Data, FAnimExtractContext(Time, false));
+		// the core moves the fighter: the clip's root travel (walk, dash, the jump arc) is dropped so the body stays
+		// on the core's spot. The root's turn since the clip's first frame stays (a KO topples the whole body over the
+		// root, b002-01), applied on top of the mesh's own root (the import may give it an axis turn).
+		if (Into.Pose.GetNumBones() > 0)
+		{
+			const FCompactPoseBoneIndex Root(0);
+			FTransform First;
+			Seq->GetBoneTransform(First, FSkeletonPoseBoneIndex(0), FAnimExtractContext(0.0, false), false);
+			const FQuat Turn = Into.Pose[Root].GetRotation() * First.GetRotation().Inverse();
+			FTransform Out = Into.Pose.GetRefPose(Root);
+			Out.SetRotation((Turn * Out.GetRotation()).GetNormalized());
+			Into.Pose[Root] = Out;
+		}
+	};
+	Sample(Cur, CurFrame, Output);
+	if (Prev && Alpha < 1.f)
+	{
+		FPoseContext Old(this);
+		Sample(Prev, PrevFrame, Old);
+		FPoseContext Mixed(this);
+		FAnimationPoseData MixedData(Mixed);
+		FAnimationRuntime::BlendTwoPosesTogether(FAnimationPoseData(Output), FAnimationPoseData(Old), Alpha, MixedData);
+		Output = Mixed;
+	}
+	return true;
+}

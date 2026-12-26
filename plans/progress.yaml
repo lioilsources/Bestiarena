@@ -9,6 +9,7 @@ notes:
   - "M1: mez bestie vs mia 45 až 55 % platí od 700 zápasů na úroveň (turnaj 100 000); 10 000 zápasů dá jen asi 80 na úroveň (±11 %), proto tam turnaj mez jen ukáže."
   - "M3: linka bez enginu a L40S je v docs/pipeline.md: kostry v Data/skeleton, klipy cestou C, brána anim check, archy a siluety; brána měří FBX po zpětném importu."
   - "M2: šedé figury jsou procedurální (kapsle z kostry, IK, dosah úderu), UAnimInstance s klipy přijde v M4. TSR nahradilo TAA kvůli rozpočtu snímku na M1 Pro."
+  - "M4: meze turnaje se počítají mezi úrovněmi AI a Novicem (páry botů Turtle a Runner táhnou na čas z podstaty), meze stran a souboje postav až od 100 000 zápasů; Novice je začátečník, který zblízka mačká údery; bestie má 140 zdraví; zlaté otisky přegenerované (změna dat a AI). Bestie je vizuálně o 15 % menší a 45 cm za středem jádra (Data/anim/clips.json), aby se těla nepronikala; tělo jádra zůstává."
   - "M1: engine test a BestiaToolset čtou Data/ přes BestiaLoadData, ale bez enginu nejsou přeložené (ue byl v M1 zakázaný); ověří je M0-6."
 
 items:
@@ -36,7 +37,7 @@ items:
   - {id: M3-5, milestone: M3, name: "cesta A: herecká videa Wan 2.2 na SPARKu (3 údery × 2 záběry); GVHMR na L40S", size: M, status: wip, evidence: "run/assets/pathA/mia/; handoff/M3-5-l40s-pathA.md"}
   - {id: M3-6, milestone: M3, name: "bestia lab log s poli model, tool, vram, cost, ref; benchmark SPARK proti L40S", size: S, status: hotovo, done: 2026-12-26, evidence: "go test ./Tools/bestia (TestParseLabLog); docs/lab/benchmark.md"}
   - {id: M3-7, milestone: M3, name: "síť z L40S (TRELLIS + UniRig) navázaná na naši kostru: mia a bestie (mapování čtyřnožce, paže ze sítě)", size: M, status: hotovo, done: 2026-12-26, evidence: "Tools/pipeline/conform_mesh.py; run/assets/mesh/{mia,bestie}/; run/assets/sheets/bestie_mesh/ (0 vrcholů bez váhy, anim check 12/12)"}
-  - {id: M4-1, milestone: M4, name: "dvě postavy, MVP, pak STOP", size: L, status: todo}
+  - {id: M4-1, milestone: M4, name: "dvě postavy, MVP, pak STOP", size: L, status: hotovo, done: 2026-12-26, evidence: "go run ./Tools/bestia ue assets (58 klipů, 50 zvuků); ue test (Bestia.Game.Anim); ue sheet (max 0,637 a 0,642 < 0,75); sim tourney --matches 100000 (meze kap. 2.6); docs/builds/b002.md (hráč b002: 4 z 5 opraveno); ue perf --packaged p95 8,9 ms; ue smoke pass. STOP: pad a dva lidi zkouší Olin."}
   - {id: M4a, milestone: M4, name: "assety: 29 klipů na postavu cestou C (8 úderů, pohyb, obrana, reakce, vstávání, prezentace), siluety pod 0,75, zvuky zásahu ze SPARKu", size: M, status: hotovo, done: 2026-12-26, evidence: "go run ./Tools/bestia anim check (58/58); run/assets/sheets/{mia,bestie}_mesh/ (max 0,651 a 0,609); run/assets/sfx/ (27 zvuků, 50 souborů, assets verify); handoff/M4-assets.md"}
   - {id: M5-1, milestone: M5, name: "plná šíře", size: L, status: todo}
   - {id: M6-1, milestone: M6, name: "vydání", size: M, status: todo}

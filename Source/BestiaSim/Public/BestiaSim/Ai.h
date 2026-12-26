@@ -46,6 +46,8 @@ struct Controller {
 	frame guard_until = 0;      // keep guarding after a stun while the opponent is at an advantage
 	frame last_opp_start = -1;  // last opponent move instance counted in levels
 	int32_t levels[3] = {};     // decayed count of the opponent's high (and throw), mid and low moves
+	int32_t repeat_move = -1, repeat_n = 0; // the opponent's last move and how many times in a row it came
+	mm last_dist = 0;           // distance at the last neutral decision: is the opponent running away?
 };
 
 BESTIA_API void init_controller(Controller& c, int32_t kind, int32_t ai_level, int32_t me, uint64_t seed);

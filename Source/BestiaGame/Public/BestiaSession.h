@@ -11,11 +11,13 @@
 //   -BestiaPerf=<file>          frame time statistics (JSON) at exit
 //   -BestiaFrames=<n>           quit after n game frames;  -BestiaFixedStep  one sim step per rendered frame
 //   -BestiaQuitOnMatchEnd       quit when the first match (or the replay) ends
+//   -BestiaSilhouettes=<dir>    silhouette sheet of every move at its first active frame on the real mesh, then quit
 #pragma once
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 
+#include "BestiaAnim.h"
 #include "BestiaMatch.h"
 #include "BestiaRig.h"
 
@@ -26,6 +28,10 @@ class UCanvas;
 class UInstancedStaticMeshComponent;
 class UMaterialInstanceDynamic;
 class UStaticMesh;
+class USkeletalMeshComponent;
+class USoundBase;
+class USceneCaptureComponent2D;
+class UTextureRenderTarget2D;
 
 UENUM()
 enum class EBestiaPhase : uint8
@@ -44,6 +50,14 @@ enum class EBestiaMode : uint8
 	Training,
 	Demo,
 	Replay,
+};
+
+USTRUCT()
+struct FBestiaSoundList
+{
+	GENERATED_BODY()
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<USoundBase>> List;
 };
 
 UCLASS()
@@ -105,9 +119,43 @@ protected:
 	TArray<TObjectPtr<UMaterialInstanceDynamic>> FighterMaterials;
 	UPROPERTY(Transient)
 	TObjectPtr<ACameraActor> Camera;
+	/** Fighters with a mesh (M4); a fighter without one keeps its capsule puppet. */
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<USkeletalMeshComponent>> Bodies;
+	/** Hit sparks and flashes: per kind (hit, counter, block) a stretched cube and a sphere, unlit and glowing. */
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UInstancedStaticMeshComponent>> SparkMeshes;
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UInstancedStaticMeshComponent>> FlashMeshes;
+	UPROPERTY(Transient)
+	TObjectPtr<UStaticMesh> CubeMesh;
+	UPROPERTY(Transient)
+	TMap<FName, FBestiaSoundList> Sounds;
+	/** Meshes and clips of ClipSets: referenced here so the garbage collector keeps them (a freed clip crashed b002). */
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UObject>> AnimAssets;
+	UPROPERTY(Transient)
+	TObjectPtr<USceneCaptureComponent2D> SilCapture;
+	UPROPERTY(Transient)
+	TObjectPtr<UTextureRenderTarget2D> SilTarget;
+	UPROPERTY(Transient)
+	TObjectPtr<USkeletalMeshComponent> SilBody;
 
 private:
 	TArray<FBestiaRig> Rigs;           // per fighter definition (GameData index)
+	FBestiaAnimConfig AnimConfig;
+	TArray<FBestiaClipSet> ClipSets;   // per fighter definition; Mesh() null = capsule puppet
+	FBestiaAnimContext AnimCtx[2];
+	struct FSpark
+	{
+		FVector Pos, Vel;
+		int32 Life = 0, MaxLife = 1, Kind = 0;
+		bool bFlash = false;
+		float Size = 1.f;
+	};
+	TArray<FSpark> Sparks;
+	int32 SoundPick = 0;
+	int32 StepPhase[2] = {0, 0};
 	FBestiaRigMemory RigMem[2];
 	FVector CamSide = FVector(0, 1, 0);
 	FVector CamMid = FVector::ZeroVector;
@@ -120,6 +168,10 @@ private:
 	bool bManualStep = false;
 	int32 IntroFrames = 0;
 	int32 ResultFrames = 0;
+	int32 KoHold = 0;                     // game frames the KO stays before the core's pause runs
+	static constexpr int32 KoHoldFrames = 90;
+	int64 EndStart = 0;                   // game frame the round ended (KO and win clips run from it)
+	bool bWasOver = false;
 	int32 Flash[2] = {0, 0};
 	int32 FlashKind[2] = {0, 0};
 	int32 LastEventFrame[2] = {-1000, -1000};
@@ -173,6 +225,27 @@ private:
 	bestia::InputMask HumanMask(int32 Player, int32 Side = -1) const;
 	bestia::InputMask DummyMask() const;
 	void UpdatePuppets();
+	bool HasMesh(int32 Side) const;
+	void LoadAnimAndSounds();
+	void PlaySound(FName Event, float Volume = 1.f);
+	void SpawnHit(const FVector& At, int32 Kind, float Strength);
+	void UpdateSparks();
+	/** Where fighter Att's current move touches (its hit capsule tip), world cm. */
+	FVector StrikePoint(int32 Att) const;
+	void AudioVisualEvents(const bestia::MatchState& Before);
+	/** Silhouette sheet (-BestiaSilhouettes): one move posed per tick, captured the next tick (bones reach the renderer at the end of a tick). */
+	struct FSilItem
+	{
+		int32 Fighter = 0, Move = 0;
+		TArray<uint8> Mask;
+	};
+	FString SilDir;
+	TArray<FSilItem> SilItems;
+	int32 SilNext = -1;
+	int32 SilWait = 0;  // ticks to wait before the next capture (meshes and shaders still loading in a packaged game)
+	void StartSilhouettes();
+	bool TickSilhouettes();
+	void WriteSilhouettes();
 	/** Hit flash per rendered frame (also while the core waits in a round intro). */
 	void UpdateColors();
 	void UpdateCamera(float DeltaSeconds);

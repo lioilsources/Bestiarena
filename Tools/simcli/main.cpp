@@ -193,7 +193,12 @@ static int cmd_tourney(const GameData& d, int64_t n, uint64_t seed, int32_t thre
 	Hasher h;
 	int64_t stuck = 0, frames = 0, rounds = 0, timeouts = 0;
 	std::vector<int64_t> w(static_cast<size_t>(r * r * 3), 0); // [a][b][win, draw, loss] from a's view
+	std::vector<int64_t> pr(static_cast<size_t>(r * r * 3), 0); // [a][b][rounds, timeouts, frames] as played (a is P1)
 	for (const TourneyMatch& t : res) {
+		const size_t pi = static_cast<size_t>(t.a * r + t.b) * 3;
+		pr[pi] += t.rounds;
+		pr[pi + 1] += t.timeouts;
+		pr[pi + 2] += t.frames;
 		h.add(t.hash);
 		stuck += t.stuck ? 1 : 0;
 		frames += t.frames;
@@ -228,6 +233,10 @@ static int cmd_tourney(const GameData& d, int64_t n, uint64_t seed, int32_t thre
 	std::printf("],\"results\":[");
 	for (size_t i = 0; i < w.size(); i += 3) {
 		std::printf("%s[%" PRId64 ",%" PRId64 ",%" PRId64 "]", i ? "," : "", w[i], w[i + 1], w[i + 2]);
+	}
+	std::printf("],\"pair_rounds\":[");
+	for (size_t i = 0; i < pr.size(); i += 3) {
+		std::printf("%s[%" PRId64 ",%" PRId64 ",%" PRId64 "]", i ? "," : "", pr[i], pr[i + 1], pr[i + 2]);
 	}
 	std::printf("],\"replays\":[");
 	for (size_t i = 0; i < saved.size(); ++i) std::printf("%s\"%s\"", i ? "," : "", saved[i].c_str());

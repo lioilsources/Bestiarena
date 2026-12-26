@@ -388,3 +388,49 @@ func execArg(args []string) []string {
 	}
 	return nil
 }
+
+// sheet renders the silhouette sheet of every move on the real mesh in the game (-BestiaSilhouettes) and checks that
+// no two moves of one fighter overlap at or above the threshold. Success is the marker and silhouettes.json.
+func (e engine) sheet(args []string) error {
+	out := flag(args, "--out")
+	if out == "" {
+		out = "run/sheet"
+	}
+	out, err := filepath.Abs(out)
+	if err != nil {
+		return err
+	}
+	_ = os.RemoveAll(out)
+	log, runErr := e.runGame(gameRun{name: "ue-sheet", resX: 640, resY: 400, packaged: hasFlag(args, "--packaged"), limit: 5 * time.Minute,
+		args: []string{"-BestiaSilhouettes=" + out, "-BestiaFrames=3600"}})
+	data, err := os.ReadFile(filepath.Join(out, "silhouettes.json"))
+	if err != nil {
+		return fmt.Errorf("ue sheet: no %s/silhouettes.json, see run/ue-sheet.log: %w", out, errors.Join(err, runErr))
+	}
+	var r struct {
+		Threshold float64
+		OK        bool
+		Fighters  []struct {
+			Fighter string
+			Moves   int
+			Empty   int
+			MaxIOU  float64 `json:"max_iou"`
+			MaxPair string  `json:"max_pair"`
+		}
+	}
+	if err := json.Unmarshal(data, &r); err != nil {
+		return fmt.Errorf("ue sheet: %w", err)
+	}
+	worst := 0.0
+	for _, f := range r.Fighters {
+		fmt.Printf("ue sheet: %s %d moves, max overlap %.3f (%s), empty %d, sheet %s\n", f.Fighter, f.Moves, f.MaxIOU, f.MaxPair, f.Empty,
+			filepath.Join(out, f.Fighter+"_silhouettes.png"))
+		worst = max(worst, f.MaxIOU)
+	}
+	labMetrics = map[string]any{"max_iou": worst, "threshold": r.Threshold}
+	if !r.OK || !bytes.Contains(log, []byte("BESTIA_SIL_OK")) {
+		return fmt.Errorf("ue sheet: a pair reaches the threshold %.2f or a silhouette is empty", r.Threshold)
+	}
+	fmt.Printf("ue sheet: ok, no pair at or above %.2f\n", r.Threshold)
+	return nil
+}

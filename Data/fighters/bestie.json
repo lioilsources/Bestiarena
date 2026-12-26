@@ -2,7 +2,7 @@
   "code": "bestie",
   "name": "Bestie",
   "skeleton": "quadruped",
-  "health": 158,
+  "health": 140,
   "weight": 140,
   "walk_fwd_mm": 32,
   "walk_back_mm": 24,

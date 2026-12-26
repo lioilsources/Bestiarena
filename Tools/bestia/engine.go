@@ -126,6 +126,8 @@ func ue(sub string, args []string) error {
 		return e.build()
 	case "levels":
 		return e.levels()
+	case "assets":
+		return e.assets()
 	case "test":
 		return e.test()
 	case "package":
@@ -142,8 +144,10 @@ func ue(sub string, args []string) error {
 		return e.perf(args)
 	case "play":
 		return e.play(args)
+	case "sheet":
+		return e.sheet(args)
 	}
-	return errors.New("usage: ue build | test | levels | package --platform mac|win64|linux | smoke | mcp | record | perf | play")
+	return errors.New("usage: ue build | test | levels | assets | package --platform mac|win64|linux | smoke | mcp | record | perf | play | sheet")
 }
 
 // logged runs a command with a time limit, copying its output to the terminal and to run/<name>.log.
@@ -205,6 +209,44 @@ func (e engine) levels() error {
 		fmt.Println("ue levels: maps saved (markers found); the editor's own exit status was:", runErr)
 	}
 	fmt.Println("ue levels: ok,", mapPackage, arenaMap)
+	return nil
+}
+
+// assets imports run/assets (meshes, every clip by name, sounds) into Content/ through the BestiaAssets commandlet.
+// Success is its marker and the report Saved/BestiaAssets.json, never the exit code.
+func (e engine) assets() error {
+	report := "Saved/BestiaAssets.json"
+	_ = os.Remove(report)
+	// a fresh import every time: replacing existing clips goes through the reimport path (Interchange), which loses
+	// the skeleton of animation-only files; the folders hold only generated assets
+	for _, dir := range []string{"Content/Fighters", "Content/Audio"} {
+		if err := os.RemoveAll(dir); err != nil {
+			return err
+		}
+	}
+	out, runErr := logged("ue-assets", 30*time.Minute, e.editor+"-Cmd", e.project, "-run=BestiaAssets", "-AgentMode", "-nullrhi",
+		"-unattended", "-stdout", "-ExitTimeout=1800", "-NoProgressTimeout=600", mcpOff)
+	data, err := os.ReadFile(report)
+	if err != nil || !bytes.Contains(out, []byte("BESTIA_ASSETS_OK")) {
+		return fmt.Errorf("ue assets: marker BESTIA_ASSETS_OK or %s missing, see run/ue-assets.log: %w", report, errors.Join(err, runErr))
+	}
+	var r struct {
+		Fighters []struct {
+			Fighter string
+			Clips   []string
+		}
+		Sounds []string
+	}
+	if err := json.Unmarshal(data, &r); err != nil {
+		return fmt.Errorf("ue assets: %s: %w", report, err)
+	}
+	clips := 0
+	for _, f := range r.Fighters {
+		fmt.Printf("ue assets: %s %d clips\n", f.Fighter, len(f.Clips))
+		clips += len(f.Clips)
+	}
+	labMetrics = map[string]any{"fighters": len(r.Fighters), "clips": clips, "sounds": len(r.Sounds)}
+	fmt.Printf("ue assets: ok, %d fighters, %d clips, %d sounds\n", len(r.Fighters), clips, len(r.Sounds))
 	return nil
 }
 

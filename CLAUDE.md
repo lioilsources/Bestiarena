@@ -12,7 +12,7 @@ go run ./Tools/bestia test        # data check + sim test + ue test (bez enginu 
 go test ./Tools/bestia
 go run ./Tools/bestia doctor      # stroj, engine, Metal, běžící procesy enginu
 ```
-Další: `ue build | levels | package --platform mac|win64|linux | smoke | mcp smoke|game | record | perf | play`, `progress`, `lab report`.
+Další: `ue build | assets | levels | sheet | package --platform mac|win64|linux | smoke | mcp smoke|game | record | perf | play`, `progress`, `lab report`.
 Každý build, test a balíček se sám zapíše do `docs/lab/runs.jsonl` (projekt je laboratoř) a časy do `docs/metrics.yaml`.
 
 ## Mapa

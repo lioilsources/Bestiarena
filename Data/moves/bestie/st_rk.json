@@ -17,18 +17,10 @@
   "reach_assist_mm": 0,
   "cancel": [],
   "hit": [
-    {
-      "f": [22, 25],
-      "bone": "jaw",
-      "r_mm": 140,
-      "len_mm": 550
-    }
+    { "f": [22, 25], "bone": "jaw", "r_mm": 140, "len_mm": 550 }
   ],
   "events": [
     { "f": 22, "sfx": "headbutt", "fx": "spark_mid" }
   ],
-  "generated": {
-    "root_mm": [],
-    "hit_track": []
-  }
+  "generated": { "root_mm": [], "hit_track": [] }
 }

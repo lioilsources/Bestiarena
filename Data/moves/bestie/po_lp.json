@@ -1,0 +1,26 @@
+{
+  "id": "bestie.po_lp",
+  "anim": "bestie_po_lp",
+  "silhouette": "bestie_po_lp",
+  "context": "pounce",
+  "input": "LP",
+  "frames": { "startup": 9, "active": 5, "recovery": 10 },
+  "level": "high",
+  "damage": 11,
+  "hitstop": 7,
+  "blockstun": 12,
+  "hitstun": 18,
+  "on_counter": "none",
+  "reaction": "high_light",
+  "pushback_mm": 250,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    { "f": [9, 13], "bone": "claw_l", "r_mm": 100, "len_mm": 450 }
+  ],
+  "events": [
+    { "f": 9, "sfx": "claw_light", "fx": "spark_high" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] }
+}

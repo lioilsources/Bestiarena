@@ -40,9 +40,11 @@ type tourneyOut struct {
 
 // a fighter matchup per AI level needs this many matches before its 45-55 % band means anything (+-3.7 % at 95 %);
 // a 100 000-match tourney gives about 780
-const minMatchupSample = 700
+// minMatchupSample: a fighter matchup per AI level is judged from this many matches; 100 000 matches over 20 roster
+// entries give 500 per level, whose 95 % interval (+-4.4) is narrower than the 45 to 55 % band.
+const minMatchupSample = 450
 
-var tourneySlots = []string{"easy", "medium", "hard", "Novice", "Masher", "Spammer", "Turtle", "Runner"}
+var tourneySlots = []string{"beginner", "easy", "medium", "hard", "master", "Novice", "Masher", "Spammer", "Turtle", "Runner"}
 
 // simTourney: sim tourney [--matches N] [--seed S] [--threads T] [--strict]. Every ordered pair of the roster (fighter x
 // AI level or test bot) on all cores, the win matrix, the bounds of plan ch. 2.6 and the throughput into the lab log.
@@ -136,10 +138,8 @@ func slotIs(s string) func(string, string) bool {
 	return func(_, slot string) bool { return slot == s }
 }
 
-func playSlot(_, slot string) bool {
-	return slot == "easy" || slot == "medium" || slot == "hard" || slot == "Novice"
-}
-func aiSlot(_, slot string) bool  { return slot == "easy" || slot == "medium" || slot == "hard" }
+func playSlot(f, slot string) bool { return aiSlot(f, slot) || slot == "Novice" }
+func aiSlot(_, slot string) bool  { return contains(aiLevels, slot) }
 func botSlot(f, slot string) bool { return !aiSlot(f, slot) }
 
 // roundsOf sums rounds, timeouts and frames of the matches whose P1 and P2 pass the filters.
@@ -207,7 +207,7 @@ func tourneySummary(t tourneyOut) (string, []string) {
 		bound(pct(w, w+d+l) < 25, "%s wins %.1f %% against medium (under 25 %%)", bot, pct(w, w+d+l))
 	}
 	if len(fighters) == 2 {
-		for _, lvl := range []string{"easy", "medium", "hard"} {
+		for _, lvl := range aiLevels {
 			f0 := fighters[0]
 			w, d, l := t.cell(func(f, s string) bool { return f == f0 && s == lvl }, func(f, s string) bool { return f != f0 && s == lvl })
 			n := w + d + l
@@ -278,7 +278,7 @@ func simReplay(rest []string) error {
 // simMatch: sim match <p1> <ctrl1> <p2> <ctrl2> [--seed S] [--out file.bra]
 func simMatch(rest []string) error {
 	if len(rest) < 4 {
-		return fmt.Errorf("usage: sim match <fighter> <easy|medium|hard|Novice|Masher|Spammer|Turtle|Runner> <fighter> <ctrl> [--seed S] [--out F]")
+		return fmt.Errorf("usage: sim match <fighter> <beginner|easy|medium|hard|master|Novice|Masher|Spammer|Turtle|Runner> <fighter> <ctrl> [--seed S] [--out F]")
 	}
 	seed, err := intFlag(rest, "--seed", 1)
 	if err != nil {

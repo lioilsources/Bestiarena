@@ -1,0 +1,26 @@
+{
+  "id": "mia.jp_lk",
+  "anim": "mia_jp_lk",
+  "silhouette": "mia_jp_lk",
+  "context": "jump",
+  "input": "LK",
+  "frames": { "startup": 9, "active": 6, "recovery": 10 },
+  "level": "mid",
+  "damage": 14,
+  "hitstop": 8,
+  "blockstun": 13,
+  "hitstun": 20,
+  "on_counter": "stagger",
+  "reaction": "mid_light",
+  "pushback_mm": 350,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    { "f": [9, 14], "bone": "foot_l", "r_mm": 110, "len_mm": 350 }
+  ],
+  "events": [
+    { "f": 9, "sfx": "kick_light", "fx": "spark_mid" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] }
+}

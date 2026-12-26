@@ -16,25 +16,13 @@
   "tracks": "none",
   "reach_assist_mm": 0,
   "cancel": [
-    {
-      "from": 15,
-      "to": 19,
-      "into": ["bestie.st_rp"]
-    }
+    { "from": 15, "to": 19, "into": ["bestie.st_rp"] }
   ],
   "hit": [
-    {
-      "f": [11, 13],
-      "bone": "claw_l",
-      "r_mm": 90,
-      "len_mm": 500
-    }
+    { "f": [11, 13], "bone": "claw_l", "r_mm": 90, "len_mm": 500 }
   ],
   "events": [
     { "f": 11, "sfx": "claw_light", "fx": "spark_high" }
   ],
-  "generated": {
-    "root_mm": [],
-    "hit_track": []
-  }
+  "generated": { "root_mm": [], "hit_track": [] }
 }

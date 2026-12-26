@@ -1,0 +1,28 @@
+{
+  "id": "mia.pw_rk",
+  "anim": "mia_pw_rk",
+  "silhouette": "mia_pw_rk",
+  "context": "power",
+  "input": "RK",
+  "frames": { "startup": 26, "active": 4, "recovery": 30 },
+  "level": "mid",
+  "damage": 30,
+  "hitstop": 14,
+  "blockstun": 20,
+  "hitstun": 40,
+  "on_counter": "crumple",
+  "reaction": "crumple",
+  "pushback_mm": 600,
+  "tracks": "both",
+  "reach_assist_mm": 600,
+  "cancel": [],
+  "hit": [
+    { "f": [26, 29], "bone": "foot_r", "r_mm": 120, "len_mm": 600 }
+  ],
+  "events": [
+    { "f": 26, "sfx": "kick_heavy", "fx": "spark_mid" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] },
+  "cinematic": true,
+  "guard_damage": 60
+}

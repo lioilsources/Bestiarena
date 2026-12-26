@@ -15,6 +15,7 @@ struct Replay {
 	uint64_t seed = 0;
 	std::string fighter[2];
 	std::string ctrl[2];         // who played, for people: "AI:medium", "Turtle"
+	std::string arena;           // arena name; empty (older replays) = the first arena
 	std::vector<InputMask> in;   // p1, p2 interleaved, one pair per frame
 	uint64_t final_hash = 0;
 	int32_t winner = -1;
@@ -25,7 +26,7 @@ BESTIA_API bool parse_replay(const std::string& text, Replay& r, std::string& er
 /** Plays the inputs from the start of a match; fails when a fighter code is unknown. */
 BESTIA_API bool run_replay(const GameData& d, const Replay& r, MatchState& out, std::string& err);
 /** Plays a match between two entrants and records it. */
-BESTIA_API MatchResult record_match(const GameData& d, const Entrant e[2], uint64_t seed, Replay& out);
+BESTIA_API MatchResult record_match(const GameData& d, const Entrant e[2], uint64_t seed, Replay& out, int32_t arena = 0);
 BESTIA_API std::string entrant_label(const GameData& d, const Entrant& e);
 
 } // namespace bestia

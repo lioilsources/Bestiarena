@@ -1,0 +1,15 @@
+{
+  "id": "roof",
+  "name": "Skyline Pad",
+  "about": "Rooftop landing pad over an invented city at dusk, glass railings at the edge (M5). Look only: radius and walls are rules in Data/arenas.",
+  "music": "roof",
+  "floor_tile": 3.0,
+  "wall_tile": 1.0,
+  "backdrop_tile": [6.0, 1.0],
+  "light": {
+    "sun_pitch": -9, "sun_yaw": 200, "sun_intensity": 4.0, "sun_color": [1.0, 0.55, 0.32],
+    "sky_intensity": 0.6, "fill_intensity": 260, "fill_color": [0.75, 0.55, 1.0],
+    "fog_density": 0.012, "fog_color": [0.35, 0.22, 0.32]
+  },
+  "reverb": { "decay_s": 0.9, "density": 0.4, "diffusion": 0.5, "gain": 0.2, "send": 0.15 }
+}

@@ -16,25 +16,13 @@
   "tracks": "none",
   "reach_assist_mm": 0,
   "cancel": [
-    {
-      "from": 13,
-      "to": 17,
-      "into": ["mia.st_rp"]
-    }
+    { "from": 13, "to": 17, "into": ["mia.st_rp"] }
   ],
   "hit": [
-    {
-      "f": [10, 11],
-      "bone": "hand_l",
-      "r_mm": 80,
-      "len_mm": 350
-    }
+    { "f": [10, 11], "bone": "hand_l", "r_mm": 80, "len_mm": 350 }
   ],
   "events": [
     { "f": 10, "sfx": "punch_light", "fx": "spark_high" }
   ],
-  "generated": {
-    "root_mm": [],
-    "hit_track": []
-  }
+  "generated": { "root_mm": [], "hit_track": [] }
 }

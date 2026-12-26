@@ -17,19 +17,12 @@
   "reach_assist_mm": 0,
   "cancel": [],
   "hit": [
-    {
-      "f": [12, 13],
-      "bone": "hand_l",
-      "r_mm": 120,
-      "len_mm": 300
-    }
+    { "f": [12, 13], "bone": "hand_l", "r_mm": 120, "len_mm": 300 }
   ],
   "events": [
     { "f": 12, "sfx": "throw", "fx": "dust" }
   ],
-  "generated": {
-    "root_mm": [],
-    "hit_track": []
-  },
-  "break_window": 20
+  "generated": { "root_mm": [], "hit_track": [] },
+  "break_window": 20,
+  "pair": { "gap_mm": 80, "attacker_clip": "throw_hit", "victim_clip": "thrown" }
 }

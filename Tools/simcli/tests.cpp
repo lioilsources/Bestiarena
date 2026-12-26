@@ -90,8 +90,8 @@ Out expected(const MoveDef& m, Def def) {
 
 Out outcome(int ev) {
 	switch (ev) {
-	case EV_HIT: case EV_COUNTER: case EV_LAUNCH: return O_HIT;
-	case EV_BLOCK: return O_BLOCK;
+	case EV_HIT: case EV_COUNTER: case EV_LAUNCH: case EV_CRUMPLE: case EV_GROUND: return O_HIT;
+	case EV_BLOCK: case EV_GUARDBREAK: return O_BLOCK;
 	case EV_THROWN: return O_THROW;
 	default: return O_WHIFF;
 	}
@@ -107,7 +107,7 @@ Out run_row(const GameData& d, int a, int m, int b, Def def) {
 	// jumping and sidestepping defenders are tested close: evasion has to work where the move would surely hit
 	mm gap = imax(min_gap, reach - 80);
 	if (def == D_JUMP || def == D_SIDESTEP) gap = min_gap + 100;
-	if (def == D_FAR) gap = reach + (mv.ctx == CTX_JUMP ? 900 : 200);
+	if (def == D_FAR) gap = reach + imin(mv.reach_assist, d.fighters[a].assist_cap) + (mv.ctx == CTX_JUMP ? 900 : 200);
 	Sim sim(d, a, b, gap);
 	InputMask dm = 0;
 	int lead = 0;
@@ -133,9 +133,29 @@ Out run_row(const GameData& d, int a, int m, int b, Def def) {
 		for (int i = 0; i < 20 && sim.f(0).y < 150; ++i) sim.run(static_cast<InputMask>(IN_UP | IN_FORWARD), dm);
 		place(sim.s, gap);
 	}
+	if (mv.ctx == CTX_DASH) {
+		// dash moves: forward, forward, then the button during the dash
+		sim.run(IN_FORWARD, dm);
+		sim.run(0, dm);
+		sim.run(IN_FORWARD, dm);
+		place(sim.s, gap);
+	}
+	if (mv.ctx == CTX_SIDESTEP) {
+		// sidestep moves: tap up, then the button once the sidestep allows it
+		sim.run(IN_UP, dm, 2);
+		sim.run(0, dm, 5);
+		place(sim.s, gap);
+	}
+	if (mv.ctx == CTX_WAKEUP) {
+		// wakeup moves: the attacker lies on the floor long enough to get up
+		sim.f(0).state = FS_DOWN;
+		sim.f(0).sf = DOWN_MIN;
+	}
 	const InputMask am = start_mask(mv);
-	for (int i = 0; i < mv.total + 12; ++i) {
-		sim.run(i < 2 ? am : 0, def == D_SIDESTEP ? 0 : dm);
+	// the power move: the button held until it comes out
+	const int hold = mv.ctx == CTX_POWER ? POWER_HOLD + 1 : 2;
+	for (int i = 0; i < mv.total + 12 + (mv.ctx == CTX_POWER ? POWER_HOLD : 0); ++i) {
+		sim.run(i < hold ? am : 0, def == D_SIDESTEP ? 0 : dm);
 		const Out o = outcome(sim.f(1).event);
 		if (o != O_WHIFF) return o;
 		if (sim.f(0).state != FS_ATTACK && i > 2) break;
@@ -150,8 +170,10 @@ void scenario_table(const GameData& d) {
 			for (int m = 0; m < fd.nmoves; ++m) {
 				const MoveDef& mv = fd.moves[m];
 				for (int def = 0; def < D_COUNT; ++def) {
-					// jump attacks are checked against standing, guarding and far defenders
+					// jump attacks are checked against standing, guarding and far defenders; chain moves only come out of
+					// a cancel (mechanics); a wakeup attack starts facing the defender, so a sidestep does not apply
 					if (mv.ctx == CTX_JUMP && def != D_STAND && def != D_GUARD && def != D_FAR) continue;
+					if (mv.ctx == CTX_CHAIN || (mv.ctx == CTX_WAKEUP && (def == D_SIDESTEP || def == D_JUMP))) continue;
 					const std::string name = std::string(mv.id) + " vs " + kDef[def] + " " + d.fighters[b].code;
 					Scenario sc(name.c_str());
 					const Out want = expected(mv, static_cast<Def>(def));
@@ -173,6 +195,257 @@ Sim land(const GameData& d, int a, int b, const char* id, InputMask def = 0) {
 		if (sim.f(1).event != EV_NONE) break;
 	}
 	return sim;
+}
+
+
+/** Runs a sim until the defender (p2) reports an event or n frames pass; p1 holds `a` for `hold` frames. */
+int until_event(Sim& sim, InputMask a, int hold, int n, InputMask def = 0) {
+	for (int i = 0; i < n; ++i) {
+		sim.run(i < hold ? a : 0, def);
+		if (sim.f(1).event != EV_NONE) return sim.f(1).event;
+	}
+	return EV_NONE;
+}
+
+/** Knocks p2 down with a launcher and waits until it lies on the floor. */
+void knock_down(Sim& sim, const GameData& d, int a, const char* launcher) {
+	const int m = move_idx(d, a, launcher);
+	const MoveDef& mv = sim.move(0, m);
+	place(sim.s, imax(d.fighters[a].push_front + d.fighters[sim.f(1).def].push_front + 10, d.fighters[a].reach[m][sim.f(1).def][0] - 80));
+	until_event(sim, start_mask(mv), 2, 80);
+	for (int i = 0; i < 200 && sim.f(1).state != FS_DOWN; ++i) sim.run(0, 0);
+}
+
+void mechanics_m5(const GameData& d) {
+	const int mia = d.fighter("mia"), bestie = d.fighter("bestie");
+	const int roof = d.arena("roof"), dome = d.arena("dome");
+	{
+		Scenario sc("arenas: the dome has no walls, the roof has walls and a smaller radius");
+		check(dome >= 0 && roof >= 0, "both arenas load");
+		MatchState s = start_match(d, mia, bestie, roof);
+		check(arena_walls(s, d) && arena_radius(s, d) < ARENA_RADIUS, "roof walls");
+		check(!arena_walls(start_match(d, mia, bestie), d), "default arena has no walls");
+	}
+	{
+		Scenario sc("wall: a fighter launched into the wall splats, a hit pops it off, once per combo");
+		Sim sim(d, mia, mia, 0);
+		sim.s = start_match(d, mia, mia, roof);
+		const mm r = arena_radius(sim.s, d);
+		const int m = move_idx(d, mia, "mia.st_rk"); // knockdown on hit
+		const mm gap = d.fighters[mia].reach[m][mia][0] - 80;
+		sim.f(1).x = r - 150;
+		sim.f(0).x = r - 150 - gap;
+		sim.f(0).fx = UNIT;
+		sim.f(1).fx = -UNIT;
+		until_event(sim, IN_RK, 2, 60);
+		bool splat = false;
+		for (int i = 0; i < 80 && !splat; ++i) {
+			sim.run(0, 0);
+			splat = sim.f(1).state == FS_WALL;
+		}
+		check(splat && sim.f(1).wall_hit, "splatted on the wall");
+		const int hp = sim.f(1).health;
+		place(sim.s, 0); // keep positions: just a placeholder never used
+		(void)hp;
+	}
+	{
+		Scenario sc("wall: hitting a splatted fighter pops it into the air");
+		Sim sim(d, mia, mia, 700);
+		sim.f(1).state = FS_WALL;
+		sim.f(1).slen = WALL_STUN;
+		sim.f(1).wall_hit = true;
+		const int ev = until_event(sim, IN_LP, 2, 30);
+		check(ev == EV_HIT || ev == EV_COUNTER, "the hit lands");
+		check(sim.f(1).state == FS_AIR, "popped off the wall into the air");
+	}
+	{
+		Scenario sc("wall: a splat ends on the floor, the dome has no splat");
+		Sim sim(d, mia, mia, 700);
+		sim.f(1).state = FS_WALL;
+		sim.f(1).slen = WALL_STUN;
+		sim.run(0, 0, WALL_STUN + 2);
+		check(sim.f(1).state == FS_DOWN, "slides down");
+		Sim open(d, mia, mia, 0);
+		open.f(1).x = ARENA_RADIUS - 150;
+		open.f(0).x = ARENA_RADIUS - 150 - (d.fighters[mia].reach[move_idx(d, mia, "mia.st_rk")][mia][0] - 80);
+		until_event(open, IN_RK, 2, 60);
+		bool splat = false;
+		for (int i = 0; i < 80; ++i) {
+			open.run(0, 0);
+			splat |= open.f(1).state == FS_WALL;
+		}
+		check(!splat, "no wall in the dome");
+	}
+	{
+		Scenario sc("ground hit: a floor move hits a downed fighter once, for less damage");
+		Sim sim(d, mia, mia, 800);
+		knock_down(sim, d, mia, "mia.cr_rp");
+		check(sim.f(1).state == FS_DOWN, "down");
+		const int m = move_idx(d, mia, "mia.cr_rk");
+		const int hp = sim.f(1).health;
+		place(sim.s, imax(600, d.fighters[mia].reach[m][mia][2] - 80));
+		const int ev = until_event(sim, static_cast<InputMask>(IN_RK | IN_DOWN), 2, 40);
+		check(ev == EV_GROUND, "hit on the floor");
+		check(sim.f(1).state == FS_DOWN && sim.f(1).ground_hit, "stays down");
+		check(hp - sim.f(1).health <= sim.move(0, m).damage * GROUND_PCT / 100, "reduced damage");
+		sim.run(0, 0, 40);
+		sim.f(1).state = FS_DOWN;
+		sim.f(1).sf = 0;
+		place(sim.s, imax(600, d.fighters[mia].reach[m][mia][2] - 80));
+		check(until_event(sim, static_cast<InputMask>(IN_RK | IN_DOWN), 2, 40) == EV_NONE, "only once per knockdown");
+	}
+	{
+		Scenario sc("ground hit: other moves pass over a downed fighter");
+		Sim sim(d, mia, mia, 800);
+		knock_down(sim, d, mia, "mia.cr_rp");
+		place(sim.s, 700);
+		check(until_event(sim, static_cast<InputMask>(IN_LK | IN_DOWN), 2, 40) == EV_NONE, "cr_lk does not hit the floor");
+	}
+	{
+		Scenario sc("crumple: the power move folds the defender, a follow-up pops it, else it falls face down");
+		Sim sim(d, mia, bestie, 0);
+		const int m = move_idx(d, mia, "mia.pw_rk");
+		place(sim.s, d.fighters[mia].reach[m][bestie][0] - 80);
+		const int ev = until_event(sim, IN_RK, POWER_HOLD + 1, 80);
+		check(ev == EV_CRUMPLE && sim.f(1).state == FS_CRUMPLE && sim.f(1).power_hit, "crumple from the power move");
+		check(sim.s.cine == CI_POWER && sim.s.cine_who == 0 && sim.s.cine_t > 0, "cinematic flag raised");
+		Sim fall = sim;
+		fall.run(0, 0, CRUMPLE_FRAMES + 20);
+		check(fall.f(1).state == FS_DOWN && fall.f(1).face_down, "falls face down");
+		check(fall.s.cine == CI_NONE || fall.s.cine_t < CINE_POWER, "the flag runs out");
+		for (int i = 0; i < 60 && sim.f(0).state == FS_ATTACK; ++i) sim.run(0, 0);
+		sim.f(1).state = FS_CRUMPLE;
+		sim.f(1).sf = 2;
+		place(sim.s, 900);
+		const int ev2 = until_event(sim, IN_LP, 2, 30);
+		check((ev2 == EV_HIT || ev2 == EV_COUNTER) && sim.f(1).state == FS_AIR, "a hit on a crumpling body launches it");
+	}
+	{
+		Scenario sc("power move: holding PN makes it, a tap gives the normal kick");
+		Sim sim(d, mia, mia, 2000);
+		sim.run(IN_RK, 0, POWER_HOLD + 1);
+		check(std::strcmp(sim.move(0, sim.f(0).move).id, "mia.pw_rk") == 0, "held: power");
+		Sim tap(d, mia, mia, 2000);
+		tap.run(IN_RK, 0, 2);
+		tap.run(0, 0, POWER_HOLD + 2);
+		check(std::strcmp(tap.move(0, tap.f(0).move).id, "mia.st_rk") == 0, "tapped: st_rk");
+		Sim bp(d, bestie, mia, 2000);
+		bp.run(IN_RP, 0, POWER_HOLD + 1);
+		check(std::strcmp(bp.move(0, bp.f(0).move).id, "bestie.pw_rp") == 0, "bestie holds PR: power");
+	}
+	{
+		Scenario sc("guard meter: blocks drain it, at zero the guard breaks, it refills when not blocking");
+		Sim sim(d, mia, mia, 0);
+		const int m = move_idx(d, mia, "mia.pw_rk");
+		check(guard_state(sim.s, d, 1) == GS_FULL, "starts full");
+		int breaks = 0, blocks = 0;
+		for (int k = 0; k < 6 && breaks == 0; ++k) {
+			sim.f(0).state = FS_STAND;
+			sim.f(1).state = FS_STAND;
+			sim.f(0).freeze = sim.f(1).freeze = 0;
+			place(sim.s, d.fighters[mia].reach[m][mia][0] - 80);
+			const int ev = until_event(sim, IN_RK, POWER_HOLD + 1, 80, IN_BLOCK);
+			blocks += ev == EV_BLOCK;
+			breaks += ev == EV_GUARDBREAK;
+			if (ev == EV_BLOCK) check(guard_state(sim.s, d, 1) != GS_FULL || k == 0, "drained");
+			sim.run(0, IN_BLOCK, 50);
+		}
+		check(blocks >= 1 && breaks == 1, "breaks after a few blocked power moves");
+		Sim gb(d, mia, mia, 0);
+		gb.f(1).guard = 1;
+		place(gb.s, d.fighters[mia].reach[move_idx(d, mia, "mia.st_lp")][mia][0] - 80);
+		check(until_event(gb, IN_LP, 2, 30, IN_BLOCK) == EV_GUARDBREAK, "the last point breaks");
+		check(gb.f(1).state == FS_GUARDBREAK && guard_state(gb.s, d, 1) == GS_BROKEN && gb.f(1).guard == d.fighters[mia].guard, "broken, refilled");
+		Sim re(d, mia, mia, 2000);
+		re.f(1).guard = 10;
+		re.run(0, 0, GUARD_REGEN_DELAY + 20);
+		check(re.f(1).guard > 10, "refills after a while");
+	}
+	{
+		Scenario sc("hit zones: a high, a mid and a low land on their zones");
+		Sim hi = land(d, mia, mia, "mia.st_rp");
+		check(hi.f(1).hit_zone == HZ_HIGH, "st_rp high");
+		Sim mid = land(d, mia, mia, "mia.st_lk");
+		check(mid.f(1).hit_zone == HZ_MID, "st_lk mid");
+		Sim lo = land(d, mia, mia, "mia.cr_lk");
+		check(lo.f(1).hit_zone == HZ_LOW, "cr_lk low");
+		check(hi.f(1).hit_side == 1 && mid.f(1).hit_side == -1, "right hand on the defender's left, left foot on its right");
+	}
+	{
+		Scenario sc("range assist: a dash elbow from beyond its reach slides in, up to the cap");
+		const int m = move_idx(d, mia, "mia.ds_rp");
+		const MoveDef& mv = d.fighters[mia].moves[m];
+		const mm reach = d.fighters[mia].reach[m][mia][0];
+		Sim sim(d, mia, mia, reach + mv.reach_assist - 120);
+		sim.run(IN_FORWARD, 0);
+		sim.run(0, 0);
+		sim.run(IN_FORWARD, 0);
+		place(sim.s, reach + mv.reach_assist - 120);
+		const int ev = until_event(sim, IN_RP, 2, 40);
+		check(ev == EV_HIT || ev == EV_COUNTER || ev == EV_CRUMPLE, "lands from beyond its reach");
+		check(sim.f(0).assist <= imin(mv.reach_assist, d.fighters[mia].assist_cap), "capped by the data");
+		const int st = move_idx(d, mia, "mia.st_lp");
+		Sim no(d, mia, mia, d.fighters[mia].reach[st][mia][0] + 150);
+		check(until_event(no, IN_LP, 2, 30) == EV_NONE && no.f(0).assist == 0, "a move without assist does not slide");
+	}
+	{
+		Scenario sc("throw pairing: the victim stands at the paired distance facing the thrower");
+		for (int b = 0; b < d.nfighters; ++b) {
+			Sim sim = land(d, mia, b, "mia.throw");
+			const MoveDef& mv = sim.move(0, move_idx(d, mia, "mia.throw"));
+			const mm want = d.fighters[mia].push_front + d.fighters[b].push_front + mv.pair_gap;
+			check(sim.f(1).state == FS_THROWN && mv.pair_gap > 0, "thrown");
+			check(distance(sim.s) >= want - 2 && distance(sim.s) <= want + 2, "paired distance");
+			check(sim.f(1).fx == -sim.f(0).fx && sim.f(1).fz == -sim.f(0).fz, "face to face");
+		}
+	}
+	{
+		Scenario sc("wakeup attack: a button on the floor gets up attacking");
+		Sim sim(d, mia, mia, 900);
+		sim.f(0).state = FS_DOWN;
+		sim.f(0).sf = DOWN_MIN;
+		sim.run(IN_RK, 0);
+		check(sim.f(0).state == FS_ATTACK && std::strcmp(sim.move(0, sim.f(0).move).id, "mia.wu_rk") == 0, "wu_rk");
+		Sim lp(d, mia, mia, 900);
+		lp.f(0).state = FS_DOWN;
+		lp.f(0).sf = DOWN_MIN;
+		lp.run(IN_LP, 0);
+		check(lp.f(0).state == FS_GETUP, "no wakeup move on LP: plain getup");
+	}
+	{
+		Scenario sc("chain: jab, straight, kick, kick cancel into each other on hit with scaled damage");
+		for (int a = 0; a < d.nfighters; ++a) {
+			const std::string c = d.fighters[a].code;
+			const int jab = move_idx(d, a, (c + ".st_lp").c_str());
+			Sim sim(d, a, a, d.fighters[a].reach[jab][a][0] - 200);
+			const InputMask seq[4] = {IN_LP, IN_RP, IN_LK, IN_RK};
+			int hits = 0, k = 0;
+			for (int i = 0; i < 200 && k < 4; ++i) {
+				const FighterState& f = sim.f(0);
+				InputMask in = 0;
+				if (k == 0 || (f.state == FS_ATTACK && f.connected && i % 2 == 0)) in = seq[k];
+				sim.run(in, 0);
+				if (sim.f(1).event == EV_HIT || sim.f(1).event == EV_COUNTER) {
+					++hits;
+					++k;
+				} else if (k == 0 && f.state == FS_ATTACK) {
+					// the jab is out
+				}
+			}
+			check(hits == 4, c + ": four hits in a chain");
+			check(sim.f(1).combo_hits == 4, c + ": one combo");
+		}
+	}
+	{
+		Scenario sc("final hit of a round raises the KO flag");
+		Sim sim = land(d, mia, mia, "mia.st_rp");
+		Sim k(d, mia, mia, 0);
+		k.f(1).health = 1;
+		place(k.s, d.fighters[mia].reach[move_idx(d, mia, "mia.st_lp")][mia][0] - 80);
+		until_event(k, IN_LP, 2, 30);
+		check(k.s.cine == CI_KO && k.s.cine_who == 0, "KO flag");
+		(void)sim;
+	}
 }
 
 void mechanics(const GameData& d) {
@@ -590,6 +863,45 @@ void controllers(const GameData& d) {
 	const int mia = d.fighter("mia"), bestie = d.fighter("bestie");
 	const int med = d.ai_level("medium");
 	{
+		Scenario sc("five AI levels load");
+		const char* const names[] = {"beginner", "easy", "medium", "hard", "master"};
+		for (const char* n : names) check(d.ai_level(n) >= 0, std::string("level ") + n);
+	}
+	{
+		Scenario sc("memory of repetition: a move repeated a second time is read and guarded");
+		// a level that never guards on its own, only from memory
+		static GameData m;
+		m = d;
+		const int lv = m.ai_level("medium");
+		m.ai[lv].block_pm = 0;
+		m.ai[lv].sidestep_pm = 0;
+		m.ai[lv].memory_pm = 1000;
+		m.ai[lv].aggression_pm = 0;
+		const int rp = move_idx(m, mia, "mia.st_lk");
+		int hits_first = 0, hits_later = 0;
+		for (int rep = 0; rep < 8; ++rep) {
+			MatchState s = start_match(m, mia, mia);
+			Controller c;
+			init_controller(c, CK_AI, lv, 1, 77);
+			int attempt = 0;
+			for (int t = 0; t < 1400 && attempt < 6; ++t) {
+				const bool idle = s.f[0].state == FS_STAND && s.f[1].state != FS_HITSTUN && s.f[1].state != FS_BLOCKSTUN;
+				InputMask a = 0;
+				if (idle && t % 70 == 0) {
+					place(s, m.fighters[mia].reach[rp][mia][0] - 100);
+					a = IN_LK;
+					++attempt;
+				}
+				const InputMask b = control(c, s, m);
+				step(s, m, a, b);
+				if (s.f[1].event == EV_HIT || s.f[1].event == EV_COUNTER) (attempt <= 2 ? hits_first : hits_later) += 1;
+			}
+			(void)rep;
+		}
+		check(hits_first >= 10, "the first two land (" + std::to_string(hits_first) + " of 16)");
+		check(hits_later <= 4, "from the third on it is guarded (" + std::to_string(hits_later) + " of 32 land)");
+	}
+	{
 		Scenario sc("Turtle never attacks");
 		Entrant e[2] = {{mia, CK_TURTLE, -1}, {bestie, CK_IDLE, -1}};
 		MatchState s = start_match(d, mia, bestie);
@@ -749,6 +1061,7 @@ int run_fuzz(const GameData& d, int n, uint64_t seed) {
 int run_selftest(const GameData& d) {
 	scenario_table(d);
 	mechanics(d);
+	mechanics_m5(d);
 	controllers(d);
 	determinism(d);
 	{

@@ -1,0 +1,26 @@
+{
+  "id": "mia.cr_lp",
+  "anim": "mia_cr_lp",
+  "silhouette": "mia_cr_lp",
+  "context": "crouch",
+  "input": "LP",
+  "frames": { "startup": 11, "active": 2, "recovery": 14 },
+  "level": "low",
+  "damage": 6,
+  "hitstop": 5,
+  "blockstun": 12,
+  "hitstun": 18,
+  "on_counter": "none",
+  "reaction": "low_light",
+  "pushback_mm": 200,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    { "f": [11, 12], "bone": "hand_l", "r_mm": 80, "len_mm": 350 }
+  ],
+  "events": [
+    { "f": 11, "sfx": "punch_light", "fx": "spark_low" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] }
+}

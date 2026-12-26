@@ -1,0 +1,15 @@
+{
+  "id": "dome",
+  "name": "Quarantine Dome",
+  "about": "Round quarantine hall under a ribbed glass dome (M4). Visual only: the fight core does not read this file.",
+  "music": "dome",
+  "floor_tile": 4.0,
+  "wall_tile": 1.0,
+  "backdrop_tile": [6.0, 1.0],
+  "light": {
+    "sun_pitch": -55, "sun_yaw": 35, "sun_intensity": 6.0, "sun_color": [1.0, 0.97, 0.92],
+    "sky_intensity": 0.8, "fill_intensity": 400, "fill_color": [0.75, 0.85, 1.0],
+    "fog_density": 0.02, "fog_color": [0.12, 0.16, 0.22]
+  },
+  "reverb": { "decay_s": 2.6, "density": 0.85, "diffusion": 0.9, "gain": 0.45, "send": 0.35 }
+}

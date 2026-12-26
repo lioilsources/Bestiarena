@@ -39,10 +39,16 @@ mm burst(mm total, frame n, frame k) {
 	return static_cast<mm>(static_cast<int64_t>(total) * 2 * (n - k + 1) / (static_cast<int64_t>(n) * (n + 1)));
 }
 
+mm radius_of(const MatchState& s, const GameData& d) {
+	return s.arena >= 0 && s.arena < d.narenas ? d.arenas[s.arena].radius : ARENA_RADIUS;
+}
+
+bool walls_of(const MatchState& s, const GameData& d) { return s.arena >= 0 && s.arena < d.narenas && d.arenas[s.arena].walls; }
+
 /** Keeps a centre inside the arena; returns how far it moved. */
-mm clamp_arena(FighterState& f) {
+mm clamp_arena(FighterState& f, mm radius) {
 	const int64_t r2 = static_cast<int64_t>(f.x) * f.x + static_cast<int64_t>(f.z) * f.z;
-	const int64_t lim = ARENA_RADIUS;
+	const int64_t lim = radius;
 	if (r2 <= lim * lim) return 0;
 	int64_t r = isqrt(r2);
 	if (r * r < r2) ++r; // round up, so the scaled point is never outside
@@ -68,6 +74,17 @@ void to_neutral(FighterState& f) {
 	set_state(f, (f.held & IN_DOWN) ? FS_CROUCH : FS_STAND, 0);
 	f.vf = f.vs = 0;
 	f.combo_hits = f.combo_dmg = f.juggle = 0;
+	f.ground_hit = f.wall_hit = f.face_down = f.power_hit = false;
+}
+
+InputMask button_bit(int32_t input) {
+	switch (input) {
+	case MI_LP: return IN_LP;
+	case MI_RP: return IN_RP;
+	case MI_LK: return IN_LK;
+	case MI_RK: return IN_RK;
+	default: return static_cast<InputMask>(IN_LP | IN_LK);
+	}
 }
 
 void start_move(FighterState& f, int32_t idx, bool air) {
@@ -77,7 +94,17 @@ void start_move(FighterState& f, int32_t idx, bool air) {
 	f.connected = false;
 	f.air_move = air;
 	f.buf = 0;
+	f.assist = 0;
+	f.charge = 0;
 	if (!air) f.vf = f.vs = 0;
+}
+
+/** Floor states end in FS_DOWN; a fresh knockdown can take one ground hit. */
+void to_down(FighterState& f, bool face_down) {
+	set_state(f, f.health == 0 ? FS_KO : FS_DOWN, 0);
+	f.vf = f.vs = f.vy = 0;
+	f.y = 0;
+	f.face_down = face_down;
 }
 
 int32_t pick_input(InputMask buf, InputMask held) {
@@ -121,6 +148,11 @@ bool try_attack(FighterState& f, const FighterDef& fd) {
 	if (m < 0) return false;
 	start_move(f, m, air);
 	if (air) f.used_air = true;
+	// a standing RP or RK with a power move behind it starts charging while its button stays held
+	if (fd.moves[m].ctx == CTX_STAND && (input == MI_RP || input == MI_RK) && fd.move_table[CTX_POWER][input] >= 0 &&
+		(f.held & button_bit(input))) {
+		f.charge = 1;
+	}
 	return true;
 }
 
@@ -227,6 +259,10 @@ void tick(MatchState& s, const GameData& d, int32_t i, InputMask in) {
 		return;
 	}
 	++f.sf;
+	if (f.state != FS_BLOCKSTUN && f.state != FS_GUARDBREAK) {
+		++f.guard_idle;
+		if (f.guard_idle >= GUARD_REGEN_DELAY && f.guard < fd.guard && f.guard_idle % GUARD_REGEN_STEP == 0) ++f.guard;
+	}
 	switch (f.state) {
 	case FS_STAND:
 	case FS_CROUCH:
@@ -265,6 +301,7 @@ void tick(MatchState& s, const GameData& d, int32_t i, InputMask in) {
 	case FS_BLOCKSTUN:
 	case FS_GETUP:
 	case FS_THROWING:
+	case FS_GUARDBREAK:
 		f.vf = f.vs = 0;
 		if (f.sf > f.slen) {
 			to_neutral(f);
@@ -283,6 +320,14 @@ void tick(MatchState& s, const GameData& d, int32_t i, InputMask in) {
 		++f.mf;
 		const MoveDef& m = fd.moves[f.move];
 		if (try_cancel(f, fd)) break;
+		if (f.charge > 0) {
+			f.charge = (f.held & button_bit(m.input)) ? f.charge + 1 : 0;
+			if (f.charge >= POWER_HOLD && !f.connected && f.mf < m.startup) {
+				start_move(f, fd.move_table[CTX_POWER][m.input], false);
+				break;
+			}
+		}
+		if (!f.air_move) f.vf = f.assist > 0 && f.mf <= m.startup ? burst(f.assist, m.startup - 1, f.mf - 1) : 0;
 		if (f.mf > m.total) {
 			if (f.air_move && f.y > 0) {
 				set_state(f, FS_JUMP, 0); // falls the rest of the jump without a second attack
@@ -299,8 +344,25 @@ void tick(MatchState& s, const GameData& d, int32_t i, InputMask in) {
 	}
 	case FS_AIR:
 		break; // physics lands it
+	case FS_WALL:
+		f.vf = f.vs = 0;
+		if (f.sf > f.slen) to_down(f, false); // slides down the wall
+		break;
+	case FS_CRUMPLE:
+		f.vf = f.vs = 0;
+		if (f.sf > f.slen) to_down(f, true); // folds onto the front
+		break;
 	case FS_DOWN:
 		f.vf = 0;
+		if (f.sf >= DOWN_MIN && (f.buf & IN_BUTTONS)) {
+			const int32_t input = pick_input(f.buf, f.held);
+			const int32_t m = input >= 0 && input != MI_THROW ? fd.move_table[CTX_WAKEUP][input] : -1;
+			if (m >= 0) {
+				face(f, o);
+				start_move(f, m, false); // an attack while getting up
+				break;
+			}
+		}
 		if (f.sf >= DOWN_MIN && (in & (IN_FORWARD | IN_BACK))) {
 			set_state(f, FS_ROLL, ROLL_FRAMES);
 			f.sdir = (in & IN_FORWARD) ? 1 : -1;
@@ -339,7 +401,7 @@ void physics(FighterState& f, const FighterDef& fd, mm& pushed) {
 		move_local(f, -pushed, 0);
 	}
 	if (f.state == FS_STAND || f.state == FS_CROUCH || f.state == FS_DASH || f.state == FS_BACKDASH || f.state == FS_SIDESTEP ||
-		f.state == FS_JUMP || f.state == FS_AIR || f.state == FS_ROLL || (f.state == FS_ATTACK && f.air_move)) {
+		f.state == FS_JUMP || f.state == FS_AIR || f.state == FS_ROLL || (f.state == FS_ATTACK && (f.air_move || f.vf != 0))) {
 		move_local(f, f.vf, f.vs);
 	}
 	const bool airborne = f.state == FS_JUMP || f.state == FS_AIR || (f.state == FS_ATTACK && f.air_move);
@@ -357,7 +419,7 @@ void physics(FighterState& f, const FighterDef& fd, mm& pushed) {
 		f.vy = 0;
 		f.vf = f.vs = 0;
 		if (f.state == FS_AIR) {
-			set_state(f, f.health == 0 ? FS_KO : FS_DOWN, 0);
+			to_down(f, false);
 		} else {
 			set_state(f, FS_LAND, f.state == FS_ATTACK ? LAND_FRAMES + 4 : LAND_FRAMES);
 		}
@@ -368,14 +430,27 @@ void physics(FighterState& f, const FighterDef& fd, mm& pushed) {
 void separate(MatchState& s, const GameData& d, const mm pushed[2]) {
 	FighterState& a = s.f[0];
 	FighterState& b = s.f[1];
+	const mm rad = radius_of(s, d);
 	const int64_t gap = fdef(d, a).push_front + fdef(d, b).push_front;
 	for (int32_t i = 0; i < 2; ++i) {
-		const mm lost = clamp_arena(s.f[i]);
+		FighterState& f = s.f[i];
+		const mm lost = clamp_arena(f, rad);
 		if (lost > 0 && pushed[i] > 0) move_local(s.f[1 - i], -imin(lost, pushed[i]), 0);
+		// a wall stops a fighter driven into it by a hit: splat, hittable for a moment, once per combo
+		const bool driven = f.state == FS_AIR || (f.state == FS_HITSTUN && f.push > 0);
+		if (lost > 0 && walls_of(s, d) && driven && !f.wall_hit && f.health > 0) {
+			set_state(f, FS_WALL, WALL_STUN);
+			f.y = f.vy = f.vf = f.vs = 0;
+			f.push = 0;
+			f.wall_hit = true;
+			f.event = EV_WALL;
+			face(f, s.f[1 - i]);
+			++s.f[1 - i].n_walls;
+		}
 	}
 	for (int32_t pass = 0; pass < 3; ++pass) {
-		clamp_arena(a);
-		clamp_arena(b);
+		clamp_arena(a, rad);
+		clamp_arena(b, rad);
 		int64_t dx = b.x - a.x, dz = b.z - a.z;
 		int64_t dist = isqrt(dx * dx + dz * dz);
 		if (dist >= gap) break;
@@ -391,8 +466,8 @@ void separate(MatchState& s, const GameData& d, const mm pushed[2]) {
 		b.x += static_cast<mm>(dx * pb / dist);
 		b.z += static_cast<mm>(dz * pb / dist);
 	}
-	clamp_arena(a);
-	clamp_arena(b);
+	clamp_arena(a, rad);
+	clamp_arena(b, rad);
 	int64_t dx = b.x - a.x, dz = b.z - a.z;
 	if (dx * dx + dz * dz < gap * gap) {
 		// both pinned at the edge: put b straight inwards from a, which is always inside the circle
@@ -409,7 +484,7 @@ void separate(MatchState& s, const GameData& d, const mm pushed[2]) {
 bool refaces(int32_t st) {
 	switch (st) {
 	case FS_STAND: case FS_CROUCH: case FS_HITSTUN: case FS_BLOCKSTUN: case FS_LAND: case FS_DASH: case FS_BACKDASH:
-	case FS_GETUP: case FS_ROLL: case FS_DOWN: case FS_RECOVER:
+	case FS_GETUP: case FS_ROLL: case FS_DOWN: case FS_RECOVER: case FS_GUARDBREAK: case FS_CRUMPLE:
 		return true;
 	default:
 		return false;
@@ -469,14 +544,18 @@ HitKind detect(const MatchState& s, const GameData& d, int32_t i, bool& counter)
 	counter = false;
 	const FighterState& a = s.f[i];
 	const FighterState& v = s.f[1 - i];
-	if (a.state != FS_ATTACK || a.connected || a.freeze > 0 || invulnerable(v)) return HK_NONE;
+	if (a.state != FS_ATTACK || a.connected || a.freeze > 0) return HK_NONE;
 	const MoveDef& m = fdef(d, a).moves[a.move];
+	// the floor is safe except from a move made to hit it, once per knockdown
+	const bool ground = v.state == FS_DOWN && m.ground && !v.ground_hit && v.health > 0;
+	if (invulnerable(v) && !ground) return HK_NONE;
 	bool touch = false;
 	for (int32_t h = 0; h < m.nhit && !touch; ++h) {
 		if (a.mf >= m.hit[h].f0 && a.mf <= m.hit[h].f1) touch = touches(s, d, i, m.hit[h]);
 	}
 	if (!touch) return HK_NONE;
 	if (m.level == LV_THROW) return throwable(s, d, 1 - i) ? HK_THROW : HK_NONE;
+	if (ground) return HK_HIT;
 	if (blocks(s, d, 1 - i, m.level)) return HK_BLOCK;
 	if (v.state == FS_ATTACK) {
 		const MoveDef& vm = fdef(d, v).moves[v.move];
@@ -487,6 +566,28 @@ HitKind detect(const MatchState& s, const GameData& d, int32_t i, bool& counter)
 
 int32_t combo_scale(int32_t n) { return COMBO_SCALE[imin(n, COMBO_SCALE_N - 1)]; }
 
+/** Zone and side of a hit: the height of the striking bone against the defender's standing height, and the side of
+ *  the attacker's limb (the attacker's left strikes the defender's right). */
+void hit_location(MatchState& s, const GameData& d, int32_t i, const MoveDef& m) {
+	const FighterState& a = s.f[i];
+	FighterState& v = s.f[1 - i];
+	const FighterDef& ad = fdef(d, a);
+	const FighterDef& vd = fdef(d, v);
+	int32_t h = 0;
+	for (int32_t k = 0; k < m.nhit; ++k) {
+		if (a.mf >= m.hit[k].f0 && a.mf <= m.hit[k].f1) {
+			h = k;
+			break;
+		}
+	}
+	const Local bone = ad.pose[m.ctx][m.hit[h].bone];
+	mm height = 1;
+	for (int32_t c = 0; c < vd.nbody[ST_STAND]; ++c) height = imax(height, imax(vd.body[ST_STAND][c].a.u, vd.body[ST_STAND][c].b.u) + vd.body[ST_STAND][c].r);
+	const int64_t rel = static_cast<int64_t>(a.y) + bone.u - v.y;
+	v.hit_zone = rel * 3 >= 2 * height ? HZ_HIGH : (rel * 3 >= height ? HZ_MID : HZ_LOW);
+	v.hit_side = bone.s > 50 ? -1 : (bone.s < -50 ? 1 : 0);
+}
+
 void apply_hit(MatchState& s, const GameData& d, int32_t i, int32_t mi, bool counter) {
 	FighterState& a = s.f[i];
 	FighterState& v = s.f[1 - i];
@@ -494,6 +595,22 @@ void apply_hit(MatchState& s, const GameData& d, int32_t i, int32_t mi, bool cou
 	const FighterDef& vd = fdef(d, v);
 	const bool was_air = airborne(v);
 	const bool juggled = v.state == FS_AIR;
+	hit_location(s, d, i, m);
+	if (v.state == FS_DOWN) {
+		// a hit on the floor: less damage, the fighter stays down
+		const int32_t dmg = imax(1, m.damage * GROUND_PCT / 100 * combo_scale(v.combo_hits) / 100);
+		v.health = imax(0, v.health - dmg);
+		++v.combo_hits;
+		v.combo_dmg += dmg;
+		v.ground_hit = true;
+		v.event = EV_GROUND;
+		a.connected = true;
+		++a.n_hits;
+		++a.n_ground;
+		a.freeze = v.freeze = m.hitstop;
+		if (v.health == 0) set_state(v, FS_KO, 0);
+		return;
+	}
 	int32_t dmg = m.damage;
 	if (counter && v.combo_hits == 0) dmg = dmg * COUNTER_PCT / 100;
 	dmg = imax(1, dmg * combo_scale(v.combo_hits) / 100);
@@ -510,13 +627,31 @@ void apply_hit(MatchState& s, const GameData& d, int32_t i, int32_t mi, bool cou
 	frame extra = 0;
 	if (counter) {
 		if (m.counter == CO_LAUNCH) re = RE_LAUNCH;
-		else if (m.counter == CO_KNOCKDOWN && re != RE_LAUNCH) re = RE_KNOCKDOWN;
+		else if (m.counter == CO_KNOCKDOWN && re != RE_LAUNCH && re != RE_CRUMPLE) re = RE_KNOCKDOWN;
+		else if (m.counter == CO_CRUMPLE && re != RE_LAUNCH) re = RE_CRUMPLE;
 		else if (m.counter == CO_STAGGER) extra = STAGGER_FRAMES;
 	}
 	v.event = counter ? EV_COUNTER : EV_HIT;
-	if (juggled || was_air || re == RE_LAUNCH || re == RE_KNOCKDOWN) {
+	if (m.cinematic) {
+		s.cine = CI_POWER;
+		s.cine_t = CINE_POWER;
+		s.cine_who = i;
+		++a.n_power;
+	}
+	// a body splatted on the wall or folding up is popped into the air by the next hit: the combo goes on
+	const bool open = v.state == FS_WALL || v.state == FS_CRUMPLE;
+	if (re == RE_CRUMPLE && !juggled && !was_air && !open) {
+		set_state(v, FS_CRUMPLE, CRUMPLE_FRAMES);
+		v.vf = v.vs = 0;
+		v.power_hit = m.cinematic;
+		v.event = EV_CRUMPLE;
+		++a.n_crumples;
+	} else if (juggled || was_air || open || re == RE_LAUNCH || re == RE_KNOCKDOWN || re == RE_CRUMPLE) {
 		mm vy = 14;
-		if (juggled) {
+		if (open) {
+			vy = v.state == FS_WALL ? 20 : 24;
+			v.push /= 2;
+		} else if (juggled) {
 			++v.juggle;
 			vy = v.juggle >= JUGGLE_MAX ? 0 : imax(6, (re == RE_LAUNCH ? vd.launch_vy * 2 / 3 : 26) - 4 * v.juggle);
 		} else if (re == RE_LAUNCH) {
@@ -527,10 +662,11 @@ void apply_hit(MatchState& s, const GameData& d, int32_t i, int32_t mi, bool cou
 			vy = 16;
 		}
 		if (juggled || was_air) v.push /= 4; // an airborne body is carried, not shoved: follow-ups stay in reach
+		const bool off_wall = v.state == FS_WALL;
 		set_state(v, FS_AIR, 0);
 		v.y = imax(v.y, 1);
 		v.vy = vy;
-		v.vf = -2; // a slow drift away: follow-ups stay possible
+		v.vf = off_wall ? 4 : -2; // a slow drift away (off a wall: back towards the attacker): follow-ups stay possible
 		v.vs = 0;
 	} else {
 		set_state(v, FS_HITSTUN, m.hitstun + extra);
@@ -544,13 +680,23 @@ void apply_block(MatchState& s, const GameData& d, int32_t i, int32_t mi) {
 	FighterState& v = s.f[1 - i];
 	const MoveDef& m = fdef(d, a).moves[mi];
 	const bool crouching = v.state == FS_BLOCKSTUN ? v.crouch_block : stance_of(s, d, 1 - i) == ST_CROUCH;
-	set_state(v, FS_BLOCKSTUN, m.blockstun);
-	v.crouch_block = crouching;
 	v.vf = v.vs = 0;
 	v.push = m.pushback * 100 / fdef(d, v).weight;
 	a.connected = true;
 	a.freeze = v.freeze = m.hitstop;
 	++a.n_blocked;
+	v.guard -= m.guard_damage;
+	v.guard_idle = 0;
+	if (v.guard <= 0) {
+		// the guard breaks: open for a while, the meter starts full again
+		set_state(v, FS_GUARDBREAK, GUARD_BREAK_FRAMES);
+		v.guard = fdef(d, v).guard;
+		v.event = EV_GUARDBREAK;
+		++a.n_guard_breaks;
+		return;
+	}
+	set_state(v, FS_BLOCKSTUN, m.blockstun);
+	v.crouch_block = crouching;
 	v.event = EV_BLOCK;
 }
 
@@ -563,8 +709,18 @@ void apply_throw(MatchState& s, const GameData& d, int32_t i, int32_t mi) {
 	a.connected = true;
 	set_state(v, FS_THROWN, m.break_window);
 	a.vf = a.vs = v.vf = v.vs = 0;
-	v.push = 0;
+	v.push = a.push = 0;
 	v.event = EV_THROWN;
+	if (m.pair_gap > 0) {
+		// paired clips: the victim stands a fixed distance in front of the thrower, facing it
+		const mm gap = fdef(d, a).push_front + fdef(d, v).push_front + m.pair_gap;
+		v.x = a.x + static_cast<mm>(static_cast<int64_t>(gap) * a.fx / UNIT);
+		v.z = a.z + static_cast<mm>(static_cast<int64_t>(gap) * a.fz / UNIT);
+		const mm lost = clamp_arena(v, radius_of(s, d));
+		if (lost > 0) move_local(a, -lost, 0);
+		face(v, a);
+		face(a, v);
+	}
 }
 
 void end_round(MatchState& s, int32_t w) {
@@ -581,7 +737,7 @@ void end_round(MatchState& s, int32_t w) {
 
 const char* state_name(int32_t st) {
 	static const char* const names[FS_COUNT] = {"stand", "crouch", "dash", "backdash", "sidestep", "jump", "land", "attack",
-		"hitstun", "blockstun", "air", "down", "getup", "roll", "thrown", "throwing", "recover", "ko"};
+		"hitstun", "blockstun", "air", "down", "getup", "roll", "thrown", "throwing", "recover", "ko", "wall", "crumple", "guardbreak"};
 	return st >= 0 && st < FS_COUNT ? names[st] : "?";
 }
 
@@ -592,10 +748,11 @@ int32_t stance_of(const MatchState& s, const GameData& d, int32_t i) {
 	case FS_BLOCKSTUN: return f.crouch_block ? ST_CROUCH : ST_STAND;
 	case FS_JUMP: case FS_AIR: return ST_AIR;
 	case FS_DOWN: case FS_GETUP: case FS_ROLL: case FS_KO: return ST_DOWN;
+	case FS_CRUMPLE: return f.sf * 2 < f.slen ? ST_STAND : ST_CROUCH;
 	case FS_ATTACK: {
 		const MoveDef& m = d.fighters[f.def].moves[f.move];
 		if (f.air_move) return ST_AIR;
-		return m.ctx == CTX_CROUCH ? ST_CROUCH : ST_STAND;
+		return m.ctx == CTX_CROUCH || m.ctx == CTX_WAKEUP ? ST_CROUCH : ST_STAND;
 	}
 	default: return f.y > 0 ? ST_AIR : ST_STAND;
 	}
@@ -610,6 +767,18 @@ bool invulnerable(const FighterState& f) {
 }
 
 bool actionable(const FighterState& f) { return f.freeze == 0 && (f.state == FS_STAND || f.state == FS_CROUCH); }
+
+mm arena_radius(const MatchState& s, const GameData& d) { return radius_of(s, d); }
+
+bool arena_walls(const MatchState& s, const GameData& d) { return walls_of(s, d); }
+
+int32_t guard_state(const MatchState& s, const GameData& d, int32_t i) {
+	const FighterState& f = s.f[i];
+	if (f.state == FS_GUARDBREAK) return GS_BROKEN;
+	const int32_t max = d.fighters[f.def].guard;
+	if (f.guard * 3 >= max * 2) return GS_FULL;
+	return f.guard * 3 >= max ? GS_WORN : GS_CRACKED;
+}
 
 mm distance(const MatchState& s) {
 	const int64_t dx = s.f[1].x - s.f[0].x, dz = s.f[1].z - s.f[0].z;
@@ -661,16 +830,23 @@ void reset_round(MatchState& s, const GameData& d) {
 		n.n_breaks = f.n_breaks;
 		n.n_launches = f.n_launches;
 		n.max_combo = f.max_combo;
+		n.n_walls = f.n_walls;
+		n.n_crumples = f.n_crumples;
+		n.n_guard_breaks = f.n_guard_breaks;
+		n.n_ground = f.n_ground;
+		n.n_power = f.n_power;
 		n.prev = f.prev;
 		n.health = d.fighters[f.def].health;
+		n.guard = d.fighters[f.def].guard;
 		f = n;
 	}
 	place(s, START_GAP);
 	s.round_t = 0;
 }
 
-MatchState start_match(const GameData& d, int32_t p1, int32_t p2) {
+MatchState start_match(const GameData& d, int32_t p1, int32_t p2, int32_t arena) {
 	MatchState s;
+	s.arena = arena >= 0 && arena < d.narenas ? arena : 0;
 	s.f[0].def = p1;
 	s.f[1].def = p2;
 	reset_round(s, d);
@@ -682,6 +858,10 @@ void step(MatchState& s, const GameData& d, InputMask p1, InputMask p2) {
 	++s.t;
 	// an event lives for one frame: also during the pause after a KO, or the engine sees the last hit every frame
 	s.f[0].event = s.f[1].event = EV_NONE;
+	if (s.cine_t > 0 && --s.cine_t == 0) {
+		s.cine = CI_NONE;
+		s.cine_who = -1;
+	}
 	if (s.pause > 0) {
 		if (--s.pause == 0) {
 			++s.round;
@@ -695,6 +875,24 @@ void step(MatchState& s, const GameData& d, InputMask p1, InputMask p2) {
 	// both fighters act on the state before either moves: no advantage for player 1
 	tick(s, d, 0, p1);
 	tick(s, d, 1, p2);
+	for (int32_t i = 0; i < 2; ++i) {
+		FighterState& f = s.f[i];
+		if (f.state == FS_ATTACK && f.mf == 1 && !f.air_move) {
+			// reach assist: a move started out of reach slides forward during its startup, capped by the data
+			const FighterDef& fd = fdef(d, f);
+			const MoveDef& m = fd.moves[f.move];
+			const FighterState& o = s.f[1 - i];
+			const mm want = imin(m.reach_assist, fd.assist_cap);
+			const int32_t st = stance_of(s, d, 1 - i) == ST_CROUCH ? 1 : 0;
+			const mm reach = fd.reach[f.move][o.def][st];
+			// only towards an opponent in front: a sidestep still beats a straight move
+			const int64_t dx = o.x - f.x, dz = o.z - f.z;
+			const int64_t ahead = (dx * f.fx + dz * f.fz) / UNIT, side = (-dx * f.fz + dz * f.fx) / UNIT;
+			const mm need = static_cast<mm>(ahead) - reach + 150; // a margin: a defender in hitstun is still sliding back
+			const bool front = side < 250 && side > -250;
+			f.assist = want > 0 && reach > 0 && need > 0 && front && m.startup > 1 && !invulnerable(o) ? imin(need, want) : 0;
+		}
+	}
 	for (int32_t i = 0; i < 2; ++i) {
 		FighterState& f = s.f[i];
 		if (f.state == FS_THROWN && f.event == EV_BREAK) {
@@ -739,6 +937,9 @@ void step(MatchState& s, const GameData& d, InputMask p1, InputMask p2) {
 	}
 	const bool ko0 = s.f[0].health == 0, ko1 = s.f[1].health == 0;
 	if (ko0 || ko1) {
+		s.cine = CI_KO;
+		s.cine_t = CINE_KO;
+		s.cine_who = ko0 && ko1 ? -1 : (ko1 ? 0 : 1);
 		end_round(s, ko0 && ko1 ? 2 : (ko1 ? 0 : 1));
 	} else if (s.round_t >= ROUND_FRAMES) {
 		++s.timeouts;
@@ -758,11 +959,16 @@ uint64_t state_hash(const MatchState& s) {
 	h.add_signed(s.winner);
 	h.add_signed(s.round_winner);
 	h.add_signed(s.timeouts);
+	h.add_signed(s.arena);
+	h.add_signed(s.cine);
+	h.add_signed(s.cine_t);
+	h.add_signed(s.cine_who);
 	for (const FighterState& f : s.f) {
 		const int64_t v[] = {f.def, f.x, f.z, f.y, f.fx, f.fz, f.state, f.sf, f.slen, f.sdir, f.move, f.mf, f.connected, f.air_move,
 			f.used_air, f.crouch_block, f.vf, f.vs, f.vy, f.health, f.freeze, f.push, f.combo_hits, f.combo_dmg, f.juggle, f.held,
 			f.prev, f.buf, f.buf_age, f.up_hold, f.down_hold, f.last_fwd, f.last_back, f.event, f.wins, f.n_hits, f.n_blocked,
-			f.n_counters, f.n_throws, f.n_breaks, f.n_launches, f.max_combo};
+			f.n_counters, f.n_throws, f.n_breaks, f.n_launches, f.max_combo, f.guard, f.guard_idle, f.charge, f.assist, f.ground_hit,
+			f.wall_hit, f.face_down, f.power_hit, f.hit_zone, f.hit_side, f.n_walls, f.n_crumples, f.n_guard_breaks, f.n_ground, f.n_power};
 		for (const int64_t x : v) h.add_signed(x);
 	}
 	return h.h;
@@ -773,7 +979,7 @@ void compute_reach(GameData& d) {
 		FighterDef& ad = d.fighters[a];
 		for (int32_t m = 0; m < ad.nmoves; ++m) {
 			for (int32_t b = 0; b < d.nfighters; ++b) {
-				for (int32_t st = 0; st < 2; ++st) {
+				for (int32_t st = 0; st < REACH_STANCES; ++st) {
 					MatchState s;
 					s.f[0].def = a;
 					s.f[1].def = b;
@@ -781,7 +987,7 @@ void compute_reach(GameData& d) {
 					s.f[0].move = m;
 					s.f[0].air_move = ad.moves[m].ctx == CTX_JUMP;
 					s.f[0].y = s.f[0].air_move ? 250 : 0;
-					s.f[1].state = st == 0 ? FS_STAND : FS_CROUCH;
+					s.f[1].state = st == 0 ? FS_STAND : (st == 1 ? FS_CROUCH : FS_DOWN);
 					mm best = 0;
 					for (mm gap = 4000; gap > 0 && best == 0; gap -= 10) {
 						place(s, gap);

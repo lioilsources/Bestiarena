@@ -84,6 +84,7 @@ int32_t parse_reaction(const std::string& s) {
 	if (s == "launch") return RE_LAUNCH;
 	if (s == "knockdown") return RE_KNOCKDOWN;
 	if (s == "throw") return RE_THROW;
+	if (s == "crumple") return RE_CRUMPLE;
 	if (s.size() > 6 && s.compare(s.size() - 6, 6, "_heavy") == 0) return RE_HEAVY;
 	if (s.size() > 6 && s.compare(s.size() - 6, 6, "_light") == 0) return RE_LIGHT;
 	return -1;
@@ -94,6 +95,7 @@ int32_t parse_counter(const std::string& s) {
 	if (s == "stagger") return CO_STAGGER;
 	if (s == "launch") return CO_LAUNCH;
 	if (s == "knockdown") return CO_KNOCKDOWN;
+	if (s == "crumple") return CO_CRUMPLE;
 	return -1;
 }
 
@@ -122,6 +124,8 @@ bool load_fighter(FighterDef& f, const Json& j, Loader& L) {
 	f.walk_back = L.i32(r, "walk_back_mm", f.walk_back);
 	f.push_front = L.i32(r, "push_front_mm", f.push_front);
 	f.launch_vy = L.i32(r, "launch_vy", f.launch_vy);
+	f.guard = L.i32(r, "guard", f.guard);
+	f.assist_cap = L.i32(r, "reach_assist_cap_mm", f.assist_cap);
 	const int32_t dash = j.get(r, "dash"), back = j.get(r, "backdash"), ss = j.get(r, "sidestep"), jump = j.get(r, "jump");
 	f.dash_frames = L.i32(dash, "frames", f.dash_frames);
 	f.dash_mm = L.i32(dash, "mm", f.dash_mm);
@@ -134,8 +138,8 @@ bool load_fighter(FighterDef& f, const Json& j, Loader& L) {
 	f.gravity = L.i32(jump, "gravity", f.gravity);
 	f.juggle_gravity = L.i32(jump, "juggle_gravity", f.juggle_gravity);
 	if (f.health <= 0 || f.gravity <= 0 || f.juggle_gravity <= 0 || f.jump_vy <= 0 || f.dash_frames <= 0 || f.backdash_frames <= 0 || f.sidestep_frames <= 0 ||
-		f.push_front <= 0 || f.weight <= 0) {
-		return L.fail("health, gravity, jump vy, move frames, push_front_mm and weight must be positive");
+		f.push_front <= 0 || f.weight <= 0 || f.guard <= 0 || f.assist_cap < 0) {
+		return L.fail("health, gravity, jump vy, move frames, push_front_mm, weight and guard must be positive");
 	}
 	for (int32_t c = 0; c < CTX_COUNT; ++c) copy_name(f.ctx_names[c], kCtxNames[c]);
 	const int32_t ctxs = j.get(r, "contexts");
@@ -215,7 +219,14 @@ bool load_move(FighterDef& f, MoveDef& m, const Json& j, Loader& L, std::vector<
 	m.hitstun = L.i32(r, "hitstun", 0);
 	m.pushback = L.i32(r, "pushback_mm", 0);
 	m.break_window = L.i32(r, "break_window", m.level == LV_THROW ? 20 : 0);
-	if (m.damage < 0 || m.hitstop < 0 || m.blockstun < 0 || m.hitstun < 0 || m.pushback < 0) return L.fail("negative numbers");
+	m.reach_assist = L.i32(r, "reach_assist_mm", 0);
+	m.guard_damage = L.i32(r, "guard_damage", m.damage);
+	m.ground = (j.num(j.get(r, "ground"), 0) != 0);
+	m.cinematic = (j.num(j.get(r, "cinematic"), 0) != 0);
+	m.pair_gap = L.i32(j.get(r, "pair"), "gap_mm", 0);
+	if (m.damage < 0 || m.hitstop < 0 || m.blockstun < 0 || m.hitstun < 0 || m.pushback < 0 || m.reach_assist < 0 || m.guard_damage < 0 || m.pair_gap < 0) {
+		return L.fail("negative numbers");
+	}
 	const int32_t hits = j.get(r, "hit");
 	if (!j.is(hits, J_ARR) || j.node(hits).count < 1 || j.node(hits).count > MAX_HITS) return L.fail("hit needs 1 to 3 capsules");
 	m.nhit = j.node(hits).count;
@@ -266,6 +277,10 @@ bool load_ai(AiDef& a, const Json& j, Loader& L, const std::string& name) {
 	a.adapt_pm = L.i32(r, "adapt_pm", a.adapt_pm);
 	a.sloppy_pm = L.i32(r, "sloppy_pm", a.sloppy_pm);
 	a.chase_pm = L.i32(r, "chase_pm", a.chase_pm);
+	a.memory_pm = L.i32(r, "memory_pm", a.memory_pm);
+	a.power_pm = L.i32(r, "power_pm", a.power_pm);
+	a.ground_pm = L.i32(r, "ground_pm", a.ground_pm);
+	a.wakeup_pm = L.i32(r, "wakeup_pm", a.wakeup_pm);
 	if (a.reaction < 0 || a.reaction >= 60 || a.think < 1) return L.fail("reaction_frames 0..59, think_frames >= 1");
 	return true;
 }
@@ -275,6 +290,13 @@ bool load_ai(AiDef& a, const Json& j, Loader& L, const std::string& name) {
 int32_t GameData::fighter(const char* code) const {
 	for (int32_t i = 0; i < nfighters; ++i) {
 		if (std::strcmp(fighters[i].code, code) == 0) return i;
+	}
+	return -1;
+}
+
+int32_t GameData::arena(const char* name) const {
+	for (int32_t i = 0; i < narenas; ++i) {
+		if (std::strcmp(arenas[i].name, name) == 0) return i;
 	}
 	return -1;
 }
@@ -347,6 +369,18 @@ bool load_data(GameData& out, std::vector<DataFile> files, std::string& err) {
 		if (out.nai >= MAX_AI) return L.fail("too many AI levels");
 		if (!load_ai(out.ai[out.nai], j, L, stem(file.path))) return false;
 		++out.nai;
+	}
+	for (const DataFile& file : files) {
+		if (!starts_with(file.path, "arenas/")) continue;
+		Loader L{j, err, file.path};
+		if (!j.parse(file.text.data(), static_cast<int64_t>(file.text.size()))) return L.fail(j.error());
+		if (out.narenas >= MAX_ARENAS) return L.fail("too many arenas");
+		ArenaDef& a = out.arenas[out.narenas];
+		copy_name(a.name, stem(file.path));
+		a.radius = L.i32(j.root(), "radius_mm", a.radius);
+		a.walls = j.num(j.get(j.root(), "walls"), 0) != 0;
+		if (a.radius < 3000 || a.radius > 20000) return L.fail("radius_mm 3000..20000");
+		++out.narenas;
 	}
 	if (out.nfighters == 0) {
 		err = "no fighters in the data";

@@ -1,0 +1,26 @@
+{
+  "id": "mia.ds_rp",
+  "anim": "mia_ds_rp",
+  "silhouette": "mia_ds_rp",
+  "context": "dash",
+  "input": "RP",
+  "frames": { "startup": 13, "active": 3, "recovery": 20 },
+  "level": "mid",
+  "damage": 17,
+  "hitstop": 10,
+  "blockstun": 14,
+  "hitstun": 24,
+  "on_counter": "crumple",
+  "reaction": "mid_heavy",
+  "pushback_mm": 500,
+  "tracks": "none",
+  "reach_assist_mm": 300,
+  "cancel": [],
+  "hit": [
+    { "f": [13, 15], "bone": "hand_r", "r_mm": 110, "len_mm": 400 }
+  ],
+  "events": [
+    { "f": 13, "sfx": "punch_heavy", "fx": "spark_mid" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] }
+}

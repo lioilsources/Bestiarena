@@ -1,0 +1,26 @@
+{
+  "id": "bestie.ch_rk",
+  "anim": "bestie_ch_rk",
+  "silhouette": "bestie_ch_rk",
+  "context": "chain",
+  "input": "RK",
+  "frames": { "startup": 18, "active": 3, "recovery": 22 },
+  "level": "mid",
+  "damage": 22,
+  "hitstop": 10,
+  "blockstun": 14,
+  "hitstun": 26,
+  "on_counter": "knockdown",
+  "reaction": "knockdown",
+  "pushback_mm": 500,
+  "tracks": "none",
+  "reach_assist_mm": 300,
+  "cancel": [],
+  "hit": [
+    { "f": [18, 20], "bone": "jaw", "r_mm": 130, "len_mm": 700 }
+  ],
+  "events": [
+    { "f": 18, "sfx": "bite", "fx": "spark_mid" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] }
+}

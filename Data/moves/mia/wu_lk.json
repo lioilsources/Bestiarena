@@ -1,0 +1,26 @@
+{
+  "id": "mia.wu_lk",
+  "anim": "mia_wu_lk",
+  "silhouette": "mia_wu_lk",
+  "context": "wakeup",
+  "input": "LK",
+  "frames": { "startup": 12, "active": 3, "recovery": 20 },
+  "level": "low",
+  "damage": 12,
+  "hitstop": 8,
+  "blockstun": 12,
+  "hitstun": 22,
+  "on_counter": "knockdown",
+  "reaction": "low_heavy",
+  "pushback_mm": 300,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    { "f": [12, 14], "bone": "foot_l", "r_mm": 100, "len_mm": 550 }
+  ],
+  "events": [
+    { "f": 12, "sfx": "kick_light", "fx": "spark_low" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] }
+}

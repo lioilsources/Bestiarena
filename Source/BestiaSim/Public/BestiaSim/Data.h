@@ -102,6 +102,8 @@ struct AiDef {
 	frame think = 6;         // frames between neutral decisions
 	int32_t block_pm = 500, punish_pm = 400, sidestep_pm = 100, throw_break_pm = 300, low_pm = 250, throw_pm = 120;
 	int32_t aggression_pm = 400, juggle_pm = 500, roll_pm = 300, chain_pm = 400, dash_pm = 150, adapt_pm = 0;
+	// dash after an opponent who runs away; pick any move that reaches, fast or slow
+	int32_t chase_pm = 0, sloppy_pm = 0;
 };
 
 struct GameData {

@@ -114,6 +114,8 @@ type aiLevel struct {
 	ChainPM        int `json:"chain_pm"`
 	DashPM         int `json:"dash_pm"`
 	AdaptPM        int `json:"adapt_pm"`
+	SloppyPM       int `json:"sloppy_pm"`
+	ChasePM        int `json:"chase_pm"`
 }
 
 var (
@@ -464,7 +466,7 @@ func checkAI(levelsByName map[string]aiLevel) []error {
 		}
 		for k, v := range map[string]int{"block": a.BlockPM, "punish": a.PunishPM, "sidestep": a.SidestepPM, "throw_break": a.ThrowBreakPM,
 			"low": a.LowPM, "throw": a.ThrowPM, "aggression": a.AggressionPM, "juggle": a.JugglePM, "roll": a.RollPM, "chain": a.ChainPM,
-			"dash": a.DashPM, "adapt": a.AdaptPM} {
+			"dash": a.DashPM, "adapt": a.AdaptPM, "sloppy": a.SloppyPM, "chase": a.ChasePM} {
 			if v < 0 || v > 1000 {
 				errs = append(errs, fmt.Errorf("ai/%s: %s_pm %d outside 0..1000", name, k, v))
 			}

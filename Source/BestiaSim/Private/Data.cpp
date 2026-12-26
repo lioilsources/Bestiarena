@@ -264,6 +264,8 @@ bool load_ai(AiDef& a, const Json& j, Loader& L, const std::string& name) {
 	a.chain_pm = L.i32(r, "chain_pm", a.chain_pm);
 	a.dash_pm = L.i32(r, "dash_pm", a.dash_pm);
 	a.adapt_pm = L.i32(r, "adapt_pm", a.adapt_pm);
+	a.sloppy_pm = L.i32(r, "sloppy_pm", a.sloppy_pm);
+	a.chase_pm = L.i32(r, "chase_pm", a.chase_pm);
 	if (a.reaction < 0 || a.reaction >= 60 || a.think < 1) return L.fail("reaction_frames 0..59, think_frames >= 1");
 	return true;
 }

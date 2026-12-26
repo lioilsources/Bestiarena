@@ -117,6 +117,17 @@ func TestTourneySummary(t *testing.T) {
 	for i := range out.Results {
 		out.Results[i] = [3]int64{100, 0, 100} // enough matches per pair for the fighter matchup to count
 	}
+	// the M4 bounds pass: even sides, Novice beats easy 70 % and never beats hard
+	out.P1Wins, out.P2Wins = 50, 50
+	for i := range out.Results {
+		a, b := i/r, i%r
+		if out.Roster[a].Slot == "Novice" && out.Roster[b].Slot == "easy" {
+			out.Results[i], out.Results[b*r+a] = [3]int64{140, 0, 60}, [3]int64{60, 0, 140}
+		}
+		if out.Roster[a].Slot == "Novice" && out.Roster[b].Slot == "hard" {
+			out.Results[i], out.Results[b*r+a] = [3]int64{0, 0, 200}, [3]int64{200, 0, 0}
+		}
+	}
 	_, failures := tourneySummary(out)
 	// bots win 50 % against medium: three failures; the fighter matchup is even
 	if len(failures) != 3 {
@@ -144,6 +155,26 @@ func TestTourneySummary(t *testing.T) {
 	}
 	if _, failures := tourneySummary(out); len(failures) != 3 {
 		t.Fatalf("want 3 failed matchups, got %v", failures)
+	}
+	// round bounds count only the AI levels and Novice: bots that time out every round do not matter, a slow AI does
+	out.PairRounds = make([][3]int64, r*r)
+	for i := range out.PairRounds {
+		a, b := i/r, i%r
+		out.PairRounds[i] = [3]int64{10, 0, 10 * 40 * 60}
+		if out.Roster[a].Slot == "Turtle" || out.Roster[b].Slot == "Turtle" {
+			out.PairRounds[i] = [3]int64{10, 10, 10 * 60 * 60}
+		}
+	}
+	if _, failures := tourneySummary(out); len(failures) != 3 {
+		t.Fatalf("Turtle timeouts must not count: %v", failures)
+	}
+	for i := range out.PairRounds {
+		if a := i / r; out.Roster[a].Slot == "easy" {
+			out.PairRounds[i] = [3]int64{10, 5, 10 * 60 * 60}
+		}
+	}
+	if _, failures := tourneySummary(out); len(failures) != 4 {
+		t.Fatalf("easy timing out must fail the timer bound: %v", failures)
 	}
 }
 

@@ -531,7 +531,9 @@ void mechanics(const GameData& d) {
 		sim.f(1).health = 1;
 		for (int i = 0; i < 20 && sim.s.round == 1 && sim.s.pause == 0; ++i) sim.run(i < 2 ? IN_LP : 0, 0);
 		check(sim.s.round_winner == 0 && sim.f(0).wins == 1, "round to p1");
-		sim.run(0, 0, ROUND_PAUSE);
+		sim.run(0, 0, 1);
+		check(sim.f(0).event == EV_NONE && sim.f(1).event == EV_NONE, "the KO hit is not reported again during the pause");
+		sim.run(0, 0, ROUND_PAUSE - 1);
 		check(sim.s.round == 2 && sim.f(1).health == d.fighters[mia].health, "next round, health restored");
 		check(distance(sim.s) == START_GAP, "back to the start positions");
 	}

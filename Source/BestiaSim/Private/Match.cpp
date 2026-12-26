@@ -680,6 +680,8 @@ MatchState start_match(const GameData& d, int32_t p1, int32_t p2) {
 void step(MatchState& s, const GameData& d, InputMask p1, InputMask p2) {
 	if (s.winner >= 0) return;
 	++s.t;
+	// an event lives for one frame: also during the pause after a KO, or the engine sees the last hit every frame
+	s.f[0].event = s.f[1].event = EV_NONE;
 	if (s.pause > 0) {
 		if (--s.pause == 0) {
 			++s.round;
@@ -690,7 +692,6 @@ void step(MatchState& s, const GameData& d, InputMask p1, InputMask p2) {
 		return;
 	}
 	++s.round_t;
-	s.f[0].event = s.f[1].event = EV_NONE;
 	// both fighters act on the state before either moves: no advantage for player 1
 	tick(s, d, 0, p1);
 	tick(s, d, 1, p2);

@@ -34,6 +34,10 @@ type move struct {
 	Tracks        string   `json:"tracks"`
 	ReachAssistMM int      `json:"reach_assist_mm"`
 	BreakWindow   int      `json:"break_window,omitempty"`
+	GuardDamage   *int     `json:"guard_damage,omitempty"`
+	Ground        bool     `json:"ground,omitempty"`
+	Cinematic     bool     `json:"cinematic,omitempty"`
+	Pair          *pair    `json:"pair,omitempty"`
 	Cancel        []cancel `json:"cancel"`
 	Hit           []hitCap `json:"hit"`
 	Events        []event  `json:"events"`
@@ -41,6 +45,19 @@ type move struct {
 		RootMM   []json.RawMessage `json:"root_mm"`
 		HitTrack []json.RawMessage `json:"hit_track"`
 	} `json:"generated"`
+}
+
+// pair: a landed throw places the victim gap_mm beyond the touching bodies; the clip names are for the engine.
+type pair struct {
+	GapMM        int    `json:"gap_mm"`
+	AttackerClip string `json:"attacker_clip"`
+	VictimClip   string `json:"victim_clip"`
+}
+
+// arena is Data/arenas/<name>.json.
+type arena struct {
+	RadiusMM int  `json:"radius_mm"`
+	Walls    bool `json:"walls"`
 }
 
 type cancel struct {
@@ -88,6 +105,8 @@ type fighter struct {
 	} `json:"jump"`
 	PushFrontMM int                          `json:"push_front_mm"`
 	LaunchVY    int                          `json:"launch_vy"`
+	Guard       int                          `json:"guard"`
+	AssistCapMM int                          `json:"reach_assist_cap_mm"`
 	Contexts    map[string]string            `json:"contexts"`
 	Body        map[string][]capsule         `json:"body"`
 	Poses       map[string]map[string][3]int `json:"poses"`
@@ -116,6 +135,10 @@ type aiLevel struct {
 	AdaptPM        int `json:"adapt_pm"`
 	SloppyPM       int `json:"sloppy_pm"`
 	ChasePM        int `json:"chase_pm"`
+	MemoryPM       int `json:"memory_pm"`
+	PowerPM        int `json:"power_pm"`
+	GroundPM       int `json:"ground_pm"`
+	WakeupPM       int `json:"wakeup_pm"`
 }
 
 var (
@@ -123,9 +146,9 @@ var (
 	stances         = []string{"stand", "crouch", "air", "down"}
 	inputs          = set("LP", "RP", "LK", "RK", "LR", "PR", "LN", "PN", "LP+LK", "LR+LN")
 	levels          = set("high", "mid", "low", "throw")
-	counters        = set("none", "stagger", "launch", "knockdown")
+	counters        = set("none", "stagger", "launch", "knockdown", "crumple")
 	tracks          = set("none", "left", "right", "both")
-	aiLevels        = []string{"easy", "medium", "hard"}
+	aiLevels        = []string{"beginner", "easy", "medium", "hard", "master"}
 	comboScale      = []int{100, 100, 85, 70, 60, 50, 40, 35, 30} // Match.h COMBO_SCALE
 )
 
@@ -133,7 +156,8 @@ const (
 	maxBlockAdvantage = 3  // plan ch. 2.3
 	maxChainPercent   = 60 // plan ch. 2.3: no chain above 60 % of health
 	maxCaps           = 4  // Data.h MAX_CAPS
-	maxMoves          = 16 // Data.h MAX_MOVES
+	maxMoves          = 24 // Data.h MAX_MOVES
+	throwPairFrames   = 54 // Match.h THROW_PAIR_FRAMES = break_window + THROW_ANIM (34): the paired throw clips
 )
 
 func set(v ...string) map[string]bool {
@@ -154,6 +178,7 @@ type dataSet struct {
 	moves    map[string]move   // by id
 	owner    map[string]string // move id -> fighter code from the directory
 	ai       map[string]aiLevel
+	arenas   map[string]arena
 	files    map[string]string // id -> path, for messages
 }
 
@@ -167,7 +192,7 @@ func dataCheck(root string) error {
 	if len(errs) > 0 {
 		return errors.Join(errs...)
 	}
-	fmt.Printf("data check: %d fighters, %d moves, %d AI levels ok\n", len(ds.fighters), len(ds.moves), len(ds.ai))
+	fmt.Printf("data check: %d fighters, %d moves, %d AI levels, %d arenas ok\n", len(ds.fighters), len(ds.moves), len(ds.ai), len(ds.arenas))
 	return nil
 }
 
@@ -179,7 +204,7 @@ func strictDecode(data []byte, v any) error {
 
 func loadDataSet(root string) (dataSet, []error) {
 	ds := dataSet{fighters: map[string]fighter{}, moves: map[string]move{}, owner: map[string]string{}, ai: map[string]aiLevel{},
-		files: map[string]string{}}
+		arenas: map[string]arena{}, files: map[string]string{}}
 	var errs []error
 	err := filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
 		if err != nil || d.IsDir() || filepath.Ext(path) != ".json" {
@@ -221,6 +246,16 @@ func loadDataSet(root string) (dataSet, []error) {
 				return nil
 			}
 			ds.ai[stem] = a
+		case parts[0] == "arenas" && len(parts) == 2:
+			var a arena
+			if err := strictDecode(data, &a); err != nil {
+				bad(err)
+				return nil
+			}
+			if a.RadiusMM < 3000 || a.RadiusMM > 20000 {
+				bad(fmt.Errorf("radius_mm %d outside 3000..20000", a.RadiusMM))
+			}
+			ds.arenas[stem] = a
 		default:
 			var v any
 			if err := json.Unmarshal(data, &v); err != nil {
@@ -258,6 +293,9 @@ func checkFighters(fs map[string]fighter) []error {
 		}
 		if f.Health <= 0 || f.Weight <= 0 || f.PushFrontMM <= 0 || f.Jump.VY <= 0 || f.Jump.Gravity <= 0 || f.Jump.JuggleGravity <= 0 {
 			bad("health, weight, push_front_mm, jump vy, gravity and juggle_gravity must be positive")
+		}
+		if f.Guard < 0 || f.AssistCapMM < 0 {
+			bad("guard and reach_assist_cap_mm must not be negative")
 		}
 		for name, b := range map[string]burst{"dash": f.Dash, "backdash": f.Backdash, "sidestep": f.Sidestep} {
 			if b.Frames <= 0 || b.MM <= 0 {
@@ -353,6 +391,24 @@ func checkMoves(ds dataSet) []error {
 		}
 		if (m.Level == "throw") != (m.Input == "LP+LK" || m.Input == "LR+LN") {
 			bad("throws and only throws use the LP+LK pair")
+		}
+		if m.Pair != nil && (m.Level != "throw" || m.Pair.GapMM < 0 || m.Pair.AttackerClip == "" || m.Pair.VictimClip == "") {
+			bad("pair is for throws: gap_mm >= 0, attacker_clip and victim_clip")
+		}
+		if m.Pair != nil && m.BreakWindow != 0 && m.BreakWindow+34 != throwPairFrames {
+			bad("a paired throw keeps break_window 20: the paired clips last %d frames", throwPairFrames)
+		}
+		if m.GuardDamage != nil && *m.GuardDamage < 0 {
+			bad("guard_damage must not be negative")
+		}
+		if m.ReachAssistMM < 0 || (known && f.AssistCapMM > 0 && m.ReachAssistMM > f.AssistCapMM) {
+			bad("reach_assist_mm %d outside 0..%d (reach_assist_cap_mm of %s)", m.ReachAssistMM, f.AssistCapMM, code)
+		}
+		if m.Cinematic && m.Context != contextName(f, "power") {
+			bad("only the power move raises the cinematic flag")
+		}
+		if m.Ground && m.Level != "low" {
+			bad("a move that hits the floor is a low")
 		}
 		fr := m.Frames
 		if fr.Startup < 1 || fr.Active < 1 || fr.Recovery < 0 {
@@ -456,7 +512,7 @@ func checkAI(levelsByName map[string]aiLevel) []error {
 	var errs []error
 	for _, name := range aiLevels {
 		if _, ok := levelsByName[name]; !ok && len(levelsByName) > 0 {
-			errs = append(errs, fmt.Errorf("ai/%s.json missing (the roster has easy, medium and hard)", name))
+			errs = append(errs, fmt.Errorf("ai/%s.json missing (the roster has %s)", name, strings.Join(aiLevels, ", ")))
 		}
 	}
 	for _, name := range sortedKeys(levelsByName) {
@@ -466,7 +522,8 @@ func checkAI(levelsByName map[string]aiLevel) []error {
 		}
 		for k, v := range map[string]int{"block": a.BlockPM, "punish": a.PunishPM, "sidestep": a.SidestepPM, "throw_break": a.ThrowBreakPM,
 			"low": a.LowPM, "throw": a.ThrowPM, "aggression": a.AggressionPM, "juggle": a.JugglePM, "roll": a.RollPM, "chain": a.ChainPM,
-			"dash": a.DashPM, "adapt": a.AdaptPM, "sloppy": a.SloppyPM, "chase": a.ChasePM} {
+			"dash": a.DashPM, "adapt": a.AdaptPM, "sloppy": a.SloppyPM, "chase": a.ChasePM, "memory": a.MemoryPM, "power": a.PowerPM,
+			"ground": a.GroundPM, "wakeup": a.WakeupPM} {
 			if v < 0 || v > 1000 {
 				errs = append(errs, fmt.Errorf("ai/%s: %s_pm %d outside 0..1000", name, k, v))
 			}
@@ -494,7 +551,7 @@ func hasSFX(m move) bool {
 }
 
 func validReaction(r string) bool {
-	if r == "launch" || r == "knockdown" || r == "throw" {
+	if r == "launch" || r == "knockdown" || r == "throw" || r == "crumple" {
 		return true
 	}
 	lvl, weight, ok := strings.Cut(r, "_")

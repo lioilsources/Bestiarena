@@ -1,0 +1,26 @@
+{
+  "id": "mia.jp_lp",
+  "anim": "mia_jp_lp",
+  "silhouette": "mia_jp_lp",
+  "context": "jump",
+  "input": "LP",
+  "frames": { "startup": 8, "active": 5, "recovery": 10 },
+  "level": "high",
+  "damage": 10,
+  "hitstop": 7,
+  "blockstun": 12,
+  "hitstun": 18,
+  "on_counter": "none",
+  "reaction": "high_light",
+  "pushback_mm": 250,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    { "f": [8, 12], "bone": "hand_l", "r_mm": 90, "len_mm": 400 }
+  ],
+  "events": [
+    { "f": 8, "sfx": "punch_light", "fx": "spark_high" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] }
+}

@@ -77,6 +77,42 @@ InputMask double_tap(Controller& c, InputMask dir) {
 
 const MoveDef& move_of(const GameData& d, const FighterState& f, int32_t m) { return d.fighters[f.def].moves[m]; }
 
+/** The power move of a fighter (hold RP or RK), -1 when it has none. */
+int32_t power_move(const GameData& d, const FighterState& me) {
+	const FighterDef& fd = d.fighters[me.def];
+	for (int32_t m = 0; m < fd.nmoves; ++m) {
+		if (fd.moves[m].ctx == CTX_POWER) return m;
+	}
+	return -1;
+}
+
+/** Frames from the press to the first active frame of the power move. */
+frame power_startup(const GameData& d, const FighterState& me, int32_t pm) { return POWER_HOLD - 1 + move_of(d, me, pm).startup; }
+
+/** Holds the power move's button long enough for it to come out. */
+InputMask hold_power(Controller& c, const GameData& d, const FighterState& me, int32_t pm) {
+	c.plan_len = c.plan_pos = 0;
+	const InputMask b = button_of(move_of(d, me, pm).input);
+	if (c.last & b) plan_push(c, 0);
+	for (frame k = 0; k <= POWER_HOLD && c.plan_len < PLAN_MAX; ++k) plan_push(c, b);
+	return plan_next(c);
+}
+
+/** A move of a context (dash, sidestep, wakeup) that reaches the opponent lying (stance 2) or standing; -1 when none. */
+int32_t ctx_move(Controller& c, const GameData& d, const FighterState& me, const FighterState& op, mm dist, int32_t ctx, int32_t stance) {
+	const FighterDef& fd = d.fighters[me.def];
+	int32_t cand[MAX_MOVES];
+	int32_t n = 0;
+	for (int32_t m = 0; m < fd.nmoves; ++m) {
+		const MoveDef& mv = fd.moves[m];
+		if (ctx >= 0 && mv.ctx != ctx) continue;
+		if (ctx < 0 && !mv.ground) continue;
+		if (stance >= 0 && fd.reach[m][op.def][stance] + mv.reach_assist < dist) continue;
+		cand[n++] = m;
+	}
+	return n > 0 ? cand[c.rng.below(n)] : -1;
+}
+
 mm reach(const GameData& d, const FighterState& me, int32_t m, const FighterState& op, bool crouch) {
 	return d.fighters[me.def].reach[m][op.def][crouch ? 1 : 0];
 }
@@ -170,6 +206,13 @@ InputMask posture(const Controller& c, const AiDef& a, const GameData& d, const 
 	const int32_t lv = coming_level(d, op, ov, a.reaction);
 	if (lv == LV_LOW) return static_cast<InputMask>(IN_BACK | IN_DOWN);
 	if (lv == LV_MID) return IN_BLOCK;
+	// a habit is guarded in advance at its level: a high ducked (it whiffs), a low guarded low, a mid standing
+	if (c.expect >= 0) {
+		const int32_t el = move_of(d, op, c.expect).level;
+		if (el == LV_HIGH || el == LV_LOW) return static_cast<InputMask>(IN_BACK | IN_DOWN);
+		if (el == LV_THROW) return IN_DOWN;
+		return IN_BLOCK;
+	}
 	// the guard stands: it blocks highs and mids. Only an opponent who repeats one high move (memory of repetition,
 	// plan ch. 1.3) is met crouching, which ducks it; against a mixed one a crouching guard just eats the mids
 	if (a.adapt_pm > 0 && c.repeat_n >= 3 && c.repeat_move >= 0 && move_of(d, op, c.repeat_move).level != LV_MID &&
@@ -194,6 +237,15 @@ InputMask ai(Controller& c, const MatchState& s, const GameData& d) {
 	if (op.event == EV_HIT || op.event == EV_COUNTER || op.event == EV_LAUNCH) ++c.opp_hit;
 	// remember what levels the opponent attacks at (seen late, like everything about the opponent)
 	if (ov.state == FS_ATTACK && ov.move >= 0 && ov.move_start != c.last_opp_start) {
+		// memory of repetition: the third time a move comes among the opponent's last six it is known
+		int32_t seen = 0;
+		for (const int32_t m : c.recent) seen += m == ov.move ? 1 : 0;
+		c.known = seen >= 2;
+		c.read = false;
+		c.recent[c.recent_pos] = ov.move;
+		c.recent_pos = (c.recent_pos + 1) % 6;
+		// a habit: the move just seen has come twice among the last six; it is expected next time
+		c.expect = seen >= 1 && c.rng.chance(a.memory_pm) ? ov.move : -1;
 		c.repeat_n = ov.move == c.repeat_move ? c.repeat_n + 1 : 1;
 		c.repeat_move = ov.move;
 		c.last_opp_start = ov.move_start;
@@ -207,7 +259,11 @@ InputMask ai(Controller& c, const MatchState& s, const GameData& d) {
 		const frame adv = opp_rem - me.slen; // > 0: the opponent is still busy when I can act
 		c.punish_move = -1;
 		bool guard_next = adv <= 0;
-		if (me.event == EV_BLOCK && adv > 0 && c.rng.chance(a.punish_pm)) {
+		const int32_t pm = power_move(d, me);
+		if (me.event == EV_BLOCK && pm >= 0 && adv >= power_startup(d, me, pm) && reach(d, me, pm, op, false) + move_of(d, me, pm).reach_assist >= distance(s) &&
+			c.rng.chance(a.power_pm)) {
+			c.punish_move = pm; // a long recovery is punished with the power move
+		} else if (me.event == EV_BLOCK && adv > 0 && (c.rng.chance(a.punish_pm) || (c.read && c.rng.chance(a.memory_pm)))) {
 			c.punish_move = pick_punish(d, me, op, distance(s), adv);
 			// nothing fast enough to punish: take the turn only with a move that beats the opponent's fastest answer
 			if (c.punish_move < 0) {
@@ -223,6 +279,7 @@ InputMask ai(Controller& c, const MatchState& s, const GameData& d) {
 		if (frames_to_act(s, d, c.me) <= 2) {
 			const int32_t m = c.punish_move;
 			c.punish_move = -1;
+			if (move_of(d, me, m).ctx == CTX_POWER) return hold_power(c, d, me, m);
 			return press(c, move_mask(move_of(d, me, m)));
 		}
 		return IN_BACK;
@@ -246,9 +303,11 @@ InputMask ai(Controller& c, const MatchState& s, const GameData& d) {
 		const frame inst = s.t - me.sf;
 		if (c.down_seen != inst) {
 			c.down_seen = inst;
-			c.hold = c.rng.chance(a.roll_pm) ? IN_BACK : (c.rng.chance(500) ? IN_LP : 0);
+			const int32_t wu = ctx_move(c, d, me, op, 0, CTX_WAKEUP, -1);
+			if (wu >= 0 && c.rng.chance(a.wakeup_pm)) c.hold = button_of(move_of(d, me, wu).input); // attack while getting up
+			else c.hold = c.rng.chance(a.roll_pm) ? IN_BACK : (c.rng.chance(500) ? IN_LP : 0);
 		}
-		if (c.hold == IN_LP) return (c.last & IN_LP) ? 0 : IN_LP;
+		if (c.hold & IN_BUTTONS) return (c.last & c.hold) ? 0 : c.hold;
 		return c.hold;
 	}
 	case FS_ATTACK: {
@@ -278,6 +337,17 @@ InputMask ai(Controller& c, const MatchState& s, const GameData& d) {
 	case FS_ROLL:
 	case FS_AIR:
 		return guard(d, op, ov, IN_BLOCK, a.reaction);
+	case FS_DASH:
+	case FS_SIDESTEP: {
+		// an attack out of a dash or a sidestep, decided once per dash
+		const frame inst = s.t - me.sf;
+		if (c.act_for != inst && (me.state == FS_DASH || me.sf >= 6)) {
+			c.act_for = inst;
+			const int32_t m = ctx_move(c, d, me, op, distance(s), me.state == FS_DASH ? CTX_DASH : CTX_SIDESTEP, 0);
+			if (m >= 0 && c.rng.chance(a.aggression_pm)) return press(c, button_of(move_of(d, me, m).input));
+		}
+		return c.hold & (IN_FORWARD | IN_BACK);
+	}
 	default:
 		return c.hold & (IN_FORWARD | IN_BACK);
 	}
@@ -290,13 +360,16 @@ InputMask ai(Controller& c, const MatchState& s, const GameData& d) {
 		if (coming && reaches) {
 			if (c.decided_for != ov.move_start) {
 				c.decided_for = ov.move_start;
-				c.defend = c.rng.chance(a.block_pm);
-				if (c.defend && om.tracks == TR_NONE && om.level != LV_THROW && c.rng.chance(a.sidestep_pm)) {
+				c.read = c.known && c.rng.chance(a.memory_pm);
+				c.defend = c.read || c.rng.chance(a.block_pm);
+				if (c.defend && !c.read && om.tracks == TR_NONE && om.level != LV_THROW && c.rng.chance(a.sidestep_pm)) {
 					return sidestep(c, c.rng.chance(500));
 				}
 			}
 			if (c.defend) {
 				if (om.level == LV_THROW) return IN_DOWN; // duck the throw
+				// a read high is ducked: it whiffs and gets punished
+				if (c.read && om.level == LV_HIGH) return static_cast<InputMask>(IN_DOWN | IN_BACK);
 				return guard(d, op, ov, IN_BLOCK, a.reaction);
 			}
 		}
@@ -304,7 +377,7 @@ InputMask ai(Controller& c, const MatchState& s, const GameData& d) {
 		const frame left = opp_left(d, op, ov, a.reaction);
 		if (!coming && left > 0 && c.decided_for != -ov.move_start - 2) {
 			c.decided_for = -ov.move_start - 2;
-			if (c.rng.chance(a.punish_pm)) {
+			if (c.rng.chance(a.punish_pm) || c.read) {
 				const int32_t m = pick_punish(d, me, op, ov.dist, left);
 				if (m >= 0) return press(c, move_mask(move_of(d, me, m)));
 			}
@@ -322,7 +395,34 @@ InputMask ai(Controller& c, const MatchState& s, const GameData& d) {
 		}
 		return ov.dist > 1200 ? IN_FORWARD : 0;
 	}
-	// 4. the opponent is on the floor: close in, then guard the wakeup
+	// 3b. an opponent splatted on the wall, folding up or with a broken guard is open: power move or the fastest hit
+	if ((ov.state == FS_WALL || ov.state == FS_CRUMPLE || ov.state == FS_GUARDBREAK) && ov.state == op.state) {
+		const frame inst = -2000 - (s.t - op.sf);
+		if (c.decided_for != inst) {
+			c.decided_for = inst;
+			const frame left = op.slen - op.sf;
+			const int32_t pm = power_move(d, me);
+			if (pm >= 0 && left >= power_startup(d, me, pm) && reach(d, me, pm, op, false) + move_of(d, me, pm).reach_assist >= ov.dist &&
+				c.rng.chance(a.power_pm)) {
+				return hold_power(c, d, me, pm);
+			}
+			if (c.rng.chance(a.juggle_pm)) {
+				const int32_t m = pick_punish(d, me, op, ov.dist, left);
+				if (m >= 0) return press(c, move_mask(move_of(d, me, m)));
+			}
+		}
+	}
+	// 4. the opponent is on the floor: a hit on the floor, or close in and guard the wakeup
+	if (ov.state == FS_DOWN && op.state == FS_DOWN && !op.ground_hit) {
+		const frame inst = s.t - op.sf;
+		if (c.down_for != inst) {
+			c.down_for = inst;
+			if (c.rng.chance(a.ground_pm)) {
+				const int32_t m = ctx_move(c, d, me, op, ov.dist, -1, 2);
+				if (m >= 0) return press(c, move_mask(move_of(d, me, m)));
+			}
+		}
+	}
 	if (ov.state == FS_DOWN || ov.state == FS_GETUP || ov.state == FS_ROLL) {
 		return ov.dist > poke_range(d, me, op) ? IN_FORWARD : IN_BACK;
 	}
@@ -390,7 +490,7 @@ InputMask ai(Controller& c, const MatchState& s, const GameData& d) {
 	}
 	if (r < a.aggression_pm + a.sidestep_pm / 2) return sidestep(c, c.rng.chance(500));
 	// waiting: a careful AI waits in its guard, a careless one (low block_pm) just stands there
-	c.hold = a.block_pm >= 300 || c.rng.chance(a.block_pm) ? posture(c, a, d, op, ov) : 0;
+	c.hold = a.block_pm >= 300 || c.expect >= 0 || c.rng.chance(a.block_pm) ? posture(c, a, d, op, ov) : 0;
 	return c.hold;
 }
 
@@ -408,10 +508,15 @@ InputMask novice(Controller& c, const MatchState& s, const GameData& d) {
 		return c.hold;
 	}
 	if (r < 55) {
+		// a random button from where it stands (stand, crouch or the throw pair): what a beginner reaches with
 		const FighterDef& fd = d.fighters[me.def];
-		const MoveDef& m = fd.moves[c.rng.below(fd.nmoves)];
+		int32_t cand[MAX_MOVES];
+		int32_t n = 0;
+		for (int32_t m = 0; m < fd.nmoves; ++m) {
+			if (ground_move(fd.moves[m])) cand[n++] = m;
+		}
 		c.hold = 0;
-		if (ground_move(m)) return press(c, move_mask(m));
+		if (n > 0) return press(c, move_mask(fd.moves[cand[c.rng.below(n)]]));
 	} else if (r < 75) c.hold = IN_BACK;
 	else if (r < 90) c.hold = IN_FORWARD;
 	else c.hold = 0;
@@ -503,8 +608,8 @@ InputMask control(Controller& c, const MatchState& s, const GameData& d) {
 	return m;
 }
 
-MatchResult play_match(const GameData& d, const Entrant e[2], uint64_t seed, InputMask* log, frame log_cap) {
-	MatchState s = start_match(d, e[0].fighter, e[1].fighter);
+MatchResult play_match(const GameData& d, const Entrant e[2], uint64_t seed, InputMask* log, frame log_cap, int32_t arena) {
+	MatchState s = start_match(d, e[0].fighter, e[1].fighter, arena);
 	Controller c[2];
 	for (int32_t i = 0; i < 2; ++i) init_controller(c[i], e[i].kind, e[i].ai, i, mix_seed(seed, static_cast<uint64_t>(i) + 1));
 	MatchResult r;

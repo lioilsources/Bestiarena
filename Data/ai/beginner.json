@@ -1,0 +1,1 @@
+{ "reaction_frames": 30, "think_frames": 20, "block_pm": 200, "punish_pm": 80, "sidestep_pm": 0, "throw_break_pm": 20, "low_pm": 80, "throw_pm": 20, "aggression_pm": 220, "juggle_pm": 0, "roll_pm": 20, "chain_pm": 0, "dash_pm": 30, "adapt_pm": 0, "sloppy_pm": 400, "chase_pm": 300, "memory_pm": 0, "power_pm": 0, "ground_pm": 0, "wakeup_pm": 0 }

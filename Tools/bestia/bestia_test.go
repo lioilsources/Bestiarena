@@ -153,8 +153,8 @@ func TestTourneySummary(t *testing.T) {
 			out.Results[b*r+a] = [3]int64{500, 0, 1500}
 		}
 	}
-	if _, failures := tourneySummary(out); len(failures) != 3 {
-		t.Fatalf("want 3 failed matchups, got %v", failures)
+	if _, failures := tourneySummary(out); len(failures) != len(aiLevels) {
+		t.Fatalf("want %d failed matchups, got %v", len(aiLevels), failures)
 	}
 	// round bounds count only the AI levels and Novice: bots that time out every round do not matter, a slow AI does
 	out.PairRounds = make([][3]int64, r*r)
@@ -165,15 +165,15 @@ func TestTourneySummary(t *testing.T) {
 			out.PairRounds[i] = [3]int64{10, 10, 10 * 60 * 60}
 		}
 	}
-	if _, failures := tourneySummary(out); len(failures) != 3 {
+	if _, failures := tourneySummary(out); len(failures) != len(aiLevels) {
 		t.Fatalf("Turtle timeouts must not count: %v", failures)
 	}
 	for i := range out.PairRounds {
 		if a := i / r; out.Roster[a].Slot == "easy" {
-			out.PairRounds[i] = [3]int64{10, 5, 10 * 60 * 60}
+			out.PairRounds[i] = [3]int64{10, 10, 10 * 60 * 60}
 		}
 	}
-	if _, failures := tourneySummary(out); len(failures) != 4 {
+	if _, failures := tourneySummary(out); len(failures) != len(aiLevels)+1 {
 		t.Fatalf("easy timing out must fail the timer bound: %v", failures)
 	}
 }

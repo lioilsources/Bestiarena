@@ -12,23 +12,17 @@
   "hitstun": 26,
   "on_counter": "knockdown",
   "reaction": "mid_heavy",
-  "pushback_mm": 450,
+  "pushback_mm": 250,
   "tracks": "none",
   "reach_assist_mm": 0,
-  "cancel": [],
+  "cancel": [
+    { "from": 18, "to": 22, "into": ["bestie.ch_lk"] }
+  ],
   "hit": [
-    {
-      "f": [16, 18],
-      "bone": "claw_r",
-      "r_mm": 110,
-      "len_mm": 580
-    }
+    { "f": [16, 18], "bone": "claw_r", "r_mm": 110, "len_mm": 580 }
   ],
   "events": [
     { "f": 16, "sfx": "claw_heavy", "fx": "spark_mid" }
   ],
-  "generated": {
-    "root_mm": [],
-    "hit_track": []
-  }
+  "generated": { "root_mm": [], "hit_track": [] }
 }

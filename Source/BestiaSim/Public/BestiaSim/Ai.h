@@ -48,6 +48,13 @@ struct Controller {
 	int32_t levels[3] = {};     // decayed count of the opponent's high (and throw), mid and low moves
 	int32_t repeat_move = -1, repeat_n = 0; // the opponent's last move and how many times in a row it came
 	mm last_dist = 0;           // distance at the last neutral decision: is the opponent running away?
+	int32_t recent[6] = {-1, -1, -1, -1, -1, -1}; // the opponent's last six moves (memory of repetition)
+	int32_t recent_pos = 0;
+	int32_t expect = -1;        // a habit of the opponent (a move twice among its last six) the AI guards in advance
+	bool known = false;         // the opponent's current move was seen twice among its last six
+	bool read = false;          // the move coming now was read from memory: guard it right, then punish
+	frame act_for = -1;         // dash or sidestep instance already decided (attack out of it or not)
+	frame down_for = -1;        // opponent knockdown already answered (ground hit)
 };
 
 BESTIA_API void init_controller(Controller& c, int32_t kind, int32_t ai_level, int32_t me, uint64_t seed);
@@ -74,6 +81,6 @@ struct MatchResult {
 constexpr frame MATCH_FRAME_LIMIT = MAX_ROUNDS * (ROUND_FRAMES + ROUND_PAUSE) + 10;
 
 /** Plays a whole match; when log is given it receives both input masks of every frame (p1, p2 interleaved). */
-BESTIA_API MatchResult play_match(const GameData& d, const Entrant e[2], uint64_t seed, InputMask* log, frame log_cap);
+BESTIA_API MatchResult play_match(const GameData& d, const Entrant e[2], uint64_t seed, InputMask* log, frame log_cap, int32_t arena = 0);
 
 } // namespace bestia

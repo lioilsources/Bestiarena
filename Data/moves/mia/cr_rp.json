@@ -17,18 +17,10 @@
   "reach_assist_mm": 0,
   "cancel": [],
   "hit": [
-    {
-      "f": [15, 17],
-      "bone": "hand_r",
-      "r_mm": 110,
-      "len_mm": 400
-    }
+    { "f": [15, 17], "bone": "hand_r", "r_mm": 110, "len_mm": 400 }
   ],
   "events": [
     { "f": 15, "sfx": "punch_heavy", "fx": "spark_mid" }
   ],
-  "generated": {
-    "root_mm": [],
-    "hit_track": []
-  }
+  "generated": { "root_mm": [], "hit_track": [] }
 }

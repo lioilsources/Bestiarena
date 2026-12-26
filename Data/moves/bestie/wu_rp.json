@@ -1,0 +1,26 @@
+{
+  "id": "bestie.wu_rp",
+  "anim": "bestie_wu_rp",
+  "silhouette": "bestie_wu_rp",
+  "context": "wakeup",
+  "input": "RP",
+  "frames": { "startup": 15, "active": 3, "recovery": 26 },
+  "level": "mid",
+  "damage": 14,
+  "hitstop": 9,
+  "blockstun": 12,
+  "hitstun": 24,
+  "on_counter": "launch",
+  "reaction": "mid_heavy",
+  "pushback_mm": 300,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    { "f": [15, 17], "bone": "claw_r", "r_mm": 110, "len_mm": 500 }
+  ],
+  "events": [
+    { "f": 15, "sfx": "claw_heavy", "fx": "spark_mid" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] }
+}

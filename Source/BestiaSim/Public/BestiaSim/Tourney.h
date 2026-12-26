@@ -9,15 +9,18 @@
 
 namespace bestia {
 
-/** Controllers of the roster, per fighter: the three AI levels, then the five test bots. */
-constexpr int32_t ROSTER_SLOTS = 8;
+/** Controllers of the roster, per fighter: the five AI levels, then the five test bots. */
+constexpr int32_t ROSTER_SLOTS = 10;
+constexpr int32_t AI_SLOTS = 5;
 BESTIA_API int32_t roster_size(const GameData& d);
 BESTIA_API Entrant roster_entrant(const GameData& d, int32_t idx);
-/** "easy", "medium", "hard", "Novice", ... */
+/** "beginner", "easy", "medium", "hard", "master", "Novice", ... */
 BESTIA_API const char* roster_slot_name(int32_t slot);
 
 /** The pairing and seed of match k of a tourney: every ordered pair of roster entries in turn. */
 BESTIA_API void tourney_pairing(const GameData& d, uint64_t seed, int64_t k, Entrant e[2], uint64_t& match_seed);
+/** The arena of match k: each full pass over the pairs moves to the next arena. */
+BESTIA_API int32_t tourney_arena(const GameData& d, int64_t k);
 
 struct GoldenEntry {
 	std::string name;

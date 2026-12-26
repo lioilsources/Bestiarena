@@ -1,0 +1,26 @@
+{
+  "id": "bestie.ss_rk",
+  "anim": "bestie_ss_rk",
+  "silhouette": "bestie_ss_rk",
+  "context": "sidestep",
+  "input": "RK",
+  "frames": { "startup": 17, "active": 4, "recovery": 22 },
+  "level": "mid",
+  "damage": 17,
+  "hitstop": 10,
+  "blockstun": 14,
+  "hitstun": 24,
+  "on_counter": "knockdown",
+  "reaction": "mid_heavy",
+  "pushback_mm": 450,
+  "tracks": "both",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    { "f": [17, 20], "bone": "tail", "r_mm": 90, "len_mm": 1000 }
+  ],
+  "events": [
+    { "f": 17, "sfx": "tail_whip", "fx": "spark_mid" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] }
+}

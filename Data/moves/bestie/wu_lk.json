@@ -1,0 +1,26 @@
+{
+  "id": "bestie.wu_lk",
+  "anim": "bestie_wu_lk",
+  "silhouette": "bestie_wu_lk",
+  "context": "wakeup",
+  "input": "LK",
+  "frames": { "startup": 13, "active": 3, "recovery": 22 },
+  "level": "low",
+  "damage": 12,
+  "hitstop": 8,
+  "blockstun": 12,
+  "hitstun": 22,
+  "on_counter": "knockdown",
+  "reaction": "low_heavy",
+  "pushback_mm": 300,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    { "f": [13, 15], "bone": "tail", "r_mm": 90, "len_mm": 900 }
+  ],
+  "events": [
+    { "f": 13, "sfx": "tail_sweep", "fx": "spark_low" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] }
+}

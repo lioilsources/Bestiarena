@@ -4,7 +4,7 @@
 namespace bestia {
 
 namespace {
-const char* const kSlots[ROSTER_SLOTS] = {"easy", "medium", "hard", "Novice", "Masher", "Spammer", "Turtle", "Runner"};
+const char* const kSlots[ROSTER_SLOTS] = {"beginner", "easy", "medium", "hard", "master", "Novice", "Masher", "Spammer", "Turtle", "Runner"};
 const int32_t kBotKinds[5] = {CK_NOVICE, CK_MASHER, CK_SPAMMER, CK_TURTLE, CK_RUNNER};
 } // namespace
 
@@ -16,12 +16,12 @@ Entrant roster_entrant(const GameData& d, int32_t idx) {
 	Entrant e;
 	e.fighter = idx / ROSTER_SLOTS;
 	const int32_t slot = idx % ROSTER_SLOTS;
-	if (slot < 3) {
+	if (slot < AI_SLOTS) {
 		e.kind = CK_AI;
 		e.ai = d.ai_level(kSlots[slot]);
 		if (e.ai < 0) e.kind = CK_IDLE;
 	} else {
-		e.kind = kBotKinds[slot - 3];
+		e.kind = kBotKinds[slot - AI_SLOTS];
 	}
 	return e;
 }
@@ -34,6 +34,11 @@ void tourney_pairing(const GameData& d, uint64_t seed, int64_t k, Entrant e[2], 
 	match_seed = mix_seed(seed, static_cast<uint64_t>(k));
 }
 
+int32_t tourney_arena(const GameData& d, int64_t k) {
+	const int64_t r = roster_size(d);
+	return d.narenas > 1 ? static_cast<int32_t>((k / (r * r)) % d.narenas) : 0;
+}
+
 uint64_t fuzz_hash(const GameData& d, uint64_t seed, int32_t n, int32_t* stuck) {
 	Hasher h;
 	int32_t st = 0;
@@ -44,7 +49,7 @@ uint64_t fuzz_hash(const GameData& d, uint64_t seed, int32_t n, int32_t* stuck) 
 		e[1].fighter = (k / d.nfighters) % d.nfighters;
 		e[0].kind = CK_RANDOM;
 		e[1].kind = k % 3 == 0 ? CK_MASHER : CK_RANDOM;
-		const MatchResult r = play_match(d, e, ms, nullptr, 0);
+		const MatchResult r = play_match(d, e, ms, nullptr, 0, d.narenas > 1 ? k % d.narenas : 0);
 		st += r.stuck ? 1 : 0;
 		h.add(r.hash);
 	}
@@ -73,7 +78,7 @@ std::vector<GoldenEntry> golden_hashes(const GameData& d) {
 		Entrant e[2];
 		uint64_t ms = 0;
 		tourney_pairing(d, 7, k * 17 + 3, e, ms);
-		h.add(play_match(d, e, ms, nullptr, 0).hash);
+		h.add(play_match(d, e, ms, nullptr, 0, d.narenas > 1 ? static_cast<int32_t>(k % d.narenas) : 0).hash);
 	}
 	out.push_back({"roster" + std::to_string(2 * roster_size(d) * 2), h.h});
 	return out;

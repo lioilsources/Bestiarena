@@ -55,6 +55,7 @@ std::string replay_text(const Replay& r) {
 	s += "seed " + std::to_string(r.seed) + "\n";
 	s += "p1 " + r.fighter[0] + " " + r.ctrl[0] + "\n";
 	s += "p2 " + r.fighter[1] + " " + r.ctrl[1] + "\n";
+	if (!r.arena.empty()) s += "arena " + r.arena + "\n";
 	s += "frames " + std::to_string(r.in.size() / 2) + "\n";
 	s += "winner " + std::to_string(r.winner) + "\n";
 	s += "hash " + hex(r.final_hash, 16) + "\n";
@@ -97,6 +98,8 @@ bool parse_replay(const std::string& text, Replay& r, std::string& err) {
 			const size_t i = f[0] == "p1" ? 0 : 1;
 			r.fighter[i] = f[1];
 			r.ctrl[i] = f[2];
+		} else if (f[0] == "arena" && f.size() == 2) {
+			r.arena = f[1];
 		} else if (f[0] == "frames" && f.size() == 2 && parse_u64(f[1], 10, a)) {
 			frames = a;
 		} else if (f[0] == "winner" && f.size() == 2) {
@@ -131,15 +134,24 @@ bool run_replay(const GameData& d, const Replay& r, MatchState& out, std::string
 		err = "unknown fighter in the replay";
 		return false;
 	}
-	out = start_match(d, a, b);
+	int32_t arena = 0;
+	if (!r.arena.empty()) {
+		arena = d.arena(r.arena.c_str());
+		if (arena < 0) {
+			err = "unknown arena in the replay";
+			return false;
+		}
+	}
+	out = start_match(d, a, b, arena);
 	for (size_t i = 0; i + 1 < r.in.size(); i += 2) step(out, d, r.in[i], r.in[i + 1]);
 	return true;
 }
 
-MatchResult record_match(const GameData& d, const Entrant e[2], uint64_t seed, Replay& out) {
+MatchResult record_match(const GameData& d, const Entrant e[2], uint64_t seed, Replay& out, int32_t arena) {
 	out = Replay{};
 	out.in.resize(static_cast<size_t>(MATCH_FRAME_LIMIT) * 2);
-	const MatchResult res = play_match(d, e, seed, out.in.data(), MATCH_FRAME_LIMIT);
+	const MatchResult res = play_match(d, e, seed, out.in.data(), MATCH_FRAME_LIMIT, arena);
+	if (arena > 0 && arena < d.narenas) out.arena = d.arenas[arena].name;
 	out.in.resize(static_cast<size_t>(res.frames) * 2);
 	out.data_hash = d.hash;
 	out.seed = seed;

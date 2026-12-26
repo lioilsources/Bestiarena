@@ -1,0 +1,28 @@
+{
+  "id": "bestie.pw_rp",
+  "anim": "bestie_pw_rp",
+  "silhouette": "bestie_pw_rp",
+  "context": "power",
+  "input": "RP",
+  "frames": { "startup": 28, "active": 4, "recovery": 30 },
+  "level": "mid",
+  "damage": 32,
+  "hitstop": 14,
+  "blockstun": 20,
+  "hitstun": 40,
+  "on_counter": "crumple",
+  "reaction": "crumple",
+  "pushback_mm": 600,
+  "tracks": "none",
+  "reach_assist_mm": 600,
+  "cancel": [],
+  "hit": [
+    { "f": [28, 31], "bone": "claw_r", "r_mm": 130, "len_mm": 700 }
+  ],
+  "events": [
+    { "f": 28, "sfx": "claw_heavy", "fx": "spark_mid" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] },
+  "cinematic": true,
+  "guard_damage": 60
+}

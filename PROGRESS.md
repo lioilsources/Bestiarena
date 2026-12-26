@@ -13,7 +13,7 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 | M2 | 8 / 8 | 0 | 0 | 0 |
 | M3 | 9 / 15 | 0 | 6 | 0 |
 | M4 | 6 / 6 | 0 | 0 | 0 |
-| M5 | 0 / 4 | 0 | 0 | 4 |
+| M5 | 3 / 12 | 0 | 4 | 5 |
 | M6 | 0 / 2 | 0 | 0 | 2 |
 
 ## Odchylky a výklady plánu
@@ -22,6 +22,7 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 - align-repo.sh nezná stack Unreal: použitý stack go, pravidla Unrealu jsou ručně v .gitignore.
 - M1: 8 úderů na postavu = 4 údery, 2 ze skrčení nebo plížení, 1 ze skoku, hod (vstávací útok až s ležícím soupeřem). Kosti jsou zatím tabulka póz v datech postavy, generated.hit_track je nahradí po ue bake.
 - M1: mez bestie vs mia 45 až 55 % platí od 700 zápasů na úroveň (turnaj 100 000); 10 000 zápasů dá jen asi 80 na úroveň (±11 %), proto tam turnaj mez jen ukáže.
+- M5a: pět stupňů AI (beginner, easy, medium, hard, master) dá při 100 000 zápasech 500 zápasů souboje postav na stupeň (±4,4 %), proto se mez 45 až 55 % posuzuje od 450 zápasů. Turnaj střídá arény dome a roof. Bestie má 158 zdraví. Novice mačká jen údery ze stoje a skrčení.
 - M3: linka bez enginu a L40S je v docs/pipeline.md: kostry v Data/skeleton, klipy cestou C, brána anim check, archy a siluety; brána měří FBX po zpětném importu.
 - M2: šedé figury jsou procedurální (kapsle z kostry, IK, dosah úderu), UAnimInstance s klipy přijde v M4. TSR nahradilo TAA kvůli rozpočtu snímku na M1 Pro.
 - M4: meze turnaje se počítají mezi úrovněmi AI a Novicem (páry botů Turtle a Runner táhnou na čas z podstaty), meze stran a souboje postav až od 100 000 zápasů; Novice je začátečník, který zblízka mačká údery; bestie má 140 zdraví; zlaté otisky přegenerované (změna dat a AI). Bestie je vizuálně o 15 % menší a 45 cm za středem jádra (Data/anim/clips.json), aby se těla nepronikala; tělo jádra zůstává.
@@ -30,7 +31,7 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 ## Tempo
 
 - 2026-12-25: 13 bodů
-- 2026-12-26: 28 bodů
+- 2026-12-26: 31 bodů
 
 ## Položky
 
@@ -62,5 +63,9 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 | M3-7 | síť z L40S (TRELLIS + UniRig) navázaná na naši kostru: mia a bestie (mapování čtyřnožce, paže ze sítě) | M | hotovo | 2026-12-26 | Tools/pipeline/conform_mesh.py; run/assets/mesh/{mia,bestie}/; run/assets/sheets/bestie_mesh/ (0 vrcholů bez váhy, anim check 12/12) |
 | M4-1 | dvě postavy, MVP, pak STOP | L | hotovo | 2026-12-26 | go run ./Tools/bestia ue assets (58 klipů, 50 zvuků); ue test (Bestia.Game.Anim); ue sheet (max 0,637 a 0,642 < 0,75); sim tourney --matches 100000 (meze kap. 2.6); docs/builds/b002.md (hráč b002: 4 z 5 opraveno); ue perf --packaged p95 8,9 ms; ue smoke pass. STOP: pad a dva lidi zkouší Olin. |
 | M4a | assety: 29 klipů na postavu cestou C (8 úderů, pohyb, obrana, reakce, vstávání, prezentace), siluety pod 0,75, zvuky zásahu ze SPARKu | M | hotovo | 2026-12-26 | go run ./Tools/bestia anim check (58/58); run/assets/sheets/{mia,bestie}_mesh/ (max 0,651 a 0,609); run/assets/sfx/ (27 zvuků, 50 souborů, assets verify); handoff/M4-assets.md |
+| M5a-1 | jádro M5: stěny a odraz, zásah ležícího, složení, výdrž krytu, reakce podle místa zásahu, asistence dosahu se stropem, velký úder s filmovým příznakem, hod v páru; AI s pamětí na opakování v pěti stupních | M | hotovo | 2026-12-26 | go run ./Tools/bestia sim test (540 scénářů, nové otisky); go run ./Tools/bestia sim tourney --matches 100000 (meze kap. 2.6 v pěti stupních, docs/jadro.md) |
+| M5a-2 | 22 úderů na postavu v Data/moves (stoj 4, skrčení 4, skok 4, krok stranou, dash 2, vstávání 3, řetěz 2, hod, velký úder) a arény dome a roof | S | hotovo | 2026-12-26 | go run ./Tools/bestia data check (44 úderů, 2 arény); go run ./Tools/bestia data report |
+| M5a-3 | 83 klipů na postavu cestou C, párové hody, tvary obličeje, cílové siluety, předávka handoff/M5-assets.md | L | wip |  |  |
+| M5a-4 | soudce rubriky přes všechny údery: průměr aspoň 7, nejvýš 10 % pod 6 | S | todo |  |  |
 | M5-1 | plná šíře | L | todo |  |  |
 | M6-1 | vydání | M | todo |  |  |

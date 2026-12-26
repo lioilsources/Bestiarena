@@ -147,7 +147,7 @@ static int cmd_tourney(const GameData& d, int64_t n, uint64_t seed, int32_t thre
 			Entrant e[2];
 			uint64_t ms = 0;
 			tourney_pairing(d, seed, k, e, ms);
-			const MatchResult m = play_match(d, e, ms, nullptr, 0);
+			const MatchResult m = play_match(d, e, ms, nullptr, 0, tourney_arena(d, k));
 			TourneyMatch& t = res[static_cast<size_t>(k)];
 			t.a = static_cast<int32_t>((k % (r * r)) / r);
 			t.b = static_cast<int32_t>(k % r);
@@ -169,7 +169,7 @@ static int cmd_tourney(const GameData& d, int64_t n, uint64_t seed, int32_t thre
 	auto badness = [&](int64_t k) {
 		const TourneyMatch& t = res[static_cast<size_t>(k)];
 		const int32_t sa = t.a % ROSTER_SLOTS, sb = t.b % ROSTER_SLOTS;
-		const bool upset = (t.winner == 0 && sa >= 3 && sb < 3) || (t.winner == 1 && sb >= 3 && sa < 3);
+		const bool upset = (t.winner == 0 && sa >= AI_SLOTS && sb < AI_SLOTS) || (t.winner == 1 && sb >= AI_SLOTS && sa < AI_SLOTS);
 		return (t.stuck ? int64_t(1) << 40 : 0) + (upset ? int64_t(1) << 30 : 0) + t.frames;
 	};
 	for (int64_t k = 0; k < n; ++k) order[static_cast<size_t>(k)] = k;
@@ -184,7 +184,7 @@ static int cmd_tourney(const GameData& d, int64_t n, uint64_t seed, int32_t thre
 		uint64_t ms = 0;
 		tourney_pairing(d, seed, k, e, ms);
 		Replay rp;
-		record_match(d, e, ms, rp);
+		record_match(d, e, ms, rp, tourney_arena(d, k));
 		const std::string path = dir + "/tourney-" + std::to_string(seed) + "-" + std::to_string(k) + ".bra";
 		std::ofstream(path) << replay_text(rp);
 		saved.push_back(path);

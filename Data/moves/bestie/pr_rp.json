@@ -4,7 +4,7 @@
   "silhouette": "bestie_pr_rp",
   "context": "prowl",
   "input": "RP",
-  "frames": { "startup": 17, "active": 3, "recovery": 30 },
+  "frames": { "startup": 15, "active": 3, "recovery": 30 },
   "level": "mid",
   "damage": 17,
   "hitstop": 10,
@@ -17,18 +17,10 @@
   "reach_assist_mm": 0,
   "cancel": [],
   "hit": [
-    {
-      "f": [17, 19],
-      "bone": "jaw",
-      "r_mm": 120,
-      "len_mm": 550
-    }
+    { "f": [15, 17], "bone": "jaw", "r_mm": 120, "len_mm": 550 }
   ],
   "events": [
-    { "f": 17, "sfx": "bite", "fx": "spark_mid" }
+    { "f": 15, "sfx": "bite", "fx": "spark_mid" }
   ],
-  "generated": {
-    "root_mm": [],
-    "hit_track": []
-  }
+  "generated": { "root_mm": [], "hit_track": [] }
 }

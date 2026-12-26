@@ -1,0 +1,26 @@
+{
+  "id": "bestie.ds_rp",
+  "anim": "bestie_ds_rp",
+  "silhouette": "bestie_ds_rp",
+  "context": "dash",
+  "input": "RP",
+  "frames": { "startup": 14, "active": 3, "recovery": 22 },
+  "level": "mid",
+  "damage": 19,
+  "hitstop": 10,
+  "blockstun": 14,
+  "hitstun": 24,
+  "on_counter": "crumple",
+  "reaction": "mid_heavy",
+  "pushback_mm": 600,
+  "tracks": "none",
+  "reach_assist_mm": 400,
+  "cancel": [],
+  "hit": [
+    { "f": [14, 16], "bone": "jaw", "r_mm": 130, "len_mm": 500 }
+  ],
+  "events": [
+    { "f": 14, "sfx": "headbutt", "fx": "spark_mid" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] }
+}

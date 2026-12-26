@@ -26,9 +26,18 @@ const usage = `usage: go run ./Tools/bestia <command>
   ue mcp                     start the editor on MCP port 8018 and run the MCP smoke
   test                       gate: data check + sim test + ue test (ue test skipped without an engine)
   progress                   plans/progress.yaml -> PROGRESS.md
-  lab log <what> <s> [fail]  append a run made outside bestia to docs/lab/runs.jsonl
+  lab log <what> <s> [fail] [--machine M] [--at T] [--tool T] [--model M] [--rss MB] [--vram MB] [--cost JSON] [--ref R]
+                             append a run made outside bestia to docs/lab/runs.jsonl
   lab report                 docs/lab/runs.jsonl -> docs/lab/summary.md (build, test, package runs log themselves)
-  metrics add <key> <value>  append to docs/metrics.yaml`
+  metrics add <key> <value>  append to docs/metrics.yaml
+  anim rig | clips | sheets [char...] [--mesh FBX]
+                             Blender without a window (Tools/pipeline): reference FBX, clips from poses, contact and
+                             silhouette sheets; outputs in run/assets, rows in Assets/MANIFEST.yaml
+  anim check                 measurement gate of all clips (python3 -I Tools/pipeline/anim_check.py)
+  anim all                   rig + clips + check + sheets for mia and bestie
+  assets add <path>... --tool T --licence L [--model M] [--source S] [--prompt P] [--seed N] [--by B]
+                             add or refresh manifest rows (hash computed here)
+  assets verify              every Assets/MANIFEST.yaml row: file exists under run/, sha256 matches`
 
 func main() {
 	if err := os.Chdir(repoRoot()); err != nil {
@@ -86,6 +95,15 @@ func run(args []string) error {
 		}
 	case "ue":
 		return ue(sub, rest)
+	case "anim":
+		return anim(sub, rest)
+	case "assets":
+		switch sub {
+		case "verify":
+			return assetsVerify()
+		case "add":
+			return assetsAdd(rest)
+		}
 	case "metrics":
 		if sub == "add" && len(rest) == 2 {
 			return metricsAdd(rest[0], rest[1])

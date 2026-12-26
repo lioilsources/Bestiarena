@@ -1,0 +1,15 @@
+{
+  "clip": "mia_walk_fwd",
+  "about": "Forward walk in guard, root motion at the fighter's walk_fwd_mm per frame. Feet come from the gait generator (stance foot fixed in the world).",
+  "frames": 24,
+  "loop": true,
+  "gait": {"speed_from": "walk_fwd_mm", "phase": {"leg_l": 0.0, "leg_r": 0.5}, "duty": 0.55, "lift_mm": 70,
+           "feet": {"leg_l": [110, -80, 85], "leg_r": [-120, 100, 85]}},
+  "keys": [
+    {"at": "start", "pose": "guard", "pelvis_mm": [0, 0, -95], "bones": {"pelvis": [0, -25, 0], "spine_02": [8, 0, 0], "spine_04": [6, -2, 0]}},
+    {"at": "25%", "pose": "guard", "pelvis_mm": [0, 0, -75], "bones": {"pelvis": [0, -18, 0], "spine_02": [8, 0, 0], "spine_04": [6, -6, 0], "upperarm_l": [-57, 0, -50], "upperarm_r": [-60, 0, 40]}},
+    {"at": "50%", "pose": "guard", "pelvis_mm": [0, 0, -95], "bones": {"pelvis": [0, -25, 0], "spine_02": [8, 0, 0], "spine_04": [6, -2, 0]}},
+    {"at": "75%", "pose": "guard", "pelvis_mm": [0, 0, -75], "bones": {"pelvis": [0, -30, 0], "spine_02": [8, 0, 0], "spine_04": [6, 2, 0], "upperarm_l": [-53, 0, -60], "upperarm_r": [-64, 0, 50]}},
+    {"at": "end+1", "pose": "guard", "pelvis_mm": [0, 0, -95], "bones": {"pelvis": [0, -25, 0], "spine_02": [8, 0, 0], "spine_04": [6, -2, 0]}}
+  ]
+}

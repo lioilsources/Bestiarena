@@ -29,7 +29,14 @@ type labRun struct {
 	OK        bool   `json:"ok"`
 	Commit    string `json:"commit,omitempty"`
 	Engine    string `json:"engine,omitempty"`
-	Error     string `json:"error,omitempty"`
+	// tool and version (blender 5.3.1, comfyui 0.19.3), model and version, GPU memory, cost, reference (handoff, build,
+	// broker job): WORKFLOW ch. 6
+	Tool   string `json:"tool,omitempty"`
+	Model  string `json:"model,omitempty"`
+	VRAMMB int    `json:"vram_mb,omitempty"`
+	Cost   any    `json:"cost,omitempty"`
+	Ref    string `json:"ref,omitempty"`
+	Error  string `json:"error,omitempty"`
 	// measured values of the run itself (tourney throughput: matches, cores, matches per second)
 	Metrics map[string]any `json:"metrics,omitempty"`
 }
@@ -37,13 +44,14 @@ type labRun struct {
 // set by a command that measures more than its duration; labRecord writes them with the run
 var (
 	labMetrics map[string]any
-	labPeakRSS int // the measured process alone, when the child total would include the compiler
+	labPeakRSS int    // the measured process alone, when the child total would include the compiler
+	labTool    string // tool and version of the run (blender 5.3.1)
 )
 
 // logged commands: everything that builds, tests or packages
 var labbed = map[string]bool{"test": true, "sim build": true, "sim test": true, "data check": true, "ue build": true,
 	"ue test": true, "ue levels": true, "ue package": true, "ue smoke": true, "ue mcp": true, "sim tourney": true, "sim replay": true,
-	"sim match": true}
+	"sim match": true, "assets verify": true}
 
 func labKey(args []string) string {
 	key := args[0]
@@ -70,6 +78,7 @@ func labRecord(args []string, d time.Duration, runErr error) {
 	if labPeakRSS > 0 {
 		r.PeakRSSMB = labPeakRSS
 	}
+	r.Tool = labTool
 	if strings.HasPrefix(key, "ue") || key == "test" {
 		r.Engine = engineVersion()
 	}
@@ -79,6 +88,38 @@ func labRecord(args []string, d time.Duration, runErr error) {
 	if err := appendJSONLine(labRuns, r); err != nil {
 		fmt.Fprintln(os.Stderr, "bestia: lab log:", err)
 	}
+}
+
+// labStep records one step of a multi-step command (anim all) with the measurements the step left in labMetrics,
+// labPeakRSS and labTool, then clears them for the next step.
+func labStep(what string, start time.Time, err error) {
+	r := labRun{What: what, At: start.Format(time.RFC3339), Machine: machine(), DurationS: roundTo(time.Since(start).Seconds(), 1),
+		PeakRSSMB: labPeakRSS, OK: err == nil, Commit: gitCommit(), Tool: labTool, Metrics: labMetrics}
+	repoRelative(r.Metrics)
+	if err != nil {
+		r.Error = firstLine(err.Error())
+	}
+	if werr := appendJSONLine(labRuns, r); werr != nil {
+		fmt.Fprintln(os.Stderr, "bestia: lab log:", werr)
+	}
+	labMetrics, labPeakRSS, labTool = nil, 0, ""
+}
+
+// repoRelative strips the repo root from every string in v, so the public lab log holds no home paths.
+func repoRelative(v any) any {
+	switch t := v.(type) {
+	case string:
+		return strings.ReplaceAll(t, repoRoot()+string(os.PathSeparator), "")
+	case map[string]any:
+		for k, x := range t {
+			t[k] = repoRelative(x)
+		}
+	case []any:
+		for i, x := range t {
+			t[i] = repoRelative(x)
+		}
+	}
+	return v
 }
 
 func roundTo(v float64, digits int) float64 {
@@ -167,20 +208,18 @@ func appendJSONLine(path string, v any) error {
 	return err
 }
 
-// lab: lab log <what> <seconds> [ok|fail] (a run made outside bestia) | lab report
+const labUsage = "usage: lab log <what> <seconds> [fail] [--machine M] [--at RFC3339] [--tool T] [--model M] [--rss MB]" +
+	" [--vram MB] [--cost JSON] [--ref R] [--error E] | lab report"
+
+// lab: lab log (a run made outside bestia: GPU jobs, Blender batches, judges, agents) | lab report
 func lab(sub string, rest []string) error {
 	switch sub {
 	case "log":
-		if len(rest) < 2 {
-			break
-		}
-		s, err := strconv.ParseFloat(rest[1], 64)
+		r, err := parseLabLog(rest, time.Now(), machine(), gitCommit())
 		if err != nil {
-			return err
+			return fmt.Errorf("%w\n%s", err, labUsage)
 		}
-		ok := len(rest) < 3 || rest[2] != "fail"
-		return appendJSONLine(labRuns, labRun{What: rest[0], At: time.Now().Format(time.RFC3339), Machine: machine(),
-			DurationS: s, OK: ok, Commit: gitCommit()})
+		return appendJSONLine(labRuns, r)
 	case "report":
 		runs, err := readRuns(labRuns)
 		if err != nil {
@@ -190,7 +229,64 @@ func lab(sub string, rest []string) error {
 		fmt.Print(text)
 		return os.WriteFile(labSummary, []byte(text), 0o644)
 	}
-	return fmt.Errorf("usage: lab log <what> <seconds> [ok|fail] | lab report")
+	return fmt.Errorf("%s", labUsage)
+}
+
+// parseLabLog turns `lab log` arguments into a run; now, host and commit are passed in so tests stay deterministic.
+func parseLabLog(args []string, now time.Time, host, commit string) (labRun, error) {
+	var pos []string
+	opt := map[string]string{}
+	for i := 0; i < len(args); i++ {
+		if strings.HasPrefix(args[i], "--") {
+			if i+1 >= len(args) {
+				return labRun{}, fmt.Errorf("%s needs a value", args[i])
+			}
+			opt[strings.TrimPrefix(args[i], "--")] = args[i+1]
+			i++
+			continue
+		}
+		pos = append(pos, args[i])
+	}
+	if len(pos) < 2 || len(pos) > 3 || (len(pos) == 3 && pos[2] != "fail" && pos[2] != "ok") {
+		return labRun{}, fmt.Errorf("want <what> <seconds> [ok|fail]")
+	}
+	s, err := strconv.ParseFloat(pos[1], 64)
+	if err != nil {
+		return labRun{}, fmt.Errorf("seconds: %w", err)
+	}
+	r := labRun{What: pos[0], At: now.Format(time.RFC3339), Machine: host, DurationS: s, OK: len(pos) < 3 || pos[2] != "fail",
+		Commit: commit, Tool: opt["tool"], Model: opt["model"], Ref: opt["ref"], Error: opt["error"]}
+	for k, v := range opt {
+		switch k {
+		case "machine":
+			r.Machine = v
+		case "at":
+			if _, err := time.Parse(time.RFC3339, v); err != nil {
+				return labRun{}, fmt.Errorf("--at: %w", err)
+			}
+			r.At = v
+		case "rss", "vram":
+			n, err := strconv.Atoi(v)
+			if err != nil {
+				return labRun{}, fmt.Errorf("--%s: %w", k, err)
+			}
+			if k == "rss" {
+				r.PeakRSSMB = n
+			} else {
+				r.VRAMMB = n
+			}
+		case "cost":
+			var c any
+			if err := json.Unmarshal([]byte(v), &c); err != nil {
+				return labRun{}, fmt.Errorf("--cost is not JSON: %w", err)
+			}
+			r.Cost = c
+		case "tool", "model", "ref", "error":
+		default:
+			return labRun{}, fmt.Errorf("unknown flag --%s", k)
+		}
+	}
+	return r, nil
 }
 
 func readRuns(path string) ([]labRun, error) {

@@ -1,0 +1,139 @@
+{
+ "clip": "bestie_walk_fwd",
+ "about": "Quadruped lateral-sequence walk (LH, LF, RH, RF a quarter cycle apart, duty 0.65) at the fighter's walk_fwd_mm. Stance paws are fixed in the world by the gait generator; the body bobs twice per cycle and the tail sways.",
+ "frames": 28,
+ "loop": true,
+ "gait": {
+  "speed_from": "walk_fwd_mm",
+  "phase": {
+   "back_l": 0.0,
+   "front_l": 0.25,
+   "back_r": 0.5,
+   "front_r": 0.75
+  },
+  "duty": 0.65,
+  "lift_mm": 90
+ },
+ "keys": [
+  {
+   "at": "start",
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    0,
+    -90
+   ],
+   "bones": {
+    "spine_02": [
+     2,
+     0,
+     3
+    ],
+    "bx_tail_04": [
+     0,
+     0,
+     6
+    ],
+    "bx_tail_07": [
+     0,
+     0,
+     6
+    ]
+   }
+  },
+  {
+   "at": "25%",
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    0,
+    -78
+   ],
+   "bones": {
+    "spine_02": [
+     2,
+     0,
+     0
+    ],
+    "neck_01": [
+     -12,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "50%",
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    0,
+    -90
+   ],
+   "bones": {
+    "spine_02": [
+     2,
+     0,
+     -3
+    ],
+    "bx_tail_04": [
+     0,
+     0,
+     -6
+    ],
+    "bx_tail_07": [
+     0,
+     0,
+     -6
+    ]
+   }
+  },
+  {
+   "at": "75%",
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    0,
+    -78
+   ],
+   "bones": {
+    "spine_02": [
+     2,
+     0,
+     0
+    ],
+    "neck_01": [
+     -12,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "end+1",
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    0,
+    -90
+   ],
+   "bones": {
+    "spine_02": [
+     2,
+     0,
+     3
+    ],
+    "bx_tail_04": [
+     0,
+     0,
+     6
+    ],
+    "bx_tail_07": [
+     0,
+     0,
+     6
+    ]
+   }
+  }
+ ]
+}

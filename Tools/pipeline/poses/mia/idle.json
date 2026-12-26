@@ -1,0 +1,13 @@
+{
+  "clip": "mia_idle",
+  "about": "Fighting stance, breathing loop. Loop: frame end+1 equals frame 1.",
+  "frames": 48,
+  "loop": true,
+  "keys": [
+    {"at": "start", "pose": "guard"},
+    {"at": "50%", "pose": "guard", "pelvis_mm": [0, 0, -72],
+     "bones": {"pelvis": [0, -25, 0], "spine_02": [6, 0, 0], "spine_04": [6, -5, 0], "neck_01": [0, 10, 0], "head": [-8, 20, 0],
+               "upperarm_l": [-52, 0, -57], "upperarm_r": [-60, 0, 47], "bx_sash_01": [4, 0, 2]}},
+    {"at": "end+1", "pose": "guard"}
+  ]
+}

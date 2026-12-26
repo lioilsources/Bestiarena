@@ -1,0 +1,225 @@
+{
+ "clip": "mia_st_lp",
+ "about": "Left jab, high. Hit pose: lead arm straight at head height, shoulders turned a bit further.",
+ "move": "mia.st_lp",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "guard"
+  },
+  {
+   "at": "hit-5",
+   "pose": "guard",
+   "bones": {
+    "pelvis": [
+     0,
+     -28,
+     0
+    ],
+    "upperarm_l": [
+     -60,
+     0,
+     -60
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -115
+    ]
+   }
+  },
+  {
+   "at": "hit-2",
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    -25,
+    -63
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -30,
+     0
+    ],
+    "spine_03": [
+     0,
+     -4,
+     0
+    ],
+    "spine_04": [
+     4,
+     -6,
+     0
+    ],
+    "head": [
+     -6,
+     28,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -10
+    ],
+    "upperarm_l": [
+     -12,
+     0,
+     -55
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -55
+    ]
+   }
+  },
+  {
+   "at": "hit",
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    -40,
+    -65
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -32,
+     0
+    ],
+    "spine_03": [
+     0,
+     -8,
+     0
+    ],
+    "spine_04": [
+     4,
+     -6,
+     0
+    ],
+    "head": [
+     -6,
+     34,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -15
+    ],
+    "upperarm_l": [
+     9,
+     0,
+     -50
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -14
+    ],
+    "hand_l": [
+     0,
+     0,
+     0
+    ],
+    "bx_sash_01": [
+     -8,
+     0,
+     4
+    ]
+   }
+  },
+  {
+   "at": "active_end",
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    -40,
+    -65
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -32,
+     0
+    ],
+    "spine_03": [
+     0,
+     -8,
+     0
+    ],
+    "spine_04": [
+     4,
+     -6,
+     0
+    ],
+    "head": [
+     -6,
+     34,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -15
+    ],
+    "upperarm_l": [
+     10,
+     0,
+     -54
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -2
+    ],
+    "hand_l": [
+     0,
+     0,
+     0
+    ],
+    "bx_sash_01": [
+     -10,
+     0,
+     5
+    ]
+   }
+  },
+  {
+   "at": "hit+6",
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    -15,
+    -62
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -27,
+     0
+    ],
+    "upperarm_l": [
+     -35,
+     0,
+     -58
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -85
+    ],
+    "bx_sash_01": [
+     5,
+     0,
+     -3
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "guard"
+  }
+ ]
+}

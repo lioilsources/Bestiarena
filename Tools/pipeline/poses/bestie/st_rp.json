@@ -1,0 +1,245 @@
+{
+ "clip": "bestie_st_rp",
+ "about": "Right bony arm thrust, mid: the body coils back, then lunges and drives the claw straight forward at chest height.",
+ "move": "bestie.st_rp",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "stand"
+  },
+  {
+   "at": "hit-9",
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    70,
+    -50
+   ],
+   "bones": {
+    "pelvis": [
+     -8,
+     0,
+     0
+    ],
+    "spine_03": [
+     0,
+     0,
+     6
+    ],
+    "neck_01": [
+     -18,
+     0,
+     0
+    ],
+    "bx_arm_upper_r": [
+     8,
+     0,
+     0
+    ],
+    "bx_arm_lower_r": [
+     12,
+     0,
+     0
+    ],
+    "bx_claw_r": [
+     -5,
+     0,
+     0
+    ],
+    "bx_tail_01": [
+     18,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "hit-4",
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    -40,
+    -75
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     0,
+     0
+    ],
+    "spine_03": [
+     8,
+     0,
+     -4
+    ],
+    "bx_arm_upper_r": [
+     40,
+     0,
+     0
+    ],
+    "bx_arm_lower_r": [
+     -30,
+     0,
+     0
+    ],
+    "bx_claw_r": [
+     -15,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "hit",
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    -120,
+    -90
+   ],
+   "bones": {
+    "pelvis": [
+     4,
+     0,
+     0
+    ],
+    "spine_03": [
+     10,
+     0,
+     -10
+    ],
+    "neck_01": [
+     -10,
+     0,
+     0
+    ],
+    "head": [
+     14,
+     0,
+     -6
+    ],
+    "bx_arm_upper_r": [
+     78,
+     0,
+     -6
+    ],
+    "bx_arm_lower_r": [
+     -72,
+     0,
+     0
+    ],
+    "bx_claw_r": [
+     -30,
+     0,
+     0
+    ],
+    "bx_tail_01": [
+     6,
+     0,
+     0
+    ],
+    "bx_tail_05": [
+     0,
+     0,
+     8
+    ]
+   }
+  },
+  {
+   "at": "active_end",
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    -130,
+    -92
+   ],
+   "bones": {
+    "pelvis": [
+     4,
+     0,
+     0
+    ],
+    "spine_03": [
+     10,
+     0,
+     -11
+    ],
+    "neck_01": [
+     -10,
+     0,
+     0
+    ],
+    "head": [
+     14,
+     0,
+     -6
+    ],
+    "bx_arm_upper_r": [
+     82,
+     0,
+     -6
+    ],
+    "bx_arm_lower_r": [
+     -76,
+     0,
+     0
+    ],
+    "bx_claw_r": [
+     -32,
+     0,
+     0
+    ],
+    "bx_tail_01": [
+     6,
+     0,
+     0
+    ],
+    "bx_tail_05": [
+     0,
+     0,
+     9
+    ]
+   }
+  },
+  {
+   "at": "hit+10",
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    -50,
+    -70
+   ],
+   "bones": {
+    "spine_03": [
+     7,
+     0,
+     -4
+    ],
+    "bx_arm_upper_r": [
+     45,
+     0,
+     0
+    ],
+    "bx_arm_lower_r": [
+     -35,
+     0,
+     0
+    ],
+    "bx_claw_r": [
+     -20,
+     0,
+     0
+    ],
+    "bx_tail_05": [
+     0,
+     0,
+     -4
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "stand"
+  }
+ ]
+}

@@ -7,6 +7,7 @@ notes:
   - "align-repo.sh nezná stack Unreal: použitý stack go, pravidla Unrealu jsou ručně v .gitignore."
   - "M1: 8 úderů na postavu = 4 údery, 2 ze skrčení nebo plížení, 1 ze skoku, hod (vstávací útok až s ležícím soupeřem). Kosti jsou zatím tabulka póz v datech postavy, generated.hit_track je nahradí po ue bake."
   - "M1: mez bestie vs mia 45 až 55 % platí od 700 zápasů na úroveň (turnaj 100 000); 10 000 zápasů dá jen asi 80 na úroveň (±11 %), proto tam turnaj mez jen ukáže."
+  - "M3: linka bez enginu a L40S je v docs/pipeline.md: kostry v Data/skeleton, klipy cestou C, brána anim check, archy a siluety; brána měří FBX po zpětném importu."
   - "M1: engine test a BestiaToolset čtou Data/ přes BestiaLoadData, ale bez enginu nejsou přeložené (ue byl v M1 zakázaný); ověří je M0-6."
 
 items:
@@ -22,7 +23,13 @@ items:
   - {id: M0-9, milestone: M0, name: "docs/overeni.md (OVĚŘ z kap. 2.4) a docs/metrics.yaml", size: S, status: wip}
   - {id: M1-1, milestone: M1, name: "jádro boje bez enginu (kap. 5, M1)", size: L, status: hotovo, done: 2026-12-25, evidence: "go run ./Tools/bestia sim test (259 scénářů); go run ./Tools/bestia sim tourney --matches 100000 --strict; docs/jadro.md"}
   - {id: M2-1, milestone: M2, name: "šedý Unreal, pak STOP", size: L, status: todo}
-  - {id: M3-1, milestone: M3, name: "linka assetů na jednom řezu, pak STOP", size: L, status: todo}
+  - {id: M3-1, milestone: M3, name: "linka assetů na jednom řezu, pak STOP", size: L, status: wip}
+  - {id: M3-2, milestone: M3, name: "Blender bez okna, kostry mia a bestie jako text, referenční FBX s kapslovou sítí", size: M, status: hotovo, done: 2026-12-26, evidence: "Data/skeleton/*.json; go run ./Tools/bestia anim rig"}
+  - {id: M3-3, milestone: M3, name: "cesta C: pózy z textu, přečasování na data, FBX na klip (stoj, chůze, 3 údery, reakce na postavu)", size: M, status: hotovo, done: 2026-12-26, evidence: "Tools/pipeline/poses/; go run ./Tools/bestia anim clips"}
+  - {id: M3-4, milestone: M3, name: "měřicí brána klipů a archy snímků a siluet", size: M, status: hotovo, done: 2026-12-26, evidence: "go run ./Tools/bestia anim check (12/12); run/assets/sheets/"}
+  - {id: M3-5, milestone: M3, name: "cesta A: herecká videa Wan 2.2 na SPARKu (3 údery × 2 záběry); GVHMR na L40S", size: M, status: wip, evidence: "run/assets/pathA/mia/; handoff/M3-5-l40s-pathA.md"}
+  - {id: M3-6, milestone: M3, name: "bestia lab log s poli model, tool, vram, cost, ref; benchmark SPARK proti L40S", size: S, status: hotovo, done: 2026-12-26, evidence: "go test ./Tools/bestia (TestParseLabLog); docs/lab/benchmark.md"}
+  - {id: M3-7, milestone: M3, name: "síť z L40S (TRELLIS + UniRig) navázaná na naši kostru: mia hotová, bestie čeká na síť v klidové póze", size: M, status: wip, evidence: "Tools/pipeline/conform_mesh.py; run/assets/mesh/mia/mia_mesh.fbx"}
   - {id: M4-1, milestone: M4, name: "dvě postavy, MVP, pak STOP", size: L, status: todo}
   - {id: M5-1, milestone: M5, name: "plná šíře", size: L, status: todo}
   - {id: M6-1, milestone: M6, name: "vydání", size: M, status: todo}

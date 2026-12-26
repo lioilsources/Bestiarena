@@ -1,0 +1,391 @@
+# Source assets kept outside git (run/assets on the external disk), one row per file.
+# Written by bestia (anim rig|clips|sheets, assets add); checked by `bestia assets verify`.
+assets:
+    - path: run/assets/clips/bestie/bestie_hit_high.fbx
+      sha256: 4232df2a354191b798637a1e19e1bd8ff423891d3cf8adfcd06a4e5aa4b2818f
+      bytes: 599884
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_idle.fbx
+      sha256: 9b00fe9b02a545ac91576b10684ecd635ef94d738c3da990e35622b1f91251c8
+      bytes: 724876
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_st_lk.fbx
+      sha256: 76e5e1468514ded0f198050cb7baced1db950eda2e7616a0971548f329caed6e
+      bytes: 684988
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_st_lp.fbx
+      sha256: dd531837d415f5e94d22f9ef21514948cf918d2a5374391cf88218ba80ccd139
+      bytes: 656060
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_st_rp.fbx
+      sha256: 48b9cef2d233dd1c145539e8b4f6159a3d6b5d65fcc9b9c2989141cf814ec057
+      bytes: 663180
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/bestie/bestie_walk_fwd.fbx
+      sha256: 880a760859a470ecbbdc900318ca901dccc597a2ab971886a11ff7db21668bb2
+      bytes: 643532
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_hit_high.fbx
+      sha256: 11961bc571c53719dab4bae9023af4ceab38d462c710e07de0875614def252fa
+      bytes: 912700
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_idle.fbx
+      sha256: 18ddcd2d2360df0367fe497a0bfe779097dd5d4ef5fba1b3200ba04b83cde664
+      bytes: 1021052
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_st_lp.fbx
+      sha256: e6013197d3f40d5db6eb6211ff59e13de29807cacd0de6381023c1c66e70959f
+      bytes: 920572
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_st_rk.fbx
+      sha256: 66696f78ad0f4fba65611368f03f0606ea570013b264057602d8fba3fc7f69a8
+      bytes: 986892
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_st_rp.fbx
+      sha256: 452f6c0b6ff7e1a329dfd6d9875440c0ec06156495f730d150cfed80a4ea1470
+      bytes: 963212
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/clips/mia/mia_walk_fwd.fbx
+      sha256: c2f1e59eb3db7cf9d4cb1b173432a26fdab7b25ac4624a52b5c6b72f9dbcf6d6
+      bytes: 927708
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/l40s/cutouts/bestie_anime_carapace.png
+      sha256: 5743ab90960497a03f64858cc1178291dad8df36e627f85b81a18a5708b69963
+      bytes: 525922
+      tool: BiRefNet fp16 (L40S)
+      model: BiRefNet ZhengPeng7
+      source: run/concepts/*
+      licence: MIT
+      by: L40S
+      date: "2026-12-26"
+    - path: run/assets/l40s/cutouts/bestie_lowpoly_carapace.png
+      sha256: d349754329618019611723d28c237d35aaa7f7c25d88f8e18f80f7a4d1cd3a2b
+      bytes: 447021
+      tool: BiRefNet fp16 (L40S)
+      model: BiRefNet ZhengPeng7
+      source: run/concepts/*
+      licence: MIT
+      by: L40S
+      date: "2026-12-26"
+    - path: run/assets/l40s/cutouts/bestie_pbr_magma.png
+      sha256: 4d3f29d278748a1c525c843388d03368086e53878ad45172d3fad65068239ae6
+      bytes: 502221
+      tool: BiRefNet fp16 (L40S)
+      model: BiRefNet ZhengPeng7
+      source: run/concepts/*
+      licence: MIT
+      by: L40S
+      date: "2026-12-26"
+    - path: run/assets/l40s/cutouts/mia_anime_crimson.png
+      sha256: 30d5b6592aca55905b229847c1719baf0a6fe3a612c7ad2a07cb67ec92c74367
+      bytes: 270754
+      tool: BiRefNet fp16 (L40S)
+      model: BiRefNet ZhengPeng7
+      source: run/concepts/*
+      licence: MIT
+      by: L40S
+      date: "2026-12-26"
+    - path: run/assets/l40s/cutouts/mia_lowpoly_crimson.png
+      sha256: 679c77b2188f73b3df34578c0623f9c92bcd2f1d7f3b5e360acbdb230c5f5aa3
+      bytes: 258155
+      tool: BiRefNet fp16 (L40S)
+      model: BiRefNet ZhengPeng7
+      source: run/concepts/*
+      licence: MIT
+      by: L40S
+      date: "2026-12-26"
+    - path: run/assets/l40s/cutouts/mia_pbr_storm.png
+      sha256: a8fc072204392525dfe5343cd717671ac120daf21a081d1618b828f4f3dc9229
+      bytes: 328059
+      tool: BiRefNet fp16 (L40S)
+      model: BiRefNet ZhengPeng7
+      source: run/concepts/*
+      licence: MIT
+      by: L40S
+      date: "2026-12-26"
+    - path: run/assets/l40s/rig/bestie_anime_carapace_s1_rigged_unirig.glb
+      sha256: f4035488a969c3c8be43f215a2ea691eb2600713569751d2af41e35092010fcc
+      bytes: 3143284
+      tool: UniRig git 6793c66 articulation-xl (L40S)
+      model: UniRig skeleton + skin
+      source: run/assets/l40s/trellis/bestie_anime_carapace_s1.glb
+      licence: MIT
+      by: L40S
+      date: "2026-12-26"
+    - path: run/assets/l40s/rig/mia_anime_crimson_s1_rigged_unirig.glb
+      sha256: 2fc9b6e2880574a975586f9df23c7fa67d3fd09b54527ebf9872f5f795b3dd03
+      bytes: 2085972
+      tool: UniRig git 6793c66 articulation-xl (L40S)
+      model: UniRig skeleton + skin
+      source: run/assets/l40s/trellis/mia_anime_crimson_s1.glb
+      licence: MIT
+      by: L40S
+      date: "2026-12-26"
+    - path: run/assets/l40s/rig/mia_anime_crimson_s2_rigged_unirig.glb
+      sha256: 531afc1db8a7b355f0e38d6f73a0765a7ceca53d23c16560c35f31ddf77310a4
+      bytes: 2148824
+      tool: UniRig git 6793c66 articulation-xl (L40S)
+      model: UniRig skeleton + skin
+      source: run/assets/l40s/trellis/mia_anime_crimson_s2.glb
+      licence: MIT
+      by: L40S
+      date: "2026-12-26"
+    - path: run/assets/l40s/rig/mia_anime_crimson_s3_rigged_unirig.glb
+      sha256: 0f919ae63429207fceaf8fc9d8fb3b26e6808df74b313274f5755695fcb85095
+      bytes: 2148700
+      tool: UniRig git 6793c66 articulation-xl (L40S)
+      model: UniRig skeleton + skin
+      source: run/assets/l40s/trellis/mia_anime_crimson_s3.glb
+      licence: MIT
+      by: L40S
+      date: "2026-12-26"
+    - path: run/assets/l40s/trellis/bestie_anime_carapace_s1.glb
+      sha256: a0e87f12d3aa9d17decce38a2f9719ae4bb4a4a48ee94c9e79d8926221d05bd0
+      bytes: 1683956
+      tool: TRELLIS docker, simplify 0.95, texture 1024 (L40S)
+      model: TRELLIS-image-large
+      source: run/assets/l40s/cutouts/bestie_anime_carapace.png
+      seed: "1"
+      licence: MIT
+      by: L40S
+      date: "2026-12-26"
+    - path: run/assets/l40s/trellis/mia_anime_crimson_s1.glb
+      sha256: ab39d9b8f73b66568cda43587798cbb852a4228ce47d8b634fbd56a876392ff9
+      bytes: 1382820
+      tool: TRELLIS docker, simplify 0.95, texture 1024 (L40S)
+      model: TRELLIS-image-large
+      source: run/assets/l40s/cutouts/mia_anime_crimson.png
+      seed: "1"
+      licence: MIT
+      by: L40S
+      date: "2026-12-26"
+    - path: run/assets/l40s/trellis/mia_anime_crimson_s2.glb
+      sha256: a86da8241c21d8f9c288b14ad0df5224055301045b7cb444462258160d45a9ac
+      bytes: 1419592
+      tool: TRELLIS docker, simplify 0.95, texture 1024 (L40S)
+      model: TRELLIS-image-large
+      source: run/assets/l40s/cutouts/mia_anime_crimson.png
+      seed: "2"
+      licence: MIT
+      by: L40S
+      date: "2026-12-26"
+    - path: run/assets/l40s/trellis/mia_anime_crimson_s3.glb
+      sha256: 11c2f6aaed21a935aca391b36d0762cfaa406395f01580c72f50035276381755
+      bytes: 1417280
+      tool: TRELLIS docker, simplify 0.95, texture 1024 (L40S)
+      model: TRELLIS-image-large
+      source: run/assets/l40s/cutouts/mia_anime_crimson.png
+      seed: "3"
+      licence: MIT
+      by: L40S
+      date: "2026-12-26"
+    - path: run/assets/mesh/mia/mia_mesh.fbx
+      sha256: 55662a5d872584fc2793a188a748fb40eca90f7cd3c3069752c4bcedb7ebf8ed
+      bytes: 1676572
+      tool: blender 5.3.1, Tools/pipeline/conform_mesh.py
+      source: run/assets/l40s/rig/mia_anime_crimson_s1_rigged_unirig.glb
+      licence: MIT (TRELLIS, UniRig) + own work
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/pathA/mia/st_lp/mia_st_lp_start.png
+      sha256: 4620ff3a3efb4fa6fd981d1d4d0f145d17a4c7661509d44af857c950912af303
+      bytes: 1209461
+      tool: comfyui 0.19.3 (SPARK), Tools/pipeline/spark_actor.py
+      model: qwen-image fp8_e4m3fn
+      prompt: Full body studio photo of an adult female athlete acting as a motion capture performer, wearing a tight plain medium grey long-sleeve bodysuit and tight grey leggings, barefoot, hair tied in a tight bun, no accessories, standing in a relaxed martial arts fighting stance with both fists raised in guard, left foot forward, body turned three-quarters toward the camera, whole figure visible head to toe with empty space around, centered, static camera at waist height, plain flat white seamless studio background, even soft lighting, sharp photographic detail
+      seed: "31001"
+      licence: Apache-2.0
+      by: SPARK
+      date: "2026-12-26"
+    - path: run/assets/pathA/mia/st_lp/mia_st_lp_take1.mp4
+      sha256: 30720f86e38e0d13e720242e56c16dec00d5826b93537aeadc4f2efc6b84aa01
+      bytes: 237931
+      tool: comfyui 0.19.3 (SPARK), Tools/pipeline/spark_actor.py
+      model: wan2.2-i2v-a14b fp8_scaled + Seko 4-step LoRA rank64
+      prompt: 'The woman throws one slow, exaggerated left jab: her lead left fist extends straight forward at head height until the left arm is fully straight, holds for a moment, then pulls back to guard. Her feet stay on the ground except where the motion lifts them. Static camera, fixed framing, the whole body stays visible head to toe, plain white background, slow and exaggerated motion like a martial arts demonstration.'
+      seed: "101"
+      licence: Apache-2.0 (Wan 2.2), LoRA Apache-2.0 OVĚŘ
+      by: SPARK
+      date: "2026-12-26"
+    - path: run/assets/pathA/mia/st_lp/mia_st_lp_take2.mp4
+      sha256: 18697608917f232b5cff58fdfaf26ad063c422dd62d8b9924eb5c7fbc97496b6
+      bytes: 265919
+      tool: comfyui 0.19.3 (SPARK), Tools/pipeline/spark_actor.py
+      model: wan2.2-i2v-a14b fp8_scaled + Seko 4-step LoRA rank64
+      prompt: 'The woman throws one slow, exaggerated left jab: her lead left fist extends straight forward at head height until the left arm is fully straight, holds for a moment, then pulls back to guard. Her feet stay on the ground except where the motion lifts them. Static camera, fixed framing, the whole body stays visible head to toe, plain white background, slow and exaggerated motion like a martial arts demonstration.'
+      seed: "202"
+      licence: Apache-2.0 (Wan 2.2), LoRA Apache-2.0 OVĚŘ
+      by: SPARK
+      date: "2026-12-26"
+    - path: run/assets/pathA/mia/st_rk/mia_st_rk_start.png
+      sha256: c0ccee6e01acc13048db67b00ebf8e4b4c8e589832bc18978dea2c320fcae1b1
+      bytes: 1191594
+      tool: comfyui 0.19.3 (SPARK), Tools/pipeline/spark_actor.py
+      model: qwen-image fp8_e4m3fn
+      prompt: Full body studio photo of an adult female athlete acting as a motion capture performer, wearing a tight plain medium grey long-sleeve bodysuit and tight grey leggings, barefoot, hair tied in a tight bun, no accessories, standing in a relaxed martial arts fighting stance with both fists raised in guard, left foot forward, body turned three-quarters toward the camera, whole figure visible head to toe with empty space around, centered, static camera at waist height, plain flat white seamless studio background, even soft lighting, sharp photographic detail
+      seed: "31003"
+      licence: Apache-2.0
+      by: SPARK
+      date: "2026-12-26"
+    - path: run/assets/pathA/mia/st_rk/mia_st_rk_take1.mp4
+      sha256: 0263b01e17091a76fd65918fff3df95a0a6ed64a82807bd65470076d5bb7eb58
+      bytes: 267056
+      tool: comfyui 0.19.3 (SPARK), Tools/pipeline/spark_actor.py
+      model: wan2.2-i2v-a14b fp8_scaled + Seko 4-step LoRA rank64
+      prompt: 'The woman performs one slow, exaggerated right roundhouse kick at head height: she pivots on her left foot, lifts her right knee, swings her right leg around in a high arc with the shin at head height, then sets the foot back down and returns to guard. Her feet stay on the ground except where the motion lifts them. Static camera, fixed framing, the whole body stays visible head to toe, plain white background, slow and exaggerated motion like a martial arts demonstration.'
+      seed: "101"
+      licence: Apache-2.0 (Wan 2.2), LoRA Apache-2.0 OVĚŘ
+      by: SPARK
+      date: "2026-12-26"
+    - path: run/assets/pathA/mia/st_rk/mia_st_rk_take2.mp4
+      sha256: a1fbaa52ab1f3b8dfd7356c60425cc3a7988f747db152e434de0236d86aed84a
+      bytes: 280367
+      tool: comfyui 0.19.3 (SPARK), Tools/pipeline/spark_actor.py
+      model: wan2.2-i2v-a14b fp8_scaled + Seko 4-step LoRA rank64
+      prompt: 'The woman performs one slow, exaggerated right roundhouse kick at head height: she pivots on her left foot, lifts her right knee, swings her right leg around in a high arc with the shin at head height, then sets the foot back down and returns to guard. Her feet stay on the ground except where the motion lifts them. Static camera, fixed framing, the whole body stays visible head to toe, plain white background, slow and exaggerated motion like a martial arts demonstration.'
+      seed: "202"
+      licence: Apache-2.0 (Wan 2.2), LoRA Apache-2.0 OVĚŘ
+      by: SPARK
+      date: "2026-12-26"
+    - path: run/assets/pathA/mia/st_rp/mia_st_rp_start.png
+      sha256: 11f782839dd63cc2214d8c18ee92095e10ed90e019c928f54c25e3362aa3e9ff
+      bytes: 1180001
+      tool: comfyui 0.19.3 (SPARK), Tools/pipeline/spark_actor.py
+      model: qwen-image fp8_e4m3fn
+      prompt: Full body studio photo of an adult female athlete acting as a motion capture performer, wearing a tight plain medium grey long-sleeve bodysuit and tight grey leggings, barefoot, hair tied in a tight bun, no accessories, standing in a relaxed martial arts fighting stance with both fists raised in guard, left foot forward, body turned three-quarters toward the camera, whole figure visible head to toe with empty space around, centered, static camera at waist height, plain flat white seamless studio background, even soft lighting, sharp photographic detail
+      seed: "31002"
+      licence: Apache-2.0
+      by: SPARK
+      date: "2026-12-26"
+    - path: run/assets/pathA/mia/st_rp/mia_st_rp_take1.mp4
+      sha256: c6b35265ab4ad7115646e64cf667bb8e4c3e34d3788a2c1b1101313677101a3f
+      bytes: 232432
+      tool: comfyui 0.19.3 (SPARK), Tools/pipeline/spark_actor.py
+      model: wan2.2-i2v-a14b fp8_scaled + Seko 4-step LoRA rank64
+      prompt: 'The woman throws one slow, exaggerated right straight punch: she rotates her hips and right shoulder forward, her rear right fist drives straight forward at head height until the arm is fully extended, her rear heel lifts, then she returns to guard. Her feet stay on the ground except where the motion lifts them. Static camera, fixed framing, the whole body stays visible head to toe, plain white background, slow and exaggerated motion like a martial arts demonstration.'
+      seed: "101"
+      licence: Apache-2.0 (Wan 2.2), LoRA Apache-2.0 OVĚŘ
+      by: SPARK
+      date: "2026-12-26"
+    - path: run/assets/pathA/mia/st_rp/mia_st_rp_take2.mp4
+      sha256: bd6f92feefb80fcd75e3a051a8543f4b14ef0a33fc4d4526dd8ee2fdf6c4556c
+      bytes: 227443
+      tool: comfyui 0.19.3 (SPARK), Tools/pipeline/spark_actor.py
+      model: wan2.2-i2v-a14b fp8_scaled + Seko 4-step LoRA rank64
+      prompt: 'The woman throws one slow, exaggerated right straight punch: she rotates her hips and right shoulder forward, her rear right fist drives straight forward at head height until the arm is fully extended, her rear heel lifts, then she returns to guard. Her feet stay on the ground except where the motion lifts them. Static camera, fixed framing, the whole body stays visible head to toe, plain white background, slow and exaggerated motion like a martial arts demonstration.'
+      seed: "202"
+      licence: Apache-2.0 (Wan 2.2), LoRA Apache-2.0 OVĚŘ
+      by: SPARK
+      date: "2026-12-26"
+    - path: run/assets/rig/bestie/bestie_ref.fbx
+      sha256: 6437501a1550d8c9f6bb45c7300613c3340d066c75371b088d926ba383cbbf59
+      bytes: 293836
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_rig.py, Data/skeleton/bestie.json
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/rig/mia/mia_ref.fbx
+      sha256: 554bf40cfb2aa5daa2ac3552d2cdcebe9dcca29d1c08522856e51d3c88752dcd
+      bytes: 378940
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_rig.py, Data/skeleton/mia.json
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sheets/bestie/bestie_contact.png
+      sha256: f52097ccdcca41b2fc0d26e2f59a8636577f87f31e0a53f92c8ab47b92b65e84
+      bytes: 4222634
+      tool: blender 5.3.1
+      source: Tools/pipeline/render_sheets.py (Workbench)
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sheets/bestie/bestie_silhouettes.png
+      sha256: 2f3886bbdea7a77f2961ee045ba12e733e3c214bef836177fb1afc9f28df8578
+      bytes: 394163
+      tool: blender 5.3.1
+      source: Tools/pipeline/render_sheets.py (Workbench)
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sheets/mia/mia_contact.png
+      sha256: 8837065c2618b173ecbac178f40c4a511e4448ca23521efab65706f948d61034
+      bytes: 4211385
+      tool: blender 5.3.1
+      source: Tools/pipeline/render_sheets.py (Workbench)
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sheets/mia/mia_silhouettes.png
+      sha256: a5d11f6e07e41a1b2c158e3cd994559bbd9d32264d852844527c3c02d0d27fe1
+      bytes: 407936
+      tool: blender 5.3.1
+      source: Tools/pipeline/render_sheets.py (Workbench)
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sheets/mia_mesh/mia_contact.png
+      sha256: ce0102a69c9793cd122d408936fa5f6f884f2152e6262347855779515c579ba7
+      bytes: 4333687
+      tool: blender 5.3.1, Tools/pipeline/render_sheets.py --mesh
+      source: run/assets/mesh/mia/mia_mesh.fbx
+      licence: own work
+      by: Pohyb (agent)
+      date: "2026-12-26"
+    - path: run/assets/sheets/mia_mesh/mia_silhouettes.png
+      sha256: a20d8c635c59b4eb775ed5a18f2d62ed43128f808342cd6ffb03586b135215fd
+      bytes: 406894
+      tool: blender 5.3.1, Tools/pipeline/render_sheets.py --mesh
+      source: run/assets/mesh/mia/mia_mesh.fbx
+      licence: own work
+      by: Pohyb (agent)
+      date: "2026-12-26"

@@ -21,6 +21,7 @@ Každý build, test a balíček se sám zapíše do `docs/lab/runs.jsonl` (proje
 - `Source/BestiaGame/` běh hry a automation testy (`Bestia.*`); `Source/BestiaEditor/` commandlety a `BestiaToolset` (MCP).
 - `Tools/bestia/` Go, jediný vstupní bod. `Tools/simcli/` program nad jádrem a `golden.txt` s otisky.
 - `Data/` JSON (údery, postavy, AI, arény). `docs/overeni.md` výsledky míst OVĚŘ, `docs/metrics.yaml` časy.
+- `Data/skeleton/` kostry jako text, `Tools/pipeline/` Blender bez okna a měření klipů (`bestia anim …`): `docs/pipeline.md`.
 - `run/` (mimo git, symlink na externí disk MacBooku) logy, PID, balíček, reporty. `Content/` (mimo git) jen generované assety.
 - `plans/ROZHODNUTI.md` rozhodnutí Olina, mají přednost před plánem. Kódy postav: `mia`, `bestie`.
 

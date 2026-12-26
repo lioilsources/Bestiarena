@@ -1,0 +1,215 @@
+{
+ "clip": "bestie_st_lp",
+ "about": "Left bony arm swipe, high: the arm cocks up and out, then slashes down and across at head height.",
+ "move": "bestie.st_lp",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "stand"
+  },
+  {
+   "at": "hit-7",
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    20,
+    -55
+   ],
+   "bones": {
+    "spine_03": [
+     2,
+     0,
+     -6
+    ],
+    "head": [
+     8,
+     0,
+     -4
+    ],
+    "bx_arm_upper_l": [
+     24,
+     0,
+     -12
+    ],
+    "bx_arm_lower_l": [
+     -20,
+     0,
+     -3
+    ],
+    "bx_claw_l": [
+     -12,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "hit-3",
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    -30,
+    -60
+   ],
+   "bones": {
+    "spine_03": [
+     6,
+     0,
+     4
+    ],
+    "head": [
+     10,
+     0,
+     4
+    ],
+    "bx_arm_upper_l": [
+     36,
+     0,
+     4
+    ],
+    "bx_arm_lower_l": [
+     -40,
+     0,
+     10
+    ],
+    "bx_claw_l": [
+     -15,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "hit",
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    -60,
+    -62
+   ],
+   "bones": {
+    "spine_03": [
+     8,
+     0,
+     10
+    ],
+    "head": [
+     10,
+     0,
+     8
+    ],
+    "bx_arm_upper_l": [
+     60,
+     0,
+     16
+    ],
+    "bx_arm_lower_l": [
+     -56,
+     0,
+     18
+    ],
+    "bx_claw_l": [
+     -25,
+     0,
+     0
+    ],
+    "bx_tail_04": [
+     0,
+     0,
+     -10
+    ],
+    "bx_tail_07": [
+     0,
+     0,
+     -10
+    ]
+   }
+  },
+  {
+   "at": "active_end",
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    -65,
+    -62
+   ],
+   "bones": {
+    "spine_03": [
+     8,
+     0,
+     13
+    ],
+    "head": [
+     10,
+     0,
+     10
+    ],
+    "bx_arm_upper_l": [
+     76,
+     0,
+     28
+    ],
+    "bx_arm_lower_l": [
+     -64,
+     0,
+     28
+    ],
+    "bx_claw_l": [
+     -28,
+     0,
+     0
+    ],
+    "bx_tail_04": [
+     0,
+     0,
+     -12
+    ],
+    "bx_tail_07": [
+     0,
+     0,
+     -12
+    ]
+   }
+  },
+  {
+   "at": "hit+9",
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    -30,
+    -60
+   ],
+   "bones": {
+    "spine_03": [
+     6,
+     0,
+     6
+    ],
+    "bx_arm_upper_l": [
+     50,
+     0,
+     15
+    ],
+    "bx_arm_lower_l": [
+     -40,
+     0,
+     12
+    ],
+    "bx_claw_l": [
+     -18,
+     0,
+     0
+    ],
+    "bx_tail_04": [
+     0,
+     0,
+     6
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "stand"
+  }
+ ]
+}

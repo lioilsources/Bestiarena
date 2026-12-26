@@ -70,6 +70,9 @@ public:
 	/** The clip and frame for fighter I of the state. */
 	FBestiaClipPick Pick(const bestia::MatchState& S, const bestia::GameData& D, int32 I, const FBestiaAnimContext& Ctx) const;
 
+	/** The mesh and every clip: the owner keeps them in a UPROPERTY, this class holds raw pointers the GC cannot see. */
+	void Collect(TArray<TObjectPtr<UObject>>& Out) const;
+
 	/** Clip names the core can ask for that have no clip (reported by the asset test). */
 	TArray<FString> Missing() const { return MissingNames; }
 

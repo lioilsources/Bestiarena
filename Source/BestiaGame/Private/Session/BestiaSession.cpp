@@ -119,6 +119,10 @@ void ABestiaSession::BeginPlay()
 	SelFighter[0] = FMath::Max(0, Match.Data().fighter("mia"));
 	SelFighter[1] = FMath::Max(0, Match.Data().fighter("bestie"));
 	ParseCommandLine();
+	if (FParse::Value(FCommandLine::Get(), TEXT("BestiaSilhouettes="), SilDir) && !SilDir.IsEmpty())
+	{
+		StartSilhouettes();
+	}
 	Event(TEXT("begin"), FString::Printf(TEXT("\"mode\":%d"), static_cast<int32>(Mode)));
 }
 
@@ -217,6 +221,7 @@ void ABestiaSession::LoadAnimAndSounds()
 	for (int32 F = 0; F < D.nfighters; ++F)
 	{
 		ClipSets[F].Load(D.fighters[F], AnimConfig);
+		ClipSets[F].Collect(AnimAssets);
 	}
 	int32 Loaded = 0;
 	for (const auto& Kv : AnimConfig.Sounds)
@@ -648,6 +653,12 @@ void ABestiaSession::Tick(float DeltaSeconds)
 	if (!Match.HasData())
 	{
 		return;
+	}
+	if (SilNext >= 0 && !TickSilhouettes())
+	{
+		WriteSilhouettes();
+		SilNext = -1;
+		bQuitRequested = true;
 	}
 	RunScript();
 	FBestiaInput* In = FBestiaInput::Get();

@@ -11,6 +11,7 @@
 //   -BestiaPerf=<file>          frame time statistics (JSON) at exit
 //   -BestiaFrames=<n>           quit after n game frames;  -BestiaFixedStep  one sim step per rendered frame
 //   -BestiaQuitOnMatchEnd       quit when the first match (or the replay) ends
+//   -BestiaSilhouettes=<dir>    silhouette sheet of every move at its first active frame on the real mesh, then quit
 #pragma once
 
 #include "CoreMinimal.h"
@@ -29,6 +30,8 @@ class UMaterialInstanceDynamic;
 class UStaticMesh;
 class USkeletalMeshComponent;
 class USoundBase;
+class USceneCaptureComponent2D;
+class UTextureRenderTarget2D;
 
 UENUM()
 enum class EBestiaPhase : uint8
@@ -128,6 +131,15 @@ protected:
 	TObjectPtr<UStaticMesh> CubeMesh;
 	UPROPERTY(Transient)
 	TMap<FName, FBestiaSoundList> Sounds;
+	/** Meshes and clips of ClipSets: referenced here so the garbage collector keeps them (a freed clip crashed b002). */
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UObject>> AnimAssets;
+	UPROPERTY(Transient)
+	TObjectPtr<USceneCaptureComponent2D> SilCapture;
+	UPROPERTY(Transient)
+	TObjectPtr<UTextureRenderTarget2D> SilTarget;
+	UPROPERTY(Transient)
+	TObjectPtr<USkeletalMeshComponent> SilBody;
 
 private:
 	TArray<FBestiaRig> Rigs;           // per fighter definition (GameData index)
@@ -217,6 +229,19 @@ private:
 	/** Where fighter Att's current move touches (its hit capsule tip), world cm. */
 	FVector StrikePoint(int32 Att) const;
 	void AudioVisualEvents(const bestia::MatchState& Before);
+	/** Silhouette sheet (-BestiaSilhouettes): one move posed per tick, captured the next tick (bones reach the renderer at the end of a tick). */
+	struct FSilItem
+	{
+		int32 Fighter = 0, Move = 0;
+		TArray<uint8> Mask;
+	};
+	FString SilDir;
+	TArray<FSilItem> SilItems;
+	int32 SilNext = -1;
+	int32 SilWait = 0;  // ticks to wait before the next capture (meshes and shaders still loading in a packaged game)
+	void StartSilhouettes();
+	bool TickSilhouettes();
+	void WriteSilhouettes();
 	/** Hit flash per rendered frame (also while the core waits in a round intro). */
 	void UpdateColors();
 	void UpdateCamera(float DeltaSeconds);

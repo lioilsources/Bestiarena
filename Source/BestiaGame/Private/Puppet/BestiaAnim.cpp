@@ -157,6 +157,18 @@ bool FBestiaClipSet::Load(const FighterDef& Def, const FBestiaAnimConfig& InConf
 	return true;
 }
 
+void FBestiaClipSet::Collect(TArray<TObjectPtr<UObject>>& Out) const
+{
+	if (SkMesh)
+	{
+		Out.Add(SkMesh);
+	}
+	for (const auto& Kv : Clips)
+	{
+		Out.Add(Kv.Value);
+	}
+}
+
 UAnimSequence* FBestiaClipSet::Find(const FString& Name) const
 {
 	UAnimSequence* const* Have = Clips.Find(Name);

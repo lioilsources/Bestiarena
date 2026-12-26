@@ -144,8 +144,10 @@ func ue(sub string, args []string) error {
 		return e.perf(args)
 	case "play":
 		return e.play(args)
+	case "sheet":
+		return e.sheet(args)
 	}
-	return errors.New("usage: ue build | test | levels | assets | package --platform mac|win64|linux | smoke | mcp | record | perf | play")
+	return errors.New("usage: ue build | test | levels | assets | package --platform mac|win64|linux | smoke | mcp | record | perf | play | sheet")
 }
 
 // logged runs a command with a time limit, copying its output to the terminal and to run/<name>.log.

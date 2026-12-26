@@ -133,7 +133,7 @@ func ue(sub string, args []string) error {
 			return e.pack(p)
 		}
 	case "smoke":
-		return smoke()
+		return e.smoke()
 	case "mcp":
 		return e.mcp(args)
 	}
@@ -145,6 +145,11 @@ func logged(name string, limit time.Duration, bin string, args ...string) ([]byt
 	if err := waitForEngine(); err != nil {
 		return nil, err
 	}
+	return loggedNow(name, limit, bin, args...)
+}
+
+// loggedNow is logged without the wait: for programs that do not touch the engine tree (the packaged app).
+func loggedNow(name string, limit time.Duration, bin string, args ...string) ([]byte, error) {
 	f, err := os.Create(filepath.Join("run", name+".log"))
 	if err != nil {
 		return nil, err
@@ -270,18 +275,18 @@ func compareHashes(log []byte) error {
 // target platforms (plans/ROZHODNUTI.md 6); win64 and linux need their own toolchain or machine, M0 packages Mac only
 var uatPlatform = map[string]string{"mac": "Mac", "win64": "Win64", "linux": "Linux"}
 
-// pack: BuildCookRun into run/package/<Platform>, then on Mac the smoke run of the app. Over 10 minutes: start it with nohup.
+// pack: BuildCookRun staged into Saved/StagedBuilds/<Platform>, then on Mac the smoke run of the app. Over 10 minutes: start it with nohup.
 func (e engine) pack(platform string) error {
 	if err := e.ensureLevels(); err != nil {
 		return err
 	}
-	archive, err := filepath.Abs(filepath.Join("run/package", platform))
-	if err != nil {
-		return err
-	}
+	// Default staging (Saved/StagedBuilds, the internal disk), no -archive and no -stagingdirectory in run/:
+	// - the 5.9 archive step on Mac copies Binaries/Mac/<app>.app, which has no Contents/UE (no paks, no project);
+	// - run/ is an external case-sensitive volume, and the app started from there hangs before its log opens.
+	// See docs/overeni.md (25.-26. 12. 2026).
 	out, err := logged("ue-package", 90*time.Minute, filepath.Join(e.batch, "RunUAT.sh"), "BuildCookRun", "-project="+e.project,
-		"-platform="+platform, "-clientconfig=Development", "-build", "-cook", "-stage", "-pak", "-archive",
-		"-archivedirectory="+archive, "-unattended", "-nop4", "-utf8output",
+		"-platform="+platform, "-clientconfig=Development", "-build", "-cook", "-stage", "-pak",
+		"-unattended", "-nop4", "-utf8output",
 		"-ubtargs=-UBADisableRemote") // UBT under UAT otherwise listens on 0.0.0.0:1345
 	if bytes.Contains(out, []byte("Listening on 0.0.0.0")) {
 		fmt.Println("ue package: WARNING the build accelerator listened on all interfaces")
@@ -292,14 +297,17 @@ func (e engine) pack(platform string) error {
 	if platform != "Mac" {
 		return nil
 	}
-	return smoke()
+	return e.smoke()
 }
 
-// smoke runs the packaged app off-screen with -AgentMode and judges it by its result file and markers (plan M0).
-func smoke() error {
-	apps, _ := filepath.Glob("run/package/Mac/Mac*/Bestiarena.app/Contents/MacOS/Bestiarena")
+// smoke runs the packaged app through the engine's own harness (Engine/Extras/AgentTools/run/native_run.py, fixture
+// boot, null RHI). The harness writes result.json v1 and merges the app's own result file (-ResultFile=, the engine's
+// RunResult) into process_result; both must be clean. The app ends itself after 300 frames (BestiaGame);
+// -ExitTimeout=60 is the app's own failure limit, the harness stops it at 120 s.
+func (e engine) smoke() error {
+	apps := packagedApps(stagedBuilds)
 	if len(apps) == 0 {
-		return errors.New("no packaged app under run/package, run ue package --platform mac")
+		return errors.New("no complete packaged app (with Contents/UE) under " + stagedBuilds + ", run ue package --platform mac")
 	}
 	dir, err := filepath.Abs("run/smoke")
 	if err != nil {
@@ -308,32 +316,64 @@ func smoke() error {
 	if err := os.RemoveAll(dir); err != nil {
 		return err
 	}
-	if err := os.MkdirAll(dir, 0o755); err != nil {
-		return err
-	}
-	result := filepath.Join(dir, "result.json")
-	// the app ends itself after 300 frames (BestiaGame); -ExitTimeout is only the failure limit
-	out, runErr := logged("ue-smoke", 3*time.Minute, apps[0], "-AgentMode", "-ExitTimeout=60", "-NoProgressTimeout=60",
-		"-stdout", "-BestiaQuitAfterFrames=300", "-ResultFile="+result, "-UERunMarkerLog="+filepath.Join(dir, "markers.log"))
-	data, err := os.ReadFile(result)
+	harness := filepath.Join(e.root, "Engine/Extras/AgentTools/run/native_run.py")
+	out, runErr := loggedNow("ue-smoke", 4*time.Minute, "python3", harness, "run", "--exe", apps[0], "--fixture", "boot",
+		"--out", dir, "--timeout", "120", "--args", "-AgentMode -ExitTimeout=60 -BestiaQuitAfterFrames=300 -ResultFile="+filepath.Join(dir, "app.result.json"))
+	data, err := os.ReadFile(filepath.Join(dir, "result.json"))
 	if err != nil {
 		return fmt.Errorf("ue smoke: no result.json: %w", errors.Join(err, runErr))
 	}
 	return judgeSmoke(data, out, runErr)
 }
 
+// stagedBuilds holds the packaged game: UAT's default staging, on the internal disk (see pack).
+const stagedBuilds = "Saved/StagedBuilds"
+
+// packagedApps finds the staged app binary under root (stagedBuilds). An app without Contents/UE carries no paks and
+// no project: it exits with "Failed to open descriptor file", so it does not count.
+func packagedApps(root string) []string {
+	var apps []string
+	for _, pattern := range []string{"Mac/Bestiarena.app", "Mac/Mac*/Bestiarena.app"} {
+		found, _ := filepath.Glob(filepath.Join(root, pattern))
+		for _, app := range found {
+			bin := filepath.Join(app, "Contents/MacOS/Bestiarena")
+			_, errBin := os.Stat(bin)
+			_, errUE := os.Stat(filepath.Join(app, "Contents/UE"))
+			if errBin == nil && errUE == nil {
+				apps = append(apps, bin)
+			}
+		}
+	}
+	return apps
+}
+
+// runResult is the part of the harness's result.json v1 that decides the smoke.
 type runResult struct {
-	ExitCode int    `json:"exit_code"`
-	Reason   string `json:"reason"`
-	Log      struct {
-		Errors      int      `json:"errors"`
-		Warnings    int      `json:"warnings"`
-		FirstErrors []string `json:"first_errors"`
-	} `json:"log"`
-	Markers []struct {
-		Kind string `json:"kind"`
-		Rest string `json:"rest"`
-	} `json:"markers"`
+	Pass        bool     `json:"pass"`
+	ExitCode    int      `json:"exit_code"`
+	ExitName    string   `json:"exit_name"`
+	Reasons     []string `json:"reasons"`
+	ProcessExit *int     `json:"process_exit"`
+	Crash       any      `json:"crash"`
+	MarkersS    struct {
+		Ready *float64 `json:"ready"`
+	} `json:"markers_s"`
+	Counters struct {
+		ErrorsReported []any `json:"errors_reported"`
+	} `json:"counters"`
+	Timings struct {
+		WallS float64 `json:"wall_s"`
+	} `json:"timings"`
+	// the app's own result file (UE::RunResult)
+	ProcessResult *struct {
+		ExitCode int    `json:"exit_code"`
+		Reason   string `json:"reason"`
+		Log      struct {
+			Errors      int      `json:"errors"`
+			Warnings    int      `json:"warnings"`
+			FirstErrors []string `json:"first_errors"`
+		} `json:"log"`
+	} `json:"process_result"`
 }
 
 func judgeSmoke(data, out []byte, runErr error) error {
@@ -341,23 +381,42 @@ func judgeSmoke(data, out []byte, runErr error) error {
 	if err := json.Unmarshal(data, &r); err != nil {
 		return fmt.Errorf("ue smoke: result.json: %w", err)
 	}
-	ready := bytes.Contains(out, []byte("UE_RUN READY"))
-	for _, m := range r.Markers {
-		ready = ready || m.Kind == "READY"
+	ready := r.MarkersS.Ready != nil || bytes.Contains(out, []byte("UE_RUN READY"))
+	proc := "none"
+	if r.ProcessExit != nil {
+		proc = strconv.Itoa(*r.ProcessExit)
 	}
-	fmt.Printf("ue smoke: exit %d, reason %q, %d errors, %d warnings, READY %t\n", r.ExitCode, r.Reason, r.Log.Errors, r.Log.Warnings, ready)
+	fmt.Printf("ue smoke: pass %t, exit %d (%s), process exit %s, %d errors, READY %t, %.1f s\n", r.Pass, r.ExitCode,
+		r.ExitName, proc, len(r.Counters.ErrorsReported), ready, r.Timings.WallS)
 	var errs []error
 	if runErr != nil {
-		errs = append(errs, fmt.Errorf("process: %w", runErr))
+		errs = append(errs, fmt.Errorf("harness: %w", runErr))
 	}
-	if r.ExitCode != 0 || (r.Reason != "ok" && r.Reason != "exit_request") {
-		errs = append(errs, fmt.Errorf("exit %d, reason %q", r.ExitCode, r.Reason))
+	if !r.Pass || r.ExitCode != 0 {
+		errs = append(errs, fmt.Errorf("exit %d (%s): %s", r.ExitCode, r.ExitName, strings.Join(r.Reasons, " | ")))
 	}
-	if r.Log.Errors > 0 {
-		errs = append(errs, fmt.Errorf("%d errors: %s", r.Log.Errors, strings.Join(r.Log.FirstErrors, " | ")))
+	if r.ProcessExit == nil || *r.ProcessExit != 0 {
+		errs = append(errs, fmt.Errorf("the app did not end by itself (process exit %s)", proc))
+	}
+	if r.Crash != nil {
+		errs = append(errs, errors.New("crash recorded"))
+	}
+	if n := len(r.Counters.ErrorsReported); n > 0 {
+		errs = append(errs, fmt.Errorf("%d errors reported", n))
 	}
 	if !ready {
 		errs = append(errs, errors.New("no UE_RUN READY"))
+	}
+	if p := r.ProcessResult; p == nil {
+		errs = append(errs, errors.New("the app wrote no result file of its own"))
+	} else {
+		fmt.Printf("ue smoke: app result: exit %d, reason %q, %d errors, %d warnings\n", p.ExitCode, p.Reason, p.Log.Errors, p.Log.Warnings)
+		if p.ExitCode != 0 {
+			errs = append(errs, fmt.Errorf("app result: exit %d, reason %q", p.ExitCode, p.Reason))
+		}
+		if p.Log.Errors > 0 {
+			errs = append(errs, fmt.Errorf("app result: %d errors: %s", p.Log.Errors, strings.Join(p.Log.FirstErrors, " | ")))
+		}
 	}
 	if len(errs) > 0 {
 		return fmt.Errorf("ue smoke failed: %w", errors.Join(errs...))

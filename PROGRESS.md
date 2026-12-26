@@ -8,7 +8,7 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 
 | Milník | Hotovo (body) | Blokováno nebo čeká na Olina | Rozpracováno | Zbývá |
 |---|---|---|---|---|
-| M0 | 5 / 14 | 0 | 1 | 8 |
+| M0 | 14 / 14 | 0 | 0 | 0 |
 | M1 | 4 / 4 | 0 | 0 | 0 |
 | M2 | 0 / 4 | 0 | 0 | 4 |
 | M3 | 7 / 15 | 0 | 8 | 0 |
@@ -27,8 +27,8 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 
 ## Tempo
 
-- 2026-12-25: 9 bodů
-- 2026-12-26: 7 bodů
+- 2026-12-25: 13 bodů
+- 2026-12-26: 12 bodů
 
 ## Položky
 
@@ -37,13 +37,13 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 | M0-1 | repo, konvence, CLAUDE.md, README, CI na Linuxu pro sim test | S | hotovo | 2026-12-25 | .github/workflows/ci.yml; go run ./Tools/bestia sim test |
 | M0-2 | jádro BestiaSim (pevný krok, otisk stavu) a simcli | S | hotovo | 2026-12-25 | go run ./Tools/bestia sim test |
 | M0-3 | bestia: doctor, data check, sim, ue, test, progress; čekání na cizí engine | M | hotovo | 2026-12-25 | go test ./Tools/bestia; go run ./Tools/bestia doctor |
-| M0-4 | projekt z textu, tři moduly, ue build bez okna | M | todo |  |  |
-| M0-5 | prázdná mapa z commandletu s vlastní značkou | S | todo |  |  |
-| M0-6 | ue test: automation test a shoda otisků se simcli | S | todo |  |  |
-| M0-7 | balíček pro Mac, běh s -AgentMode do result.json | M | todo |  |  |
-| M0-8 | MCP na 8018: nástroje, krychle, snímek, klávesa | M | todo |  |  |
+| M0-4 | projekt z textu, tři moduly, ue build bez okna | M | hotovo | 2026-12-25 | go run ./Tools/bestia ue build (1882 s první překlad, docs/lab/runs.jsonl) |
+| M0-5 | prázdná mapa z commandletu s vlastní značkou | S | hotovo | 2026-12-25 | go run ./Tools/bestia ue levels (BESTIA_LEVELS_OK) |
+| M0-6 | ue test: automation test a shoda otisků se simcli | S | hotovo | 2026-12-25 | go run ./Tools/bestia ue test (2 prošly, 5/5 otisků = simcli) |
+| M0-7 | balíček pro Mac, běh s -AgentMode do result.json | M | hotovo | 2026-12-26 | go run ./Tools/bestia ue package --platform mac; go run ./Tools/bestia ue smoke (run/smoke/result.json) |
+| M0-8 | MCP na 8018: nástroje, krychle, snímek, klávesa | M | hotovo | 2026-12-26 | go run ./Tools/bestia ue mcp smoke (run/mcp/smoke.json) |
 | M0-10 | laboratoř: každý build, test a balíček do docs/lab/runs.jsonl, bestia lab log a lab report | S | hotovo | 2026-12-25 | docs/lab/runs.jsonl; go test ./Tools/bestia (TestLabReport) |
-| M0-9 | docs/overeni.md (OVĚŘ z kap. 2.4) a docs/metrics.yaml | S | wip |  |  |
+| M0-9 | docs/overeni.md (OVĚŘ z kap. 2.4) a docs/metrics.yaml | S | hotovo | 2026-12-26 | docs/overeni.md; docs/metrics.yaml |
 | M1-1 | jádro boje bez enginu (kap. 5, M1) | L | hotovo | 2026-12-25 | go run ./Tools/bestia sim test (259 scénářů); go run ./Tools/bestia sim tourney --matches 100000 --strict; docs/jadro.md |
 | M2-1 | šedý Unreal, pak STOP | L | todo |  |  |
 | M3-1 | linka assetů na jednom řezu, pak STOP | L | wip |  |  |

@@ -3,6 +3,8 @@ package main
 import (
 	"encoding/json"
 	"errors"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -173,7 +175,9 @@ func TestHashDiff(t *testing.T) {
 }
 
 func TestJudgeSmoke(t *testing.T) {
-	good := `{"exit_code":0,"reason":"exit_request","log":{"errors":0,"warnings":3,"first_errors":[]},"markers":[{"kind":"READY","rest":"map=Empty"}]}`
+	good := `{"pass":true,"exit_code":0,"exit_name":"ok","reasons":[],"process_exit":0,"crash":null,` +
+		`"markers_s":{"ready":0.9},"counters":{"errors_reported":[]},"timings":{"wall_s":1.1},` +
+		`"process_result":{"exit_code":0,"reason":"exit_request","log":{"errors":0,"warnings":2,"first_errors":[]}}}`
 	if err := judgeSmoke([]byte(good), nil, nil); err != nil {
 		t.Fatal(err)
 	}
@@ -181,10 +185,15 @@ func TestJudgeSmoke(t *testing.T) {
 		result string
 		runErr error
 	}{
-		"errors":   {strings.Replace(good, `"errors":0`, `"errors":2`, 1), nil},
-		"timeout":  {strings.Replace(good, `"exit_code":0,"reason":"exit_request"`, `"exit_code":124,"reason":"timeout"`, 1), nil},
-		"no ready": {strings.Replace(good, `"READY"`, `"BOOT"`, 1), nil},
+		"errors":   {strings.Replace(good, `"errors_reported":[]`, `"errors_reported":["x"]`, 1), nil},
+		"timeout":  {strings.Replace(good, `"pass":true,"exit_code":0`, `"pass":false,"exit_code":124`, 1), nil},
+		"killed":   {strings.Replace(good, `"process_exit":0`, `"process_exit":-9`, 1), nil},
+		"crash":    {strings.Replace(good, `"crash":null`, `"crash":{"kind":"x"}`, 1), nil},
+		"no ready": {strings.Replace(good, `"ready":0.9`, `"ready":null`, 1), nil},
 		"process":  {good, errors.New("exit status 1")},
+		"app errs": {strings.Replace(good, `"errors":0`, `"errors":3`, 1), nil},
+		"app exit": {strings.Replace(good, `"exit_code":0,"reason"`, `"exit_code":124,"reason"`, 1), nil},
+		"no app":   {good[:strings.Index(good, `,"process_result"`)] + "}", nil},
 	} {
 		if judgeSmoke([]byte(c.result), nil, c.runErr) == nil {
 			t.Errorf("%s: not caught", name)
@@ -237,5 +246,26 @@ func TestReportRow(t *testing.T) {
 	// 18 hitstun - (2 - 1 + 12) = +5, 12 blockstun - 13 = -1
 	if got := reportRow(m); !strings.Contains(got, "| +5 | -1 |") {
 		t.Fatalf("got %s", got)
+	}
+}
+
+// An app copied from Binaries/ has no Contents/UE and cannot start; only the staged one counts.
+func TestPackagedApps(t *testing.T) {
+	root := t.TempDir()
+	app := filepath.Join(root, "Mac/Bestiarena.app/Contents")
+	if err := os.MkdirAll(filepath.Join(app, "MacOS"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(app, "MacOS/Bestiarena"), nil, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if got := packagedApps(root); len(got) != 0 {
+		t.Fatalf("app without Contents/UE accepted: %v", got)
+	}
+	if err := os.MkdirAll(filepath.Join(app, "UE"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if got := packagedApps(root); len(got) != 1 {
+		t.Fatalf("staged app not found: %v", got)
 	}
 }

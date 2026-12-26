@@ -2,3 +2,43 @@
 sim_test_s:
     - value: "0.3"
       at: 2026-12-25T18:42
+ue_build_s:
+    - value: "1881.8"
+      at: 2026-12-25T19:27
+      commit: 4a54c47
+    - value: "275.0"
+      at: 2026-12-26T14:07
+      commit: 6d2e67f
+ue_levels_s:
+    - value: "2023.8"
+      at: 2026-12-25T20:01
+      commit: 4a54c47
+ue_mcp_s:
+    - value: "292.4"
+      at: 2026-12-26T13:56
+      commit: 1a51221
+    - value: "3.0"
+      at: 2026-12-26T13:56
+      commit: 1a51221
+    - value: "18.5"
+      at: 2026-12-26T14:01
+      commit: 1a51221
+ue_mcp_start_s:
+    - value: "292.2"
+      at: 2026-12-26T13:56
+      commit: 1a51221
+ue_package_mac_s:
+    - value: "1469.9"
+      at: 2026-12-25T20:45
+      commit: 4a54c47
+    - value: "1343.1"
+      at: 2026-12-26T13:51
+      commit: 1a51221
+ue_smoke_s:
+    - value: "3.6"
+      at: 2026-12-26T13:51
+      commit: 1a51221
+ue_test_s:
+    - value: "296.2"
+      at: 2026-12-25T20:06
+      commit: 4a54c47

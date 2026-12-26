@@ -58,9 +58,10 @@ func mcpSmoke() error {
 	return nil
 }
 
-// toolsetTool calls a toolset tool (Toolset.Tool). With tool search on (the 5.9 default) tools/list shows only the
-// search tools, and toolset tools go through call_tool; with it off they are listed and called directly.
-func (c *mcpClient) toolsetTool(name string, args map[string]any) (map[string]any, error) {
+// toolsetTool calls a toolset tool, e.g. ("EditorToolset.LevelToolset", "FindActors"). With tool search on (the 5.9
+// default) tools/list shows only list_toolsets, describe_toolsets, describe_tools and call_tool, and toolset tools go
+// through call_tool with toolset_name and tool_name; a full dotted name in tool_name alone is "not found".
+func (c *mcpClient) toolsetTool(toolset, name string, args map[string]any) (map[string]any, error) {
 	if args == nil {
 		args = map[string]any{}
 	}
@@ -74,22 +75,35 @@ func (c *mcpClient) toolsetTool(name string, args map[string]any) (map[string]an
 			}
 		}
 	}
-	if c.direct[name] || !c.direct["call_tool"] {
-		return c.tool(name, args)
+	if full := toolset + "." + name; c.direct[full] {
+		return c.tool(full, args)
 	}
-	return c.tool("call_tool", map[string]any{"tool_name": name, "arguments": args})
+	return c.tool("call_tool", map[string]any{"toolset_name": toolset, "tool_name": name, "arguments": args})
 }
 
-// toolJSON decodes the result of a tool: structuredContent when present, else the text parts as JSON.
-func toolJSON(res map[string]any) any {
-	if s, ok := res["structuredContent"]; ok && s != nil {
+// returnValue decodes the structured answer of a toolset tool: {"returnValue": ...}.
+func returnValue(res map[string]any) any {
+	var v any = res["structuredContent"]
+	if v == nil {
+		if json.Unmarshal([]byte(toolText(res)), &v) != nil {
+			return nil
+		}
+	}
+	if m, ok := v.(map[string]any); ok {
+		return m["returnValue"]
+	}
+	return nil
+}
+
+// ref is an object argument: toolsets take objects as {"refPath": "<soft path>"}.
+func ref(path string) map[string]any { return map[string]any{"refPath": path} }
+
+func refPath(v any) string {
+	if m, ok := v.(map[string]any); ok {
+		s, _ := m["refPath"].(string)
 		return s
 	}
-	var v any
-	if json.Unmarshal([]byte(toolText(res)), &v) == nil {
-		return v
-	}
-	return toolText(res)
+	return ""
 }
 
 func smokeTools(c *mcpClient) (string, error) {
@@ -103,106 +117,72 @@ func smokeTools(c *mcpClient) (string, error) {
 	if len(tools) == 0 {
 		return "", errors.New("tools/list is empty")
 	}
-	detail := fmt.Sprintf("%d tools", len(tools))
-	res, err := c.tool("list_toolsets", map[string]any{})
-	if err == nil {
-		_ = writeJSON("run/mcp/toolsets.json", toolJSON(res))
-		detail += fmt.Sprintf(", list_toolsets %d bytes", len(toolText(res)))
+	detail := fmt.Sprintf("tools/list %d tools", len(tools))
+	if res, err := c.tool("list_toolsets", map[string]any{}); err == nil {
+		text := toolText(res)
+		_ = os.WriteFile("run/mcp/toolsets.txt", []byte(text), 0o644)
+		detail += fmt.Sprintf(", list_toolsets %d toolsets", strings.Count(text, "\n- ")+1)
 	}
 	return detail, nil
 }
 
-// actorRef finds the object path of the first actor with the label in a FindActors answer.
-func findActor(c *mcpClient, label string) (string, error) {
-	res, err := c.toolsetTool("LevelToolset.FindActors", map[string]any{"Filter": map[string]any{"Name": label}})
+// findActors returns the actor paths whose label contains the text.
+func findActors(c *mcpClient, label string) ([]string, error) {
+	res, err := c.toolsetTool("EditorToolset.LevelToolset", "FindActors", map[string]any{"filter": map[string]any{"name": label}})
 	if err != nil {
-		return "", err
+		return nil, err
 	}
-	_ = writeJSON("run/mcp/find.json", toolJSON(res))
-	return actorPath(toolJSON(res), label), nil
-}
-
-// actorPath walks a decoded answer and returns the first object path whose object carries the label.
-func actorPath(v any, label string) string {
-	switch x := v.(type) {
-	case map[string]any:
-		if hasValue(x, label) {
-			for _, k := range []string{"Actor", "actor", "Path", "path", "ObjectPath", "object_path"} {
-				if s, ok := x[k].(string); ok && s != "" {
-					return s
-				}
-			}
-		}
-		for _, k := range sortedKeys(x) {
-			if p := actorPath(x[k], label); p != "" {
-				return p
-			}
-		}
-	case []any:
-		for _, e := range x {
-			if p := actorPath(e, label); p != "" {
-				return p
+	list, _ := returnValue(res).([]any)
+	var paths []string
+	for _, a := range list {
+		if m, ok := a.(map[string]any); ok {
+			if p, _ := m["actorPath"].(string); p != "" {
+				paths = append(paths, p)
 			}
 		}
 	}
-	return ""
-}
-
-func hasValue(m map[string]any, label string) bool {
-	for _, v := range m {
-		if s, ok := v.(string); ok && s == label {
-			return true
-		}
-	}
-	return false
+	return paths, nil
 }
 
 // smokeCubeAddDelete: an empty actor in the open level, a cube component on it, then the actor removed again;
 // FindActors confirms both.
 func smokeCubeAddDelete(c *mcpClient) (string, error) {
-	res, err := c.toolsetTool("LevelToolset.AddToSceneFromClass", map[string]any{
-		"ActorType": "/Script/Engine.Actor", "Label": smokeCube,
-		"Transform": map[string]any{"Translation": map[string]any{"X": 0, "Y": 0, "Z": 100}}})
+	res, err := c.toolsetTool("EditorToolset.LevelToolset", "AddToSceneFromClass", map[string]any{
+		"actorType": ref("/Script/Engine.Actor"), "name": smokeCube,
+		"xform": map[string]any{"translation": map[string]any{"x": 0, "y": 0, "z": 100},
+			"rotation": map[string]any{"pitch": 0, "yaw": 0, "roll": 0}, "scale3D": map[string]any{"x": 1, "y": 1, "z": 1}}})
 	if err != nil {
 		return "", err
 	}
-	actor := objectPath(toolJSON(res))
+	actor := refPath(returnValue(res))
 	if actor == "" {
-		return toolText(res), errors.New("AddToSceneFromClass returned no actor")
+		return firstLine(toolText(res)), errors.New("AddToSceneFromClass returned no actor")
 	}
-	if _, err := c.toolsetTool("PrimitiveToolset.AddCube", map[string]any{"Actor": actor, "Name": "Cube"}); err != nil {
-		return "actor " + actor, err
+	res, err = c.toolsetTool("EditorToolset.PrimitiveToolset", "AddCube", map[string]any{"actor": ref(actor), "name": "Cube"})
+	if err != nil {
+		return actor, err
 	}
-	if found, err := findActor(c, smokeCube); err != nil || found == "" {
-		return "actor " + actor, errors.Join(errors.New("FindActors does not see the cube"), err)
+	cube := refPath(returnValue(res))
+	if found, err := findActors(c, smokeCube); err != nil || len(found) != 1 || found[0] != actor {
+		return actor, errors.Join(fmt.Errorf("FindActors after adding: %v", found), err)
 	}
-	if _, err := c.toolsetTool("LevelToolset.RemoveFromScene", map[string]any{"Actor": actor}); err != nil {
-		return "actor " + actor, err
+	res, err = c.toolsetTool("EditorToolset.LevelToolset", "RemoveFromScene", map[string]any{"actor": ref(actor)})
+	if err != nil {
+		return actor, err
 	}
-	if found, err := findActor(c, smokeCube); err != nil || found != "" {
-		return "actor " + actor, errors.Join(errors.New("the cube is still there after RemoveFromScene"), err)
+	if ok, _ := returnValue(res).(bool); !ok {
+		return actor, errors.New("RemoveFromScene returned false")
 	}
-	return "added and removed " + actor, nil
+	if found, err := findActors(c, smokeCube); err != nil || len(found) != 0 {
+		return actor, errors.Join(fmt.Errorf("FindActors after removing: %v", found), err)
+	}
+	return "added and removed " + cube, nil
 }
 
-// objectPath takes the object path out of a tool answer: a plain string or an object with a path field.
-func objectPath(v any) string {
-	switch x := v.(type) {
-	case string:
-		return strings.Trim(x, "\"")
-	case map[string]any:
-		for _, k := range []string{"ReturnValue", "result", "Result", "Actor", "actor", "Path", "path", "ObjectPath", "object_path"} {
-			if p := objectPath(x[k]); p != "" {
-				return p
-			}
-		}
-	}
-	return ""
-}
-
-// smokeScreenshot captures the active editor view and saves the image to run/mcp/shot.<ext>.
+// smokeScreenshot captures the active editor view off-screen and saves the PNG to run/mcp/shot.png.
 func smokeScreenshot(c *mcpClient) (string, error) {
-	res, err := c.toolsetTool("SceneCaptureToolset.CaptureActiveEditorView", map[string]any{"Mode": "Lit", "Options": map[string]any{}})
+	res, err := c.toolsetTool("SceneCaptureToolset.SceneCaptureToolset", "CaptureActiveEditorView",
+		map[string]any{"mode": "Lit", "options": map[string]any{"width": 640, "height": 400}})
 	if err != nil {
 		return "", err
 	}
@@ -216,36 +196,48 @@ func smokeScreenshot(c *mcpClient) (string, error) {
 		if err != nil {
 			return "", err
 		}
-		ext := strings.TrimPrefix(fmt.Sprint(m["mimeType"]), "image/")
-		path := "run/mcp/shot." + ext
-		if err := os.WriteFile(path, data, 0o644); err != nil {
+		if len(data) < 8 || string(data[1:4]) != "PNG" {
+			return "", fmt.Errorf("the image is not a PNG (%d bytes)", len(data))
+		}
+		if err := os.WriteFile("run/mcp/shot.png", data, 0o644); err != nil {
 			return "", err
 		}
-		return fmt.Sprintf("%s, %d bytes", path, len(data)), nil
+		return fmt.Sprintf("run/mcp/shot.png, %d bytes", len(data)), nil
 	}
-	return firstLine(toolText(res)), errors.New("no image in the answer")
+	return firstLine(toolText(res)), errors.New("no image block in the answer")
 }
 
 // smokeKey starts PIE, presses SpaceBar through InputToolset (a local player subsystem, so it needs a game world)
-// and stops PIE again.
+// and stops PIE again. The press counts when a handler ran on at least one tick.
 func smokeKey(c *mcpClient) (string, error) {
-	if _, err := c.toolsetTool("EditorAppToolset.StartPIE", map[string]any{}); err != nil {
+	if _, err := c.toolsetTool("EditorToolset.EditorAppToolset", "StartPIE", nil); err != nil {
 		return "StartPIE", err
 	}
-	defer c.toolsetTool("EditorAppToolset.StopPIE", map[string]any{})
+	defer c.toolsetTool("EditorToolset.EditorAppToolset", "StopPIE", nil)
+	press := map[string]any{"request": map[string]any{"entries": []any{
+		map[string]any{"key": map[string]any{"keyName": "SpaceBar"}, "value": map[string]any{"x": 1, "y": 0, "z": 0}}}}}
 	var res map[string]any
 	var err error
-	for i := 0; i < 10; i++ { // the PIE world and its local player come up a few ticks after StartPIE answers
-		time.Sleep(2 * time.Second)
-		res, err = c.toolsetTool("InputToolset.ApplyInput", map[string]any{"Request": map[string]any{
-			"Entries": []any{map[string]any{"Key": "SpaceBar", "Value": map[string]any{"X": 1, "Y": 0, "Z": 0}}}}})
-		if err == nil {
+	for i := 0; i < 5; i++ { // StartPIE answers after its warm-up; give the local player a few more seconds if needed
+		if res, err = c.toolsetTool("InputToolset.InputToolset", "ApplyInput", press); err == nil {
 			break
 		}
+		time.Sleep(2 * time.Second)
 	}
 	if err != nil {
 		return "ApplyInput", err
 	}
-	_ = writeJSON("run/mcp/key.json", toolJSON(res))
-	return "SpaceBar " + firstLine(toolText(res)), nil
+	_ = writeJSON("run/mcp/key.json", returnValue(res))
+	rv, _ := returnValue(res).(map[string]any)
+	entries, _ := rv["entries"].([]any)
+	if len(entries) != 1 {
+		return firstLine(toolText(res)), errors.New("ApplyInput returned no entry")
+	}
+	e, _ := entries[0].(map[string]any)
+	handled, _ := e["handledTicks"].(float64)
+	detail := fmt.Sprintf("SpaceBar held %v ticks, handled %v, mapped to %v", e["heldTicks"], e["handledTicks"], e["mappedTo"])
+	if handled < 1 {
+		return detail, errors.New("no input handler ran")
+	}
+	return detail, nil
 }

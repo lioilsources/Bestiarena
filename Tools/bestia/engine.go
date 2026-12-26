@@ -275,20 +275,18 @@ func compareHashes(log []byte) error {
 // target platforms (plans/ROZHODNUTI.md 6); win64 and linux need their own toolchain or machine, M0 packages Mac only
 var uatPlatform = map[string]string{"mac": "Mac", "win64": "Win64", "linux": "Linux"}
 
-// pack: BuildCookRun staged into run/package/<Platform>, then on Mac the smoke run of the app. Over 10 minutes: start it with nohup.
+// pack: BuildCookRun staged into Saved/StagedBuilds/<Platform>, then on Mac the smoke run of the app. Over 10 minutes: start it with nohup.
 func (e engine) pack(platform string) error {
 	if err := e.ensureLevels(); err != nil {
 		return err
 	}
-	// -stagingdirectory, not -archive: on Mac the 5.9 archive step copies Binaries/Mac/<app>.app, which has no
-	// Contents/UE (no paks, no project), while the staged app is complete (seen 25. 12. 2026, docs/overeni.md)
-	staging, err := filepath.Abs("run/package")
-	if err != nil {
-		return err
-	}
+	// Default staging (Saved/StagedBuilds, the internal disk), no -archive and no -stagingdirectory in run/:
+	// - the 5.9 archive step on Mac copies Binaries/Mac/<app>.app, which has no Contents/UE (no paks, no project);
+	// - run/ is an external case-sensitive volume, and the app started from there hangs before its log opens.
+	// See docs/overeni.md (25.-26. 12. 2026).
 	out, err := logged("ue-package", 90*time.Minute, filepath.Join(e.batch, "RunUAT.sh"), "BuildCookRun", "-project="+e.project,
 		"-platform="+platform, "-clientconfig=Development", "-build", "-cook", "-stage", "-pak",
-		"-stagingdirectory="+staging, "-unattended", "-nop4", "-utf8output",
+		"-unattended", "-nop4", "-utf8output",
 		"-ubtargs=-UBADisableRemote") // UBT under UAT otherwise listens on 0.0.0.0:1345
 	if bytes.Contains(out, []byte("Listening on 0.0.0.0")) {
 		fmt.Println("ue package: WARNING the build accelerator listened on all interfaces")
@@ -307,9 +305,9 @@ func (e engine) pack(platform string) error {
 // RunResult) into process_result; both must be clean. The app ends itself after 300 frames (BestiaGame);
 // -ExitTimeout=60 is the app's own failure limit, the harness stops it at 120 s.
 func (e engine) smoke() error {
-	apps := packagedApps("run/package")
+	apps := packagedApps(stagedBuilds)
 	if len(apps) == 0 {
-		return errors.New("no complete packaged app (with Contents/UE) under run/package, run ue package --platform mac")
+		return errors.New("no complete packaged app (with Contents/UE) under " + stagedBuilds + ", run ue package --platform mac")
 	}
 	dir, err := filepath.Abs("run/smoke")
 	if err != nil {
@@ -328,7 +326,10 @@ func (e engine) smoke() error {
 	return judgeSmoke(data, out, runErr)
 }
 
-// packagedApps finds the staged app binary under root (run/package). An app without Contents/UE carries no paks and
+// stagedBuilds holds the packaged game: UAT's default staging, on the internal disk (see pack).
+const stagedBuilds = "Saved/StagedBuilds"
+
+// packagedApps finds the staged app binary under root (stagedBuilds). An app without Contents/UE carries no paks and
 // no project: it exits with "Failed to open descriptor file", so it does not count.
 func packagedApps(root string) []string {
 	var apps []string

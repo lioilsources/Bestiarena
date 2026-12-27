@@ -161,13 +161,22 @@ func logged(name string, limit time.Duration, bin string, args ...string) ([]byt
 }
 
 // loggedNow is logged without the wait: for programs that do not touch the engine tree (the packaged app).
+// scaleLimit stretches an engine time limit by BESTIA_TIME_SCALE (e.g. 3): the engine tree lives on an external
+// disk shared with other projects, and when it is busy even loading the editor's modules takes tens of minutes.
+func scaleLimit(limit time.Duration) time.Duration {
+	if v, err := strconv.ParseFloat(os.Getenv("BESTIA_TIME_SCALE"), 64); err == nil && v > 1 {
+		return time.Duration(float64(limit) * v)
+	}
+	return limit
+}
+
 func loggedNow(name string, limit time.Duration, bin string, args ...string) ([]byte, error) {
 	f, err := os.Create(filepath.Join("run", name+".log"))
 	if err != nil {
 		return nil, err
 	}
 	defer f.Close()
-	ctx, cancel := context.WithTimeout(context.Background(), limit)
+	ctx, cancel := context.WithTimeout(context.Background(), scaleLimit(limit))
 	defer cancel()
 	var buf bytes.Buffer
 	cmd := exec.CommandContext(ctx, bin, args...)

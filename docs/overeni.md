@@ -30,3 +30,4 @@ Stroj: MacBook Pro M1 Pro, 32 GB, macOS 27.2, Xcode 27.3, UE 5.9.0 (CL 61469031)
 - **Hlídač cizích procesů enginu vidí i vlastní čekací smyčky.** `ue` příkazy čekají, dokud běží proces s cestou enginu v příkazové řádce; čekací smyčka nebo `tail -f` na log UBT tak `ue build` zablokuje. Čekat na PID, ne na jméno.
 - **Úprava zdrojáků během `ue package` balení shodí.** UAT staví i editor; změněná hlavička v půli sestavení = chyba kompilace a exit 6.
 - Doba v `runs.jsonl` u `ue` příkazů zahrnuje čekání na cizí proces enginu (sdílený strom se SjezdUE). Čistý čas balení je `BuildCookRun time` v logu.
+- **Pomalý sdílený disk enginu.** Strom enginu leží v obrazu disku na externím USB disku, který sdílí i jiné projekty (běžící simulátory). Když je disk vytížený, čte se kolem 2 MB/s a samotné načtení modulů editoru trvá přes 25 minut, takže `ue assets` narazí na limit 30 min. `BESTIA_TIME_SCALE=4` prodlouží všechny limity `ue` příkazů (27. 12.).

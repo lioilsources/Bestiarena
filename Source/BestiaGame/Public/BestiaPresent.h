@@ -118,6 +118,7 @@ struct BESTIAGAME_API FBestiaFilm
 		int32 Score = 0;
 		FString Replay;            // replay text (simcli format) of the whole match
 		TArray<int32> SlowFrames;  // match frames with a big moment: counters, launches, KOs
+		uint32 Kinds = 0;          // bit per core event the match shows at least once
 	};
 	/** Plays N matches with the core (no rendering) and returns them best first. */
 	static TArray<FCandidate> Pick(FBestiaMatch& Scratch, int32 N, uint64 FirstSeed, int32 P1, int32 P2, int32 AiLevel, int32 Arena = 0);

@@ -182,8 +182,16 @@ void ABestiaSession::StartFilm()
 			SetPhase(EBestiaPhase::Title);
 			return;
 		}
-		const int32 Strong = Match.Data().ai_level(TCHAR_TO_UTF8(*AiName(AiCount() - 1)));
-		FilmPicks = FBestiaFilm::Pick(Scratch, Present.FilmCandidates, Match.Seed * 1000 + 11, SelFighter[0], SelFighter[1], Strong,
+		int32 Level = Match.Data().ai_level(TCHAR_TO_UTF8(*AiName(AiCount() - 1)));
+		int32 Candidates = Present.FilmCandidates;
+		if (bAutopilot)
+		{
+			// the M5 recording shows every kind of moment: walls and guard breaks are rare between the strongest
+			// AIs (2 and 0 in 100 matches on the roof), the medium one gets about 3 of each, so more candidates
+			Level = FMath::Max(0, Match.Data().ai_level("medium"));
+			Candidates *= 8;
+		}
+		FilmPicks = FBestiaFilm::Pick(Scratch, Candidates, Match.Seed * 1000 + 11, SelFighter[0], SelFighter[1], Level,
 			CoreArena(ArenaSel));
 		FilmIndex = 0;
 		UE_LOG(LogBestiaFlow, Display, TEXT("BestiaFilm: %d candidates, best score %d"), FilmPicks.Num(), FilmPicks.Num() ? FilmPicks[0].Score : 0);
@@ -764,6 +772,12 @@ void ABestiaSession::Autopilot()
 			if (Mode == EBestiaMode::Ladder)
 			{
 				MenuIn.Ok = true; // retry
+			}
+			else if (Mode == EBestiaMode::Film && FilmIndex == 0 && FilmPicks.Num() > 1)
+			{
+				// the next film: the moments the first did not show
+				MenuIn.Up = MenuIndex != 0 && Every(10);
+				MenuIn.Ok = MenuIndex == 0 && Every(30);
 			}
 			else if (Mode == EBestiaMode::Film)
 			{

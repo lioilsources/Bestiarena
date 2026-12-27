@@ -444,9 +444,35 @@ TArray<FBestiaFilm::FCandidate> FBestiaFilm::Pick(FBestiaMatch& M, int32 N, uint
 			Score += Left < 30 ? 20 : (Left < 60 ? 8 : 0);
 		}
 		C.Score = Score;
+		C.Kinds = Kinds;
 		C.Replay = M.RecordingText();
 		Out.Add(MoveTemp(C));
 	}
 	Out.StableSort([](const FCandidate& A, const FCandidate& B) { return A.Score > B.Score; });
+	// the best first, then the matches that add a rare moment the films before them did not show (wall, crumple,
+	// guard break, ground hit, throw), so "next film" goes through every kind of moment; the rest by score
+	const uint32 Rare = (1u << EV_WALL) | (1u << EV_CRUMPLE) | (1u << EV_GUARDBREAK) | (1u << EV_GROUND) | (1u << EV_THROWN);
+	uint32 Shown = Out.Num() ? Out[0].Kinds & Rare : 0u;
+	for (int32 At = 1; At < Out.Num(); ++At)
+	{
+		int32 Best = -1, BestNew = 0;
+		for (int32 K = At; K < Out.Num(); ++K)
+		{
+			const int32 New = FMath::CountBits(static_cast<uint64>(Out[K].Kinds & Rare & ~Shown));
+			if (New > BestNew)
+			{
+				Best = K;
+				BestNew = New;
+			}
+		}
+		if (Best < 0)
+		{
+			break;
+		}
+		const FCandidate Picked = Out[Best];
+		Out.RemoveAt(Best);
+		Out.Insert(Picked, At);
+		Shown |= Picked.Kinds & Rare;
+	}
 	return Out;
 }

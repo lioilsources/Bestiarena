@@ -1,0 +1,361 @@
+{
+ "about": "The 83 clips per fighter of plan ch. 1.4 (v1, M5a). Clip file <fighter>_<name>; frame source as in a pose file (move, frames_from with {opp} = the other fighter, frames, root_motion). Pose files: Tools/pipeline/poses/<fighter>/<name>.json.",
+ "groups": {
+  "movement": [
+   {
+    "name": "idle",
+    "loop": true,
+    "about": "loop, length per fighter (mia 48, bestie 64)"
+   },
+   {
+    "name": "idle_b",
+    "frames": 72,
+    "loop": true,
+    "about": "second idle variant"
+   },
+   {
+    "name": "walk_fwd",
+    "loop": true
+   },
+   {
+    "name": "walk_back",
+    "loop": true
+   },
+   {
+    "name": "dash",
+    "frames_from": "fighter.dash.frames",
+    "root_motion": {
+     "burst": "dash"
+    }
+   },
+   {
+    "name": "backdash",
+    "frames_from": "fighter.backdash.frames",
+    "root_motion": {
+     "burst": "backdash"
+    }
+   },
+   {
+    "name": "sidestep",
+    "frames_from": "fighter.sidestep.frames",
+    "root_motion": {
+     "burst": "sidestep"
+    },
+    "about": "to the left (tap up)"
+   },
+   {
+    "name": "sidestep_r",
+    "frames_from": "fighter.sidestep.frames",
+    "root_motion": {
+     "burst": "sidestep_r"
+    },
+    "about": "to the right (tap down)"
+   },
+   {
+    "name": "crouch",
+    "loop": true
+   },
+   {
+    "name": "jump",
+    "frames_from": "jump.airtime",
+    "root_motion": {
+     "arc": "jump"
+    }
+   },
+   {
+    "name": "jump_fwd",
+    "frames_from": "jump.airtime",
+    "root_motion": {
+     "arc": "jump",
+     "drift": 1
+    }
+   },
+   {
+    "name": "jump_back",
+    "frames_from": "jump.airtime",
+    "root_motion": {
+     "arc": "jump",
+     "drift": -1
+    }
+   },
+   {
+    "name": "turn",
+    "frames_from": "sim.TURN_FRAMES",
+    "about": "sides switch after a sidestep"
+   },
+   {
+    "name": "land",
+    "frames_from": "sim.LAND_FRAMES"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "<22 moves>",
+    "move": "{me}.<move>"
+   },
+   {
+    "name": "throw_hit",
+    "frames_from": "sim.THROW_PAIR_FRAMES",
+    "about": "thrower of a landed throw (FS_THROWING), paired with the victim's thrown"
+   },
+   {
+    "name": "thrown",
+    "frames_from": "sim.THROW_PAIR_FRAMES",
+    "about": "victim of the opponent's throw (FS_THROWN then the fall), paired"
+   },
+   {
+    "name": "power_victim",
+    "frames_from": "sim.CRUMPLE_FRAMES",
+    "about": "victim of the opponent's power move (crumple with the cinematic)"
+   },
+   {
+    "name": "whiff_st_rp",
+    "frames_from": "{me}.st_rp.recovery",
+    "about": "recovery when st_rp missed"
+   },
+   {
+    "name": "whiff_st_rk",
+    "frames_from": "{me}.st_rk.recovery"
+   },
+   {
+    "name": "whiff_ds_rp",
+    "frames_from": "{me}.ds_rp.recovery"
+   },
+   {
+    "name": "whiff_power",
+    "frames_from": "{me}.{power}.recovery"
+   }
+  ],
+  "defense": [
+   {
+    "name": "block",
+    "frames_from": "{opp}.max.blockstun",
+    "about": "the longest blockstun the opponent can cause; a shorter blockstun blends out early"
+   },
+   {
+    "name": "block_crouch",
+    "frames_from": "{opp}.max.blockstun",
+    "about": "the longest blockstun the opponent can cause; a shorter blockstun blends out early"
+   },
+   {
+    "name": "guard",
+    "frames": 40,
+    "loop": true,
+    "about": "holding guard standing"
+   },
+   {
+    "name": "guard_crouch",
+    "frames": 40,
+    "loop": true
+   },
+   {
+    "name": "guard_break",
+    "frames_from": "sim.GUARD_BREAK_FRAMES"
+   },
+   {
+    "name": "throw_break",
+    "frames_from": "sim.BREAK_RECOVER"
+   }
+  ],
+  "reactions": [
+   {
+    "name": "hit_high"
+   },
+   {
+    "name": "hit_mid"
+   },
+   {
+    "name": "hit_low"
+   },
+   {
+    "name": "hit_high_heavy",
+    "frames": 24
+   },
+   {
+    "name": "hit_mid_light",
+    "frames": 20
+   },
+   {
+    "name": "hit_low_heavy",
+    "frames": 22
+   },
+   {
+    "name": "hit_side_l",
+    "frames": 20,
+    "about": "hit from the defender's left"
+   },
+   {
+    "name": "hit_side_r",
+    "frames": 20
+   },
+   {
+    "name": "hit_air",
+    "frames": 24,
+    "about": "juggled: hit in the air"
+   },
+   {
+    "name": "launch"
+   },
+   {
+    "name": "knockdown"
+   },
+   {
+    "name": "fall_back",
+    "frames": 30
+   },
+   {
+    "name": "fall_face",
+    "frames": 30
+   },
+   {
+    "name": "crumple",
+    "frames_from": "sim.CRUMPLE_FRAMES"
+   },
+   {
+    "name": "wall",
+    "frames_from": "sim.WALL_STUN"
+   },
+   {
+    "name": "trip",
+    "frames": 30,
+    "about": "swept off the feet by a low knockdown"
+   },
+   {
+    "name": "down_hit",
+    "frames": 16,
+    "about": "hit while lying (ground hit)"
+   },
+   {
+    "name": "ko",
+    "frames_from": "sim.ROUND_PAUSE"
+   },
+   {
+    "name": "ko_face",
+    "frames_from": "sim.ROUND_PAUSE"
+   }
+  ],
+  "getup": [
+   {
+    "name": "getup",
+    "frames_from": "sim.GETUP_FRAMES"
+   },
+   {
+    "name": "getup_roll",
+    "frames_from": "sim.ROLL_FRAMES",
+    "root_motion": {
+     "burst": "roll"
+    }
+   },
+   {
+    "name": "getup_roll_fwd",
+    "frames_from": "sim.ROLL_FRAMES",
+    "root_motion": {
+     "burst": "roll_fwd"
+    }
+   },
+   {
+    "name": "getup_side",
+    "frames_from": "sim.GETUP_FRAMES"
+   },
+   {
+    "name": "getup_face",
+    "frames_from": "sim.GETUP_FRAMES"
+   }
+  ],
+  "presentation": [
+   {
+    "name": "intro",
+    "frames": 90
+   },
+   {
+    "name": "intro_b",
+    "frames": 90
+   },
+   {
+    "name": "win",
+    "frames": 120
+   },
+   {
+    "name": "win_b",
+    "frames": 120
+   },
+   {
+    "name": "lose",
+    "frames": 120
+   },
+   {
+    "name": "select",
+    "frames": 60,
+    "loop": true
+   },
+   {
+    "name": "select_b",
+    "frames": 60,
+    "loop": true
+   },
+   {
+    "name": "taunt",
+    "frames": 60
+   },
+   {
+    "name": "wait",
+    "frames": 96,
+    "loop": true
+   },
+   {
+    "name": "outro",
+    "frames": 150
+   }
+  ]
+ },
+ "moves": {
+  "mia": [
+   "st_lp",
+   "st_rp",
+   "st_lk",
+   "st_rk",
+   "cr_lp",
+   "cr_rp",
+   "cr_lk",
+   "cr_rk",
+   "jp_lp",
+   "jp_rp",
+   "jp_lk",
+   "jp_rk",
+   "ss_rk",
+   "ds_rp",
+   "ds_lk",
+   "wu_lk",
+   "wu_rk",
+   "wu_rp",
+   "ch_lk",
+   "ch_rk",
+   "throw",
+   "pw_rk"
+  ],
+  "bestie": [
+   "st_lp",
+   "st_rp",
+   "st_lk",
+   "st_rk",
+   "pr_lp",
+   "pr_rp",
+   "pr_lk",
+   "pr_rk",
+   "po_lp",
+   "po_rp",
+   "po_lk",
+   "po_rk",
+   "ss_rk",
+   "ds_rp",
+   "ds_lk",
+   "wu_lk",
+   "wu_rk",
+   "wu_rp",
+   "ch_lk",
+   "ch_rk",
+   "maul",
+   "pw_rp"
+  ]
+ }
+}

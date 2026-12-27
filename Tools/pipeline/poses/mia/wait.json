@@ -1,0 +1,84 @@
+{
+ "clip": "mia_wait",
+ "about": "Waiting (long idle): relaxed, slow breathing, she looks around and rolls a shoulder.",
+ "frames": 96,
+ "loop": true,
+ "keys": [
+  {
+   "at": "start",
+   "pose": "relaxed"
+  },
+  {
+   "at": "25%",
+   "pose": "relaxed",
+   "pelvis_mm": [
+    0,
+    0,
+    -20
+   ],
+   "bones": {
+    "head": [
+     0,
+     30,
+     0
+    ],
+    "neck_01": [
+     0,
+     10,
+     0
+    ]
+   }
+  },
+  {
+   "at": "50%",
+   "pose": "relaxed",
+   "pelvis_mm": [
+    0,
+    0,
+    -15
+   ],
+   "bones": {
+    "head": [
+     5,
+     0,
+     0
+    ],
+    "clavicle_r": [
+     10,
+     0,
+     10
+    ],
+    "upperarm_r": [
+     -68,
+     0,
+     12
+    ]
+   }
+  },
+  {
+   "at": "75%",
+   "pose": "relaxed",
+   "pelvis_mm": [
+    0,
+    0,
+    -20
+   ],
+   "bones": {
+    "head": [
+     0,
+     -20,
+     0
+    ],
+    "neck_01": [
+     0,
+     -8,
+     0
+    ]
+   }
+  },
+  {
+   "at": "end+1",
+   "pose": "relaxed"
+  }
+ ]
+}

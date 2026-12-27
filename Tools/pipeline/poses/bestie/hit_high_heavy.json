@@ -1,0 +1,180 @@
+{
+ "clip": "bestie_hit_high_heavy",
+ "about": "Heavy high hit: the head is snapped up and back, the jaw gapes, the forelegs lift off and it rocks back on its haunches before dropping back into the stance.",
+ "frames": 24,
+ "keys": [
+  {
+   "at": "start",
+   "pose": "stand"
+  },
+  {
+   "at": 4,
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    70,
+    -95
+   ],
+   "bones": {
+    "pelvis": [
+     -9,
+     0,
+     0
+    ],
+    "spine_03": [
+     -2,
+     0,
+     0
+    ],
+    "neck_01": [
+     -30,
+     0,
+     0
+    ],
+    "neck_02": [
+     -14,
+     0,
+     0
+    ],
+    "head": [
+     -12,
+     0,
+     0
+    ],
+    "bx_jaw": [
+     32,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     16,
+     0,
+     10
+    ],
+    "bx_arm_upper_r": [
+     16,
+     0,
+     -10
+    ]
+   },
+   "feet": {
+    "front_l": [
+     310,
+     -400,
+     220
+    ],
+    "front_r": [
+     -310,
+     -400,
+     220
+    ],
+    "back_l": [
+     280,
+     500,
+     80
+    ],
+    "back_r": [
+     -280,
+     500,
+     80
+    ]
+   },
+   "foot_lock": {
+    "front_l": 0.3,
+    "front_r": 0.3
+   }
+  },
+  {
+   "at": 10,
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    110,
+    -120
+   ],
+   "bones": {
+    "pelvis": [
+     -14,
+     0,
+     0
+    ],
+    "neck_01": [
+     -30,
+     0,
+     4
+    ],
+    "neck_02": [
+     -12,
+     0,
+     0
+    ],
+    "head": [
+     -8,
+     0,
+     4
+    ],
+    "bx_jaw": [
+     20,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     8,
+     0,
+     16
+    ],
+    "bx_arm_upper_r": [
+     8,
+     0,
+     -16
+    ]
+   },
+   "feet": {
+    "front_l": [
+     310,
+     -400,
+     240
+    ],
+    "front_r": [
+     -310,
+     -400,
+     240
+    ],
+    "back_l": [
+     280,
+     500,
+     80
+    ],
+    "back_r": [
+     -280,
+     500,
+     80
+    ]
+   },
+   "foot_lock": {
+    "front_l": 0.3,
+    "front_r": 0.3
+   }
+  },
+  {
+   "at": 18,
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    30,
+    -90
+   ],
+   "bones": {
+    "neck_01": [
+     -18,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "stand"
+  }
+ ]
+}

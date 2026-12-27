@@ -1,0 +1,112 @@
+{
+ "clip": "mia_down_hit",
+ "about": "Hit while lying on her back: the body jolts, knees and head jerk up off the floor, then she drops flat again.",
+ "frames": 16,
+ "keys": [
+  {
+   "at": "start",
+   "pose": "down"
+  },
+  {
+   "at": 4,
+   "pose": "down",
+   "pelvis_mm": [
+    0,
+    -130,
+    -112
+   ],
+   "bones": {
+    "root": [
+     -90,
+     0,
+     0
+    ],
+    "spine_02": [
+     12,
+     0,
+     0
+    ],
+    "spine_04": [
+     8,
+     0,
+     0
+    ],
+    "head": [
+     24,
+     15,
+     0
+    ],
+    "thigh_l": [
+     -55,
+     0,
+     -8
+    ],
+    "calf_l": [
+     80,
+     0,
+     0
+    ],
+    "thigh_r": [
+     -40,
+     0,
+     8
+    ],
+    "calf_r": [
+     60,
+     0,
+     0
+    ],
+    "upperarm_l": [
+     -60,
+     0,
+     -10
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -70
+    ],
+    "upperarm_r": [
+     -60,
+     0,
+     10
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     70
+    ]
+   }
+  },
+  {
+   "at": 9,
+   "pose": "down",
+   "pelvis_mm": [
+    0,
+    -130,
+    -125
+   ],
+   "bones": {
+    "root": [
+     -90,
+     0,
+     0
+    ],
+    "spine_02": [
+     4,
+     0,
+     0
+    ],
+    "head": [
+     15,
+     15,
+     0
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "down"
+  }
+ ]
+}

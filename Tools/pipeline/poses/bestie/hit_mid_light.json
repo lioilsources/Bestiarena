@@ -1,0 +1,92 @@
+{
+ "clip": "bestie_hit_mid_light",
+ "about": "Light body hit: a short flinch, the trunk caves in a little and the head ducks, then it squares up again.",
+ "frames": 20,
+ "keys": [
+  {
+   "at": "start",
+   "pose": "stand"
+  },
+  {
+   "at": 3,
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    40,
+    -90
+   ],
+   "bones": {
+    "pelvis": [
+     -4,
+     0,
+     0
+    ],
+    "spine_02": [
+     6,
+     0,
+     0
+    ],
+    "spine_03": [
+     6,
+     0,
+     0
+    ],
+    "neck_01": [
+     -6,
+     0,
+     0
+    ],
+    "head": [
+     14,
+     0,
+     0
+    ],
+    "bx_jaw": [
+     12,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": 8,
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    30,
+    -90
+   ],
+   "bones": {
+    "pelvis": [
+     -3,
+     0,
+     0
+    ],
+    "spine_02": [
+     5,
+     0,
+     0
+    ],
+    "spine_03": [
+     8,
+     0,
+     0
+    ],
+    "neck_01": [
+     -8,
+     0,
+     0
+    ],
+    "head": [
+     12,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "stand"
+  }
+ ]
+}

@@ -2,6 +2,95 @@
  "clip": "mia_cr_rp",
  "about": "Crouching right rising uppercut (launcher): she drives up from the crouch, rear fist rises past the face, ends high with the body stretched.",
  "move": "mia.cr_rp",
+ "target": {
+  "pose": "crouch",
+  "pelvis_mm": [
+   0,
+   -60,
+   -60
+  ],
+  "feet_rot": {
+   "leg_r": [
+    0,
+    0,
+    -30
+   ]
+  },
+  "feet": {
+   "leg_r": [
+    -120,
+    190,
+    85
+   ]
+  },
+  "bones": {
+   "pelvis": [
+    -8,
+    -12,
+    0
+   ],
+   "spine_02": [
+    -8,
+    0,
+    0
+   ],
+   "spine_03": [
+    -4,
+    15,
+    0
+   ],
+   "spine_04": [
+    -6,
+    8,
+    0
+   ],
+   "neck_01": [
+    -10,
+    -5,
+    0
+   ],
+   "head": [
+    -15,
+    -5,
+    0
+   ],
+   "clavicle_r": [
+    0,
+    0,
+    20
+   ],
+   "upperarm_r": [
+    70,
+    0,
+    55
+   ],
+   "lowerarm_r": [
+    0,
+    0,
+    35
+   ],
+   "upperarm_l": [
+    -60,
+    0,
+    -45
+   ],
+   "lowerarm_l": [
+    0,
+    0,
+    -135
+   ],
+   "bx_sash_01": [
+    20,
+    0,
+    0
+   ],
+   "bx_hair_back": [
+    20,
+    0,
+    0
+   ]
+  }
+ },
  "keys": [
   {
    "at": "start",

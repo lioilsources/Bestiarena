@@ -1,0 +1,315 @@
+{
+ "clip": "bestie_hit_air",
+ "about": "Hit while airborne (juggled): the body jackknifes, legs splay and the head snaps; it stays up in the air (the core flies it).",
+ "frames": 24,
+ "keys": [
+  {
+   "at": "start",
+   "pose": "stand",
+   "root_mm": [
+    0,
+    0,
+    300
+   ],
+   "bones": {
+    "pelvis": [
+     -10,
+     0,
+     0
+    ],
+    "neck_01": [
+     -20,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     10,
+     0,
+     -10
+    ],
+    "bx_arm_upper_r": [
+     10,
+     0,
+     10
+    ]
+   },
+   "feet": {
+    "front_l": [
+     310,
+     -480,
+     380
+    ],
+    "front_r": [
+     -310,
+     -480,
+     380
+    ],
+    "back_l": [
+     280,
+     420,
+     320
+    ],
+    "back_r": [
+     -280,
+     420,
+     320
+    ]
+   },
+   "foot_lock": {
+    "front_l": 0.3,
+    "front_r": 0.3
+   }
+  },
+  {
+   "at": 4,
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    20,
+    -20
+   ],
+   "root_mm": [
+    0,
+    30,
+    320
+   ],
+   "bones": {
+    "pelvis": [
+     -20,
+     0,
+     0
+    ],
+    "spine_03": [
+     -8,
+     0,
+     0
+    ],
+    "neck_01": [
+     -25,
+     0,
+     0
+    ],
+    "head": [
+     -8,
+     0,
+     0
+    ],
+    "bx_jaw": [
+     30,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     5,
+     0,
+     -20
+    ],
+    "bx_arm_upper_r": [
+     5,
+     0,
+     20
+    ]
+   },
+   "feet": {
+    "front_l": [
+     330,
+     -560,
+     260
+    ],
+    "front_r": [
+     -330,
+     -520,
+     240
+    ],
+    "back_l": [
+     300,
+     600,
+     260
+    ],
+    "back_r": [
+     -300,
+     620,
+     240
+    ]
+   },
+   "foot_lock": {
+    "front_l": 0.3,
+    "front_r": 0.3
+   }
+  },
+  {
+   "at": 14,
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    20,
+    -10
+   ],
+   "root_mm": [
+    0,
+    50,
+    330
+   ],
+   "bones": {
+    "pelvis": [
+     -24,
+     0,
+     0
+    ],
+    "spine_03": [
+     -10,
+     0,
+     0
+    ],
+    "neck_01": [
+     -30,
+     0,
+     6
+    ],
+    "head": [
+     -10,
+     0,
+     6
+    ],
+    "bx_jaw": [
+     24,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     -15,
+     0,
+     -30
+    ],
+    "bx_arm_lower_l": [
+     -40,
+     0,
+     0
+    ],
+    "bx_arm_upper_r": [
+     -15,
+     0,
+     30
+    ],
+    "bx_arm_lower_r": [
+     -40,
+     0,
+     0
+    ]
+   },
+   "feet": {
+    "front_l": [
+     330,
+     -580,
+     240
+    ],
+    "front_r": [
+     -330,
+     -540,
+     220
+    ],
+    "back_l": [
+     300,
+     620,
+     240
+    ],
+    "back_r": [
+     -300,
+     640,
+     220
+    ]
+   },
+   "foot_lock": {
+    "front_l": 0.3,
+    "front_r": 0.3
+   }
+  },
+  {
+   "at": "end",
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    20,
+    -10
+   ],
+   "root_mm": [
+    0,
+    60,
+    330
+   ],
+   "bones": {
+    "pelvis": [
+     -22,
+     0,
+     0
+    ],
+    "spine_03": [
+     -10,
+     0,
+     0
+    ],
+    "neck_01": [
+     -28,
+     0,
+     8
+    ],
+    "head": [
+     -8,
+     0,
+     8
+    ],
+    "bx_jaw": [
+     20,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     -15,
+     0,
+     -30
+    ],
+    "bx_arm_lower_l": [
+     -40,
+     0,
+     0
+    ],
+    "bx_arm_upper_r": [
+     -15,
+     0,
+     30
+    ],
+    "bx_arm_lower_r": [
+     -40,
+     0,
+     0
+    ]
+   },
+   "feet": {
+    "front_l": [
+     330,
+     -580,
+     240
+    ],
+    "front_r": [
+     -330,
+     -540,
+     220
+    ],
+    "back_l": [
+     300,
+     620,
+     240
+    ],
+    "back_r": [
+     -300,
+     640,
+     220
+    ]
+   },
+   "foot_lock": {
+    "front_l": 0.3,
+    "front_r": 0.3
+   }
+  }
+ ]
+}

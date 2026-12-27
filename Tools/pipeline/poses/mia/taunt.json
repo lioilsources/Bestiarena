@@ -1,0 +1,245 @@
+{
+ "clip": "mia_taunt",
+ "about": "Taunt: she stretches the lead hand out, palm up, and beckons twice with the fingers, chin raised.",
+ "frames": 60,
+ "keys": [
+  {
+   "at": "start",
+   "pose": "guard"
+  },
+  {
+   "at": 12,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    10,
+    -50
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -25,
+     0
+    ],
+    "spine_02": [
+     -4,
+     0,
+     0
+    ],
+    "head": [
+     -10,
+     15,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -10
+    ],
+    "upperarm_l": [
+     -25,
+     0,
+     -70
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -15
+    ],
+    "hand_l": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": 20,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    10,
+    -50
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -25,
+     0
+    ],
+    "spine_02": [
+     -4,
+     0,
+     0
+    ],
+    "head": [
+     -10,
+     15,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -10
+    ],
+    "upperarm_l": [
+     -25,
+     0,
+     -70
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -40
+    ],
+    "hand_l": [
+     -55,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": 28,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    10,
+    -50
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -25,
+     0
+    ],
+    "spine_02": [
+     -4,
+     0,
+     0
+    ],
+    "head": [
+     -10,
+     15,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -10
+    ],
+    "upperarm_l": [
+     -25,
+     0,
+     -70
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -15
+    ],
+    "hand_l": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": 36,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    10,
+    -50
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -25,
+     0
+    ],
+    "spine_02": [
+     -4,
+     0,
+     0
+    ],
+    "head": [
+     -10,
+     15,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -10
+    ],
+    "upperarm_l": [
+     -25,
+     0,
+     -70
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -40
+    ],
+    "hand_l": [
+     -55,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": 44,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    10,
+    -50
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -25,
+     0
+    ],
+    "spine_02": [
+     -4,
+     0,
+     0
+    ],
+    "head": [
+     -10,
+     15,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -10
+    ],
+    "upperarm_l": [
+     -25,
+     0,
+     -70
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -15
+    ],
+    "hand_l": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "guard"
+  }
+ ]
+}

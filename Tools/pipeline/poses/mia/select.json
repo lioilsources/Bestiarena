@@ -1,0 +1,108 @@
+{
+ "clip": "mia_select",
+ "about": "Character select: bouncing lightly in guard, ready, a confident look at the camera.",
+ "frames": 60,
+ "loop": true,
+ "keys": [
+  {
+   "at": "start",
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    0,
+    -60
+   ],
+   "bones": {
+    "head": [
+     -8,
+     10,
+     0
+    ]
+   }
+  },
+  {
+   "at": "25%",
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    0,
+    -85
+   ],
+   "bones": {
+    "head": [
+     -6,
+     10,
+     0
+    ],
+    "spine_02": [
+     6,
+     0,
+     0
+    ],
+    "bx_sash_01": [
+     -8,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "50%",
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    0,
+    -60
+   ],
+   "bones": {
+    "head": [
+     -8,
+     10,
+     0
+    ]
+   }
+  },
+  {
+   "at": "75%",
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    0,
+    -85
+   ],
+   "bones": {
+    "head": [
+     -6,
+     10,
+     0
+    ],
+    "spine_02": [
+     6,
+     0,
+     0
+    ],
+    "bx_sash_01": [
+     -8,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "end+1",
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    0,
+    -60
+   ],
+   "bones": {
+    "head": [
+     -8,
+     10,
+     0
+    ]
+   }
+  }
+ ]
+}

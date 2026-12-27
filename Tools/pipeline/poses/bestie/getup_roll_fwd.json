@@ -1,0 +1,339 @@
+{
+ "clip": "bestie_getup_roll_fwd",
+ "about": "Forward roll out of the down pose: it scrambles forwards and up, forepaws re-planting a roll's distance ahead, the hind legs following. Root = the core's roll forwards (ROLL_MM in ROLL_FRAMES, fastest first); paws are world positions.",
+ "frames_from": "sim.ROLL_FRAMES",
+ "root_motion": {
+  "burst": "roll_fwd"
+ },
+ "feet_space": "world",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "down"
+  },
+  {
+   "at": 4,
+   "pose": "down",
+   "pelvis_mm": [
+    0,
+    20,
+    -460
+   ],
+   "bones": {
+    "pelvis": [
+     -4,
+     0,
+     0
+    ],
+    "spine_02": [
+     2,
+     0,
+     0
+    ],
+    "spine_03": [
+     0,
+     0,
+     0
+    ],
+    "neck_01": [
+     -20,
+     0,
+     0
+    ],
+    "neck_02": [
+     4,
+     0,
+     0
+    ],
+    "head": [
+     12,
+     0,
+     0
+    ],
+    "bx_jaw": [
+     10,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     10,
+     0,
+     -30
+    ],
+    "bx_arm_lower_l": [
+     -20,
+     0,
+     0
+    ],
+    "bx_claw_l": [
+     -30,
+     0,
+     0
+    ],
+    "bx_arm_upper_r": [
+     10,
+     0,
+     30
+    ],
+    "bx_arm_lower_r": [
+     -20,
+     0,
+     0
+    ],
+    "bx_claw_r": [
+     -30,
+     0,
+     0
+    ]
+   },
+   "feet": {
+    "front_l": [
+     360,
+     -1153,
+     250
+    ],
+    "front_r": [
+     -360,
+     -1153,
+     250
+    ],
+    "back_l": [
+     380,
+     250,
+     120
+    ],
+    "back_r": [
+     -380,
+     250,
+     120
+    ]
+   },
+   "foot_lock": {
+    "front_l": 0.3,
+    "front_r": 0.3
+   }
+  },
+  {
+   "at": 9,
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    -40,
+    -300
+   ],
+   "bones": {
+    "pelvis": [
+     4,
+     0,
+     0
+    ],
+    "spine_03": [
+     6,
+     0,
+     0
+    ],
+    "neck_01": [
+     -10,
+     0,
+     0
+    ],
+    "head": [
+     12,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     25,
+     0,
+     -20
+    ],
+    "bx_arm_lower_l": [
+     -30,
+     0,
+     0
+    ],
+    "bx_arm_upper_r": [
+     25,
+     0,
+     20
+    ],
+    "bx_arm_lower_r": [
+     -30,
+     0,
+     0
+    ],
+    "bx_tail_01": [
+     17.0,
+     0,
+     0.0
+    ],
+    "bx_tail_02": [
+     7.0,
+     0,
+     3.0
+    ],
+    "bx_tail_03": [
+     2.0,
+     0,
+     5.0
+    ],
+    "bx_tail_04": [
+     -2.0,
+     0,
+     5.0
+    ],
+    "bx_tail_05": [
+     -3.0,
+     0,
+     5.0
+    ],
+    "bx_tail_06": [
+     -5.0,
+     0,
+     4.0
+    ],
+    "bx_tail_07": [
+     -2.0,
+     0,
+     3.0
+    ],
+    "bx_tail_08": [
+     -4.0,
+     0,
+     2.0
+    ],
+    "bx_tail_09": [
+     0.0,
+     0,
+     0.0
+    ],
+    "bx_tail_10": [
+     -4.0,
+     0,
+     0.0
+    ],
+    "bx_tail_club": [
+     0.0,
+     0,
+     0.0
+    ]
+   },
+   "feet": {
+    "front_l": [
+     340,
+     -1087,
+     320
+    ],
+    "front_r": [
+     -340,
+     -1087,
+     320
+    ],
+    "back_l": [
+     320,
+     250,
+     300
+    ],
+    "back_r": [
+     -320,
+     250,
+     300
+    ]
+   },
+   "foot_lock": {
+    "front_l": 0.3,
+    "front_r": 0.3
+   }
+  },
+  {
+   "at": 14,
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    -20,
+    -140
+   ],
+   "bones": {
+    "neck_01": [
+     -16,
+     0,
+     0
+    ]
+   },
+   "feet": {
+    "front_l": [
+     310,
+     -1087,
+     140
+    ],
+    "front_r": [
+     -310,
+     -1087,
+     140
+    ],
+    "back_l": [
+     280,
+     -187,
+     300
+    ],
+    "back_r": [
+     -280,
+     -187,
+     300
+    ]
+   }
+  },
+  {
+   "at": 18,
+   "pose": "stand",
+   "feet": {
+    "front_l": [
+     310,
+     -1087,
+     140
+    ],
+    "front_r": [
+     -310,
+     -1087,
+     140
+    ],
+    "back_l": [
+     280,
+     -187,
+     80
+    ],
+    "back_r": [
+     -280,
+     -187,
+     80
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "stand",
+   "feet": {
+    "front_l": [
+     310,
+     -1087,
+     140
+    ],
+    "front_r": [
+     -310,
+     -1087,
+     140
+    ],
+    "back_l": [
+     280,
+     -187,
+     80
+    ],
+    "back_r": [
+     -280,
+     -187,
+     80
+    ]
+   }
+  }
+ ]
+}

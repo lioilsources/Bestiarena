@@ -34,6 +34,8 @@ Log Blenderu: `run/logs/anim-*.log`. Python vždy s `-I`.
 | `Tools/pipeline/render_sheets.py` | arch 8 snímků na klip, arch siluet v okamžiku zásahu a jejich překryv |
 | `Tools/pipeline/conform_mesh.py` | síť z L40S (TRELLIS + UniRig) převedená na naši kostru a znovu navážená (člověk i čtyřnožec) |
 | `Tools/pipeline/spark_actor.py` | cesta A: herecká videa Wan 2.2 na SPARKu |
+| `Tools/pipeline/clip_list.json` | seznam 83 klipů na postavu (M5a), proti němu `anim check` hlásí pokrytí |
+| `Tools/pipeline/face_shapes.py` | tvarové klíče obličeje (mrknutí, čelist, výrazy) procedurálně z hlavy sítě (M5a) |
 
 **Kostra v JSON.** Souřadnice v mm, osy Blenderu: Z nahoru, postava hledí do −Y, levá strana je +X.
 Natočení kostí (`roll`) je automatické: lokální X je boční pant (svět +X) u všech kostí mimo osu X, paže mají
@@ -149,6 +151,45 @@ Všech 6 klipů bestie na síti projde branou (brána měří kostru, síť je n
 `run/assets/sheets/bestie_mesh/`: siluety na síti lk/lp 0,53, lk/rp 0,58, lp/rp 0,61 (mez 0,75). Známé vady: drobné
 plovoucí kousky krunýře ze sítě TRELLIS (3 komponenty, 19 vrcholů) a ostny krunýře u kořene paží se při napnutí
 paží zvednou.
+
+## M5a: 83 klipů mia, cílové siluety, pokrytí, tvary obličeje (26. 12.)
+
+**Nástroje.** Každý soubor úderu (22 úderů) má nahoře klíč `"target"`: jeden klíč bez `"at"` (stejná pole jako klíč),
+zamýšlená póza zásahu. `build_clips.py` z něj upeče jednosnímkový `<char>_<klip>.target.fbx` a cestu zapíše do
+`bake.json` (`target_fbx`). `render_sheets.py` cíl vykreslí stejnou kamerou jako zásah (šedé řádky pod siluetami),
+spočte IoU(cíl, klip ve snímku zásahu) pro obě kamery a do `<char>_silhouettes.json` zapíše `targets`,
+`target_iou_min`, `target_iou_avg` a `max_pair` (nejpodobnější dvojice úderů, mez dál 0,75).
+`anim_check.py` hlásí pokrytí proti `Tools/pipeline/clip_list.json` (83 klipů na postavu; `{me}`, `{opp}`,
+`{power}` = `pw_rk` u mia, `pw_rp` u bestie; `a|b` = ten úder, který existuje): chybějící klipy, délky mimo zdroj
+snímků ze seznamu a klipy navíc. Pokrytí návratový kód nemění. U `idle` a `block`/`block_crouch` seznam délku
+nepředepisuje (smyčka a blockstun jsou podle postavy).
+
+**Výsledky mia.** 54 nových souborů pózy (14 úderů M4/M5, 40 pohybů, reakcí, vstávání a prezentací), všech 83 klipů
+projde branou (`anim check`: 166/166 s bestie, pokrytí mia 83/83, bestie 83/83). Siluety na síti: nejpodobnější
+dvojice `cr_rp`/`st_lp` 0,651 (mez 0,75). Cílové IoU min 1,0, průměr 1,0: cíle jsou zatím přesně klíče zásahu,
+takže číslo jen hlídá, že se zásah klipu od cíle neodchýlí (při přečasování dat nebo úpravě klíčů klesne).
+Hodí se, až cíl přijde odjinud (obraz z cesty A, ruční póza).
+
+**Poučení z autorství (cesta C).** Mezi IK a FK nohou přepínat jen tam, kde FK póza odpovídá IK výsledku: přesné
+FK nohou ve stoji a podřepu jsou přečtené z upečených klipů (rotace `thigh/calf/foot` snímku 1), jinak IK
+s částečným vlivem přeskočí na druhé řešení a brána hlásí skoky. Zvednutá noha v IK potřebuje `foot_lock` 0
+a FK nápovědu blízko cíle; v hlubokém podřepu cíl výš než ~170 mm IK nedosáhne. Patu zvednout přes
+`pivot_on_ball`, ne `feet_rot` samotný (špička jde do země). Brána měří zrychlení jako vektor, takže úder potřebuje
+3–5 snímků náběhu s klesající rychlostí do zásahu (`blend` mezi klíči, smoothstep). Klíče `feet` jsou v prostoru
+kořene posunuté jen o `root_mm`, rotace kořene je neotáčí. Dávka s `root_motion` (`roll_fwd`) dosedne až tam,
+kde se kořen skoro zastavil (snímek 18 z 22), jinak noha klouže.
+
+**Tvary obličeje.** `Tools/pipeline/face_shapes.py` (Blender bez okna) přidá síti `blink_l`, `blink_r`, `jaw_open`,
+`angry`, `pain`, `smile` jako tvarové klíče z procedurálních posunů v souřadnicích hlavy a zapíše
+`run/assets/mesh/mia/mia_mesh_face.fbx`, `mia_face_shapes.png` a `mia_face_shapes.json`. Mezera: síť mia má
+na celou hlavu 411 vrcholů a obličej je pár desítek trojúhelníků, oči a ústa jsou jen v textuře. Klíče hýbou
+4–24 vrcholy, mrknutí ani úsměv nejsou vidět, `jaw_open` jen lehce spustí bradu. Pro výraz je potřeba hlava
+s vyšším rozlišením (retopo obličeje) nebo výrazy v textuře (výměna UV/obtisku očí a úst). Bestie má čelist
+jako kost `bx_jaw`, takže otevření tlamy jde klipem bez tvarových klíčů.
+
+```
+blender -b --factory-startup -P Tools/pipeline/face_shapes.py -- mia
+```
 
 ## Co zbývá pro L40S (předávka `handoff/M3-5-l40s-pathA.md`)
 

@@ -1,0 +1,131 @@
+{
+ "clip": "bestie_select",
+ "about": "Character select: it stands tall, the head turns toward the camera side with a low growl, jaw working, tail swaying. Loop.",
+ "frames": 60,
+ "loop": true,
+ "keys": [
+  {
+   "at": "start",
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    0,
+    -40
+   ],
+   "bones": {
+    "neck_01": [
+     -22,
+     0,
+     16
+    ],
+    "head": [
+     4,
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "at": "50%",
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    0,
+    -55
+   ],
+   "bones": {
+    "neck_01": [
+     -22,
+     0,
+     20
+    ],
+    "head": [
+     4,
+     0,
+     14
+    ],
+    "bx_jaw": [
+     16,
+     0,
+     0
+    ],
+    "bx_tail_01": [
+     12.5,
+     0,
+     2.7
+    ],
+    "bx_tail_02": [
+     8.5,
+     0,
+     2.7
+    ],
+    "bx_tail_03": [
+     4.5,
+     0,
+     2.7
+    ],
+    "bx_tail_04": [
+     0.5,
+     0,
+     2.7
+    ],
+    "bx_tail_05": [
+     0.5,
+     0,
+     2.7
+    ],
+    "bx_tail_06": [
+     -3.5,
+     0,
+     2.7
+    ],
+    "bx_tail_07": [
+     0.5,
+     0,
+     2.7
+    ],
+    "bx_tail_08": [
+     -5.5,
+     0,
+     2.7
+    ],
+    "bx_tail_09": [
+     0.5,
+     0,
+     2.7
+    ],
+    "bx_tail_10": [
+     -7.5,
+     0,
+     2.7
+    ],
+    "bx_tail_club": [
+     0.5,
+     0,
+     2.7
+    ]
+   }
+  },
+  {
+   "at": "end+1",
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    0,
+    -40
+   ],
+   "bones": {
+    "neck_01": [
+     -22,
+     0,
+     16
+    ],
+    "head": [
+     4,
+     0,
+     10
+    ]
+   }
+  }
+ ]
+}

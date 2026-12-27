@@ -2,6 +2,61 @@
  "clip": "mia_st_lp",
  "about": "Left jab, high. Hit pose: lead arm straight at head height, shoulders turned a bit further.",
  "move": "mia.st_lp",
+ "target": {
+  "pose": "guard",
+  "pelvis_mm": [
+   0,
+   -40,
+   -65
+  ],
+  "bones": {
+   "pelvis": [
+    0,
+    -32,
+    0
+   ],
+   "spine_03": [
+    0,
+    -8,
+    0
+   ],
+   "spine_04": [
+    4,
+    -6,
+    0
+   ],
+   "head": [
+    -6,
+    34,
+    0
+   ],
+   "clavicle_l": [
+    0,
+    0,
+    -15
+   ],
+   "upperarm_l": [
+    9,
+    0,
+    -50
+   ],
+   "lowerarm_l": [
+    0,
+    0,
+    -14
+   ],
+   "hand_l": [
+    0,
+    0,
+    0
+   ],
+   "bx_sash_01": [
+    -8,
+    0,
+    4
+   ]
+  }
+ },
  "keys": [
   {
    "at": "start",

@@ -1,0 +1,34 @@
+{
+ "clip": "bestie_land",
+ "about": "Landing: the legs absorb the drop, the body sinks and the head bobs, then it settles into the stance.",
+ "frames_from": "sim.LAND_FRAMES",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    0,
+    -70
+   ]
+  },
+  {
+   "at": 2,
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    0,
+    -100
+   ]
+  },
+  {
+   "at": "end",
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    0,
+    -90
+   ]
+  }
+ ]
+}

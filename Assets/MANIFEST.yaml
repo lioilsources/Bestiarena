@@ -2,469 +2,1693 @@
 # Written by bestia (anim rig|clips|sheets, assets add); checked by `bestia assets verify`.
 assets:
     - path: run/assets/clips/bestie/bestie_backdash.fbx
-      sha256: 91a9a1049abda947e233c93c5b19983902ee0a09022aa98c43f4ee9bc9575c1a
-      bytes: 617132
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_block.fbx
-      sha256: 1625f2195e2ec861d4eb2fbb2fcd560b1c9dfcde0c003a1aac2d712fb8040580
-      bytes: 585660
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_block_crouch.fbx
-      sha256: 2288d31fbbffe08b2c33704a1f2a88930219c525820733a3c2c7945cce63a5f8
-      bytes: 575292
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_crouch.fbx
-      sha256: ad905821b78f0f8fff6ca87f43cd27c440c1ec2dd6f7b1ae5489f978979fb559
-      bytes: 654620
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_dash.fbx
-      sha256: 6b3fab153c51cd58dd761a324ffe1f29915f513a2d02fca5b34569dc8f7a8481
-      bytes: 599932
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_getup.fbx
-      sha256: 4b868b34a0cb7cdd5004c960f510d2c44db42a0afbb46e758fc7fe221f1d17e6
-      bytes: 608524
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_getup_roll.fbx
-      sha256: 56e790b991c15df250b5e5f3493400e908609abb8bd49ebf33d5c3d2b39ec708
-      bytes: 617212
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_hit_high.fbx
-      sha256: 37855c1da734c696b5f6b9577d1145009037bfb50b25c701b5d698940420c23e
-      bytes: 599932
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_hit_low.fbx
-      sha256: da78a3cfabc548fa713bdd0eabad40ccb9557ec496f1980f7d36f8b8feb272fe
-      bytes: 601196
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_hit_mid.fbx
-      sha256: 7d732f7e8621b0fdac0b72d72dd5c90873b6b0718ce3c22e00a7cfe4dea2f121
-      bytes: 617196
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_idle.fbx
-      sha256: ceee4f43095bb342f7679b9ef503fcee7b6828798f2a3ec3ba3c5e713c9482e4
-      bytes: 724892
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_intro.fbx
-      sha256: 0e84685f9e3b7c086fda261d7f20a15b09e14ab7c5f901c56ce0e2b9952622ba
-      bytes: 811708
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_jump.fbx
-      sha256: e7b9153238b3af6f3e292832675c03e6c70bdc01d237a85e8c7ff05bec75a204
-      bytes: 656060
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_knockdown.fbx
-      sha256: 3ca739a1f886c312a9a76ad2b0409505f7cd4a4a20f34f0a77de554bf6594764
+      sha256: e93091f77ef2a4d890ac65f5608894d6b9837b85a45e4c46e8b6eba254edae49
       bytes: 617180
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_ko.fbx
-      sha256: 8bb321a8006ccc541559fbdb8d5b80b962ab496da6624bdef6c0a47bf86d4a26
-      bytes: 705292
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_block.fbx
+      sha256: db62adc750817bc613d4eba6b21848525a1300bebade03a450a2730d3ff969d2
+      bytes: 608476
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_launch.fbx
-      sha256: d153d13deb04b392a15cdf588271424280e0fc8f0bd73df8b8917b976abdbee2
-      bytes: 652156
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_block_crouch.fbx
+      sha256: d8046f4cec9dbb3d7cc1072519f1de3a9268957bcb616a53fd5d973ee45bb4fa
+      bytes: 608508
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_maul.fbx
-      sha256: 7e67a9de4a8bc043d765dd18912b578409a45b4b78f4b2b3c5687383eafb3e0d
-      bytes: 670092
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_ch_lk.fbx
+      sha256: 89ed5553630e169536da27df126e38e4caebaf6d6cc5adbd4466e54f0cf15378
+      bytes: 662396
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_po_rk.fbx
-      sha256: 0aafb2baa1d8a1330a584479456300016201f1886aa8bc7bf3a69d470ed42911
-      bytes: 647820
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_ch_lk.target.fbx
+      sha256: 214b24b292239af93236bab799d187536c75f181279658d4ba78077db57148d3
+      bytes: 523420
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_pr_lk.fbx
-      sha256: e621c491e75741ebf8e191137807f07ac00a8817fa11461525c81136ba92b459
-      bytes: 657980
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_ch_rk.fbx
+      sha256: 1541dcc2c40d37e25d7b1b4c451e638bb25a99753166a25b4d0d8bd3e5b84594
+      bytes: 667372
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_pr_rp.fbx
-      sha256: 4b07aea7039f2681fb4055bfd7afc2c4417916777d28841e4c43575e8fc69447
-      bytes: 685708
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_ch_rk.target.fbx
+      sha256: f1be8c144168107225de760a49207a17fa0b2a24edc400b0f5bf1697e360acf0
+      bytes: 523436
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_sidestep.fbx
-      sha256: a48ed488bbb7da4c46df829cf9e67c582cd8842a0e5ae0aa7200b578817b841b
-      bytes: 608540
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_crouch.fbx
+      sha256: 7441160328f5ffbd6bc9c5fc379af142f35792f04a67f82d4e1900f7e556debe
+      bytes: 654604
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_st_lk.fbx
-      sha256: 64834b71f5943ff75029b5e2d13fe798aac0e276b30b4a4fdec6c18561ca41ca
-      bytes: 684956
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_crumple.fbx
+      sha256: 435b2764370df9d4286a0f4ef8b7c31001d2bc09629da523e0bbaeb35859f053
+      bytes: 674764
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_st_lp.fbx
-      sha256: 99fd9a2e3b7eb68ec5825c52190a6be4c0c4d2e2271ea17ed54213e4465a4839
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_dash.fbx
+      sha256: bd218e592380ea2701c27456720d21958514ea18d169a4fae48b630017cb9765
+      bytes: 599900
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_down_hit.fbx
+      sha256: aeb8e05d15e9967c566eca35037f27bf472032d6b802e7383e99e3b3fa70fc03
+      bytes: 601196
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_ds_lk.fbx
+      sha256: ffad252d7d0e1086799b006d3c68fd82bc4cdb8fb82d8759dd11fa6b0a916718
+      bytes: 670396
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_ds_lk.target.fbx
+      sha256: 82d256b010068cced9e9839734b8cb4f5a78dd5d7c42ffd4c046c7c12caff2b9
+      bytes: 523388
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_ds_rp.fbx
+      sha256: 5f9ffa3f139549c4b3ae7a1dfa31ce191a8b08df9d6d038856b8244564f39a05
+      bytes: 649996
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_ds_rp.target.fbx
+      sha256: 418a4f8d65354f879ad4d88e77a0a5de6fabc73a83bc842b012637bd13de80fc
+      bytes: 523420
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_fall_back.fbx
+      sha256: e46a7b27e956254281af9a144a8ea25c703a1c966e5e3dd904f7afd91560724b
+      bytes: 652140
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_fall_face.fbx
+      sha256: 3239a3e2f753a2c1a4022922379370ae056011d96f2c48cd9bd5039c4a6f9a86
+      bytes: 652188
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_getup.fbx
+      sha256: d95a504ba7479ec2170680d3a9002104b73d77a7059cd384f7a966336fec0e9e
+      bytes: 608508
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_getup_face.fbx
+      sha256: 0b7695dcde97a83b9c4a66a529252389869843ff62ef602358fe625c9334102e
+      bytes: 608556
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_getup_roll.fbx
+      sha256: 2e0ec58091da562a79d130f4c2eddc12ceb90f5e05d8a0db54da3b6ea7aabd24
+      bytes: 617212
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_getup_roll_fwd.fbx
+      sha256: b4d79f6552434b2b0bd8405a806154d90578dca778f47b484a27639df364571e
+      bytes: 617164
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_getup_side.fbx
+      sha256: 4fb811b2ce0df1b364f3430f0b25d7f4f18fd30e79cf63be901af63f6b82f5ab
+      bytes: 608508
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_guard.fbx
+      sha256: 9540fa37bbb82ccf84a546fd4b985e5ac58c67b7e53c67fca8ed17276094849e
+      bytes: 648812
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_guard_break.fbx
+      sha256: 50909eca7178f5e077111faf02b6ca5dfa37af6527769cbeb1cf679e21b9b6fc
+      bytes: 648012
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_guard_crouch.fbx
+      sha256: bd764eef7cd6aa74355b2c6e00793c95c24113795cd106da1e305d5b8297e10c
+      bytes: 647340
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_hit_air.fbx
+      sha256: 1616ed00920323f39600dc07d400c975baa1af9f01353a1752fc449a12525036
+      bytes: 626220
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_hit_high.fbx
+      sha256: 5e51fb42460b516c52a64496bf8dc92e8081f54699666a120b98b22a6d1d0ade
+      bytes: 599852
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_hit_high_heavy.fbx
+      sha256: fcf386d2613b5802125deea75c4d3c9d13126529c06c4afc1e7913a73f636b30
+      bytes: 626236
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_hit_low.fbx
+      sha256: 5fc7806dcbec6d67109ac28339ec09bfb18befa6a74f03e151611c514ffa50e0
+      bytes: 601180
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_hit_low_heavy.fbx
+      sha256: c1c94286db22c9f2f77d9906c8bb2a9a9a3903f410e219f2ea6423bacb5b274f
+      bytes: 617180
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_hit_mid.fbx
+      sha256: 35490263efe74f8dfbe4079db85501f85531fe1d8df2441c038c26a8f5b3e23e
+      bytes: 617164
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_hit_mid_light.fbx
+      sha256: 4284d202fa3e1e15b489bd060e8ee128d9dd33c101626f5565f1e31b9480cfcf
+      bytes: 608492
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_hit_side_l.fbx
+      sha256: 776bc18a5666a927fa471fdb08462f780bb1c222b241eee3fc4d32f8c5ca4672
+      bytes: 608492
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_hit_side_r.fbx
+      sha256: 5b385437ea423a70346ec279f7a31db22b097c601b4fb296a32ccfc7b7cb850a
+      bytes: 608508
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_idle.fbx
+      sha256: 563f467cb8eed248410c46d1b4b69d503187aab64abb8e152f0ce54921591818
+      bytes: 724844
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_idle_b.fbx
+      sha256: b9f71b88d322cec4ea7627be1624e961bbc7e810b1e39e92e1053553742e9a68
+      bytes: 755500
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_intro.fbx
+      sha256: e8fd88a8e4c057457324ff25862e3174b0dababa550e15df68f7523eb37e988d
+      bytes: 811660
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_intro_b.fbx
+      sha256: 8ffbf1c4c4e870caf646196bf7fd7340a94648c0172969c6c873178c381f2702
+      bytes: 804204
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_jump.fbx
+      sha256: 275274e95b329bafaf0b1631017eb60adc3800c3ddb461437577b432b1d60853
       bytes: 656060
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_st_rk.fbx
-      sha256: 235d03f0ee19fcecd0517a2beca64504c4bc24759effd8ec951b3a794692d9fa
-      bytes: 698748
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_jump_back.fbx
+      sha256: 30bf411234f99237fdb8b7227a810bb6dbe086dcba638cda706f8891ad53fa82
+      bytes: 655996
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_st_rp.fbx
-      sha256: 8cccf63b7a72ab6dbd1e11b70f289996381300e6c99f3c0af7a929e5d8f7c91d
-      bytes: 663164
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_jump_fwd.fbx
+      sha256: 5f481433a7199fcdca5e2cfde8cbc3a2299510db7c5a94701fc5742eb5d7675a
+      bytes: 656012
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_throw_break.fbx
-      sha256: 95b920a110208a3371ddcf824322d7325d3de4a5994738d768afe7460fc73457
-      bytes: 590812
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_knockdown.fbx
+      sha256: 04daba16c24d0643c5c34386e9927d499fab495e626518b8127a4b4f99bcd36f
+      bytes: 617164
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_walk_back.fbx
-      sha256: 68d3de49c20dce03ecbe85e10c11044808515da47b332a32b1bce060f9d62c77
-      bytes: 660364
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_ko.fbx
+      sha256: 151bd82c7abc6e7b3fb45b64c2420ca9c36ae4ac44cc5c170cff0fff01570f10
+      bytes: 705260
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/bestie/bestie_walk_fwd.fbx
-      sha256: 135445e18e052a11b2c0d6d9ba578d06e7b121a9a110c13d07e8c138f016cb0b
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_ko_face.fbx
+      sha256: 34d7b17c01f3339861767234b5b2ecc9325a2c50989bbdba20afda4d9618ef0d
+      bytes: 699436
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_land.fbx
+      sha256: 661b1520800c732a666f4209a5ceb220432ea82d89c017b14346c6b51b013ad5
+      bytes: 538924
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_launch.fbx
+      sha256: 9e2f70686b285ad369d5a42317df2b9fd4a5038deba93b2f68c56f112834d6f8
+      bytes: 652108
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_lose.fbx
+      sha256: c04bc15d6eccdc95bd218e95900b86bec1a90a806cb8aa4e38c9303845e26d28
+      bytes: 875724
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_maul.fbx
+      sha256: a8b8b54d56abd392f4084305a93308f544c31b693e9e186730a528be6b08b590
+      bytes: 668076
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_maul.target.fbx
+      sha256: 0714745ebfabc6f9cb5ab851c5f5e0d71df55b595ba2a5f3f801555caa88de5b
+      bytes: 523420
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_outro.fbx
+      sha256: 0a974934632ca4264717a5ee8bea53a23eb2a249ce74b7b1fd7128a51c6d3dea
+      bytes: 958716
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_po_lk.fbx
+      sha256: 4e8d679f6b8ef23b8c6c1cb1b14266a7202343bcfca7d6ed5967a6e527c57257
+      bytes: 652140
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_po_lk.target.fbx
+      sha256: 74c5061ec3ece75217068d1698fb215f212c5911aa25ce8344149c032aad8af3
+      bytes: 523436
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_po_lp.fbx
+      sha256: 3cec1320b63048918f95c75d9f6424ec242b654ed60e5e0dc5c7faf2140454e0
+      bytes: 621900
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_po_lp.target.fbx
+      sha256: 109664da86385e60d8b48a2c18c3b2aac3ef085300f68ff0ee5b9c5aa6f15a2b
+      bytes: 523436
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_po_rk.fbx
+      sha256: 65b993386cda258c81ad2068201f9b7cdac29f22f015cc90f3b86a9b71b22db4
+      bytes: 647836
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_po_rk.target.fbx
+      sha256: 37f0382565adaf59968304119f36a968e7263ce034d73e4b49dea082bcd3bce0
+      bytes: 523436
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_po_rp.fbx
+      sha256: a067be1f878495cc59ffd97856d8fe6400241d51fbe49cb05e5ba7ac3bf1e139
       bytes: 643532
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_po_rp.target.fbx
+      sha256: e7df6698c518cf4d1e09a31dae00aacf99288f71066260ce577a68fe425b5768
+      bytes: 523404
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_power_victim.fbx
+      sha256: 9880913556a0e538bebaefa2178498cd793916785c0d1548f9257cb08bfd582e
+      bytes: 673372
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_pr_lk.fbx
+      sha256: 4261299ab98d343bc978eff15ebcd4825b854932164d630538d8cf95b2e13a93
+      bytes: 659324
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_pr_lk.target.fbx
+      sha256: 934d95d7c2ab5aac441e8edf8a1f7064443a142ced0491c9fed6d6ef906be5d8
+      bytes: 523468
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_pr_lp.fbx
+      sha256: eb30949c455acabd918d5a1083155ff1a339137a0d62c30a167758b8ff8e12de
+      bytes: 652140
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_pr_lp.target.fbx
+      sha256: 1543f16407bf2107edf7f24859877aa3bd6c584d6dddfc49e6d0571bc731ec2e
+      bytes: 523436
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_pr_rk.fbx
+      sha256: bd2f0f4b65c71e26f40169c24e4dfbc57a1825789111552162125505e0dce374
+      bytes: 688700
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_pr_rk.target.fbx
+      sha256: 18fca8f8fc8f2d5070f8996e23dccecb003ef97f7999e6ac9833c43edba75bf2
+      bytes: 523436
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_pr_rp.fbx
+      sha256: beeb02ba1465ce7180bf20579e8ab233f7a9ebf5ba1e7c5789673737fd49875b
+      bytes: 679468
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_pr_rp.target.fbx
+      sha256: eb3ad98d4846447fc6c720e78b4d217376cdc15bb237150a055eae55a7d3b5d7
+      bytes: 523436
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_pw_rp.fbx
+      sha256: 4fa859efe729b3eec4e81a8bd85223516d3b0c19e023b73d205a992e454c2e14
+      bytes: 726220
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_pw_rp.target.fbx
+      sha256: de0bfb04fa228586f23cf857f446e2ff0e766567f7b9528ddd376e540e5fdd8f
+      bytes: 523420
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_select.fbx
+      sha256: 3bd03b07c7e6015c241014518b36ad4cf509d07ac6220b7b350f42e6027757f2
+      bytes: 710764
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_select_b.fbx
+      sha256: 64c2d9d35a657966617b907444e0fe306d3a37427ab6fc24edc4602a99075159
+      bytes: 711148
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_sidestep.fbx
+      sha256: e8171529d432a97135b612f1df4e68a407230851d32dd4ef8de31cae24c66919
+      bytes: 608508
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_sidestep_r.fbx
+      sha256: 0e4d558b15495d981cbb5c20ba2976ba1cc159019790b862a7a332a67c5c8b50
+      bytes: 608524
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_ss_rk.fbx
+      sha256: 4cbdef6864d586423e6593a8e3d789876b6a918263f7cd97fc550b4ae250c030
+      bytes: 671164
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_ss_rk.target.fbx
+      sha256: 68f07721c139a2991d9ff9da15531668c85e8e9595e8136c85b62e4fec272806
+      bytes: 523436
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_st_lk.fbx
+      sha256: ed7ec4821dc84305c54d094a7897a8809954dffc2af61b3c64651dd79225726b
+      bytes: 684972
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_st_lk.target.fbx
+      sha256: 83188d149487e7a97ce99a3aaba831bedf0320a79d502ac610ff82e5c6416983
+      bytes: 523404
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_st_lp.fbx
+      sha256: 816f947b212e418ab92634ccc7ff6c6dcaa03cc8ec8964a1dcbec87179a6cf14
+      bytes: 656060
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_st_lp.target.fbx
+      sha256: 282e0d6b527b72f4001899bb802193474062d72a5655252e1142ac6eea243e93
+      bytes: 523420
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_st_rk.fbx
+      sha256: f195002ac425f7b3ed208c5701fed6c64339eaf4c6180f75e7d83100f44ed587
+      bytes: 691692
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_st_rk.target.fbx
+      sha256: 440e0a288d75a6e796cffd9d7bafb7d05d9f80107b534377d47687b541b356fc
+      bytes: 523436
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_st_rp.fbx
+      sha256: 8085ac4e12f455529dc1ec014b497ecd43e3f16403b6fc4a7abbf691566e287c
+      bytes: 659372
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_st_rp.target.fbx
+      sha256: 7fd4eb9a5e3305af4ed970011a90f1610424fd19b5d2b43d549b02031c91cc7f
+      bytes: 523436
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_taunt.fbx
+      sha256: cc4305670be4e4cefc9b59b3aafdea6c50a41f94d54674c20fbd27449ab298f1
+      bytes: 705484
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_throw_break.fbx
+      sha256: ea9b21c48da1d01cd6d8630b59f735e67706917f81ed52d1fb8d25cfdae53565
+      bytes: 590796
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_throw_hit.fbx
+      sha256: 2c5f9bb68e7470675eb8b3aa4a7d25601a7ad582bf97be5854c83043500e094c
+      bytes: 702188
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_thrown.fbx
+      sha256: bdc0da9aeb62bf1ada9e08d52eb50a2d6ae5fa59d85ef38ac42f2c13568d74a4
+      bytes: 705260
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_trip.fbx
+      sha256: d6277716dcfc29ec18a41ec6a3d2edb543dbf99410fd7bb0fe597015d90bf3cc
+      bytes: 652172
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_turn.fbx
+      sha256: 8f3e8b6888d639fc5813ac7deaf67a68eb4923f774fad6951d2c39d22ceda5ed
+      bytes: 580412
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_wait.fbx
+      sha256: 5078bac611a62382aa86d020168a9dfa8265d441a801453b586cba5d9f6070cb
+      bytes: 833292
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_walk_back.fbx
+      sha256: 517090b98940054bbd0451a48b6377c735fd3b31c3dbe2803ad0e50b064d96ad
+      bytes: 660348
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_walk_fwd.fbx
+      sha256: 2c61bb5e0f758ec1c070881555fddbec21df659e9b09ad9a1d6102aa778816b1
+      bytes: 643484
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_wall.fbx
+      sha256: dbf658efc32a8dd241084f288b3f2ade3afda0d67c13c8cf324a8afeced767fa
+      bytes: 634444
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_whiff_ds_rp.fbx
+      sha256: 06827d07fe67b545bbb7444091de8cec05f37aea30c9826d43891f66b31f668b
+      bytes: 617196
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_whiff_power.fbx
+      sha256: 19d00de771b7384ec67884fd5d01bf5421afd965d417d402fe1c55089da44729
+      bytes: 652156
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_whiff_st_rk.fbx
+      sha256: d57fff25edcae7127d4aa6101907d2b88a648254dc6c0a8e0b844d21d6b8b64b
+      bytes: 634396
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_whiff_st_rp.fbx
+      sha256: 2e301deded6d45b6c128c6508a8eb6bc57d23053e7890b0c0d92b99b8b95cbb7
+      bytes: 617196
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
     - path: run/assets/clips/bestie/bestie_win.fbx
-      sha256: e1367477213d96ee85a76b4f9ce5043cee49e46fce8a5b4c7f165e1a79f5a850
+      sha256: 2e6d8fc85cdabcf327ef65d4f33b4b26e538a210a958739d6728b55c29f1ec9c
       bytes: 853916
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_win_b.fbx
+      sha256: 3389b3fcf53f4b260ab6949eb45a7b64a4cda3c67f940f721637719dbd0cb724
+      bytes: 877276
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_wu_lk.fbx
+      sha256: d524ff2cd294d8d0f565f43284489f4f81a5d8cacd5a90467e96e2d151c2f5bd
+      bytes: 656156
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_wu_lk.target.fbx
+      sha256: 040f2aea5fa26fd9a68d0089900981b4ab3eb89ecff60e904862b3e0e0826dbf
+      bytes: 523436
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_wu_rk.fbx
+      sha256: 621260749d3f62c8cea536c0e2f5292a86272e1d2d15aeea0e43000ec31f3122
+      bytes: 672844
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_wu_rk.target.fbx
+      sha256: 20c01895649f122176416c091104f426b7c681d62b2782f71b7a8b39e4e71729
+      bytes: 523404
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_wu_rp.fbx
+      sha256: 34fe8dd657022022a880716479760d09d7ed69c01362e8a62cbd4d4e24e7a3ef
+      bytes: 669020
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_wu_rp.target.fbx
+      sha256: 717fb825c3f0e9aebf56e84340636c81d68e7724761b5eb788e4f277e650f325
+      bytes: 523436
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/bestie/bestie_zz_test.fbx
+      sha256: d8f3114c836c1d39b90d02c2d9d0a669fe05429040e509299c533e13cd55ceb3
+      bytes: 638796
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/bestie/, Data/moves/bestie/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
     - path: run/assets/clips/mia/mia_backdash.fbx
-      sha256: cf50ce166d14ab2469b30b27a3853795e4b27a3ba02a95730a1e41afa4f009fa
-      bytes: 898460
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/mia/mia_block.fbx
-      sha256: 6bdee85ed1cc60eb83ebc6102b94f38c7b8c4fbdd0d4f6d90c85d3f6828897a9
-      bytes: 877900
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/mia/mia_block_crouch.fbx
-      sha256: b643d092e910041866372c1a524fcabdbb043be34ad299610d248d16bf9a5a2c
-      bytes: 852188
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/mia/mia_cr_lk.fbx
-      sha256: da598d4b143a694dc53ba7100b81fe81d3275d3a83362e474ddb5af03819157a
-      bytes: 976716
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/mia/mia_cr_rp.fbx
-      sha256: 1f62827f90baa52f931a8ddf4da2291d14f952ef344b3450d8ffecddfde3e4ec
-      bytes: 1013228
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/mia/mia_crouch.fbx
-      sha256: 3411b07b3fa8554101806837009951503dd2067fbae9efb5908f56513eb69e56
-      bytes: 977452
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/mia/mia_dash.fbx
-      sha256: 88f348c5abebed379b1df2fd26174e826e51a201f2ea413279599428d42d2762
-      bytes: 886412
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/mia/mia_getup.fbx
-      sha256: 8a2cdfeeda65cc6b50cd08d87d4bc28ca344b62e28c9bb4ebc5645581ef0f336
+      sha256: 9c7e1b1a7a304d19bf2503919cd735b1e3cb76ab97eae3a137fa9bb767c96824
       bytes: 898524
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/mia/mia_getup_roll.fbx
-      sha256: 6262e30f04f023411106a4be6c02fcd465277f857eb2c958ace2335b43ede118
-      bytes: 912732
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_block.fbx
+      sha256: 4008de5df83942d5f0a44129e4d28017bcd61a09e3f01f05dac93b0edeb77d00
+      bytes: 898540
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/mia/mia_hit_high.fbx
-      sha256: 16dd6c534d5620f2c460cd711d31984616573ada28f9710f6ce8c9da6bd6dbcf
-      bytes: 912684
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_block_crouch.fbx
+      sha256: 8f3175c55b7d40cf258570801287889582cfde1f815d7b6faf54c9b0a2217acf
+      bytes: 898460
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/mia/mia_hit_low.fbx
-      sha256: 35859cedc0ba341725d89d159a02d1011d649ae479640b3e2384050d30bf13de
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_ch_lk.fbx
+      sha256: bec94713ca28d01adeb7223a8f6ea12ea98331fa5fa0418ae3fabfed5ae6bf88
+      bytes: 949916
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_ch_lk.target.fbx
+      sha256: 079dd6978248c88093472abfa914723cc25a64bb1d7b18b726506606a9c7731f
+      bytes: 758412
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_ch_rk.fbx
+      sha256: a994da6425626a8ce376062f77197c146913ad0c99a557e01e19d1eb986664e9
+      bytes: 985740
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_ch_rk.target.fbx
+      sha256: 6e1b49650c669246b3040e56e82d10b675d9b2d8bc319f1a44e5275a39617a09
+      bytes: 758428
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_cr_lk.fbx
+      sha256: d660dcc49f51e317c0fdf80e00d8eecacd3c74862dcabe72a8f0db64b665b339
+      bytes: 976716
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_cr_lk.target.fbx
+      sha256: a1b2a4fc9029c66c3e26a75015f0521a2d8392fda49f694eff53b790ac61ce6f
+      bytes: 758412
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_cr_lp.fbx
+      sha256: fe4289bc8d69a0917406e7fd21b55ab509c0c6cafc8ecea6ea3deeb123692edf
+      bytes: 941196
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_cr_lp.target.fbx
+      sha256: f71286c46028cc623603932a971c317c449c94dd335723d07b3ecb8bad0a1e10
+      bytes: 758412
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_cr_rk.fbx
+      sha256: f273b788b936ce3b8a837bdc8bc8b3318f2f969122fbc499d21936f6628b60ff
+      bytes: 1028236
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_cr_rk.target.fbx
+      sha256: 3100c4990833109c30ecd820b51dd71da02f45b5442344b437e5a1da956fb62a
+      bytes: 758428
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_cr_rp.fbx
+      sha256: 50591977c1c1aa37e1139ba6e0bf3d2636b93c5a7833f09d1e040cb62ac7d1b8
+      bytes: 1013196
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_cr_rp.target.fbx
+      sha256: 6010d0d62b511f48a7e4317ed98ddc02776f38c4f80e0fc4e75a10b39cf614ce
+      bytes: 758428
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_crouch.fbx
+      sha256: 9c8a2de4e224da3f208aa31d525b97e2ed362deab9dcf5ff9d7b4a7e179d69e7
+      bytes: 977516
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_crumple.fbx
+      sha256: 400242a9b22e953135d8c7d6ada619f24c44c181ee5a46175f1bec36d683e574
+      bytes: 1005292
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_dash.fbx
+      sha256: 4d6e6e4c3b831a02e26a8b846dd9ba751697dee21088159ff1fc3517336ad447
+      bytes: 886508
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_down_hit.fbx
+      sha256: aaa7233d2e0f0611f920d4e0257c1373f69ff5f990adf54007628eb5b9fa0f6f
       bytes: 886428
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_ds_lk.fbx
+      sha256: de7871b43fe4bfeef890635053040660fbf9f82495a1b1342eacf5ed36b99a66
+      bytes: 998700
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_ds_lk.target.fbx
+      sha256: 323bb7e2cc55879499b36944f1bc1b92cbf34ba463d3cf2f81cccc327e0f8eac
+      bytes: 758444
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_ds_rp.fbx
+      sha256: 620f7bff87d30a020b4b0e8d9720d93deea101b2c5c35c377241607140b699e2
+      bytes: 961404
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_ds_rp.target.fbx
+      sha256: a68fea81a60a4647b91d3393a4c99c9f5b92231b327e756c7b9dd809a8521bb7
+      bytes: 758380
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_fall_back.fbx
+      sha256: 93f56519ff5bb03effeb19bf5724abf2ae948b37cab8a00a68f112744fe522f7
+      bytes: 970316
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_fall_face.fbx
+      sha256: c233dc52b287299ae3e1dc1aa9c18f1be3cbd9848a8f24f990432734e83f83ee
+      bytes: 970364
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_getup.fbx
+      sha256: e8a8022c14bdbbf01d5c7f89eb27bc7ea90601c0eb203c9e2dea8058c48084f3
+      bytes: 898444
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_getup_face.fbx
+      sha256: 436fd59b62f4cc57bba972a49008f1f133e93283f7f574d2cc9dc81b10cbb257
+      bytes: 898460
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_getup_roll.fbx
+      sha256: 04dcf9064a89b047ec255b35602b00bbeaadced9f02d15fc32197513117e0fc7
+      bytes: 912700
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_getup_roll_fwd.fbx
+      sha256: fe7c0bf56fcc44b99f1d232fe1eaf8e8f479f61b374ac0682b1eca1fca214eab
+      bytes: 912732
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_getup_side.fbx
+      sha256: 676113eca754e7117d2bbf87f6475c1d358eca29dafe312e96fab27a36c90771
+      bytes: 898524
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_guard.fbx
+      sha256: 8aad19a1503e642aef4491354174c7d6bd779d4d9348f6bd7f142716ef96da4f
+      bytes: 977820
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_guard_break.fbx
+      sha256: 06baadcd7b4ecb944246726f7affa55367a388c4c1bacb6fa101669b283a1b98
+      bytes: 967356
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_guard_crouch.fbx
+      sha256: d3849c1b852876c89ee9a4f9bf4940f81d7f1cba0e200d8559cf69cd1d719db2
+      bytes: 978332
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_hit_air.fbx
+      sha256: 227c00c77839697d06fa7a26843c1482aa8dc6c76a16359f75d9c8ccae757754
+      bytes: 927644
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_hit_high.fbx
+      sha256: 35f472b1d066eb650528f7c6b580b708ba9db472c57e1e0fd08a3579e18aa0b4
+      bytes: 912732
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_hit_high_heavy.fbx
+      sha256: 1a60cd1a2d822ae55b68f7642965160747525f89ad1ea354848f1e9818299bf7
+      bytes: 927660
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_hit_low.fbx
+      sha256: dced045e7030e673bf858373b5a1b3ee70b4b7ff4549b003ff76402bcd91b8e4
+      bytes: 886380
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_hit_low_heavy.fbx
+      sha256: 21b714ea6fdb977017663d9a6a936f2721a71dd209ccccb8e75f9566bd14dd06
+      bytes: 912684
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
     - path: run/assets/clips/mia/mia_hit_mid.fbx
-      sha256: ffe51e730a34940084bb1e39e132f651185a690e6eac0e775ff0c965ba86d83d
-      bytes: 941084
+      sha256: 6f5026e6154747ea232ec2cf659f782d13334d56fffebaf2eb61aa75ab8be5fa
+      bytes: 941116
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_hit_mid_light.fbx
+      sha256: 6da5ac05ea21df4bb5569e6bcc144c4ce57e95b2b010c3e5068df97c18a6ef11
+      bytes: 898476
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_hit_side_l.fbx
+      sha256: 6a7e3fe63e1ab111ddb198ce21a3abb4c88f838ed8601ce42077b722c4a536b6
+      bytes: 898444
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_hit_side_r.fbx
+      sha256: 3b3c58c0073ebe2dfe6568eef32cda7c1b81ccea48ec3ec675ac4ca83b6e8d35
+      bytes: 898508
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
     - path: run/assets/clips/mia/mia_idle.fbx
-      sha256: 3a716ec159a2c0e8fb0704d374e1e99d40cea96193900d173412216f8a53514b
-      bytes: 1021004
+      sha256: 1663514955051cb749d7797e866105a675f1d5394d3812f863984724481c39e4
+      bytes: 1020988
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_idle_b.fbx
+      sha256: e0bc5dab34d3bbb7ec9b05741b0d1234fb0dac957f9c9c2c153a2c7c30736de9
+      bytes: 1138716
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
     - path: run/assets/clips/mia/mia_intro.fbx
-      sha256: 0a6698a09d7482331903b8a297cd018059d1f89e99d84cb5da6696fb1e9457af
-      bytes: 1189100
+      sha256: 398e3b380572ad309f066e1f4739b0c3db7cb6beeabbb5ebfbcf5d8743155deb
+      bytes: 1189116
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_intro_b.fbx
+      sha256: 664b760cde77ad67b149e6309412a23d5d66d2c88f89dcf7ed597696feb34a80
+      bytes: 1195164
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_jp_lk.fbx
+      sha256: 18d36156f43948a7039f7ece18968a6eb42cb0892f413eb415eb8e078d313156
+      bytes: 927644
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_jp_lk.target.fbx
+      sha256: 3208dafc4b28916836b96cb52b58cdde3c8e19c45071d4e91cc8cd8006145205
+      bytes: 758476
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_jp_lp.fbx
+      sha256: facf817e719a76e04eeb140da1dbb93ea59b388e7a2f67385b20f350174c7629
+      bytes: 912700
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_jp_lp.target.fbx
+      sha256: a84982eb4bd235ac6defba08ad08b2e17313188ba875709abbe0a457caa941ff
+      bytes: 758428
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
     - path: run/assets/clips/mia/mia_jp_rk.fbx
-      sha256: 96d7a8b6477bd65b74b9bb4153fc40d30c64f3013de8db352e98203e0bf69d7e
-      bytes: 934092
+      sha256: eb6124cb4b2d05db1eccb210be3f700c57d87a9ce558d037fdc32f916f05b7ff
+      bytes: 933980
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/mia/mia_jump.fbx
-      sha256: 35691a47cafab2f83d2c427743b05e58203a1237e13a6a95da17b615b5051b6f
-      bytes: 951548
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_jp_rk.target.fbx
+      sha256: 99b67226bcf784ee212bcf7f433bb1ebb7cb20f664df891f6c077f2af1a8f981
+      bytes: 758412
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/mia/mia_knockdown.fbx
-      sha256: e04e73b3eb85e7fa4184cecf1a31092bfb6c3433fc1b0b50a32e057334151389
-      bytes: 956044
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/mia/mia_ko.fbx
-      sha256: ab080fa59e1080619a1666804f3767b78e4fa42ebe4f1a1263295848343b0abc
-      bytes: 1061068
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/mia/mia_launch.fbx
-      sha256: edd98466abd3c5217ef0347812923972d721a4d7633129dc73bfb9cca8b756d1
-      bytes: 970284
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/mia/mia_sidestep.fbx
-      sha256: 55b3a02dc861e0b42e8ca0c2230afd3a1d1006464bbe11a7736b7401322ebc48
-      bytes: 884220
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/mia/mia_st_lk.fbx
-      sha256: 1d36c61a7b4521d4db900d90c4e50283064469b3343512c398efcbcfba7b799f
-      bytes: 950204
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/mia/mia_st_lp.fbx
-      sha256: 46393a150adbd1e50b9a6a8845c6e3695b3155dd2e7984a67e0c43facb616c68
-      bytes: 920492
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/mia/mia_st_rk.fbx
-      sha256: 23f1e0eb31921edafa17df84c99a9e7e9b245c47c0d6b30086212af6fd614efb
-      bytes: 986940
-      tool: blender 5.3.1
-      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
-      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
-      by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/mia/mia_st_rp.fbx
-      sha256: caaf98699283e27a29f56cb6ab898f30fb5f0b5e460bc7d9914cdbd2aa831f8d
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_jp_rp.fbx
+      sha256: 6f4290f0210e6bdfec4addef860b25fdb0ead9877fdcfa8070f9029f33e6e4dc
       bytes: 963164
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
-    - path: run/assets/clips/mia/mia_throw.fbx
-      sha256: 70822f80d645dfe46be3760ed227227620e5c746ffc3a3dd3ae7f9f83d097f5f
-      bytes: 983036
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_jp_rp.target.fbx
+      sha256: 85692d50c6ca0ef1788d7d75650d82dcfec1908eeff6c033333f00b579a15f7a
+      bytes: 758444
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_jump.fbx
+      sha256: e9e3deb810068023b916df7f4dfa3af71511f234c53d07683a7130529bc7ffe0
+      bytes: 951516
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_jump_back.fbx
+      sha256: 69901bf8567ce753f3e3b9eb8658158945b4cfe9d562d08f2621d619271c4c6e
+      bytes: 954972
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_jump_fwd.fbx
+      sha256: e674ff77857f6b515f710ca9f962d6e88b569ff9ce24f50315dcc1bd418360fd
+      bytes: 954684
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_knockdown.fbx
+      sha256: 7963b10e412f446c25c1e00008833414c82c3536824b5b80e08e422fca63477b
+      bytes: 956028
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_ko.fbx
+      sha256: a50b0ba8c67dff9bbfd0aa87c1240848f2e9b5a98856f5f16f3436918eb4c0a2
+      bytes: 1061036
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_ko_face.fbx
+      sha256: 93c2e7c221d0fc83db4c59c88d578f9f22d4118800b5ae0e03625e65dfa7b766
+      bytes: 1066796
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_land.fbx
+      sha256: 6eb8b95af3e1493de8d5f8f7041406443db288777ec708932f602ee44ace0192
+      bytes: 784012
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_launch.fbx
+      sha256: 36b847e302bb37f2dc8a1838fca7c408492634372df9129958989bd705ec8be0
+      bytes: 970316
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_lose.fbx
+      sha256: af829c2c0091a8fb3b7352308f08246524b3a617ce4d4e8be224e9c10057bb7d
+      bytes: 1323836
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_outro.fbx
+      sha256: 51bdd75314f6f9b2cfaea751c7bfb1083d54d7ebb234c47672d049a4be17cbe4
+      bytes: 1435756
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_power_victim.fbx
+      sha256: 53275f692d03c3df170b5c7f6b94c3c39b09e8ad2fd456d8668801087a00f54d
+      bytes: 1005260
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_pw_rk.fbx
+      sha256: 28385e50918fdbd1129b9b7737d5431319fa60a8bda2a109a6fd7a6f6af198f5
+      bytes: 1083068
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_pw_rk.target.fbx
+      sha256: 446923a2e3ccbbde0424d086b80e34245093fcf1fa6acfc6c4b70946d6157f08
+      bytes: 758444
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_select.fbx
+      sha256: 5c4bbcb28eea47b61ffd3a9480a22ee2ca12e600d7afbb368f2b8c6d41c85350
+      bytes: 1072220
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_select_b.fbx
+      sha256: fd4869a1b21dea9d682b780b758ac67ee7b6a022faa7aac3ef49a88e41a7fbdd
+      bytes: 1039500
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_sidestep.fbx
+      sha256: 856dec2d010c87d8b4ec3490f34e85a70847fd9cfeaa7cb1d95fb28b4160a627
+      bytes: 884316
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_sidestep_r.fbx
+      sha256: 9cccf6e1d5ff77b2eed0950631e3f2482e803109e0c9ea351ddb0cb2bb6eb2eb
+      bytes: 884364
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_ss_rk.fbx
+      sha256: 03c772c0a1447be5eccf073515e99e58064b66796da0acae8b3e408869cdf32c
+      bytes: 969788
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_ss_rk.target.fbx
+      sha256: 4ad449afe6b8d27b73a950cf06b3eb0a6b0c0e25d12505fc50c020ff90891064
+      bytes: 758460
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_st_lk.fbx
+      sha256: 356fc8396237f2282b27bc312e167a8734ec47c28729df5a4e4e1a3636f8ca68
+      bytes: 952156
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_st_lk.target.fbx
+      sha256: 9fdfcffe84a506c20b052988371f57e44113212b1c3af68cc59f8546946dc4d6
+      bytes: 758444
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_st_lp.fbx
+      sha256: 7881fa8934c1ba87ae4b21c08a8bddfb799a6afa8b67d8befa001fab8afa3d7a
+      bytes: 920556
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_st_lp.target.fbx
+      sha256: f90ce8caf70c7cc0bad36b7d95fb4f61b71a8495481fd3d07d5ef3812121c55c
+      bytes: 758508
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_st_rk.fbx
+      sha256: 31635322ed28c1448c22eaae4acbc86ffbc7e473cb105441158db52816fb1081
+      bytes: 980732
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_st_rk.target.fbx
+      sha256: d5c4a6fd09e2f09179f8700fc18e3f9069572a79799176db574bd52f61b51976
+      bytes: 758508
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_st_rp.fbx
+      sha256: 4327dc36b46436af6fcc068c4e4eaf30d2502ab99094c10d1adae3424cf0b472
+      bytes: 963244
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_st_rp.target.fbx
+      sha256: 528116196cfd740cc31879dc71a781c3c060567c4c406563e1fd1c4a74fc7a23
+      bytes: 758460
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_taunt.fbx
+      sha256: fe2db7c8340db8aa7c7a94626b77203fd74d22fb612d6a9eba604897e1c0e071
+      bytes: 1053628
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_throw.fbx
+      sha256: f85ac0525db52e3cc7dcce5582b00c33f56e41f19ac4bc0a726646abecbd0384
+      bytes: 982364
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_throw.target.fbx
+      sha256: dbc71dc7d4b93093c17cf1e94464347beb6ff1c6912ed1c19e35ef429539a39c
+      bytes: 758460
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
     - path: run/assets/clips/mia/mia_throw_break.fbx
-      sha256: 70e304aa249e7a75b3b01b4bd507d9a5169685001014de809e898e64c57254ef
+      sha256: e1c86847b9be532c28e69624afcf145433ecd0d4f691f95f7fbf3a4ca0dcc134
       bytes: 869372
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_throw_hit.fbx
+      sha256: 98e59c351f3c62e75b79af8c6393d750f3397bd8bc95293a2f9a526f472cfcc5
+      bytes: 1060076
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_thrown.fbx
+      sha256: 956b5593ce705c71a9a7844e351114f5457c42181c16013e43e789ddcd262395
+      bytes: 1052812
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_trip.fbx
+      sha256: 6628bb8009c65c5817aa86239e3579a38655b6a33f36b9dffe339bbdd8977b7a
+      bytes: 970316
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_turn.fbx
+      sha256: 3784bca828356529344cd45449ae82f9f33516fa927f8cb22c022956254e2c0b
+      bytes: 852332
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_wait.fbx
+      sha256: 6ebca2c30fc6b354e2591196d7866feac078f5d795f7b3e1db9777bd7a5db6bf
+      bytes: 1202956
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
     - path: run/assets/clips/mia/mia_walk_back.fbx
-      sha256: 5b87094f3f1e65c1bfa5b5f2fc18c8c63462f22d9efc21e56e5a8ab13f6e0922
-      bytes: 927628
+      sha256: eee02e069cbe2c6af16d6067e862021211a4de7e4e97519db7b449b431a90194
+      bytes: 927708
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
+      date: "2026-12-27"
     - path: run/assets/clips/mia/mia_walk_fwd.fbx
-      sha256: 163dfddad1741a9a7c89ebb4e2e4cd6100bf357e35e70ffa3b76c07427b21864
-      bytes: 927580
+      sha256: 9cbfd07bfee8043868c5c9d61de8029980b3d427426a480bf8389407aa6ea62f
+      bytes: 927692
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_wall.fbx
+      sha256: 533f045d6378be172012783093fd86839cb86feee8491a315c7e589ea2198e36
+      bytes: 941132
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_whiff_ds_rp.fbx
+      sha256: e207c377ba02b684366204d928469dac990a2a261a69407daa1544eb113b5c39
+      bytes: 898460
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_whiff_power.fbx
+      sha256: a680870b145ac0c2ae42a10dfe33afa25a384bf6348ff0aecfd38b458c351867
+      bytes: 970348
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_whiff_st_rk.fbx
+      sha256: 6d38a23d7de6a4474b4a5a0c446d4fb3f4ad320f042aa6d8fd9eca9555d4f6d2
+      bytes: 898428
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_whiff_st_rp.fbx
+      sha256: 2b3e035a70bf39051a304fa95b3298ecd349643323d3f7102fd81aa3c1912a2c
+      bytes: 886476
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
     - path: run/assets/clips/mia/mia_win.fbx
-      sha256: 5fe915ceb8f10db6d2f4e3703cded4e43b31dde307493d821bfe03c1b32b2068
+      sha256: d447c3562cd7c6a4b76976576484f014c9bafd403be2a80340bc54e5e8c65c76
       bytes: 1364172
       tool: blender 5.3.1
       source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_win_b.fbx
+      sha256: 1d1847f132217704fcbd2eda77c0b0f93948a75be0ce3f77a5d84b49ec9e8338
+      bytes: 1353612
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_wu_lk.fbx
+      sha256: 78ce3cb8fae3c25b34ae0786eda6605a4d78e892405344fe86c94b792392bf51
+      bytes: 953836
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_wu_lk.target.fbx
+      sha256: db3d41130f52cd39b5cee488dcad21fcf3e92a56d2415ab313a6149a0e1c660e
+      bytes: 758412
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_wu_rk.fbx
+      sha256: 6f0f2e6bd9b359a4d37472540f927a96d2504025481ed6b0b6da2e2ce151405b
+      bytes: 998892
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_wu_rk.target.fbx
+      sha256: 470ee005162cce8b70388a9b586557b0c0d01da6dbe7ce46cda7fb72d2940b38
+      bytes: 758364
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_wu_rp.fbx
+      sha256: dd32308871e3b4ec3564b5db877959a913c43eb4e73196781b90a8884eab2aea
+      bytes: 1000684
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
+    - path: run/assets/clips/mia/mia_wu_rp.target.fbx
+      sha256: 92d8c031ecd6da2dd87d06a590032107a70b6f944b2c852a4d4664c2d233728d
+      bytes: 758508
+      tool: blender 5.3.1
+      source: Tools/pipeline/build_clips.py, Tools/pipeline/poses/mia/, Data/moves/mia/
+      licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Pohyb (agent)
+      date: "2026-12-27"
     - path: run/assets/l40s/cutouts/bestie_anime_carapace.png
       sha256: 5743ab90960497a03f64858cc1178291dad8df36e627f85b81a18a5708b69963
       bytes: 525922
@@ -1291,21 +2515,21 @@ assets:
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/sheets/bestie_mesh/bestie_contact.png
-      sha256: 0c385ff16c867359b94a67421d5e04f3b78ecf24c76c96ff439274d6ba139a6e
-      bytes: 19547211
+      sha256: afe51714894f4c79ec991c72009a8353a2d26837f6edf5208166b357c15d65ed
+      bytes: 56034835
       tool: blender 5.3.1
       source: Tools/pipeline/render_sheets.py (Workbench), mesh run/assets/mesh/bestie/bestie_mesh.fbx
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
+      date: "2026-12-27"
     - path: run/assets/sheets/bestie_mesh/bestie_silhouettes.png
-      sha256: 38b8fe509222e28b93f4ba4650e9d549e13c613669953c7208eef79ae8ff712a
-      bytes: 1080426
+      sha256: f0c99f4f4ace887b64637891fb7b2b77825c5a37cdbad21fafc09d512d3bd8c4
+      bytes: 5698338
       tool: blender 5.3.1
       source: Tools/pipeline/render_sheets.py (Workbench), mesh run/assets/mesh/bestie/bestie_mesh.fbx
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
+      date: "2026-12-27"
     - path: run/assets/sheets/mia/mia_contact.png
       sha256: 97603fc1510ffccb9dd018adf46be55970b34e43015579e8a660c663f7b898db
       bytes: 20973192
@@ -1323,18 +2547,18 @@ assets:
       by: Pohyb (agent)
       date: "2026-12-26"
     - path: run/assets/sheets/mia_mesh/mia_contact.png
-      sha256: 7ccbfe1171d97e7b2adc2bebf81242763ab994f1ed4923931f0c6b2ff29d338f
-      bytes: 21280290
+      sha256: 1d2c365b2907082acf58243d006d53aad8a5cc30a318929898104b0fd8a5ce5d
+      bytes: 59821972
       tool: blender 5.3.1
       source: Tools/pipeline/render_sheets.py (Workbench), mesh run/assets/mesh/mia/mia_mesh.fbx
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
+      date: "2026-12-27"
     - path: run/assets/sheets/mia_mesh/mia_silhouettes.png
-      sha256: 2ff320155e36944101385b23e04fa402bf372329c3c70f4949d48777e7f07530
-      bytes: 1086828
+      sha256: ac5ffe45e7c1e36b5324b85cb44f4a1e6f732c62c2b1f97315a582d990304b94
+      bytes: 5706977
       tool: blender 5.3.1
       source: Tools/pipeline/render_sheets.py (Workbench), mesh run/assets/mesh/mia/mia_mesh.fbx
       licence: own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
       by: Pohyb (agent)
-      date: "2026-12-26"
+      date: "2026-12-27"

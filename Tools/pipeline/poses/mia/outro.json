@@ -1,0 +1,197 @@
+{
+ "clip": "mia_outro",
+ "about": "Outro after the match: she lowers her guard, bows to the opponent, straightens and raises a hand in a short wave.",
+ "frames": 150,
+ "keys": [
+  {
+   "at": "start",
+   "pose": "guard"
+  },
+  {
+   "at": 20,
+   "pose": "relaxed"
+  },
+  {
+   "at": 45,
+   "pose": "relaxed",
+   "pelvis_mm": [
+    0,
+    40,
+    -25
+   ],
+   "bones": {
+    "pelvis": [
+     10,
+     -15,
+     0
+    ],
+    "spine_02": [
+     12,
+     0,
+     0
+    ],
+    "spine_04": [
+     10,
+     0,
+     0
+    ],
+    "neck_01": [
+     10,
+     5,
+     0
+    ],
+    "head": [
+     15,
+     10,
+     0
+    ],
+    "upperarm_l": [
+     -75,
+     0,
+     -12
+    ],
+    "upperarm_r": [
+     -75,
+     0,
+     12
+    ]
+   }
+  },
+  {
+   "at": 65,
+   "pose": "relaxed",
+   "pelvis_mm": [
+    0,
+    40,
+    -25
+   ],
+   "bones": {
+    "pelvis": [
+     10,
+     -15,
+     0
+    ],
+    "spine_02": [
+     12,
+     0,
+     0
+    ],
+    "spine_04": [
+     10,
+     0,
+     0
+    ],
+    "neck_01": [
+     10,
+     5,
+     0
+    ],
+    "head": [
+     15,
+     10,
+     0
+    ],
+    "upperarm_l": [
+     -75,
+     0,
+     -12
+    ],
+    "upperarm_r": [
+     -75,
+     0,
+     12
+    ]
+   }
+  },
+  {
+   "at": 85,
+   "pose": "relaxed"
+  },
+  {
+   "at": 100,
+   "pose": "relaxed",
+   "bones": {
+    "clavicle_r": [
+     0,
+     0,
+     20
+    ],
+    "upperarm_r": [
+     40,
+     0,
+     30
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     60
+    ],
+    "hand_r": [
+     0,
+     0,
+     20
+    ]
+   }
+  },
+  {
+   "at": 110,
+   "pose": "relaxed",
+   "bones": {
+    "clavicle_r": [
+     0,
+     0,
+     20
+    ],
+    "upperarm_r": [
+     40,
+     0,
+     30
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     60
+    ],
+    "hand_r": [
+     0,
+     0,
+     -25
+    ]
+   }
+  },
+  {
+   "at": 120,
+   "pose": "relaxed",
+   "bones": {
+    "clavicle_r": [
+     0,
+     0,
+     20
+    ],
+    "upperarm_r": [
+     40,
+     0,
+     30
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     60
+    ],
+    "hand_r": [
+     0,
+     0,
+     20
+    ]
+   }
+  },
+  {
+   "at": 135,
+   "pose": "relaxed"
+  },
+  {
+   "at": "end",
+   "pose": "relaxed"
+  }
+ ]
+}

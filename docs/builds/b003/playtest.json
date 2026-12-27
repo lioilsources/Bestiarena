@@ -1,0 +1,176 @@
+{
+  "rubric": "playtest",
+  "prompt_version": "play-1",
+  "judge": "claude-opus-5-5",
+  "build": "b003",
+  "minutes_played": 36,
+  "matches": { "played": 19, "won": 3 },
+  "fun": { "score": 2, "why": "Údery, hody a arény působí dobře, ale lehký počítač jde porazit jen opakovaným hodem a od střední obtížnosti mě počítač rozdrtil v každém zápase, takže další zápas mě moc neláká." },
+  "defects": [
+    {
+      "id": "b003-01",
+      "category": "input",
+      "severity": "major",
+      "title": "Film nejde pozastavit ani opustit",
+      "steps": "Titul → Film (Enter). Během přehrávání postupně Esc, Enter, P, Backspace, mezerník, U.",
+      "expected": "Esc nebo P otevře pauzu nebo vrátí na titul jako v jiných režimech.",
+      "actual": "Žádná klávesa nic neudělá, film běží dál asi 2 minuty (7600 snímků), až do výsledků. Esc na výsledcích filmu také nereaguje.",
+      "repro_input": "run/builds/b003/playtest/b003-01.input.txt",
+      "shot": "run/builds/b003/playtest/b003-01.png"
+    },
+    {
+      "id": "b003-02",
+      "category": "ai",
+      "severity": "major",
+      "title": "Lehký počítač vykryje skoro všechny údery, ale proti hodům je bezbranný",
+      "steps": "Versus CPU, Mia proti Bestii, CPU easy, Quarantine Dome. Hrát jen přiblížení + U+J (hod) + I dokola.",
+      "expected": "Lehká obtížnost jde porazit běžnými údery a jeden opakovaný tah nevyhrává sám.",
+      "actual": "Mačkání LP prohrálo 0:2 (dvakrát), mix úderů a kopů 0:2 (44 ze 60 úderů vykryto). Opakovaný hod vyhrál 2:0 a počítač se z 21 hodů dostal jen jednou.",
+      "repro_input": "run/builds/b003/playtest/b003-02.input.txt",
+      "shot": "run/builds/b003/playtest/b003-02.png"
+    },
+    {
+      "id": "b003-03",
+      "category": "ui",
+      "severity": "major",
+      "title": "Na výsledkové obrazovce zakrývá menu a statistiky model vítěze",
+      "steps": "Dohrát libovolný zápas Versus CPU a počkat na výsledky (Rematch / Character select / Title).",
+      "expected": "Tabulka a volby čitelné na klidném pozadí.",
+      "actual": "Kamera je těsně u vítěze (u Bestie zezadu, ocas přes text), tělo leží přes tabulku statistik i přes volby menu. Viděno po každém zápase.",
+      "repro_input": "run/builds/b003/playtest/b003-03.input.txt",
+      "shot": "run/builds/b003/playtest/b003-03.png"
+    },
+    {
+      "id": "b003-04",
+      "category": "ui",
+      "severity": "major",
+      "title": "Ve stejném souboji (Mia proti Mie, Bestie proti Bestii) nejdou bojovníci rozlišit",
+      "steps": "Ladder s Miou; 2. zápas je Mia proti Mie (Skyline Pad). Totéž ve Versus CPU s P1 Bestie proti Bestii.",
+      "expected": "Druhá kopie postavy má jinou barvu nebo značku.",
+      "actual": "Obě postavy mají stejné barvy, v pohybu nejde poznat, kterou hraju.",
+      "repro_input": "run/builds/b003/playtest/b003-04.input.txt",
+      "shot": "run/builds/b003/playtest/b003-04.png"
+    },
+    {
+      "id": "b003-05",
+      "category": "ui",
+      "severity": "minor",
+      "title": "Stránka vítěze ořízne hlavu a přes horní pruh prosvítá HUD",
+      "steps": "Versus CPU (medium, Silverroot Court), prohrát zápas, sledovat stránku „BESTIE WINS“.",
+      "expected": "Vítěz celý v záběru, HUD skrytý.",
+      "actual": "Hlava a rohy Bestie zasahují do horního černého pruhu, za pruhem jsou vidět lišty zdraví a čísla; v popředí rozmazaná končetina poraženého.",
+      "repro_input": "run/builds/b003/playtest/b003-05.input.txt",
+      "shot": "run/builds/b003/playtest/b003-05.png"
+    },
+    {
+      "id": "b003-06",
+      "category": "camera",
+      "severity": "minor",
+      "title": "U okraje arény zakryjí bojovníky přední bariéry",
+      "steps": "Versus CPU easy, Quarantine Dome, držet jen A (couvání) a obíhat okraj arény.",
+      "expected": "Nohy a spodek bojovníků vidět.",
+      "actual": "Žluté bariéry v popředí zakrývají nohy obou bojovníků po dlouhé části kola.",
+      "repro_input": "run/builds/b003/playtest/b003-06.input.txt",
+      "shot": "run/builds/b003/playtest/b003-06.png"
+    },
+    {
+      "id": "b003-07",
+      "category": "ai",
+      "severity": "minor",
+      "title": "Když hráč jen couvá, lehký počítač skoro 50 s nezaútočí",
+      "steps": "Versus CPU easy, od začátku kola držet jen A.",
+      "expected": "Počítač ustupujícího hráče dožene a trestá.",
+      "actual": "Po prvním zásahu v 7. s Mia obíhá arénu a počítač jde za ní bez útoku až do konce času (kolo končí časem 158:158 HP).",
+      "repro_input": "run/builds/b003/playtest/b003-07.input.txt",
+      "shot": "run/builds/b003/playtest/b003-07.png"
+    },
+    {
+      "id": "b003-08",
+      "category": "ai",
+      "severity": "minor",
+      "title": "Velký skok mezi lehkou a střední obtížností",
+      "steps": "Versus CPU medium, Mia proti Bestii, stejný styl jako u b003-02 (přiblížit, hod, úder).",
+      "expected": "Střední obtížnost je o stupeň těžší než lehká.",
+      "actual": "Střední vyhrála 3 zápasy 2:0, první kolo KO za 15 s a Bestie bez ztráty zdraví. Druhý zápas v Ladderu (střední) jsem nepřešel ani na 3 pokusy.",
+      "repro_input": "run/builds/b003/playtest/b003-08.input.txt",
+      "shot": "run/builds/b003/playtest/b003-08.png"
+    },
+    {
+      "id": "b003-09",
+      "category": "ui",
+      "severity": "minor",
+      "title": "V nastavení se „Back“ překrývá s textem o ukládání",
+      "steps": "Titul → Settings.",
+      "expected": "Řádek Back čitelný samostatně.",
+      "actual": "Pod „Back“ je natěsno text „Saved to Saved/Bestia/settings.json when you leave“, oba se překrývají; hráč vidí interní cestu k souboru.",
+      "repro_input": "run/builds/b003/playtest/b003-09.input.txt",
+      "shot": "run/builds/b003/playtest/b003-09.png"
+    },
+    {
+      "id": "b003-10",
+      "category": "ui",
+      "severity": "minor",
+      "title": "Text menu leží přímo přes bojovníky v pozadí",
+      "steps": "Titul (stejně Settings a Keys).",
+      "expected": "Položky menu na klidném nebo podloženém pozadí.",
+      "actual": "Bílý text položek je přes postavy a spáry Bestie, některé položky (Film, Demo, Move list) jsou špatně čitelné.",
+      "repro_input": "run/builds/b003/playtest/b003-10.input.txt",
+      "shot": "run/builds/b003/playtest/b003-10.png"
+    },
+    {
+      "id": "b003-11",
+      "category": "ui",
+      "severity": "minor",
+      "title": "Drobný text v HUD a nápovědách",
+      "steps": "Training (nebo libovolný zápas), okno 1280×800.",
+      "expected": "Jména, čísla zdraví, frame data a nápověda čitelné.",
+      "actual": "Jména s HP pod lištami, frame data vlevo, řádek tréninku dole i nápověda na výběru postavy mají asi 7 px a skoro nejdou přečíst.",
+      "repro_input": "run/builds/b003/playtest/b003-11.input.txt",
+      "shot": "run/builds/b003/playtest/b003-11.png"
+    },
+    {
+      "id": "b003-12",
+      "category": "ui",
+      "severity": "minor",
+      "title": "Na výběru postavy je druhá postava useknutá a spáry Bestie zakrývají obraz",
+      "steps": "Titul → Versus CPU.",
+      "expected": "Oba vybraní bojovníci celí v záběru.",
+      "actual": "Soupeř je useknutý u pravého okraje, dlouhé spáry Bestie zasahují přes polovinu obrazu.",
+      "repro_input": "run/builds/b003/playtest/b003-12.input.txt",
+      "shot": "run/builds/b003/playtest/b003-12.png"
+    },
+    {
+      "id": "b003-13",
+      "category": "ui",
+      "severity": "minor",
+      "title": "V galerii klipů zakrývá předváděnou postavu panel seznamu",
+      "steps": "Titul → Move list → Enter (Clip gallery), procházet klipy.",
+      "expected": "Postava předvádějící klip je celá vidět.",
+      "actual": "Tmavý panel seznamu zakrývá levou polovinu postavy, nohy jsou mimo záběr a vpravo do obrazu zasahují spáry Bestie.",
+      "repro_input": "run/builds/b003/playtest/b003-13.input.txt",
+      "shot": "run/builds/b003/playtest/b003-13.png"
+    },
+    {
+      "id": "b003-14",
+      "category": "ui",
+      "severity": "minor",
+      "title": "Hláška THROW BREAK se ukáže třikrát naráz",
+      "steps": "Titul → Demo, sledovat první únik z hodu (kolem 25. s).",
+      "expected": "Jedna hláška.",
+      "actual": "„THROW BREAK“ uprostřed a zároveň v rámečku vlevo i vpravo, texty se překrývají s bojovníky.",
+      "repro_input": "run/builds/b003/playtest/b003-14.input.txt",
+      "shot": "run/builds/b003/playtest/b003-14.png"
+    },
+    {
+      "id": "b003-15",
+      "category": "input",
+      "severity": "minor",
+      "title": "Esc na výsledkové obrazovce nereaguje",
+      "steps": "Dohrát zápas (zde Film do konce), na výsledcích stisknout Esc.",
+      "expected": "Esc vrátí zpět (podle nápovědy menu: Esc = back).",
+      "actual": "Nic se nestane, zůstane obrazovka výsledků.",
+      "repro_input": "run/builds/b003/playtest/b003-15.input.txt",
+      "shot": "run/builds/b003/playtest/b003-15.png"
+    }
+  ]
+}

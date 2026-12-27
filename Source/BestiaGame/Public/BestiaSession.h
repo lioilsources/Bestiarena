@@ -172,6 +172,9 @@ protected:
 	/** Fighters with a mesh (M4); a fighter without one keeps its capsule puppet. */
 	UPROPERTY(Transient)
 	TArray<TObjectPtr<USkeletalMeshComponent>> Bodies;
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UMaterialInstanceDynamic>> RimMids; // M_Rim per side for mirror matches
+	bool bRimOn[2] = {false, false};
 	/** Hit sparks and flashes: per kind (hit, counter, block) a stretched cube and a sphere, unlit and glowing. */
 	UPROPERTY(Transient)
 	TArray<TObjectPtr<UInstancedStaticMeshComponent>> SparkMeshes;

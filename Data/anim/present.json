@@ -18,7 +18,7 @@
   },
   "trails": { "frames": 9, "mia": [0.3, 1.6, 4.0], "bestie": [4.0, 0.6, 2.4] },
   "camera": {
-    "throw_dist": 360, "big_dist": 300, "ko_dist": 330, "win_dist": 280, "intro_dist": 260,
+    "throw_dist": 360, "big_dist": 300, "ko_dist": 330, "win_dist": 400, "intro_dist": 260,
     "ko_replay_frames": 42, "ko_slowmo": 3, "blend_frames": 12
   },
   "big_moves": ["mia.st_rk", "bestie.maul"],

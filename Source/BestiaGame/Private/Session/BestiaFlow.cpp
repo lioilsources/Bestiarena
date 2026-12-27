@@ -38,6 +38,11 @@ namespace
 
 	void HudText(UCanvas* C, const FString& S, float X, float Y, float Scale, const FLinearColor& Color, float Align = 0.f, UFont* Font = nullptr)
 	{
+		// the medium font is small: at 720p its lines were about 7 px high (b003-11), so it never goes below 15 px
+		if (Font && Font != GEngine->GetLargeFont())
+		{
+			Scale = FMath::Max(Scale * 1.35f, 15.f / FMath::Max(1.f, static_cast<float>(Font->GetMaxCharHeight())));
+		}
 		Font = Font ? Font : GEngine->GetLargeFont();
 		float W = 0, H = 0;
 		C->TextSize(Font, S, W, H, Scale, Scale);
@@ -412,6 +417,12 @@ void ABestiaSession::TickMenus()
 		}
 		const bool bLadder = Mode == EBestiaMode::Ladder;
 		Nav(bLadder ? 2 : 3);
+		if (MenuIn.Back && ResultFrames > ResultHoldFrames)
+		{
+			SetPhase(EBestiaPhase::Title); // Esc leaves the results (b003-15)
+			MenuIndex = 0;
+			break;
+		}
 		if (Ok && ResultFrames > ResultHoldFrames)
 		{
 			if (bLadder)
@@ -775,6 +786,8 @@ void ABestiaSession::DrawMenu(UCanvas* C, float S, const FString& Title, const T
 	HudBox(C, 0, 0, W, H, FLinearColor(0, 0, 0, 0.45f));
 	HudText(C, Title, W * 0.5f, H * 0.14f, 2.6f * S, FLinearColor(0.95f, 0.95f, 0.95f), 0.5f);
 	const float Step = Items.Num() > 7 ? 40.f : 46.f;
+	// a dark panel behind the items: the fighters behind the menu must not cut through the text (b003-10)
+	HudBox(C, W * 0.32f, H * 0.30f - 10.f * S, W * 0.36f, Items.Num() * Step * S + 16.f * S, FLinearColor(0.02f, 0.02f, 0.03f, 0.82f));
 	for (int32 K = 0; K < Items.Num(); ++K)
 	{
 		const bool bSel = K == Selected;
@@ -787,7 +800,9 @@ void ABestiaSession::DrawMenu(UCanvas* C, float S, const FString& Title, const T
 		Footer.ParseIntoArrayLines(Lines);
 		for (int32 K = 0; K < Lines.Num(); ++K)
 		{
-			HudText(C, Lines[K], W * 0.5f, H * 0.76f + K * 28.f * S, 1.0f * S, FLinearColor(0.85f, 0.85f, 0.85f), 0.5f, GEngine->GetMediumFont());
+			// below the last item, never on it (b003-09)
+			const float FootY = FMath::Max(H * 0.76f, H * 0.30f + Items.Num() * Step * S + 24.f * S);
+			HudText(C, Lines[K], W * 0.5f, FootY + K * 28.f * S, 1.0f * S, FLinearColor(0.85f, 0.85f, 0.85f), 0.5f, GEngine->GetMediumFont());
 		}
 	}
 }
@@ -842,7 +857,8 @@ void ABestiaSession::DrawHud(UCanvas* C)
 	}
 	if (Phase == EBestiaPhase::Fight || Phase == EBestiaPhase::Winner || Phase == EBestiaPhase::Result)
 	{
-		if (!bHideHud && Shot != EBestiaShot::Intro)
+		// no fight HUD on the winner page: it showed through the letterbox (b003-05)
+		if (!bHideHud && Shot != EBestiaShot::Intro && Phase != EBestiaPhase::Winner)
 		{
 			DrawFightHud(C, S);
 		}
@@ -858,8 +874,8 @@ void ABestiaSession::DrawScreen(UCanvas* C, float S)
 	UFont* Medium = GEngine->GetMediumFont();
 	auto Code = [&](int32 Def) { return FighterName(Def).ToUpper(); };
 	auto Letterbox = [&]() {
-		HudBox(C, 0, 0, W, H * 0.1f, FLinearColor(0, 0, 0, 0.92f));
-		HudBox(C, 0, H * 0.9f, W, H * 0.1f, FLinearColor(0, 0, 0, 0.92f));
+		HudBox(C, 0, 0, W, H * 0.1f, FLinearColor(0, 0, 0, 1.f));
+		HudBox(C, 0, H * 0.9f, W, H * 0.1f, FLinearColor(0, 0, 0, 1.f));
 	};
 	switch (Phase)
 	{
@@ -992,7 +1008,9 @@ void ABestiaSession::DrawScreen(UCanvas* C, float S)
 	case EBestiaPhase::Result:
 	{
 		const MatchState& M = Match.State;
-		HudBox(C, W * 0.15f, H * 0.12f, W * 0.7f, H * 0.42f, FLinearColor(0, 0, 0, 0.6f));
+		// opaque panels: the winner model must not show through the stats and the menu (b003-03)
+		HudBox(C, W * 0.15f, H * 0.12f, W * 0.7f, H * 0.42f, FLinearColor(0.02f, 0.02f, 0.03f, 0.92f));
+		HudBox(C, W * 0.3f, H * 0.57f, W * 0.4f, H * 0.33f, FLinearColor(0.02f, 0.02f, 0.03f, 0.92f));
 		HudText(C, Message, W * 0.5f, H * 0.14f, 2.2f * S, FLinearColor(1.f, 0.85f, 0.4f), 0.5f);
 		static const TCHAR* const Labels[] = {TEXT("rounds won"), TEXT("hits"), TEXT("blocked"), TEXT("counters"), TEXT("launches"), TEXT("throws"), TEXT("best combo")};
 		for (int32 R = 0; R < 7; ++R)
@@ -1083,7 +1101,7 @@ void ABestiaSession::DrawScreen(UCanvas* C, float S)
 		{
 			Items.Add(Vals[K].IsEmpty() ? FString(Names[K]) : FString::Printf(TEXT("%s:  < %s >"), Names[K], *Vals[K]));
 		}
-		DrawMenu(C, S, TEXT("SETTINGS"), Items, SettingsIndex, TEXT("Saved to Saved/Bestia/settings.json when you leave"));
+		DrawMenu(C, S, TEXT("SETTINGS"), Items, SettingsIndex, TEXT("Settings are kept when you leave this page"));
 		return;
 	}
 	case EBestiaPhase::Keys:
@@ -1135,7 +1153,7 @@ void ABestiaSession::DrawFightHud(UCanvas* C, float S)
 			HudBox(C, I == 0 ? GX + GW - GW * GFrac : GX, GY, GW * GFrac, GH, GCol);
 		}
 		const FString Name = FString(UTF8_TO_TCHAR(D.fighters[F.def].code)).ToUpper() + FString::Printf(TEXT("  %d"), F.health);
-		HudText(C, Name, I == 0 ? X : X + BarW, Top + BarH + 6 * S, 0.9f * S, FLinearColor::White, I == 0 ? 0.f : 1.f);
+		HudText(C, Name, I == 0 ? X : X + BarW, Top + BarH + 12 * S, 1.1f * S, FLinearColor::White, I == 0 ? 0.f : 1.f);
 		for (int32 K = 0; K < WINS_NEEDED; ++K)
 		{
 			const float PX = I == 0 ? X + BarW - (K + 1) * 26.f * S : X + K * 26.f * S + 6 * S;

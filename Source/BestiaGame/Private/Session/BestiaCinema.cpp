@@ -151,6 +151,17 @@ void ABestiaSession::LoadPresentation()
 	Reverb = NewObject<UReverbEffect>(this);
 	// trails: one glowing beam set per fighter
 	UMaterialInterface* Glow = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Materials/M_Glow.M_Glow"));
+	// rim overlays for mirror matches (b003-04)
+	if (UMaterialInterface* Rim = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Materials/M_Rim.M_Rim")))
+	{
+		RimMids.Reset();
+		for (int32 I = 0; I < 2; ++I)
+		{
+			UMaterialInstanceDynamic* Mid = UMaterialInstanceDynamic::Create(Rim, this);
+			Mid->SetVectorParameterValue(TEXT("Color"), I == 0 ? FLinearColor(0.25f, 0.65f, 1.f) * 3.f : FLinearColor(1.f, 0.45f, 0.1f) * 3.f);
+			RimMids.Add(Mid);
+		}
+	}
 	for (int32 I = 0; I < 2; ++I)
 	{
 		UMaterialInstanceDynamic* Mid = UMaterialInstanceDynamic::Create(Glow ? Glow : ShapeMaterial.Get(), this);
@@ -460,9 +471,9 @@ void ABestiaSession::PresentEvents(const MatchState& Before)
 				PlayLine(TEXT("ui/chain_tone"), 0.45f * Settings.Sfx, FMath::Min(1.f + 0.09f * (F.combo_hits - 1), 2.2f));
 			}
 		}
-		else if (F.event == EV_BREAK)
+		else if (F.event == EV_BREAK && (I == 0 || S.f[0].event != EV_BREAK))
 		{
-			Callout(TEXT("break"), I);
+			Callout(TEXT("break"), I); // both fighters get the event: one callout (b003-14)
 		}
 		else if (F.event == EV_WALL)
 		{
@@ -577,9 +588,32 @@ void ABestiaSession::ShotCamera(EBestiaShot S, const MatchState& St, FVector& Po
 		Pos = Look + (Perp * FMath::Cos(A) + Axis * FMath::Sin(A)) * Present.KoDist + FVector(0, 0, -10.f);
 		break;
 	}
+	case EBestiaShot::Select:
+		if (Phase == EBestiaPhase::Select || Phase == EBestiaPhase::Versus || Phase == EBestiaPhase::LadderMap)
+		{
+			// both fighters in the frame, whole bodies, claws included (b003-12)
+			const FVector Mid = (Me + Other) * 0.5;
+			const FVector Axis = (Other - Me).GetSafeNormal2D();
+			const FVector Perp = FVector::CrossProduct(FVector::UpVector, Axis) * (CamSide.Dot(FVector::CrossProduct(FVector::UpVector, Axis)) >= 0 ? 1.f : -1.f);
+			const float Sep = static_cast<float>(FVector::Dist2D(Me, Other));
+			Look = Mid + FVector(0, 0, 105.f);
+			Pos = Look + Perp * FMath::Max(560.f, Sep * 1.5f + 220.f) + FVector(0, 0, 40.f);
+			break;
+		}
+		if (Phase == EBestiaPhase::MoveList)
+		{
+			// one fighter, shown right of the list panel on the left (b003-13)
+			const float A = FMath::DegreesToRadians(25.f);
+			const FVector Dir = (Fwd * FMath::Cos(A) + Side * FMath::Sin(A)).GetSafeNormal();
+			const float Dist = 520.f;
+			const FVector Right = FVector::CrossProduct(FVector::UpVector, -Dir).GetSafeNormal();
+			Look = Me + FVector(0, 0, 100.f) - Right * (Dist * 0.32f);
+			Pos = Look + Dir * Dist + FVector(0, 0, 30.f);
+			break;
+		}
+		[[fallthrough]];
 	case EBestiaShot::Winner:
 	case EBestiaShot::Ending:
-	case EBestiaShot::Select:
 	{
 		const float Dist = S == EBestiaShot::Winner ? Present.WinDist : (S == EBestiaShot::Select ? Present.IntroDist + 180.f : Present.WinDist + 80.f);
 		const float A = FMath::DegreesToRadians((S == EBestiaShot::Select ? 25.f : 35.f) - (S == EBestiaShot::Select ? 0.f : 0.12f * T));
@@ -723,7 +757,7 @@ void ABestiaSession::PoseForScreen()
 	case EBestiaPhase::Versus:
 	case EBestiaPhase::LadderMap:
 		Loop(0, TEXT("select"), PhaseFrames);
-		Loop(1, TEXT("select_2"), PhaseFrames);
+		Loop(1, TEXT("select_b"), PhaseFrames);
 		break;
 	case EBestiaPhase::Arena:
 		Loop(0, TEXT("wait"), PhaseFrames);
@@ -745,9 +779,23 @@ void ABestiaSession::PoseForScreen()
 		Loop(1, TEXT("idle"), PhaseFrames);
 		break;
 	case EBestiaPhase::Ending:
-		Loop(0, TEXT("win"), PhaseFrames);
-		Loop(1, TEXT("taunt"), PhaseFrames);
+		Loop(0, (PhaseFrames / 240) % 2 == 0 ? TEXT("win_b") : TEXT("taunt"), PhaseFrames);
+		Loop(1, TEXT("lose"), PhaseFrames, false);
 		break;
+	case EBestiaPhase::Winner:
+	{
+		// the M5a presentation clips: the winner's second win pose, the loser's defeat
+		const int32 Wn = FMath::Clamp(Match.State.winner, 0, 1);
+		if (Match.State.winner >= 0 && Match.State.winner < 2)
+		{
+			Loop(Wn, TEXT("win_b"), PhaseFrames, false);
+			if (Match.State.f[1 - Wn].health > 0)
+			{
+				Loop(1 - Wn, TEXT("lose"), PhaseFrames, false); // a knocked-out loser stays down
+			}
+		}
+		break;
+	}
 	default:
 		break;
 	}

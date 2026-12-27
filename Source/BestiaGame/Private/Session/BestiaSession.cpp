@@ -920,7 +920,7 @@ void ABestiaSession::TickFight(float DeltaSeconds)
 {
 	FBestiaInput* In = FBestiaInput::Get();
 	const bool bPausePress = (In && In->PressedAny(EBestiaAction::Pause)) || (bAutopilot && MenuIn.Back && !bPaused);
-	if (bPausePress && Mode != EBestiaMode::Film)
+	if (bPausePress) // film too: pause, replay or leave it (b003-01)
 	{
 		bPaused = !bPaused;
 		MenuIndex = 0;
@@ -948,8 +948,8 @@ void ABestiaSession::TickFight(float DeltaSeconds)
 			switch (MenuIndex)
 			{
 			case 0: break;
-			case 1: StartFight(Mode == EBestiaMode::Replay ? EBestiaMode::Demo : Mode); break;
-			case 2: SetPhase(Mode == EBestiaMode::Ladder ? EBestiaPhase::Title : EBestiaPhase::Select); MenuIndex = 0; break;
+			case 1: if (Mode == EBestiaMode::Film) { StartFilm(); } else { StartFight(Mode == EBestiaMode::Replay ? EBestiaMode::Demo : Mode); } break;
+			case 2: SetPhase(Mode == EBestiaMode::Ladder || Mode == EBestiaMode::Film ? EBestiaPhase::Title : EBestiaPhase::Select); MenuIndex = 0; break;
 			default: SetPhase(EBestiaPhase::Title); MenuIndex = 0; break;
 			}
 		}
@@ -1184,11 +1184,7 @@ void ABestiaSession::StepOnce()
 			Message = TEXT("COUNTER");
 			MessageFrames = 30;
 		}
-		else if (F.event == EV_BREAK)
-		{
-			Message = TEXT("THROW BREAK");
-			MessageFrames = 40;
-		}
+		// a throw break is told once, by the callout (b003-14)
 		if (F.event == EV_HIT || F.event == EV_BLOCK || F.event == EV_COUNTER)
 		{
 			PendingAdvantage = I;
@@ -1327,9 +1323,21 @@ void ABestiaSession::UpdatePuppets()
 	{
 		const int32 Def = St.f[I].def;
 		const bool bMesh = HasMesh(I);
+		// the move list and its clip gallery show one fighter (b003-13)
+		const bool bHidden = Phase == EBestiaPhase::MoveList && I == 1;
 		if (Bodies.IsValidIndex(I))
 		{
-			Bodies[I]->SetVisibility(bMesh);
+			Bodies[I]->SetVisibility(bMesh && !bHidden);
+			// two copies of one fighter: a coloured rim per side, P1 blue, P2 orange (b003-04)
+			const bool bMirror = St.f[0].def == St.f[1].def && Phase != EBestiaPhase::MoveList;
+			if (RimMids.IsValidIndex(I) && RimMids[I])
+			{
+				if (bMirror != bRimOn[I])
+				{
+					Bodies[I]->SetOverlayMaterial(bMirror ? RimMids[I].Get() : nullptr);
+					bRimOn[I] = bMirror;
+				}
+			}
 		}
 		Cylinders[I]->SetVisibility(!bMesh);
 		Spheres[I]->SetVisibility(!bMesh);

@@ -21,6 +21,7 @@
 #include "Materials/MaterialExpressionTextureSampleParameter2D.h"
 #include "Materials/MaterialExpressionTextureCoordinate.h"
 #include "Materials/MaterialExpressionMultiply.h"
+#include "Materials/MaterialExpressionFresnel.h"
 #include "Materials/MaterialExpressionAppendVector.h"
 #include "Materials/MaterialExpressionComponentMask.h"
 #include "Engine/Texture2D.h"
@@ -215,6 +216,41 @@ namespace
 		return M;
 	}
 
+	/** M_Rim: translucent unlit fresnel rim in Color, the overlay that tells two copies of one fighter apart (b003-04). */
+	UMaterial* RimMaterial(bool& bOk)
+	{
+		const TCHAR* Name = TEXT("M_Rim");
+		UPackage* Package = CreatePackage(*(FString(TEXT("/Game/Materials/")) + Name));
+		Package->MarkAsFullyLoaded();
+		UMaterial* M = NewObject<UMaterial>(Package, Name, RF_Public | RF_Standalone);
+		UMaterialEditorOnlyData* Ed = M->GetEditorOnlyData();
+		auto Add = [M](UMaterialExpression* E) { M->GetExpressionCollection().AddExpression(E); return E; };
+		M->SetShadingModel(MSM_Unlit);
+		M->BlendMode = BLEND_Translucent;
+		UMaterialExpressionFresnel* Fr = NewObject<UMaterialExpressionFresnel>(M);
+		Fr->Exponent = 2.5f;
+		Add(Fr);
+		UMaterialExpressionVectorParameter* Col = NewObject<UMaterialExpressionVectorParameter>(M);
+		Col->ParameterName = TEXT("Color");
+		Col->DefaultValue = FLinearColor(0.2f, 0.6f, 1.f);
+		Add(Col);
+		UMaterialExpressionMultiply* E = NewObject<UMaterialExpressionMultiply>(M);
+		E->A.Expression = Col;
+		E->B.Expression = Fr;
+		Ed->EmissiveColor.Expression = Add(E);
+		UMaterialExpressionScalarParameter* Op = NewObject<UMaterialExpressionScalarParameter>(M);
+		Op->ParameterName = TEXT("Opacity");
+		Op->DefaultValue = 0.85f;
+		Add(Op);
+		UMaterialExpressionMultiply* O = NewObject<UMaterialExpressionMultiply>(M);
+		O->A.Expression = Op;
+		O->B.Expression = Fr;
+		Ed->Opacity.Expression = Add(O);
+		M->PostEditChange();
+		bOk &= SavePackageFile(Package, M, FPackageName::GetAssetPackageExtension());
+		return M;
+	}
+
 	UMaterialInterface* TexInst(UMaterial* Parent, const TCHAR* Name, const FLinearColor& Color, float Roughness, float Metallic, const FLinearColor& Tile, bool& bOk)
 	{
 		const FString PackageName = FString(TEXT("/Game/Materials/")) + Name;
@@ -295,6 +331,7 @@ namespace
 		// M5b: textured surfaces (generated art swapped in by the session) and the other two arenas
 		UMaterial* TexLit = TexturedMaterial(TEXT("M_ArenaTex"), false, bOk);
 		UMaterial* TexSky = TexturedMaterial(TEXT("M_Backdrop"), true, bOk);
+		RimMaterial(bOk);
 		UMaterialInterface* FloorTex = TexInst(TexLit, TEXT("MI_FloorTex"), FLinearColor(0.85f, 0.85f, 0.85f), 0.45f, 0.4f, FLinearColor(4, 4, 0, 0), bOk);
 		UMaterialInterface* WallTex = TexInst(TexLit, TEXT("MI_WallTex"), FLinearColor(0.8f, 0.8f, 0.8f), 0.5f, 0.5f, FLinearColor(1, 3, 0, 0), bOk);
 		UMaterialInterface* SkyTex = TexInst(TexSky, TEXT("MI_BackdropTex"), FLinearColor(1.f, 1.f, 1.f), 1.f, 0.f, FLinearColor(6, 1, 0, 0), bOk);
@@ -354,7 +391,7 @@ namespace
 		Shape(World, Cylinder, Edge, FVector(0, 0, 0.2f), FVector(0.25f, 0.25f, 0.01f)); // centre mark
 		// barrier ring with gaps, the wall of panels, light strips
 		// the barrier stands right behind the edge line: the edge of the fight reads as a wall, not as open floor (b002-04)
-		Ring(EdgeR + 45.f, 30.f, 32, 20.f, 60.f, 0.86f, Barrier);
+		Ring(EdgeR + 45.f, 14.f, 32, 20.f, 28.f, 0.86f, Barrier); // low: no fighter's legs hidden behind it (b003-06)
 		for (int32 K = 0; K < 36; ++K)
 		{
 			const float A = 2.f * PI * K / 36, A2 = 2.f * PI * (K + 0.5f) / 36;
@@ -403,13 +440,13 @@ namespace
 		Shape(World, Cylinder, Steel, FVector(0, 0, -60), FVector((RoofEdge + 140.f) / 50.f, (RoofEdge + 140.f) / 50.f, 1.1f));
 		Ring(RoofEdge, 0.6f, 96, 8.f, 1.2f, 0.92f, Warn);
 		GPartTag = TEXT("part_wall");
-		Ring(RoofEdge + 10.f, 55.f, 40, 6.f, 110.f, 0.9f, WallTex);
+		Ring(RoofEdge + 10.f, 35.f, 40, 6.f, 70.f, 0.9f, WallTex); // b003-06: lower railing
 		GPartTag = NAME_None;
-		Ring(RoofEdge + 10.f, 112.f, 40, 12.f, 6.f, 1.f, Steel);
+		Ring(RoofEdge + 10.f, 72.f, 40, 12.f, 6.f, 1.f, Steel);
 		for (int32 K = 0; K < 8; ++K)
 		{
 			const float A = 2.f * PI * (K + 0.5f) / 8;
-			Shape(World, Sphere, Warn, FVector(FMath::Cos(A) * (RoofEdge + 10.f), FMath::Sin(A) * (RoofEdge + 10.f), 122.f), FVector(0.12f));
+			Shape(World, Sphere, Warn, FVector(FMath::Cos(A) * (RoofEdge + 10.f), FMath::Sin(A) * (RoofEdge + 10.f), 82.f), FVector(0.12f));
 		}
 		for (int32 K = 0; K < 18; ++K)
 		{
@@ -438,7 +475,7 @@ namespace
 		Shape(World, Cylinder, Water, FVector(0, 0, -25), FVector(3200.f / 50.f, 3200.f / 50.f, 0.1f));
 		Ring(GroveEdge, 0.6f, 96, 8.f, 1.2f, 0.92f, Moss);
 		GPartTag = TEXT("part_wall");
-		Ring(GroveEdge + 45.f, 20.f, 28, 40.f, 50.f, 0.8f, WallTex);
+		Ring(GroveEdge + 45.f, 12.f, 28, 40.f, 26.f, 0.8f, WallTex);
 		GPartTag = NAME_None;
 		for (int32 K = 0; K < 10; ++K)
 		{

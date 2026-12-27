@@ -280,7 +280,7 @@ FBestiaClipPick FBestiaClipSet::Pick(const MatchState& S, const GameData& D, int
 			{
 				// a move that missed: its whiff recovery from the first recovery frame
 				const FName Whiff(*(TEXT("whiff_") + Short));
-				if (ForKey(Whiff) || (M.ctx == CTX_POWER && ForKey(TEXT("whiff_power"))))
+				if (ForKey(Whiff) || ((M.ctx == CTX_POWER || Short.StartsWith(TEXT("pw_"))) && ForKey(TEXT("whiff_power"))))
 				{
 					Key = ForKey(Whiff) ? Whiff : FName(TEXT("whiff_power"));
 					Frame = static_cast<float>(F.mf - (M.startup + M.active));

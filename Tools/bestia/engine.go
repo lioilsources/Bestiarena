@@ -146,8 +146,10 @@ func ue(sub string, args []string) error {
 		return e.play(args)
 	case "sheet":
 		return e.sheet(args)
+	case "soak":
+		return e.soak(args)
 	}
-	return errors.New("usage: ue build | test | levels | assets | package --platform mac|win64|linux | smoke | mcp | record | perf | play | sheet")
+	return errors.New("usage: ue build | test | levels | assets | package --platform mac|win64|linux | smoke | mcp | record | perf | play | sheet | soak")
 }
 
 // logged runs a command with a time limit, copying its output to the terminal and to run/<name>.log.
@@ -159,13 +161,22 @@ func logged(name string, limit time.Duration, bin string, args ...string) ([]byt
 }
 
 // loggedNow is logged without the wait: for programs that do not touch the engine tree (the packaged app).
+// scaleLimit stretches an engine time limit by BESTIA_TIME_SCALE (e.g. 3): the engine tree lives on an external
+// disk shared with other projects, and when it is busy even loading the editor's modules takes tens of minutes.
+func scaleLimit(limit time.Duration) time.Duration {
+	if v, err := strconv.ParseFloat(os.Getenv("BESTIA_TIME_SCALE"), 64); err == nil && v > 1 {
+		return time.Duration(float64(limit) * v)
+	}
+	return limit
+}
+
 func loggedNow(name string, limit time.Duration, bin string, args ...string) ([]byte, error) {
 	f, err := os.Create(filepath.Join("run", name+".log"))
 	if err != nil {
 		return nil, err
 	}
 	defer f.Close()
-	ctx, cancel := context.WithTimeout(context.Background(), limit)
+	ctx, cancel := context.WithTimeout(context.Background(), scaleLimit(limit))
 	defer cancel()
 	var buf bytes.Buffer
 	cmd := exec.CommandContext(ctx, bin, args...)
@@ -219,7 +230,7 @@ func (e engine) assets() error {
 	_ = os.Remove(report)
 	// a fresh import every time: replacing existing clips goes through the reimport path (Interchange), which loses
 	// the skeleton of animation-only files; the folders hold only generated assets
-	for _, dir := range []string{"Content/Fighters", "Content/Audio"} {
+	for _, dir := range []string{"Content/Fighters", "Content/Audio", "Content/Arenas"} {
 		if err := os.RemoveAll(dir); err != nil {
 			return err
 		}
@@ -235,7 +246,8 @@ func (e engine) assets() error {
 			Fighter string
 			Clips   []string
 		}
-		Sounds []string
+		Sounds   []string
+		Textures []string
 	}
 	if err := json.Unmarshal(data, &r); err != nil {
 		return fmt.Errorf("ue assets: %s: %w", report, err)
@@ -245,8 +257,8 @@ func (e engine) assets() error {
 		fmt.Printf("ue assets: %s %d clips\n", f.Fighter, len(f.Clips))
 		clips += len(f.Clips)
 	}
-	labMetrics = map[string]any{"fighters": len(r.Fighters), "clips": clips, "sounds": len(r.Sounds)}
-	fmt.Printf("ue assets: ok, %d fighters, %d clips, %d sounds\n", len(r.Fighters), clips, len(r.Sounds))
+	labMetrics = map[string]any{"fighters": len(r.Fighters), "clips": clips, "sounds": len(r.Sounds), "textures": len(r.Textures)}
+	fmt.Printf("ue assets: ok, %d fighters, %d clips, %d sounds, %d textures\n", len(r.Fighters), clips, len(r.Sounds), len(r.Textures))
 	return nil
 }
 

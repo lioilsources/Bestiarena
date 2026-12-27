@@ -23,9 +23,21 @@ sim_test_s:
     - value: "8.7"
       at: 2026-12-26T21:23
       commit: 2ff58c2
+    - value: "8.6"
+      at: 2026-12-26T22:43
+      commit: 782cb55
+    - value: "7.7"
+      at: 2026-12-26T23:28
+      commit: aa2b266
     - value: "9.5"
       at: 2026-12-26T23:04
       commit: 782cb55
+    - value: "8.3"
+      at: 2026-12-27T02:06
+      commit: 9906a0a
+    - value: "21.1"
+      at: 2026-12-27T18:21
+      commit: 618d9c8
 ue_build_s:
     - value: "1881.8"
       at: 2026-12-25T19:27
@@ -102,6 +114,30 @@ ue_build_s:
     - value: "41.4"
       at: 2026-12-26T22:01
       commit: 2ff58c2
+    - value: "44.9"
+      at: 2026-12-26T23:13
+      commit: 782cb55
+    - value: "268.9"
+      at: 2026-12-26T23:33
+      commit: aa2b266
+    - value: "58.4"
+      at: 2026-12-26T23:35
+      commit: aa2b266
+    - value: "262.2"
+      at: 2026-12-27T00:11
+      commit: 9f50cba
+    - value: "1622.4"
+      at: 2026-12-27T04:08
+      commit: a112c6a
+    - value: "520.0"
+      at: 2026-12-27T17:21
+      commit: 3dad0b9
+    - value: "1436.3"
+      at: 2026-12-27T18:44
+      commit: 618d9c8
+    - value: "1308.5"
+      at: 2026-12-27T21:48
+      commit: 178c0b0
 ue_levels_s:
     - value: "2023.8"
       at: 2026-12-25T20:01
@@ -118,6 +154,24 @@ ue_levels_s:
     - value: "137.0"
       at: 2026-12-26T21:52
       commit: 2ff58c2
+    - value: "112.6"
+      at: 2026-12-26T23:15
+      commit: 782cb55
+    - value: "124.3"
+      at: 2026-12-26T23:37
+      commit: aa2b266
+    - value: "97.9"
+      at: 2026-12-27T00:13
+      commit: 9f50cba
+    - value: "364.7"
+      at: 2026-12-27T03:28
+      commit: 1267be2
+    - value: "86.7"
+      at: 2026-12-27T15:38
+      commit: 88fd0f4
+    - value: "230.0"
+      at: 2026-12-27T17:25
+      commit: 3dad0b9
 ue_mcp_s:
     - value: "292.4"
       at: 2026-12-26T13:56
@@ -160,6 +214,21 @@ ue_package_mac_s:
     - value: "703.5"
       at: 2026-12-26T22:17
       commit: 5be380b
+    - value: "760.9"
+      at: 2026-12-27T00:32
+      commit: "1474672"
+    - value: "2978.9"
+      at: 2026-12-27T16:30
+      commit: 88fd0f4
+    - value: "1315.8"
+      at: 2026-12-27T17:47
+      commit: 3dad0b9
+    - value: "4474.8"
+      at: 2026-12-27T20:53
+      commit: 8b676d6
+    - value: "1030.8"
+      at: 2026-12-27T22:09
+      commit: 178c0b0
 ue_perf_p95_ms_960x600_editor:
     - value: "9.18"
       at: 2026-12-26T15:19
@@ -183,6 +252,15 @@ ue_perf_p95_ms_1920x1200_editor:
     - value: "8.97"
       at: 2026-12-26T15:31
       commit: 4d15a48
+    - value: "9.03"
+      at: 2026-12-27T00:16
+      commit: 9f50cba
+    - value: "8.98"
+      at: 2026-12-27T00:17
+      commit: "1474672"
+    - value: "8.90"
+      at: 2026-12-27T00:19
+      commit: "1474672"
 ue_perf_p95_ms_1920x1200_packaged:
     - value: "10.37"
       at: 2026-12-26T15:48
@@ -193,6 +271,18 @@ ue_perf_p95_ms_1920x1200_packaged:
     - value: "8.90"
       at: 2026-12-26T22:25
       commit: 5be380b
+    - value: "9.25"
+      at: 2026-12-27T00:32
+      commit: "1474672"
+    - value: "8.87"
+      at: 2026-12-27T17:12
+      commit: 88fd0f4
+    - value: "8.93"
+      at: 2026-12-27T20:53
+      commit: 8b676d6
+    - value: "9.24"
+      at: 2026-12-27T22:40
+      commit: 178c0b0
 ue_record_s:
     - value: "143.8"
       at: 2026-12-26T15:34
@@ -200,6 +290,15 @@ ue_record_s:
     - value: "122.7"
       at: 2026-12-26T22:27
       commit: 5be380b
+    - value: "1150.7"
+      at: 2026-12-27T00:06
+      commit: 9f50cba
+    - value: "1268.3"
+      at: 2026-12-27T21:19
+      commit: 8b676d6
+    - value: "1433.0"
+      at: 2026-12-27T22:33
+      commit: 178c0b0
 ue_smoke_s:
     - value: "3.6"
       at: 2026-12-26T13:51
@@ -217,3 +316,15 @@ ue_test_s:
     - value: "105.5"
       at: 2026-12-26T22:05
       commit: 2ff58c2
+    - value: "62.6"
+      at: 2026-12-26T23:17
+      commit: 782cb55
+    - value: "138.5"
+      at: 2026-12-27T15:40
+      commit: 88fd0f4
+    - value: "198.2"
+      at: 2026-12-27T18:47
+      commit: 618d9c8
+    - value: "247.6"
+      at: 2026-12-27T21:52
+      commit: 178c0b0

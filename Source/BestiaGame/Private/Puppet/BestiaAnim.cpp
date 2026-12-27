@@ -4,8 +4,11 @@
 #include "AnimationRuntime.h"
 #include "Dom/JsonObject.h"
 #include "Engine/SkeletalMesh.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Animation/Skeleton.h"
 #include "Misc/PackageName.h"
+#include "AssetRegistry/AssetRegistryModule.h"
+#include "AssetRegistry/IAssetRegistry.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
 
@@ -141,6 +144,25 @@ bool FBestiaClipSet::Load(const FighterDef& Def, const FBestiaAnimConfig& InConf
 			MissingNames.Add(Name);
 		}
 	}
+	// every clip in the fighter's folder, also those no state names (selection, taunts, extra reactions: M5 has 83)
+	{
+		TArray<FAssetData> Found;
+		IAssetRegistry& Reg = FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry")).Get();
+		const FString AnimPath = FString::Printf(TEXT("/Game/Fighters/%s/Anims"), *Code);
+		// in the editor (-game) the registry gathers asynchronously: without the scan clips no state names
+		// (the whiff recoveries) were missing from the gallery
+		Reg.ScanPathsSynchronous({AnimPath}, false);
+		Reg.GetAssetsByPath(FName(*AnimPath), Found, false);
+		const FString Prefix = Code + TEXT("_");
+		for (const FAssetData& A : Found)
+		{
+			const FString Name = A.AssetName.ToString();
+			if (Name.StartsWith(Prefix))
+			{
+				LoadClip(Name.Mid(Prefix.Len()));
+			}
+		}
+	}
 	for (const auto& Kv : InConfig.States)
 	{
 		bool bAny = false;
@@ -169,6 +191,14 @@ void FBestiaClipSet::Collect(TArray<TObjectPtr<UObject>>& Out) const
 	}
 }
 
+TArray<FString> FBestiaClipSet::ClipNames() const
+{
+	TArray<FString> Out;
+	Clips.GetKeys(Out);
+	Out.Sort();
+	return Out;
+}
+
 UAnimSequence* FBestiaClipSet::Find(const FString& Name) const
 {
 	UAnimSequence* const* Have = Clips.Find(Name);
@@ -190,6 +220,19 @@ UAnimSequence* FBestiaClipSet::ForKey(FName Key) const
 	return Find(Key.ToString());
 }
 
+UAnimSequence* FBestiaClipSet::ForKeys(std::initializer_list<const TCHAR*> Keys, FName& Key) const
+{
+	for (const TCHAR* K : Keys)
+	{
+		if (UAnimSequence* S = ForKey(FName(K)))
+		{
+			Key = FName(K);
+			return S;
+		}
+	}
+	return nullptr;
+}
+
 FBestiaClipPick FBestiaClipSet::Pick(const MatchState& S, const GameData& D, int32 I, const FBestiaAnimContext& Ctx) const
 {
 	const FighterState& F = S.f[I];
@@ -200,6 +243,7 @@ FBestiaClipPick FBestiaClipSet::Pick(const MatchState& S, const GameData& D, int
 	float Frame = static_cast<float>(F.sf);
 	FName Key = TEXT("idle");
 	auto Normalized = [&](FName K) { Key = K; Mode = ETime::Normalized; };
+	TArray<FName, TInlineAllocator<3>> Alt; // fallbacks: M5a clip names first, then the M4 set
 
 	if (Ctx.EndFrames >= 0 && F.health == 0)
 	{
@@ -226,47 +270,105 @@ FBestiaClipPick FBestiaClipSet::Pick(const MatchState& S, const GameData& D, int
 		case FS_THROWING:
 		{
 			const MoveDef& M = Def.moves[FMath::Clamp(F.move, 0, Def.nmoves - 1)];
-			Key = FName(ShortName(M.id));
+			const FString Short = ShortName(M.id);
+			Key = FName(Short);
 			Frame = static_cast<float>(F.state == FS_ATTACK ? F.mf - 1 : F.sf);
 			P.Instance = S.t - (F.state == FS_ATTACK ? F.mf : F.sf);
+			if (F.state == FS_THROWING && M.reaction == RE_THROW)
+			{
+				// paired throw (M5a): throw_hit from the grab, the victim's thrown plays from the same frame
+				Alt = {Key};
+				Key = TEXT("throw_hit");
+			}
+			else if (F.state == FS_ATTACK && !F.connected && F.mf > M.startup + M.active - 1)
+			{
+				// a move that missed: its whiff recovery from the first recovery frame
+				const FName Whiff(*(TEXT("whiff_") + Short));
+				if (ForKey(Whiff) || ((M.ctx == CTX_POWER || Short.StartsWith(TEXT("pw_"))) && ForKey(TEXT("whiff_power"))))
+				{
+					Key = ForKey(Whiff) ? Whiff : FName(TEXT("whiff_power"));
+					Frame = static_cast<float>(F.mf - (M.startup + M.active));
+					P.Instance = S.t - F.mf + M.startup + M.active;
+				}
+			}
 			break;
 		}
 		case FS_STAND:
 			Mode = ETime::Loop;
 			Frame = static_cast<float>(Ctx.GameFrame);
 			if (F.held & IN_FORWARD) Key = TEXT("walk_fwd");
-			else if (F.held & IN_BACK) Key = TEXT("walk_back");
-			else if (F.held & IN_BLOCK) { Key = TEXT("block"); Mode = ETime::Last; }
+			else if (F.held & IN_BACK) { Key = TEXT("walk_back"); }
+			else if (F.held & IN_BLOCK) { Key = TEXT("guard"); Alt = {TEXT("block")}; }
 			break;
 		case FS_CROUCH:
-			Key = (F.held & (IN_BACK | IN_BLOCK)) ? FName(TEXT("block_crouch")) : FName(TEXT("crouch"));
-			Mode = Key == TEXT("crouch") ? ETime::Loop : ETime::Last;
+			if (F.held & (IN_BACK | IN_BLOCK)) { Key = TEXT("guard_crouch"); Alt = {TEXT("block_crouch")}; Mode = ETime::Loop; }
+			else { Key = TEXT("crouch"); Mode = ETime::Loop; }
 			Frame = static_cast<float>(Ctx.GameFrame);
 			break;
 		case FS_DASH: Normalized(TEXT("dash")); break;
 		case FS_BACKDASH: Normalized(TEXT("backdash")); break;
-		case FS_SIDESTEP: Normalized(TEXT("sidestep")); break;
-		case FS_JUMP: Key = TEXT("jump"); break;
+		case FS_SIDESTEP: Normalized(F.sdir == -1 ? FName(TEXT("sidestep_r")) : FName(TEXT("sidestep"))); Alt = {TEXT("sidestep")}; break;
+		case FS_JUMP: Key = F.vf > 0 ? FName(TEXT("jump_fwd")) : (F.vf < 0 ? FName(TEXT("jump_back")) : FName(TEXT("jump"))); Alt = {TEXT("jump")}; break;
 		case FS_LAND: Normalized(TEXT("land")); break;
 		case FS_HITSTUN:
-			Normalized(Ctx.HitLevel == LV_LOW ? FName(TEXT("hit_low")) : (Ctx.HitLevel == LV_MID ? FName(TEXT("hit_mid")) : FName(TEXT("hit_high"))));
+		{
+			// zone of the contact and weight of the reaction (M5a); side hits for light mid hits
+			const int32 Zone = F.hit_zone;
+			if (Zone == HZ_MID && !Ctx.bHeavyHit && F.hit_side != 0)
+			{
+				Normalized(F.hit_side > 0 ? FName(TEXT("hit_side_l")) : FName(TEXT("hit_side_r")));
+				Alt = {TEXT("hit_mid")};
+			}
+			else if (Zone == HZ_HIGH) { Normalized(Ctx.bHeavyHit ? FName(TEXT("hit_high_heavy")) : FName(TEXT("hit_high"))); Alt = {TEXT("hit_high")}; }
+			else if (Zone == HZ_LOW) { Normalized(Ctx.bHeavyHit ? FName(TEXT("hit_low_heavy")) : FName(TEXT("hit_low"))); Alt = {TEXT("hit_low")}; }
+			else { Normalized(Ctx.bHeavyHit ? FName(TEXT("hit_mid")) : FName(TEXT("hit_mid_light"))); Alt = {TEXT("hit_mid")}; }
 			P.Instance = S.t - F.sf;
 			break;
+		}
 		case FS_BLOCKSTUN:
 			Normalized(F.crouch_block ? FName(TEXT("block_crouch")) : FName(TEXT("block")));
 			P.Instance = S.t - F.sf;
 			break;
+		case FS_GUARDBREAK: Normalized(TEXT("guard_break")); Alt = {TEXT("hit_high_heavy"), TEXT("hit_high")}; P.Instance = S.t - F.sf; break;
+		case FS_WALL: Normalized(TEXT("wall")); Alt = {TEXT("hit_high_heavy"), TEXT("hit_high")}; P.Instance = S.t - F.sf; break;
+		case FS_CRUMPLE: Normalized(F.power_hit ? FName(TEXT("power_victim")) : FName(TEXT("crumple"))); Alt = {TEXT("crumple"), TEXT("knockdown"), TEXT("hit_mid")}; P.Instance = S.t - F.sf; break;
 		case FS_THROWN: Normalized(TEXT("thrown")); break;
-		case FS_AIR: Key = F.health == 0 ? FName(TEXT("ko")) : FName(TEXT("launch")); break;
-		case FS_DOWN: Key = TEXT("down"); Mode = ETime::Last; break;
-		case FS_GETUP: Normalized(TEXT("getup")); break;
-		case FS_ROLL: Normalized(TEXT("roll")); break;
-		case FS_RECOVER: Normalized(TEXT("recover")); break;
-		case FS_KO: Key = TEXT("ko"); Frame = static_cast<float>(FMath::Max(Ctx.EndFrames, 0)); break;
+		case FS_AIR:
+			if (F.health == 0) { Key = TEXT("ko"); }
+			else if (Ctx.bTrip) { Key = TEXT("trip"); Alt = {TEXT("knockdown"), TEXT("launch")}; }
+			else if (F.juggle > 0) { Key = TEXT("hit_air"); Alt = {TEXT("launch")}; }
+			else { Key = TEXT("launch"); }
+			break;
+		case FS_DOWN:
+			if (Ctx.GroundHit >= 0 && Ctx.GameFrame - Ctx.GroundHit < 40)
+			{
+				Key = TEXT("down_hit");
+				Frame = static_cast<float>(Ctx.GameFrame - Ctx.GroundHit);
+				P.Instance = static_cast<int32>(Ctx.GroundHit);
+				Alt = {TEXT("down")};
+			}
+			else
+			{
+				Key = F.face_down ? FName(TEXT("fall_face")) : FName(TEXT("down"));
+				Alt = {TEXT("down")};
+				Mode = ETime::Last;
+			}
+			break;
+		case FS_GETUP: Normalized(F.face_down ? FName(TEXT("getup_face")) : FName(TEXT("getup"))); Alt = {TEXT("getup")}; break;
+		case FS_ROLL: Normalized(F.sdir == 1 ? FName(TEXT("getup_roll_fwd")) : FName(TEXT("getup_roll"))); Alt = {TEXT("roll"), TEXT("getup_roll")}; break;
+		case FS_RECOVER: Normalized(TEXT("recover")); Alt = {TEXT("throw_break")}; break;
+		case FS_KO: Key = F.face_down ? FName(TEXT("ko_face")) : FName(TEXT("ko")); Alt = {TEXT("ko")}; Frame = static_cast<float>(FMath::Max(Ctx.EndFrames, 0)); break;
 		default: break;
 		}
 	}
 	UAnimSequence* Clip = ForKey(Key);
+	for (int32 A = 0; !Clip && A < Alt.Num(); ++A)
+	{
+		if ((Clip = ForKey(Alt[A])) != nullptr)
+		{
+			Key = Alt[A];
+		}
+	}
 	if (!Clip)
 	{
 		Clip = ForKey(TEXT("idle"));
@@ -282,6 +384,10 @@ FBestiaClipPick FBestiaClipSet::Pick(const MatchState& S, const GameData& D, int
 		case ETime::Normalized: Frame = F.slen > 0 ? FMath::Clamp(static_cast<float>(F.sf) / F.slen, 0.f, 1.f) * (Frames - 1.f) : Frame; break;
 		case ETime::Last: Frame = Frames - 1.f; break;
 		default: break;
+		}
+		if (Mode != ETime::Last && Mode != ETime::Normalized)
+		{
+			Frame += Ctx.SubFrame;
 		}
 		P.Frame = FMath::Clamp(Frame, 0.f, Frames - 1.f);
 	}
@@ -313,6 +419,37 @@ void UBestiaAnimInstance::Show(const FBestiaClipPick& Pick, int32 BlendFrames)
 	Alpha = PrevClip ? 1.f - static_cast<float>(FadeLeft) / FadeLen : 1.f;
 }
 
+void UBestiaAnimInstance::SetupBend(const TArray<FName>& Bones, const TArray<float>& Weights)
+{
+	BendBones.Reset();
+	BendAxes.Reset();
+	BendWeights.Reset();
+	const USkeletalMeshComponent* Comp = GetSkelMeshComponent();
+	const USkeletalMesh* Mesh = Comp ? Comp->GetSkeletalMeshAsset() : nullptr;
+	if (!Mesh)
+	{
+		return;
+	}
+	const FReferenceSkeleton& Ref = Mesh->GetRefSkeleton();
+	for (int32 K = 0; K < Bones.Num(); ++K)
+	{
+		const int32 Index = Ref.FindBoneIndex(Bones[K]);
+		if (Index == INDEX_NONE)
+		{
+			continue;
+		}
+		// the bone's reference rotation in component space; the mesh faces +Y, so its side axis is X
+		FQuat Cs = FQuat::Identity;
+		for (int32 B = Index; B != INDEX_NONE; B = Ref.GetParentIndex(B))
+		{
+			Cs = Ref.GetRefBonePose()[B].GetRotation() * Cs;
+		}
+		BendBones.Add(Bones[K]);
+		BendAxes.Add(Cs.Inverse().RotateVector(FVector(1, 0, 0)).GetSafeNormal());
+		BendWeights.Add(Weights.IsValidIndex(K) ? Weights[K] : 0.3f);
+	}
+}
+
 FAnimInstanceProxy* UBestiaAnimInstance::CreateAnimInstanceProxy()
 {
 	return new FBestiaAnimProxy(this);
@@ -327,6 +464,13 @@ void FBestiaAnimProxy::PreUpdate(UAnimInstance* InAnimInstance, float DeltaSecon
 	CurFrame = A->CurFrame;
 	PrevFrame = A->PrevFrame;
 	Alpha = A->Alpha;
+	BendDeg = A->BendDeg;
+	if (BendBones.Num() != A->BendBones.Num())
+	{
+		BendBones = A->BendBones;
+		BendAxes = A->BendAxes;
+		BendWeights = A->BendWeights;
+	}
 }
 
 bool FBestiaAnimProxy::Evaluate(FPoseContext& Output)
@@ -363,6 +507,27 @@ bool FBestiaAnimProxy::Evaluate(FPoseContext& Output)
 		FAnimationPoseData MixedData(Mixed);
 		FAnimationRuntime::BlendTwoPosesTogether(FAnimationPoseData(Output), FAnimationPoseData(Old), Alpha, MixedData);
 		Output = Mixed;
+	}
+	// hit bend: the spine gives way the frame the hit lands (plan ch. 1.3), on top of whatever the clip shows
+	if (FMath::Abs(BendDeg) > 0.01f)
+	{
+		const FBoneContainer& Bones = Output.Pose.GetBoneContainer();
+		const FReferenceSkeleton& Ref = Bones.GetReferenceSkeleton();
+		for (int32 K = 0; K < BendBones.Num(); ++K)
+		{
+			const int32 MeshIndex = Ref.FindBoneIndex(BendBones[K]);
+			if (MeshIndex == INDEX_NONE)
+			{
+				continue;
+			}
+			const FCompactPoseBoneIndex C = Bones.MakeCompactPoseIndex(FMeshPoseBoneIndex(MeshIndex));
+			if (!C.IsValid())
+			{
+				continue;
+			}
+			FTransform& T = Output.Pose[C];
+			T.SetRotation((T.GetRotation() * FQuat(BendAxes[K], FMath::DegreesToRadians(BendDeg * BendWeights[K]))).GetNormalized());
+		}
 	}
 	return true;
 }

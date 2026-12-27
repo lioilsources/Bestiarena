@@ -15,6 +15,7 @@
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/StaticMesh.h"
+#include "Components/AudioComponent.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
@@ -45,8 +46,6 @@ namespace
 {
 	constexpr double Step60 = 1.0 / 60.0;
 	constexpr int32 IntroLength = 50;
-	constexpr int32 ResultHold = 90; // frames the result shows before a button leaves it
-	const TCHAR* const AiNames[] = {TEXT("easy"), TEXT("medium"), TEXT("hard")};
 	const TCHAR* const DummyNames[] = {TEXT("stand"), TEXT("crouch"), TEXT("block"), TEXT("crouch block"), TEXT("jump"), TEXT("CPU medium")};
 	constexpr int32 DummyCount = UE_ARRAY_COUNT(DummyNames);
 
@@ -61,6 +60,12 @@ namespace
 	}
 
 	FString Json(const FString& S) { return S.ReplaceCharWithEscapedChar(); }
+
+	float Smooth01(float T)
+	{
+		T = FMath::Clamp(T, 0.f, 1.f);
+		return T * T * (3.f - 2.f * T);
+	}
 
 	double Percentile(TArray<double> V, double P)
 	{
@@ -115,10 +120,21 @@ void ABestiaSession::BeginPlay()
 	LoadAnimAndSounds();
 	CreateVisuals();
 	SetupCamera();
+	LoadPresentation();
 	// Mia on the left, Bestie on the right unless the command line says otherwise
 	SelFighter[0] = FMath::Max(0, Match.Data().fighter("mia"));
 	SelFighter[1] = FMath::Max(0, Match.Data().fighter("bestie"));
 	ParseCommandLine();
+	ApplySettings();
+	if (CurArena < 0)
+	{
+		ApplyArena(ArenaSel);
+	}
+	if (Phase == EBestiaPhase::Title)
+	{
+		PlayMusic(Present.TitleMusic);
+		Announce(TEXT("title"));
+	}
 	if (FParse::Value(FCommandLine::Get(), TEXT("BestiaSilhouettes="), SilDir) && !SilDir.IsEmpty())
 	{
 		StartSilhouettes();
@@ -368,16 +384,35 @@ void ABestiaSession::AudioVisualEvents(const MatchState& Before)
 		const FString Code = UTF8_TO_TCHAR(D.fighters[F.def].code);
 		const FighterDef& AD = D.fighters[A.def];
 		const bool bHeavy = A.move >= 0 && A.move < AD.nmoves && AD.moves[A.move].damage >= 15;
-		if (F.event == EV_HIT || F.event == EV_COUNTER || F.event == EV_LAUNCH)
+		if (F.event == EV_HIT || F.event == EV_COUNTER || F.event == EV_LAUNCH || F.event == EV_GROUND || F.event == EV_CRUMPLE)
 		{
 			if (A.move >= 0 && A.move < AD.nmoves)
 			{
-				AnimCtx[I].HitLevel = AD.moves[A.move].level;
+				const MoveDef& HM = AD.moves[A.move];
+				AnimCtx[I].HitLevel = HM.level;
+				AnimCtx[I].bHeavyHit = HM.reaction != RE_LIGHT;
+				AnimCtx[I].bTrip = HM.reaction == RE_KNOCKDOWN && HM.level == LV_LOW;
+			}
+			if (F.event == EV_GROUND)
+			{
+				AnimCtx[I].GroundHit = AnimCtx[I].GameFrame;
 			}
 			const bool bCounter = F.event == EV_COUNTER;
-			SpawnHit(StrikePoint(1 - I), bCounter ? 1 : 0, bCounter || F.event == EV_LAUNCH ? 1.6f : (bHeavy ? 1.2f : 0.8f));
-			PlaySound(bCounter ? FName(TEXT("counter")) : (bHeavy ? FName(TEXT("hit_heavy")) : FName(TEXT("hit_light"))));
+			const bool bBig = bCounter || F.event == EV_LAUNCH || F.event == EV_CRUMPLE;
+			SpawnHit(StrikePoint(1 - I), bCounter ? 1 : 0, bBig ? 1.6f : (bHeavy ? 1.2f : 0.8f));
+			PlaySound(bCounter ? FName(TEXT("counter")) : (bHeavy || F.event == EV_GROUND || F.event == EV_CRUMPLE ? FName(TEXT("hit_heavy")) : FName(TEXT("hit_light"))));
 			PlaySound(FName(*(TEXT("hurt_") + Code)), 0.7f);
+		}
+		else if (F.event == EV_WALL)
+		{
+			SpawnHit(StrikePoint(I), 1, 1.8f);
+			PlaySound(TEXT("hit_heavy"));
+		}
+		else if (F.event == EV_GUARDBREAK)
+		{
+			SpawnHit(StrikePoint(1 - I), 2, 1.6f);
+			PlaySound(TEXT("block"));
+			PlaySound(TEXT("hit_heavy"));
 		}
 		else if (F.event == EV_BLOCK)
 		{
@@ -452,11 +487,27 @@ void ABestiaSession::ParseCommandLine()
 	}
 	if (FParse::Value(Cmd, TEXT("BestiaAI="), Value))
 	{
-		for (int32 K = 0; K < 3; ++K)
+		for (int32 K = 0; K < AiCount(); ++K)
 		{
-			SelAi = Value == AiNames[K] ? K : SelAi;
+			SelAi = Value == AiName(K) ? K : SelAi;
 		}
 	}
+	if (FParse::Value(Cmd, TEXT("BestiaArena="), Value))
+	{
+		ArenaSel = FMath::Max(0, Present.ArenaIndex(Value));
+	}
+	if (FParse::Value(Cmd, TEXT("BestiaStyle="), Value))
+	{
+		for (int32 K = 0; K < FBestiaSettings::NumStyles; ++K)
+		{
+			Settings.Style = Value == FBestiaSettings::StyleName(K) ? K : Settings.Style;
+		}
+	}
+	bAutopilot = FParse::Param(Cmd, TEXT("BestiaShowcase"));
+	bNoIntro = FParse::Param(Cmd, TEXT("BestiaNoIntro"));
+	FParse::Value(Cmd, TEXT("BestiaKOs="), KoTarget);
+	FParse::Value(Cmd, TEXT("BestiaSpeed="), SimSpeed);
+	SimSpeed = FMath::Clamp(SimSpeed, 1, 16);
 	uint64 Seed = 0;
 	if (FParse::Value(Cmd, TEXT("BestiaSeed="), Seed) && Seed > 0)
 	{
@@ -551,6 +602,17 @@ void ABestiaSession::ParseCommandLine()
 	{
 		StartFight(EBestiaMode::Demo);
 	}
+	else if (ModeName == TEXT("ladder"))
+	{
+		Mode = EBestiaMode::Ladder;
+		LadderFighter = SelFighter[0];
+		LadderStep = 0;
+		StartLadderFight();
+	}
+	else if (ModeName == TEXT("film"))
+	{
+		StartFilm();
+	}
 	else
 	{
 		Phase = EBestiaPhase::Title;
@@ -566,21 +628,25 @@ void ABestiaSession::ParseCommandLine()
 void ABestiaSession::StartFight(EBestiaMode InMode)
 {
 	Mode = InMode;
-	Phase = EBestiaPhase::Fight;
+	SetPhase(EBestiaPhase::Fight);
 	bPaused = false;
 	const GameData& D = Match.Data();
-	const int32 Ai = D.ai_level(TCHAR_TO_UTF8(AiNames[SelAi]));
+	const int32 Ai = D.ai_level(TCHAR_TO_UTF8(*AiName(SelAi)));
 	if (Mode == EBestiaMode::Demo && DemoCount > 0)
 	{
 		Match.Seed += 1;
 		SelFighter[0] = (SelFighter[0] + DemoCount) % FMath::Max(1, D.nfighters);
 		SelFighter[1] = (SelFighter[0] + 1) % FMath::Max(1, D.nfighters);
 	}
-	Match.Start(SelFighter[0], SelFighter[1], Match.Seed);
+	// the arena first: its radius and walls are rules of the core (M5a), the look follows in ApplyArena
+	const int32 ShowArena = Mode == EBestiaMode::Demo ? (ArenaSel + DemoCount) % FMath::Max(1, Present.Arenas.Num()) : ArenaSel;
+	Match.Start(SelFighter[0], SelFighter[1], Match.Seed, CoreArena(ShowArena));
 	switch (Mode)
 	{
 	case EBestiaMode::VsCpu:
-		Match.SetSide(0, EBestiaSide::Human);
+	case EBestiaMode::Ladder:
+		// the showcase tour plays the ladder itself: P1 is a strong CPU
+		Match.SetSide(0, bAutopilot ? EBestiaSide::Ai : EBestiaSide::Human, CK_AI, D.ai_level(TCHAR_TO_UTF8(*AiName(AiCount() - 1))));
 		Match.SetSide(1, EBestiaSide::Ai, CK_AI, Ai);
 		break;
 	case EBestiaMode::Versus:
@@ -602,14 +668,36 @@ void ABestiaSession::StartFight(EBestiaMode InMode)
 	{
 		In->bPreferPadForP2 = Mode == EBestiaMode::Versus;
 	}
-	IntroFrames = IntroLength;
 	LastRound = 1;
 	LastWinner = -1;
-	Message = TEXT("ROUND 1");
-	MessageFrames = IntroLength;
 	RigMem[0] = RigMem[1] = FBestiaRigMemory();
+	History.Reset();
+	KoReplayLeft = 0;
+	bShowReplay = false;
+	Callouts.Reset();
+	AnnounceQueue.Reset();
+	bHideHud = false;
+	Trail[0].Reset();
+	Trail[1].Reset();
+	ApplyArena(ShowArena);
+	if (Present.Arenas.IsValidIndex(CurArena))
+	{
+		PlayMusic(Present.Arenas[CurArena].Music);
+	}
+	if (Mode == EBestiaMode::Training || bNoIntro)
+	{
+		IntroFrames = IntroLength;
+		FighterIntro = 0;
+		Message = TEXT("ROUND 1");
+		MessageFrames = IntroLength;
+		StartShot(EBestiaShot::Fight, 1, 0, true);
+	}
+	else
+	{
+		BeginFighterIntros();
+	}
 	Event(TEXT("fight"), FString::Printf(TEXT("\"mode\":%d,\"p1\":\"%s\",\"p2\":\"%s\",\"ai\":\"%s\",\"seed\":%llu"), static_cast<int32>(Mode),
-		UTF8_TO_TCHAR(D.fighters[SelFighter[0]].code), UTF8_TO_TCHAR(D.fighters[SelFighter[1]].code), AiNames[SelAi],
+		UTF8_TO_TCHAR(D.fighters[SelFighter[0]].code), UTF8_TO_TCHAR(D.fighters[SelFighter[1]].code), *AiName(SelAi),
 		static_cast<unsigned long long>(Match.Seed)));
 }
 
@@ -625,10 +713,16 @@ bool ABestiaSession::LoadReplayFile(const FString& Path, FString& Error)
 	{
 		return false;
 	}
-	Mode = EBestiaMode::Replay;
-	Phase = EBestiaPhase::Fight;
+	if (Mode != EBestiaMode::Film)
+	{
+		Mode = EBestiaMode::Replay;
+	}
+	SetPhase(EBestiaPhase::Fight);
 	bPaused = false;
 	IntroFrames = 0;
+	History.Reset();
+	KoReplayLeft = 0;
+	bShowReplay = false;
 	LastRound = 1;
 	LastWinner = -1;
 	RigMem[0] = RigMem[1] = FBestiaRigMemory();
@@ -661,36 +755,81 @@ void ABestiaSession::Tick(float DeltaSeconds)
 		bQuitRequested = true;
 	}
 	RunScript();
+	// a log line at least every 20 s: the run watchdog (-NoProgressTimeout) counts log lines as progress, and menus,
+	// intros and the showcase log little
+	const double NowS = FPlatformTime::Seconds();
+	if (NowS - LastAliveLog > 20.0)
+	{
+		LastAliveLog = NowS;
+		UE_LOG(LogBestiaSession, Display, TEXT("BestiaAlive phase %d mode %d frame %lld kos %d"), static_cast<int32>(Phase),
+			static_cast<int32>(Mode), static_cast<long long>(Match.Frames), KoCount);
+	}
 	FBestiaInput* In = FBestiaInput::Get();
 	if (In)
 	{
 		In->BeginFrame();
 	}
 	const int64 FramesBefore = Match.Frames;
-	if (Phase == EBestiaPhase::Fight)
+	// a soak run (-BestiaSpeed) ticks the whole presentation several times per rendered frame
+	for (int32 Tk = 0; Tk < SimSpeed; ++Tk)
 	{
-		TickFight(DeltaSeconds);
-	}
-	else
-	{
-		TickMenus();
-		if (In)
+		if (Tk > 0 && In)
 		{
-			In->ConsumeLatches();
+			In->BeginFrame();
+		}
+		ReadMenuInput();
+		if (bAutopilot)
+		{
+			Autopilot();
+		}
+		if (Phase == EBestiaPhase::Fight)
+		{
+			TickFight(DeltaSeconds);
+		}
+		else
+		{
+			TickMenus();
+			if (In)
+			{
+				In->ConsumeLatches();
+			}
+		}
+		if (Phase != LastPhase)
+		{
+			LastPhase = Phase;
+			PhaseFrames = 0;
+		}
+		else
+		{
+			++PhaseFrames;
+		}
+		for (int32 K = Callouts.Num() - 1; K >= 0; --K)
+		{
+			if (!bPaused && --Callouts[K].Frames <= 0)
+			{
+				Callouts.RemoveAt(K);
+			}
+		}
+		TickAnnouncer();
+		if (bQuitRequested)
+		{
+			break;
 		}
 	}
-	if (Match.Frames != FramesBefore || !RigMem[0].bInit || HasMesh(0) || HasMesh(1))
+	PoseForScreen();
+	if (Match.Frames != FramesBefore || !RigMem[0].bInit || HasMesh(0) || HasMesh(1) || bShowReplay)
 	{
 		UpdatePuppets();
 	}
 	UpdateCamera(DeltaSeconds);
 	UpdateColors();
 	UpdateSparks();
+	UpdateTrails();
 	if (bShowCapsules && Phase == EBestiaPhase::Fight)
 	{
 		DrawCapsules();
 	}
-	if (!RecordDir.IsEmpty() && Phase == EBestiaPhase::Fight)
+	if (!RecordDir.IsEmpty())
 	{
 		CaptureShot(FString::Printf(TEXT("%s/frame_%05lld.jpg"), *RecordDir, RecordedFrames++));
 	}
@@ -777,131 +916,54 @@ void ABestiaSession::RunScript()
 	}
 }
 
-void ABestiaSession::TickMenus()
-{
-	FBestiaInput* In = FBestiaInput::Get();
-	if (!In)
-	{
-		return;
-	}
-	// attract match behind the title and the select screen
-	if (Phase != EBestiaPhase::Result)
-	{
-		if (Match.IsOver() || Match.Who[0] != EBestiaSide::Ai)
-		{
-			Match.Seed += 1;
-			Match.Start(SelFighter[0], SelFighter[1], Match.Seed);
-			Match.SetSide(0, EBestiaSide::Ai, CK_AI, Match.Data().ai_level("medium"));
-			Match.SetSide(1, EBestiaSide::Ai, CK_AI, Match.Data().ai_level("medium"));
-			RigMem[0] = RigMem[1] = FBestiaRigMemory();
-		}
-		Match.Step(0, 0);
-	}
-	const bool Up = In->PressedAny(EBestiaAction::Up), Down = In->PressedAny(EBestiaAction::Down);
-	const bool Left = In->PressedAny(EBestiaAction::Left), Right = In->PressedAny(EBestiaAction::Right);
-	const bool Ok = In->PressedAny(EBestiaAction::Confirm), Back = In->PressedAny(EBestiaAction::Back);
-	auto Nav = [&](int32 Count) { MenuIndex = (MenuIndex + (Down ? 1 : 0) - (Up ? 1 : 0) + Count) % Count; };
-	const int32 NF = FMath::Max(1, Match.Data().nfighters);
-	switch (Phase)
-	{
-	case EBestiaPhase::Title:
-		Nav(5);
-		if (Ok)
-		{
-			Event(TEXT("menu"), FString::Printf(TEXT("\"screen\":\"title\",\"item\":%d"), MenuIndex));
-			switch (MenuIndex)
-			{
-			case 0: Mode = EBestiaMode::VsCpu; Phase = EBestiaPhase::Select; MenuIndex = 0; break;
-			case 1: Mode = EBestiaMode::Versus; Phase = EBestiaPhase::Select; MenuIndex = 0; break;
-			case 2: Mode = EBestiaMode::Training; Phase = EBestiaPhase::Select; MenuIndex = 0; break;
-			case 3: DemoCount = 0; StartFight(EBestiaMode::Demo); break;
-			default: bQuitRequested = true; break;
-			}
-		}
-		break;
-	case EBestiaPhase::Select:
-	{
-		const int32 Rows = 4;
-		Nav(Rows);
-		if ((Left || Right) && MenuIndex < 2)
-		{
-			SelFighter[MenuIndex] = (SelFighter[MenuIndex] + (Right ? 1 : NF - 1)) % NF;
-		}
-		if ((Left || Right) && MenuIndex == 2)
-		{
-			SelAi = (SelAi + (Right ? 1 : 2)) % 3;
-		}
-		if (Ok && MenuIndex == 3)
-		{
-			StartFight(Mode);
-		}
-		else if (Ok)
-		{
-			MenuIndex = FMath::Min(MenuIndex + 1, 3);
-		}
-		if (Back)
-		{
-			Phase = EBestiaPhase::Title;
-			MenuIndex = 0;
-		}
-		break;
-	}
-	case EBestiaPhase::Result:
-		++ResultFrames;
-		if (Mode == EBestiaMode::Demo && ResultFrames > 180)
-		{
-			++DemoCount;
-			StartFight(EBestiaMode::Demo);
-			break;
-		}
-		Nav(3);
-		// the result stays readable: a button mashed in the fight must not skip it (b001-08)
-		if (Ok && ResultFrames > ResultHold)
-		{
-			switch (MenuIndex)
-			{
-			case 0: StartFight(Mode == EBestiaMode::Replay ? EBestiaMode::Demo : Mode); break;
-			case 1: Phase = EBestiaPhase::Select; MenuIndex = 0; break;
-			default: Phase = EBestiaPhase::Title; MenuIndex = 0; break;
-			}
-		}
-		break;
-	default:
-		break;
-	}
-}
-
 void ABestiaSession::TickFight(float DeltaSeconds)
 {
 	FBestiaInput* In = FBestiaInput::Get();
-	if (In && In->PressedAny(EBestiaAction::Pause))
+	const bool bPausePress = (In && In->PressedAny(EBestiaAction::Pause)) || (bAutopilot && MenuIn.Back && !bPaused);
+	if (bPausePress) // film too: pause, replay or leave it (b003-01)
 	{
 		bPaused = !bPaused;
 		MenuIndex = 0;
 		Event(TEXT("pause"), FString::Printf(TEXT("\"paused\":%s"), bPaused ? TEXT("true") : TEXT("false")));
-		In->ConsumeLatches();
+		if (In)
+		{
+			In->ConsumeLatches();
+		}
+		if (MusicComp)
+		{
+			MusicComp->SetVolumeMultiplier(Settings.Master * Settings.Music * Present.MusicVolume * (bPaused ? 0.4f : 1.f));
+		}
 		return;
 	}
 	if (bPaused)
 	{
+		MenuIndex = (MenuIndex + (MenuIn.Down ? 1 : 0) - (MenuIn.Up ? 1 : 0) + 4) % 4;
+		if (MenuIn.Ok)
+		{
+			bPaused = false;
+			if (MusicComp)
+			{
+				MusicComp->SetVolumeMultiplier(Settings.Master * Settings.Music * Present.MusicVolume);
+			}
+			switch (MenuIndex)
+			{
+			case 0: break;
+			case 1: if (Mode == EBestiaMode::Film) { StartFilm(); } else { StartFight(Mode == EBestiaMode::Replay ? EBestiaMode::Demo : Mode); } break;
+			case 2: SetPhase(Mode == EBestiaMode::Ladder || Mode == EBestiaMode::Film ? EBestiaPhase::Title : EBestiaPhase::Select); MenuIndex = 0; break;
+			default: SetPhase(EBestiaPhase::Title); MenuIndex = 0; break;
+			}
+		}
 		if (In)
 		{
-			const bool Up = In->PressedAny(EBestiaAction::Up), Down = In->PressedAny(EBestiaAction::Down);
-			MenuIndex = (MenuIndex + (Down ? 1 : 0) - (Up ? 1 : 0) + 4) % 4;
-			if (In->PressedAny(EBestiaAction::Confirm))
-			{
-				bPaused = false;
-				switch (MenuIndex)
-				{
-				case 0: break;
-				case 1: StartFight(Mode == EBestiaMode::Replay ? EBestiaMode::Demo : Mode); break;
-				case 2: Phase = EBestiaPhase::Select; MenuIndex = 0; break;
-				default: Phase = EBestiaPhase::Title; MenuIndex = 0; break;
-				}
-			}
 			In->ConsumeLatches();
 		}
 		return;
+	}
+	// fighter intros and the KO replay are skipped with confirm (not in a script or a recording: those keep time)
+	if ((FighterIntro > 0 || KoReplayLeft > 0) && MenuIn.Ok && !bAutopilot && Script.Num() == 0 && RecordDir.IsEmpty())
+	{
+		FighterIntro = FMath::Min(FighterIntro, 1);
+		KoReplayLeft = FMath::Min(KoReplayLeft, 1);
 	}
 	if (In && Mode == EBestiaMode::Training)
 	{
@@ -919,9 +981,10 @@ void ABestiaSession::TickFight(float DeltaSeconds)
 			RigMem[0] = RigMem[1] = FBestiaRigMemory();
 		}
 	}
-	if (In && (Mode == EBestiaMode::Demo || Mode == EBestiaMode::Replay) && Script.Num() == 0 && RecordDir.IsEmpty() && In->PressedAny(EBestiaAction::Back))
+	if (In && (Mode == EBestiaMode::Demo || Mode == EBestiaMode::Replay || Mode == EBestiaMode::Film) && Script.Num() == 0 && RecordDir.IsEmpty() && !bAutopilot &&
+		In->PressedAny(EBestiaAction::Back))
 	{
-		Phase = EBestiaPhase::Title;
+		SetPhase(EBestiaPhase::Title);
 		MenuIndex = 0;
 		return;
 	}
@@ -938,6 +1001,19 @@ void ABestiaSession::TickFight(float DeltaSeconds)
 	}
 	for (int32 K = 0; K < Steps && Phase == EBestiaPhase::Fight; ++K)
 	{
+		// film mode: big moments play at a fraction of the speed (the film knows them from its simulation)
+		if (Mode == EBestiaMode::Film && FilmPicks.IsValidIndex(FilmIndex) && FighterIntro == 0 && KoReplayLeft == 0)
+		{
+			bool bSlow = false;
+			for (int32 F : FilmPicks[FilmIndex].SlowFrames)
+			{
+				bSlow |= Match.Frames >= F - 18 && Match.Frames <= F + 12;
+			}
+			if (bSlow && ++SlowAccum % Present.FilmSlowmo != 0)
+			{
+				continue;
+			}
+		}
 		StepOnce();
 	}
 }
@@ -960,7 +1036,7 @@ InputMask ABestiaSession::HumanMask(int32 Player, int32 Side) const
 	if (In->Held(Player, EBestiaAction::RP)) M |= IN_RP;
 	if (In->Held(Player, EBestiaAction::LK)) M |= IN_LK;
 	if (In->Held(Player, EBestiaAction::RK)) M |= IN_RK;
-	if (In->Held(Player, EBestiaAction::Block)) M |= IN_BLOCK;
+	if (In->Held(Player, EBestiaAction::Block) && Settings.bBlockButton) M |= IN_BLOCK; // decision 5: optional block button
 	return M;
 }
 
@@ -987,6 +1063,44 @@ bool ABestiaSession::OnLeftOfScreen(int32 Player) const
 
 void ABestiaSession::StepOnce()
 {
+	if (FighterIntro > 0)
+	{
+		// each fighter's intro clip with its own camera, then the round intro
+		const int32 Half = 100;
+		--FighterIntro;
+		if (FighterIntro == Half)
+		{
+			StartShot(EBestiaShot::Intro, Half, 1, true);
+		}
+		if (FighterIntro == 0)
+		{
+			IntroFrames = IntroLength;
+			Message = Match.State.f[0].wins == WINS_NEEDED - 1 && Match.State.f[1].wins == WINS_NEEDED - 1 ? TEXT("FINAL ROUND") : TEXT("ROUND 1");
+			MessageFrames = IntroLength;
+			Announce(TEXT("round_1"));
+			StartShot(EBestiaShot::Fight, 1, 0, true);
+			RigMem[0].bInit = RigMem[1].bInit = false;
+		}
+		return;
+	}
+	if (KoReplayLeft > 0)
+	{
+		// the final hit again, slowly, from the history of the round
+		--KoReplayLeft;
+		const int32 Frames = KoReplayLen / FMath::Max(1, Present.KoSlowmo);
+		const int32 Done = KoReplayLen - KoReplayLeft;
+		const int32 K = FMath::Clamp(History.Num() - 1 - Frames + Done / Present.KoSlowmo, 0, History.Num() - 1);
+		ReplayShow = History[K];
+		ReplaySub = static_cast<float>(Done % Present.KoSlowmo) / Present.KoSlowmo;
+		if (KoReplayLeft == 0)
+		{
+			bShowReplay = false;
+			ReplaySub = 0.f;
+			StartShot(EBestiaShot::Fight, 1, 0, true);
+			RigMem[0].bInit = RigMem[1].bInit = false;
+		}
+		return;
+	}
 	if (IntroFrames > 0)
 	{
 		--IntroFrames;
@@ -994,6 +1108,7 @@ void ABestiaSession::StepOnce()
 		{
 			Message = TEXT("FIGHT!");
 			MessageFrames = 40;
+			Announce(TEXT("fight"));
 		}
 		return;
 	}
@@ -1018,11 +1133,26 @@ void ABestiaSession::StepOnce()
 		}
 	}
 	const MatchState Before = S;
+	if (S.pause == 0 && S.winner < 0)
+	{
+		History.Add(S);
+		if (History.Num() > 64)
+		{
+			History.RemoveAt(0, History.Num() - 64, EAllowShrinking::No);
+		}
+	}
 	Match.Step(P1, P2);
 	AudioVisualEvents(Before);
+	PresentEvents(Before);
 	if (Before.pause == 0 && S.pause > 0)
 	{
 		KoHold = KoHoldFrames;
+		History.Add(S);
+		const int32 Victim = S.f[0].health == 0 ? 0 : (S.f[1].health == 0 ? 1 : -1);
+		if (Victim >= 0 && Settings.bKoSlowmo && Mode != EBestiaMode::Training)
+		{
+			StartKoReplay(Victim);
+		}
 	}
 	if (FBestiaInput* In = FBestiaInput::Get())
 	{
@@ -1036,9 +1166,10 @@ void ABestiaSession::StepOnce()
 		{
 			continue;
 		}
-		static const TCHAR* const EvNames[] = {TEXT("none"), TEXT("hit"), TEXT("counter"), TEXT("block"), TEXT("thrown"), TEXT("break"), TEXT("launch"), TEXT("whiff")};
-		Event(TEXT("event"), FString::Printf(TEXT("\"who\":%d,\"ev\":\"%s\",\"hp\":%d,\"combo\":%d"), I, EvNames[FMath::Clamp(F.event, 0, 7)], F.health, F.combo_hits));
-		if (F.event == EV_HIT || F.event == EV_COUNTER || F.event == EV_LAUNCH || F.event == EV_THROWN)
+		static const TCHAR* const EvNames[] = {TEXT("none"), TEXT("hit"), TEXT("counter"), TEXT("block"), TEXT("thrown"), TEXT("break"), TEXT("launch"), TEXT("whiff"),
+			TEXT("wall"), TEXT("ground"), TEXT("crumple"), TEXT("guard_break")};
+		Event(TEXT("event"), FString::Printf(TEXT("\"who\":%d,\"ev\":\"%s\",\"hp\":%d,\"combo\":%d"), I, EvNames[FMath::Clamp(F.event, 0, UE_ARRAY_COUNT(EvNames) - 1)], F.health, F.combo_hits));
+		if (F.event == EV_HIT || F.event == EV_COUNTER || F.event == EV_LAUNCH || F.event == EV_THROWN || F.event == EV_WALL || F.event == EV_GROUND || F.event == EV_CRUMPLE || F.event == EV_GUARDBREAK)
 		{
 			Flash[I] = 6;
 			FlashKind[I] = F.event == EV_COUNTER ? 2 : 0;
@@ -1053,11 +1184,7 @@ void ABestiaSession::StepOnce()
 			Message = TEXT("COUNTER");
 			MessageFrames = 30;
 		}
-		else if (F.event == EV_BREAK)
-		{
-			Message = TEXT("THROW BREAK");
-			MessageFrames = 40;
-		}
+		// a throw break is told once, by the callout (b003-14)
 		if (F.event == EV_HIT || F.event == EV_BLOCK || F.event == EV_COUNTER)
 		{
 			PendingAdvantage = I;
@@ -1101,12 +1228,30 @@ void ABestiaSession::StepOnce()
 		const bool bKo = S.f[0].health == 0 || S.f[1].health == 0;
 		Message = W == 2 ? TEXT("DRAW") : (bKo ? TEXT("K.O.") : TEXT("TIME"));
 		MessageFrames = 90;
+		Announce(W == 2 ? TEXT("draw") : (bKo ? TEXT("ko") : TEXT("time")));
+		if (W >= 0 && W < 2 && S.f[W].health == Match.Data().fighters[S.f[W].def].health)
+		{
+			Message = TEXT("PERFECT");
+			Announce(TEXT("perfect"));
+		}
+		if (bKo)
+		{
+			++KoCount;
+			if (KoTarget > 0 && KoCount >= KoTarget)
+			{
+				UE_LOG(LogBestiaSession, Display, TEXT("BESTIA_KOS %d frames=%lld"), KoCount, GameFrame);
+				QuitAtFrame = GameFrame + 30;
+			}
+		}
 		Event(TEXT("round_end"), FString::Printf(TEXT("\"round\":%d,\"winner\":%d,\"ko\":%s,\"hp\":[%d,%d]"), RoundBefore, W, bKo ? TEXT("true") : TEXT("false"),
 			S.f[0].health, S.f[1].health));
 	}
 	if (S.round != RoundBefore && S.winner < 0)
 	{
-		Message = FString::Printf(TEXT("ROUND %d"), S.round);
+		const bool bFinal = S.f[0].wins == WINS_NEEDED - 1 && S.f[1].wins == WINS_NEEDED - 1;
+		Message = bFinal ? FString(TEXT("FINAL ROUND")) : FString::Printf(TEXT("ROUND %d"), S.round);
+		Announce(bFinal ? FString(TEXT("round_final")) : FString::Printf(TEXT("round_%d"), FMath::Min(S.round, 3)));
+		History.Reset();
 		MessageFrames = IntroLength;
 		IntroFrames = IntroLength;
 		RigMem[0].bInit = RigMem[1].bInit = false;
@@ -1138,9 +1283,25 @@ void ABestiaSession::OnMatchOver()
 		Match.Frames, static_cast<unsigned long long>(state_hash(S))));
 	Message = S.winner == 2 ? TEXT("DRAW GAME") : FString::Printf(TEXT("%s WINS"), *FString(UTF8_TO_TCHAR(Match.Data().fighters[S.f[FMath::Clamp(S.winner, 0, 1)].def].code)).ToUpper());
 	MessageFrames = 100000;
-	Phase = EBestiaPhase::Result;
 	ResultFrames = 0;
 	MenuIndex = 0;
+	if (S.winner >= 0 && S.winner < 2)
+	{
+		Announce(FString(TEXT("win_")) + UTF8_TO_TCHAR(Match.Data().fighters[S.f[S.winner].def].code));
+		PlayLine(TEXT("ui/crowd_cheer"), 0.5f * Settings.Sfx);
+	}
+	bLadderWon = Mode == EBestiaMode::Ladder && S.winner == 0;
+	WinQuote = static_cast<int32>(Match.Seed % 2);
+	// the winner's page first (its win clip and camera), then the results; training and replays go straight to results
+	if (Mode == EBestiaMode::Training || Mode == EBestiaMode::Replay || S.winner == 2)
+	{
+		SetPhase(EBestiaPhase::Result);
+	}
+	else
+	{
+		SetPhase(EBestiaPhase::Winner);
+		StartShot(EBestiaShot::Winner, 1, S.winner, false);
+	}
 	if (bAutoQuitOnMatchEnd)
 	{
 		QuitAtFrame = GameFrame + 90;
@@ -1150,7 +1311,7 @@ void ABestiaSession::OnMatchOver()
 void ABestiaSession::UpdatePuppets()
 {
 	const GameData& D = Match.Data();
-	const MatchState& St = Match.State;
+	const MatchState& St = ShownState();
 	// frames since the round ended: the core stands still in its pause and after the match, the KO and win clips do not
 	const bool bRoundOver = St.pause > 0 || St.winner >= 0;
 	if (bRoundOver && !bWasOver)
@@ -1162,9 +1323,21 @@ void ABestiaSession::UpdatePuppets()
 	{
 		const int32 Def = St.f[I].def;
 		const bool bMesh = HasMesh(I);
+		// the move list and its clip gallery show one fighter (b003-13)
+		const bool bHidden = Phase == EBestiaPhase::MoveList && I == 1;
 		if (Bodies.IsValidIndex(I))
 		{
-			Bodies[I]->SetVisibility(bMesh);
+			Bodies[I]->SetVisibility(bMesh && !bHidden);
+			// two copies of one fighter: a coloured rim per side, P1 blue, P2 orange (b003-04)
+			const bool bMirror = St.f[0].def == St.f[1].def && Phase != EBestiaPhase::MoveList;
+			if (RimMids.IsValidIndex(I) && RimMids[I])
+			{
+				if (bMirror != bRimOn[I])
+				{
+					Bodies[I]->SetOverlayMaterial(bMirror ? RimMids[I].Get() : nullptr);
+					bRimOn[I] = bMirror;
+				}
+			}
 		}
 		Cylinders[I]->SetVisibility(!bMesh);
 		Spheres[I]->SetVisibility(!bMesh);
@@ -1184,17 +1357,35 @@ void ABestiaSession::UpdatePuppets()
 			}
 			const FVector Facing = FVector(F.fx, -F.fz, 0).GetSafeNormal();
 			const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(Facing.Y, Facing.X)) + Fc.YawDeg;
-			Body->SetWorldLocationAndRotation(FBestiaRig::SimToWorld(F.x, F.y, F.z) + Facing * Fc.ForwardCm, FRotator(0, Yaw, 0));
+			FVector At = FBestiaRig::SimToWorld(F.x, F.y, F.z);
+			if (bShowReplay && ReplaySub > 0.f)
+			{
+				// slow motion between two core states: the body glides instead of stepping
+				const int32 Next = History.IndexOfByPredicate([&](const MatchState& H) { return H.t == St.t + 1; });
+				if (Next != INDEX_NONE)
+				{
+					const FighterState& N = History[Next].f[I];
+					At = FMath::Lerp(At, FBestiaRig::SimToWorld(N.x, N.y, N.z), ReplaySub);
+				}
+			}
+			Body->SetWorldLocationAndRotation(At + Facing * Fc.ForwardCm, FRotator(0, Yaw, 0));
 			Body->SetWorldScale3D(FVector(Fc.Scale));
 			AnimCtx[I].GameFrame = GameFrame;
 			AnimCtx[I].bIntro = IntroFrames > 0;
 			const bool bOver = St.pause > 0 || St.winner >= 0;
 			AnimCtx[I].bWinner = bOver && (St.winner >= 0 ? St.winner == I : St.round_winner == I);
 			AnimCtx[I].EndFrames = bOver ? static_cast<int32>(GameFrame - EndStart) : -1;
+			AnimCtx[I].SubFrame = bShowReplay ? ReplaySub : 0.f;
 			UBestiaAnimInstance* Anim = Cast<UBestiaAnimInstance>(Body->GetAnimInstance());
 			if (Anim)
 			{
-				Anim->Show(Set.Pick(St, D, I, AnimCtx[I]), AnimConfig.BlendFrames);
+				Anim->Show(bOverride[I] ? OverridePick[I] : Set.Pick(St, D, I, AnimCtx[I]), AnimConfig.BlendFrames);
+				// the hit bend fades over a few frames (set by PresentEvents the frame of the hit)
+				if (!bPaused && Anim->BendDeg != 0.f)
+				{
+					Anim->BendDeg *= 1.f - 1.f / FMath::Max(2, Present.BendFrames / 3);
+					Anim->BendDeg = FMath::Abs(Anim->BendDeg) < 0.3f ? 0.f : Anim->BendDeg;
+				}
 				// the pose follows the core this frame, whatever the component's own tick decided
 				Body->TickAnimation(1.f / 60.f, false);
 				Body->RefreshBoneTransforms();
@@ -1206,7 +1397,7 @@ void ABestiaSession::UpdatePuppets()
 			continue;
 		}
 		TArray<FBestiaSeg> Segs;
-		Rigs[Def].Pose(Match.State, D, I, RigMem[I], Segs);
+		Rigs[Def].Pose(St, D, I, RigMem[I], Segs);
 		TArray<FTransform> Cyl, Sph;
 		Cyl.Reserve(Segs.Num());
 		Sph.Reserve(Segs.Num() * 2);
@@ -1257,7 +1448,7 @@ void ABestiaSession::UpdateCamera(float DeltaSeconds)
 	{
 		return;
 	}
-	const MatchState& S = Match.State;
+	const MatchState& S = ShownState();
 	const FVector P1 = FBestiaRig::SimToWorld(S.f[0].x, S.f[0].y, S.f[0].z);
 	const FVector P2 = FBestiaRig::SimToWorld(S.f[1].x, S.f[1].y, S.f[1].z);
 	const FVector Mid = (P1 + P2) * 0.5;
@@ -1271,12 +1462,15 @@ void ABestiaSession::UpdateCamera(float DeltaSeconds)
 	// horizontal FOV 50: half width at distance d is 0.466 d; keep both bodies plus a margin in frame
 	const float WantDist = FMath::Clamp(Gap * 1.15f + 480.f, 620.f, 1500.f);
 	const float Dt = bFixedStep ? static_cast<float>(Step60) : FMath::Min(DeltaSeconds, 0.1f);
-	if (S.round != CamRound || S.t < CamT)
+	if (!bShowReplay && (S.round != CamRound || S.t < CamT))
 	{
 		bCamInit = false;
 		CamRound = S.round;
 	}
-	CamT = S.t;
+	if (!bShowReplay)
+	{
+		CamT = S.t;
+	}
 	if (!bCamInit)
 	{
 		// each round opens with P1 on the left of the screen, where its health bar is
@@ -1297,8 +1491,34 @@ void ABestiaSession::UpdateCamera(float DeltaSeconds)
 		CamMid = FMath::Lerp(CamMid, Mid, 1.f - FMath::Exp(-8.f * Dt));
 		CamDist = FMath::Lerp(CamDist, WantDist, 1.f - FMath::Exp(-4.f * Dt));
 	}
-	const FVector Look = FVector(CamMid.X, CamMid.Y, 100.f + CamMid.Z * 0.5f);
-	const FVector Pos = Look + CamSide * CamDist + FVector(0, 0, 60.f + 0.1f * CamDist);
+	FVector Look = FVector(CamMid.X, CamMid.Y, 100.f + CamMid.Z * 0.5f);
+	FVector Pos = Look + CamSide * CamDist + FVector(0, 0, 60.f + 0.1f * CamDist);
+	// presentation shots (M5b): intros, throws, big moves, the KO replay, the winner, the screens
+	if (Shot != EBestiaShot::Fight)
+	{
+		ShotCamera(Shot, S, Pos, Look);
+		if (!bPaused)
+		{
+			++ShotFrames;
+		}
+		const bool bTransient = Shot == EBestiaShot::Throw || Shot == EBestiaShot::Big;
+		if (bTransient && ShotFrames >= ShotLen)
+		{
+			StartShot(EBestiaShot::Fight, 1, 0, false);
+		}
+	}
+	if (BlendLeft > 0)
+	{
+		const float A = Smooth01(1.f - static_cast<float>(BlendLeft) / FMath::Max(1, Present.CamBlend));
+		Pos = FMath::Lerp(BlendFromPos, Pos, A);
+		Look = FMath::Lerp(BlendFromLook, Look, A);
+		if (!bPaused)
+		{
+			--BlendLeft;
+		}
+	}
+	CamPos = Pos;
+	CamLook = Look;
 	Camera->SetActorLocationAndRotation(Pos, (Look - Pos).Rotation());
 }
 
@@ -1346,7 +1566,7 @@ void ABestiaSession::DrawCapsules() const
 	for (int32 K = 0; K < N; ++K)
 	{
 		const float A0 = 2 * PI * K / N, A1 = 2 * PI * (K + 1) / N;
-		DrawDebugLine(World, FVector(FMath::Cos(A0), FMath::Sin(A0), 0.02f) * ARENA_RADIUS * 0.1f, FVector(FMath::Cos(A1), FMath::Sin(A1), 0.02f) * ARENA_RADIUS * 0.1f,
+		DrawDebugLine(World, FVector(FMath::Cos(A0), FMath::Sin(A0), 0.02f) * arena_radius(S, Match.Data()) * 0.1f, FVector(FMath::Cos(A1), FMath::Sin(A1), 0.02f) * arena_radius(S, Match.Data()) * 0.1f,
 			FColor(255, 120, 40), false, -1.f, SDPG_World, 2.f);
 	}
 }
@@ -1518,173 +1738,3 @@ FString ABestiaSession::StateJson() const
 		FMath::Max(0, (ROUND_FRAMES - S.round_t + 59) / 60), S.winner, static_cast<unsigned long long>(state_hash(S)), *Fighters);
 }
 
-// ---------------------------------------------------------------------------------------------------------------- HUD
-
-namespace
-{
-	void Box(UCanvas* C, float X, float Y, float W, float H, const FLinearColor& Color)
-	{
-		FCanvasTileItem T(FVector2D(X, Y), GWhiteTexture, FVector2D(W, H), Color);
-		T.BlendMode = SE_BLEND_Translucent;
-		C->DrawItem(T);
-	}
-
-	void Text(UCanvas* C, const FString& S, float X, float Y, float Scale, const FLinearColor& Color, float Align = 0.f, UFont* Font = nullptr)
-	{
-		Font = Font ? Font : GEngine->GetLargeFont();
-		float W = 0, H = 0;
-		C->TextSize(Font, S, W, H, Scale, Scale);
-		FCanvasTextItem T(FVector2D(X - W * Align, Y), FText::FromString(S), Font, Color);
-		T.Scale = FVector2D(Scale, Scale);
-		T.EnableShadow(FLinearColor(0, 0, 0, 0.8f));
-		C->DrawItem(T);
-	}
-}
-
-void ABestiaSession::DrawMenu(UCanvas* C, float S, const FString& Title, const TArray<FString>& Items, int32 Selected, const FString& Footer)
-{
-	const float W = C->ClipX, H = C->ClipY;
-	Box(C, 0, 0, W, H, FLinearColor(0, 0, 0, 0.45f));
-	Text(C, Title, W * 0.5f, H * 0.18f, 2.6f * S, FLinearColor(0.95f, 0.95f, 0.95f), 0.5f);
-	for (int32 K = 0; K < Items.Num(); ++K)
-	{
-		const bool bSel = K == Selected;
-		Text(C, (bSel ? TEXT("> ") : TEXT("  ")) + Items[K] + (bSel ? TEXT(" <") : TEXT("  ")), W * 0.5f, H * 0.38f + K * 46.f * S, 1.4f * S,
-			bSel ? FLinearColor(1.f, 0.8f, 0.3f) : FLinearColor(0.85f, 0.85f, 0.85f), 0.5f);
-	}
-	if (!Footer.IsEmpty())
-	{
-		TArray<FString> Lines;
-		Footer.ParseIntoArrayLines(Lines);
-		for (int32 K = 0; K < Lines.Num(); ++K)
-		{
-			Text(C, Lines[K], W * 0.5f, H * 0.78f + K * 30.f * S, 1.1f * S, FLinearColor(0.85f, 0.85f, 0.85f), 0.5f, GEngine->GetMediumFont());
-		}
-	}
-}
-
-void ABestiaSession::DrawHud(UCanvas* C)
-{
-	if (!C || !GEngine)
-	{
-		return;
-	}
-	const float S = C->ClipY / 1080.f;
-	const float W = C->ClipX;
-	if (!Match.HasData())
-	{
-		Text(C, Message, W * 0.5f, C->ClipY * 0.4f, 1.2f * S, FLinearColor::Red, 0.5f);
-		return;
-	}
-	const GameData& D = Match.Data();
-	switch (Phase)
-	{
-	case EBestiaPhase::Title:
-		DrawMenu(C, S, TEXT("BESTIARENA"), {TEXT("Versus CPU"), TEXT("2 Players"), TEXT("Training"), TEXT("Demo (CPU vs CPU)"), TEXT("Quit")}, MenuIndex,
-			FBestiaInput::ControlsText());
-		return;
-	case EBestiaPhase::Select:
-	{
-		static const TCHAR* const ModeNames[] = {TEXT("VERSUS CPU"), TEXT("2 PLAYERS"), TEXT("TRAINING"), TEXT("DEMO"), TEXT("REPLAY")};
-		TArray<FString> Items = {
-			FString::Printf(TEXT("P1:  < %s >"), *FString(UTF8_TO_TCHAR(D.fighters[SelFighter[0]].code)).ToUpper()),
-			FString::Printf(TEXT("P2:  < %s >"), *FString(UTF8_TO_TCHAR(D.fighters[SelFighter[1]].code)).ToUpper()),
-			Mode == EBestiaMode::VsCpu ? FString::Printf(TEXT("CPU:  < %s >"), *FString(AiNames[SelAi]).ToUpper()) : FString(TEXT("CPU:  -")),
-			TEXT("START"),
-		};
-		FString Pads = FString::Printf(TEXT("Left/right changes, confirm moves on, back returns.  Pads: P1 %s, P2 %s"),
-			FBestiaInput::Get() && FBestiaInput::Get()->PadOf[0] >= 0 ? TEXT("joined") : TEXT("-"),
-			FBestiaInput::Get() && FBestiaInput::Get()->PadOf[1] >= 0 ? TEXT("joined") : TEXT("-  (press a button on a free pad)"));
-		DrawMenu(C, S, FString(TEXT("SELECT  -  ")) + ModeNames[static_cast<int32>(Mode)], Items, MenuIndex, Pads);
-		return;
-	}
-	default:
-		break;
-	}
-	DrawFightHud(C, S);
-	if (Phase == EBestiaPhase::Result)
-	{
-		DrawMenu(C, S, Message, {Mode == EBestiaMode::Replay ? TEXT("Demo") : TEXT("Rematch"), TEXT("Character select"), TEXT("Title")}, MenuIndex,
-			Mode == EBestiaMode::Demo ? TEXT("next demo match in a moment") : (ResultFrames > ResultHold ? TEXT("") : TEXT("...")));
-	}
-	else if (bPaused)
-	{
-		DrawMenu(C, S, TEXT("PAUSE"), {TEXT("Resume"), TEXT("Restart"), TEXT("Character select"), TEXT("Title")}, MenuIndex, FBestiaInput::ControlsText());
-	}
-}
-
-void ABestiaSession::DrawFightHud(UCanvas* C, float S)
-{
-	const GameData& D = Match.Data();
-	const MatchState& M = Match.State;
-	const float W = C->ClipX, H = C->ClipY;
-	const float BarW = W * 0.36f, BarH = 30.f * S, Top = 40.f * S;
-	for (int32 I = 0; I < 2; ++I)
-	{
-		const FighterState& F = M.f[I];
-		const float Max = static_cast<float>(D.fighters[F.def].health);
-		const float Frac = FMath::Clamp(F.health / Max, 0.f, 1.f);
-		const float X = I == 0 ? 40.f * S : W - 40.f * S - BarW;
-		Box(C, X - 3 * S, Top - 3 * S, BarW + 6 * S, BarH + 6 * S, FLinearColor(0, 0, 0, 0.6f));
-		Box(C, X, Top, BarW, BarH, FLinearColor(0.25f, 0.05f, 0.05f, 0.9f));
-		const float Fill = BarW * Frac;
-		Box(C, I == 0 ? X + BarW - Fill : X, Top, Fill, BarH, Frac > 0.3f ? FLinearColor(0.95f, 0.8f, 0.2f) : FLinearColor(0.95f, 0.3f, 0.15f));
-		const FString Name = FString(UTF8_TO_TCHAR(D.fighters[F.def].code)).ToUpper() + FString::Printf(TEXT("  %d"), F.health);
-		Text(C, Name, I == 0 ? X : X + BarW, Top + BarH + 6 * S, 0.9f * S, FLinearColor::White, I == 0 ? 0.f : 1.f);
-		for (int32 K = 0; K < WINS_NEEDED; ++K)
-		{
-			const float PX = I == 0 ? X + BarW - (K + 1) * 26.f * S : X + K * 26.f * S + 6 * S;
-			Box(C, PX, Top + BarH + 10 * S, 18 * S, 18 * S, K < F.wins ? FLinearColor(1.f, 0.75f, 0.2f) : FLinearColor(0.2f, 0.2f, 0.2f, 0.8f));
-		}
-		// the combo count belongs to the fight: not over the KO pause or the result (b002-03)
-		if (F.combo_hits >= 2 && Phase == EBestiaPhase::Fight && Match.State.pause == 0 && Match.State.winner < 0 && KoHold == 0)
-		{
-			Text(C, FString::Printf(TEXT("%d HITS"), F.combo_hits), I == 0 ? W - 60.f * S : 60.f * S, H * 0.3f, 1.3f * S, FLinearColor(1.f, 0.6f, 0.2f), I == 0 ? 1.f : 0.f);
-		}
-	}
-	const int32 Timer = FMath::Max(0, (ROUND_FRAMES - M.round_t + 59) / 60);
-	Text(C, Mode == EBestiaMode::Training ? FString(TEXT("--")) : FString::FromInt(Timer), W * 0.5f, Top - 12 * S, 2.0f * S, FLinearColor::White, 0.5f);
-	Text(C, FString::Printf(TEXT("ROUND %d"), M.round), W * 0.5f, Top + 58 * S, 1.1f * S, FLinearColor(0.8f, 0.8f, 0.8f), 0.5f, GEngine->GetMediumFont());
-	if (MessageFrames > 0 && Phase == EBestiaPhase::Fight)
-	{
-		Text(C, Message, W * 0.5f, H * 0.36f, 3.0f * S, FLinearColor(1.f, 0.9f, 0.6f), 0.5f);
-	}
-	FString Label;
-	switch (Mode)
-	{
-	case EBestiaMode::VsCpu: Label = FString::Printf(TEXT("VERSUS CPU (%s)"), *FString(AiNames[SelAi]).ToUpper()); break;
-	case EBestiaMode::Versus: Label = TEXT("2 PLAYERS"); break;
-	case EBestiaMode::Training: Label = FString::Printf(TEXT("TRAINING   dummy: %s (F2)   capsules: F1   frame data: F3   reset: R"), DummyNames[DummyAction]); break;
-	case EBestiaMode::Demo: Label = TEXT("DEMO  -  CPU vs CPU"); break;
-	case EBestiaMode::Replay: Label = FString::Printf(TEXT("REPLAY  %lld / %d"), Match.Frames, Match.ReplayFrames()); break;
-	}
-	Text(C, Label, 40.f * S, H - 56.f * S, 1.1f * S, FLinearColor(0.85f, 0.85f, 0.85f), 0.f, GEngine->GetMediumFont());
-	if (bShowFrameData)
-	{
-		for (int32 I = 0; I < 2; ++I)
-		{
-			const FighterState& F = M.f[I];
-			FString Line = FString::Printf(TEXT("P%d %s"), I + 1, UTF8_TO_TCHAR(state_name(F.state)));
-			if (F.move >= 0)
-			{
-				const MoveDef& Mv = D.fighters[F.def].moves[F.move];
-				Line += FString::Printf(TEXT("  %s  f%d/%d (i%d, %d active)"), UTF8_TO_TCHAR(Mv.id), F.mf, Mv.total, Mv.startup, Mv.active);
-			}
-			else if (F.slen > 0)
-			{
-				Line += FString::Printf(TEXT("  f%d/%d"), F.sf, F.slen);
-			}
-			if (F.freeze > 0)
-			{
-				Line += FString::Printf(TEXT("  hitstop %d"), F.freeze);
-			}
-			if (LastEventFrame[I] > 0)
-			{
-				Line += FString::Printf(TEXT("  last: %+d on %s"), Advantage[I], LastEvent[1 - I] == EV_BLOCK ? TEXT("block") : TEXT("hit"));
-			}
-			Text(C, Line, 40.f * S, H * 0.62f + I * 32.f * S, 1.1f * S, FLinearColor(0.7f, 1.f, 0.8f), 0.f, GEngine->GetMediumFont());
-		}
-		Text(C, FString::Printf(TEXT("frame %d   distance %d mm"), M.t, distance(M)), 40.f * S, H * 0.62f + 64.f * S, 1.1f * S, FLinearColor(0.7f, 1.f, 0.8f), 0.f,
-			GEngine->GetMediumFont());
-	}
-}

@@ -12,6 +12,12 @@
 //   -BestiaFrames=<n>           quit after n game frames;  -BestiaFixedStep  one sim step per rendered frame
 //   -BestiaQuitOnMatchEnd       quit when the first match (or the replay) ends
 //   -BestiaSilhouettes=<dir>    silhouette sheet of every move at its first active frame on the real mesh, then quit
+//   -BestiaArena=dome|roof|grove  arena of a direct start;  -BestiaStyle=anime|pbr|lowpoly  arena art look
+//   -BestiaShowcase             autopilot tour (M5b): title, move list with every clip, settings, ladder to the ending,
+//                               film; the recording of plan M5 (`bestia ue record --showcase`)
+//   -BestiaKOs=<n>              quit after n KO rounds (soak, `bestia ue soak`);  -BestiaSpeed=<n>  presentation
+//                               ticks per rendered frame (soak only)
+//   -BestiaNoIntro              skip fighter intros and the VS screen of a direct start (scripts of older builds)
 #pragma once
 
 #include "CoreMinimal.h"
@@ -19,6 +25,7 @@
 
 #include "BestiaAnim.h"
 #include "BestiaMatch.h"
+#include "BestiaPresent.h"
 #include "BestiaRig.h"
 
 #include "BestiaSession.generated.h"
@@ -32,6 +39,9 @@ class USkeletalMeshComponent;
 class USoundBase;
 class USceneCaptureComponent2D;
 class UTextureRenderTarget2D;
+class UAudioComponent;
+class UReverbEffect;
+class UMaterialInterface;
 
 UENUM()
 enum class EBestiaPhase : uint8
@@ -40,6 +50,15 @@ enum class EBestiaPhase : uint8
 	Select,
 	Fight,
 	Result,
+	// M5b (appended: the numbers are in events and StateJson)
+	Arena,
+	Versus,
+	Winner,
+	LadderMap,
+	Ending,
+	MoveList,
+	Settings,
+	Keys,
 };
 
 UENUM()
@@ -50,6 +69,22 @@ enum class EBestiaMode : uint8
 	Training,
 	Demo,
 	Replay,
+	Ladder,
+	Film,
+};
+
+/** Camera shots of the presentation (M5b). */
+enum class EBestiaShot : uint8
+{
+	Fight,
+	Intro,
+	Throw,
+	Big,
+	Ko,
+	Winner,
+	Select,
+	ArenaTour,
+	Ending,
 };
 
 USTRUCT()
@@ -103,6 +138,21 @@ public:
 	int32 DummyAction = 0;
 	int64 GameFrame = 0;
 
+	// M5b presentation state (public for tests and agent tools)
+	FBestiaPresentConfig Present;
+	FBestiaSettings Settings;
+	int32 ArenaSel = 0;
+	int32 LadderStep = 0;
+	int32 KoCount = 0;
+	double LastAliveLog = 0.0;
+	/** Switches the arena dressing (geometry by tag, textures of the art style, light, music, reverb). */
+	void ApplyArena(int32 Index, bool bForce = false);
+	/** Applies the settings: key bindings, volumes, art style. */
+	void ApplySettings();
+	/** Core arena index (Data/arenas, rules) of a presentation arena and back, matched by name. */
+	int32 CoreArena(int32 PresentIndex) const;
+	int32 PresentArena(int32 CoreIndex) const;
+
 protected:
 	UPROPERTY(EditAnywhere, Category = "Bestia")
 	TObjectPtr<UStaticMesh> CylinderMesh;
@@ -122,6 +172,9 @@ protected:
 	/** Fighters with a mesh (M4); a fighter without one keeps its capsule puppet. */
 	UPROPERTY(Transient)
 	TArray<TObjectPtr<USkeletalMeshComponent>> Bodies;
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UMaterialInstanceDynamic>> RimMids; // M_Rim per side for mirror matches
+	bool bRimOn[2] = {false, false};
 	/** Hit sparks and flashes: per kind (hit, counter, block) a stretched cube and a sphere, unlit and glowing. */
 	UPROPERTY(Transient)
 	TArray<TObjectPtr<UInstancedStaticMeshComponent>> SparkMeshes;
@@ -140,6 +193,19 @@ protected:
 	TObjectPtr<UTextureRenderTarget2D> SilTarget;
 	UPROPERTY(Transient)
 	TObjectPtr<USkeletalMeshComponent> SilBody;
+	/** Limb trails (M5b): per fighter a glowing beam chain behind the striking limb. */
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UInstancedStaticMeshComponent>> TrailMeshes;
+	UPROPERTY(Transient)
+	TObjectPtr<UAudioComponent> MusicComp;
+	UPROPERTY(Transient)
+	TObjectPtr<UReverbEffect> Reverb;
+	UPROPERTY(Transient)
+	TMap<FName, TObjectPtr<USoundBase>> NamedSounds;    // announcer, music, ui (by name under /Game/Audio/<group>/)
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UMaterialInstanceDynamic>> ArenaMids;
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<AActor>> ArenaActors;
 
 private:
 	TArray<FBestiaRig> Rigs;           // per fighter definition (GameData index)
@@ -187,6 +253,62 @@ private:
 	bool bQuitRequested = false;
 	int64 QuitAtFrame = -1;
 	int32 DemoCount = 0;
+
+	// M5b presentation
+	struct FCallout
+	{
+		FString Text;
+		FLinearColor Color;
+		int32 Side = 0;
+		int32 Frames = 0;
+	};
+	TArray<FCallout> Callouts;
+	EBestiaShot Shot = EBestiaShot::Fight;
+	int32 ShotFrames = 0, ShotLen = 1, ShotSubject = 0;
+	FVector CamPos = FVector::ZeroVector, CamLook = FVector::ZeroVector;
+	FVector BlendFromPos = FVector::ZeroVector, BlendFromLook = FVector::ZeroVector;
+	int32 BlendLeft = 0;
+	int32 CurArena = -1, CurStyle = -1;
+	TArray<bestia::MatchState> History;  // last states of the fight, for the KO replay
+	int32 KoReplayLeft = 0, KoReplayLen = 0, KoVictim = 0;
+	bestia::MatchState ReplayShow;       // the state the KO replay shows this frame
+	float ReplaySub = 0.f;
+	bool bShowReplay = false;
+	TArray<FVector> Trail[2];
+	FString MusicNow;
+	TArray<FName> AnnounceQueue;
+	int64 LastAnnounce = -1000;
+	int32 FighterIntro = 0;               // frames left of the fighter intros before the round intro
+	int32 PhaseFrames = 0;                // frames since the phase began (screens, autopilot)
+	EBestiaPhase LastPhase = EBestiaPhase::Title;
+	int32 SelectRows = 4;
+	int32 LadderFighter = 0;
+	bool bLadderWon = false;
+	int32 MoveListFighter = 0, MoveListIndex = 0, MoveListTop = 0;
+	bool bGallery = false;
+	int32 GalleryIndex = 0, GalleryFrame = 0;
+	TArray<FString> GalleryNames;
+	int32 SettingsIndex = 0, KeysPlayer = 0, KeysIndex = 0;
+	bool bWaitKey = false;
+	int32 EndingPage = 0;
+	TArray<FBestiaFilm::FCandidate> FilmPicks;
+	int32 FilmIndex = 0;
+	bool bHideHud = false;
+	int32 SlowAccum = 0;
+	bool bAutopilot = false;
+	int32 AutoStage = 0;
+	bool bAutoLastClip = false; // the showcase reached the gallery's last clip and waits for it to end
+	int32 KoTarget = 0;
+	int32 SimSpeed = 1;
+	bool bNoIntro = false;
+	int32 WinQuote = 0;
+	bool bOverride[2] = {false, false};
+	FBestiaClipPick OverridePick[2];
+	struct FMenuIn
+	{
+		bool Up = false, Down = false, Left = false, Right = false, Ok = false, Back = false;
+	} MenuIn;
+	int32 Rounds[2] = {0, 0};
 
 	// script
 	struct FScriptLine
@@ -258,6 +380,35 @@ private:
 	void WritePerf();
 	void Quit();
 	bool OnLeftOfScreen(int32 Player) const;
+
+	// M5b
+	void LoadPresentation();
+	void SetPhase(EBestiaPhase P);
+	void ReadMenuInput();
+	void Autopilot();
+	void StartLadderFight();
+	void StartFilm();
+	void BeginFighterIntros();
+	void Announce(const FString& Line);
+	void TickAnnouncer();
+	void PlayMusic(const FString& Name);
+	void PlayUi(const TCHAR* Name);
+	void PlayLine(FName Key, float Volume, float Pitch = 1.f);
+	void Callout(const FString& Key, int32 Side);
+	void PresentEvents(const bestia::MatchState& Before);
+	void StartShot(EBestiaShot S, int32 Len, int32 Subject, bool bCut);
+	void ShotCamera(EBestiaShot S, const bestia::MatchState& St, FVector& Pos, FVector& Look) const;
+	void UpdateTrails();
+	void StartKoReplay(int32 Victim);
+	const bestia::MatchState& ShownState() const { return bShowReplay ? ReplayShow : Match.State; }
+	void PoseForScreen();
+	FString FighterName(int32 Def) const;
+	FString AiName(int32 Level) const;
+	int32 AiCount() const;
+	void TickScreen();
+	void DrawScreen(UCanvas* C, float S);
+	void DrawCallouts(UCanvas* C, float S);
+	void DrawKeysPanel(UCanvas* C, float S, float Y);
 
 	// HUD pieces
 	void DrawFightHud(UCanvas* C, float S);

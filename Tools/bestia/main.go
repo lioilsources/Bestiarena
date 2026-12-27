@@ -24,8 +24,10 @@ const usage = `usage: go run ./Tools/bestia <command>
   ue package --platform mac|win64|linux  levels (if missing) + BuildCookRun (+ ue smoke on mac)
   ue smoke                   run the packaged app with -AgentMode, read its result.json
   ue mcp start|stop|list|call|smoke|game  editor on MCP port 8018; smoke = M0 check, game = BestiaToolset in PIE
-  ue record [--seconds 60] [--res 1280x720] [--packaged]  headless demo video (CPU vs CPU) -> run/record/<time>/
-  ue perf [--res 1920x1200] [--frames 2400] [--packaged]  frame time p50/p95/p99 of a demo match, gate p95 < 16.7 ms
+  ue record [--seconds 60] [--res 1280x720] [--packaged] [--showcase]  headless demo video (CPU vs CPU) -> run/record/<time>/;
+                             --showcase: the M5 tour from the title to the ladder ending and film mode, quits by itself
+  ue soak [--kos 100] [--speed 8] [--packaged]  CPU vs CPU with the whole presentation until N KOs, no crash
+  ue perf [--res 1920x1200] [--frames 2400] [--packaged] [--arena A]  frame time p50/p95/p99 of a demo match, gate p95 < 16.7 ms
   ue play <script> [--out DIR] [--mode M] [--editor]  scripted input with shots and events (docs/hra.md)
   test                       gate: data check + sim test + ue test (ue test skipped without an engine)
   progress                   plans/progress.yaml -> PROGRESS.md

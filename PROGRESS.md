@@ -13,7 +13,7 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 | M2 | 8 / 8 | 0 | 0 | 0 |
 | M3 | 9 / 15 | 0 | 6 | 0 |
 | M4 | 6 / 6 | 0 | 0 | 0 |
-| M5 | 7 / 12 | 0 | 1 | 4 |
+| M5 | 15 / 20 | 0 | 5 | 0 |
 | M6 | 0 / 2 | 0 | 0 | 2 |
 
 ## Odchylky a výklady plánu
@@ -26,13 +26,14 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 - M3: linka bez enginu a L40S je v docs/pipeline.md: kostry v Data/skeleton, klipy cestou C, brána anim check, archy a siluety; brána měří FBX po zpětném importu.
 - M2: šedé figury jsou procedurální (kapsle z kostry, IK, dosah úderu), UAnimInstance s klipy přijde v M4. TSR nahradilo TAA kvůli rozpočtu snímku na M1 Pro.
 - M4: meze turnaje se počítají mezi úrovněmi AI a Novicem (páry botů Turtle a Runner táhnou na čas z podstaty), meze stran a souboje postav až od 100 000 zápasů; Novice je začátečník, který zblízka mačká údery; bestie má 140 zdraví; zlaté otisky přegenerované (změna dat a AI). Bestie je vizuálně o 15 % menší a 45 cm za středem jádra (Data/anim/clips.json), aby se těla nepronikala; tělo jádra zůstává.
+- M5b: proražený kryt (guard_break) je v záznamu jen jako klip v galerii a měřič krytu v HUD; mezi AI je vzácný (0 až 3 ze 100 zápasů na roof), ve filmu ani v žebříku živě nenastal. Tři chyby AI z b003 (02, 07, 08) čekají na ladění AI v jádru.
 - M1: engine test a BestiaToolset čtou Data/ přes BestiaLoadData, ale bez enginu nejsou přeložené (ue byl v M1 zakázaný); ověří je M0-6.
 
 ## Tempo
 
 - 2026-12-25: 13 bodů
 - 2026-12-26: 31 bodů
-- 2026-12-27: 4 bodů
+- 2026-12-27: 12 bodů
 
 ## Položky
 
@@ -68,5 +69,10 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 | M5a-2 | 22 úderů na postavu v Data/moves (stoj 4, skrčení 4, skok 4, krok stranou, dash 2, vstávání 3, řetěz 2, hod, velký úder) a arény dome a roof | S | hotovo | 2026-12-26 | go run ./Tools/bestia data check (44 úderů, 2 arény); go run ./Tools/bestia data report |
 | M5a-3 | 83 klipů na postavu cestou C, párové hody, tvary obličeje, cílové siluety, předávka handoff/M5-assets.md | L | hotovo | 2026-12-27 | go run ./Tools/bestia anim check (166/166, pokrytí 83/83 u obou, zámek cílů 44 úderů); anim sheets --mesh auto (nejpodobnější pár mia cr_rp/st_lp 0,651, bestie maul/st_rp 0,653, mez 0,75); assets verify; mezery: obličej mia jen slabé tvarové klíče, soudci bestie 6,86 místo 7 (M5a-4, docs/pipeline.md) |
 | M5a-4 | soudce rubriky přes všechny údery: průměr aspoň 7, nejvýš 10 % pod 6 | S | wip |  | kolo r4, build b008, 4 čerství soudci na postavu (2 dvojice, docs/builds/b008): mia 7,06 (dvojice 6,86 a 7,25) splněno, bestie 6,86 (dvojice 6,71 a 7,03) o 0,14 pod cílem; pod 6 žádný úder (0/44, mez 10 % splněna); rozptyl dvojic 0,3 až 0,4 bodu, rubrika anim-1 bez kalibrace (docs/pipeline.md) |
-| M5-1 | plná šíře | L | todo |  |  |
+| M5-1 | plná šíře | L | wip |  | M5b hotovo (záznam od titulu přes žebřík po závěr, 100 KO bez pádu, p95 9,24 ms, b003 12 z 15); zbývá soudce bestie 6,86 místo 7 (M5a-4) |
+| M5b-1 | obrazovky: výběr arény, proti, nástupy, stránky vítěze, výsledky, seznam úderů s galerií klipů, nastavení, přemapování kláves obou hráčů, klávesy v pauze | M | hotovo | 2026-12-27 | ue record --showcase --packaged: run/record/20261227-220929/showcase-718s.mp4 (výběr arény, proti, nástupy, stránky vítěze, výsledky, seznam úderů s galerií 83/83 klipů u obou, nastavení, klávesy obou hráčů, pauza s klávesami); b003 opraveno 12 z 15 (docs/builds/b003.md) |
+| M5b-2 | režimy: žebřík tří soubojů se závěrem postavy, filmařský režim (nejlepší z N, bez HUD, zpomalení) | S | hotovo | 2026-12-27 | týž záznam: žebřík tří soubojů až po závěr (obrazovka 8), dva filmy (nejlepší z 128 odsimulovaných zápasů, bez HUD, zpomalení); ue soak --packaged 100 KO v 79 zápasech bez pádu |
+| M5b-3 | kamery hodu, velkého úderu, zpomaleného KO a vítěze; hlášky z událostí jádra; ohnutí v témže snímku; stopy za končetinami | M | hotovo | 2026-12-27 | týž záznam: kamery hodu (10), velkého úderu (32), zpomaleného KO (9) a vítěze (5), hlášky (121), stěna, složení, zásah ležícího; ue perf --packaged p95 9,24 ms při 1920x1200 |
+| M5b-4 | zvuk ze SPARKu: hlasatel, hudba na arénu, tón řetězu, zvuky rozhraní; dozvuk arény | S | hotovo | 2026-12-27 | týž záznam: hlasatel (kola, KO, žebřík), hudba titulu, aréna dome, roof, grove a závěru; tón řetězu a zvuky rozhraní z run/assets/sfx |
+| M5b-5 | arény dome, roof, grove s generovaným uměním (Qwen-Image) ve třech vzhledech | M | hotovo | 2026-12-27 | týž záznam: arény dome, roof a grove; ue perf --packaged p95 9,24 ms |
 | M6-1 | vydání | M | todo |  |  |

@@ -20,10 +20,10 @@ import (
 )
 
 const (
-	arenaMap    = "/Game/Maps/Arena"
-	arenaFile   = "Content/Maps/Arena.umap"
-	engineReplayDir   = "Saved/BestiaReplays" // the engine test reads them here (internal disk, next to the project)
-	replayCount = 20
+	arenaMap        = "/Game/Maps/Arena"
+	arenaFile       = "Content/Maps/Arena.umap"
+	engineReplayDir = "Saved/BestiaReplays" // the engine test reads them here (internal disk, next to the project)
+	replayCount     = 20
 )
 
 // replaySpec is one simcli match of the engine replay set: fighters, controllers and a seed.
@@ -118,7 +118,7 @@ type gameRun struct {
 // runGame starts the game offscreen (-AgentMode renders without a window unless -nullrhi) and returns its output.
 func (e engine) runGame(g gameRun) ([]byte, error) {
 	common := []string{"-AgentMode", "-AgentModeTextStdOut", "-stdout", "-windowed", fmt.Sprintf("-ResX=%d", g.resX), fmt.Sprintf("-ResY=%d", g.resY),
-		fmt.Sprintf("-ExitTimeout=%d", int(g.limit.Seconds())), "-NoProgressTimeout=120", "-nosound"}
+		fmt.Sprintf("-ExitTimeout=%d", int(scaleLimit(g.limit).Seconds())), fmt.Sprintf("-NoProgressTimeout=%d", int(scaleLimit(120*time.Second).Seconds())), "-nosound"}
 	if g.packaged {
 		apps := packagedApps(stagedBuilds)
 		if len(apps) == 0 {
@@ -162,7 +162,16 @@ func (e engine) record(args []string) error {
 	if err != nil {
 		return err
 	}
-	frames := filepath.Join(dir, "frames")
+	// frames go to the internal disk: tens of thousands of JPEGs on the external run/ disk stalled the game
+	// thread behind the writes (watchdog hang in the showcase's film, docs/overeni.md); only the video lands in run/
+	frames, err := filepath.Abs(filepath.Join("Saved/BestiaRecord", stamp))
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(frames)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return err
+	}
 	if err := os.MkdirAll(frames, 0o755); err != nil {
 		return err
 	}
@@ -172,15 +181,28 @@ func (e engine) record(args []string) error {
 	}
 	n := seconds * 60
 	start := time.Now()
+	// --showcase: the autopilot tour (M5) from the title through the move list, settings and the ladder to the ending
+	// and film mode; it quits by itself, --seconds is then only the upper bound
+	showcase := hasFlag(args, "--showcase")
+	gameArgs := []string{"-BestiaMode=demo", "-BestiaSeed=" + seed, "-BestiaRecord=" + frames, fmt.Sprintf("-BestiaFrames=%d", n),
+		"-BestiaEvents=" + filepath.Join(dir, "events.jsonl")}
+	name := "demo"
+	if showcase {
+		gameArgs[0] = "-BestiaMode=title"
+		gameArgs = append(gameArgs, "-BestiaShowcase")
+		name = "showcase"
+	}
 	out, runErr := e.runGame(gameRun{name: "ue-record", resX: resX, resY: resY, packaged: packaged, limit: time.Duration(seconds*12+300) * time.Second,
-		args: []string{"-BestiaMode=demo", "-BestiaSeed=" + seed, "-BestiaRecord=" + frames, fmt.Sprintf("-BestiaFrames=%d", n),
-			"-BestiaEvents=" + filepath.Join(dir, "events.jsonl")}})
+		args: gameArgs})
 	capture := time.Since(start)
 	got, _ := filepath.Glob(filepath.Join(frames, "frame_*.jpg"))
+	if showcase && len(got) > 0 {
+		n = len(got)
+	}
 	if !bytes.Contains(out, []byte("BESTIA_SESSION_DONE")) || len(got) < n {
 		return fmt.Errorf("ue record: %d of %d frames, no BESTIA_SESSION_DONE (see run/ue-record.log): %v", len(got), n, runErr)
 	}
-	mp4 := filepath.Join(dir, fmt.Sprintf("demo-%ds.mp4", seconds))
+	mp4 := filepath.Join(dir, fmt.Sprintf("%s-%ds.mp4", name, n/60))
 	enc := time.Now()
 	if err := encodeVideo(frames, mp4); err != nil {
 		return err
@@ -192,7 +214,9 @@ func (e engine) record(args []string) error {
 	dur := probeSeconds(mp4)
 	// keep three frames as stills, drop the rest (thousands of JPEGs)
 	for _, k := range []int{n / 6, n / 2, n - 1} {
-		_ = os.Rename(filepath.Join(frames, fmt.Sprintf("frame_%05d.jpg", k)), filepath.Join(dir, fmt.Sprintf("still_%05d.jpg", k)))
+		if b, err := os.ReadFile(filepath.Join(frames, fmt.Sprintf("frame_%05d.jpg", k))); err == nil { // frames are on another disk
+			_ = os.WriteFile(filepath.Join(dir, fmt.Sprintf("still_%05d.jpg", k)), b, 0o644)
+		}
 	}
 	_ = os.RemoveAll(frames)
 	fmt.Printf("ue record: %s (%.1f s video, %d frames %dx%d, %.1f MB; capture %.0f s, encode %.0f s)\n", mp4, dur, n, resX, resY,
@@ -202,7 +226,7 @@ func (e engine) record(args []string) error {
 	if err := os.WriteFile("run/record/latest.txt", []byte(mp4+"\n"), 0o644); err != nil {
 		return err
 	}
-	if dur < float64(seconds)-0.5 {
+	if dur < float64(n/60)-0.5 {
 		return fmt.Errorf("ue record: video is %.1f s, wanted %d s", dur, seconds)
 	}
 	return nil
@@ -287,7 +311,7 @@ func (e engine) perf(args []string) error {
 	fmt.Printf("ue perf: %d frames at %dx%d (%s, %s): p50 %.2f ms, p95 %.2f ms, p99 %.2f ms, max %.1f ms; GPU p95 %.2f ms, game p95 %.2f, render p95 %.2f\n",
 		p.Frames, resX, resY, p.RHI, map[bool]string{true: "packaged", false: "editor -game"}[packaged], p.P50Ms, p.P95Ms, p.P99Ms, p.MaxMs, p.GpuP95Ms, p.GameP95Ms, p.RendP95Ms)
 	labMetrics = map[string]any{"frames": p.Frames, "res": fmt.Sprintf("%dx%d", resX, resY), "p50_ms": p.P50Ms, "p95_ms": p.P95Ms, "p99_ms": p.P99Ms,
-		"max_ms": p.MaxMs, "gpu_p95_ms": p.GpuP95Ms, "game_p95_ms": p.GameP95Ms, "render_p95_ms": p.RendP95Ms, "rhi": p.RHI, "packaged": packaged}
+		"max_ms": p.MaxMs, "gpu_p95_ms": p.GpuP95Ms, "game_p95_ms": p.GameP95Ms, "render_p95_ms": p.RendP95Ms, "rhi": p.RHI, "packaged": packaged, "arena": flag(args, "--arena")}
 	metricErr := metricsAdd(fmt.Sprintf("ue_perf_p95_ms_%dx%d_%s", resX, resY, map[bool]string{true: "packaged", false: "editor"}[packaged]),
 		strconv.FormatFloat(p.P95Ms, 'f', 2, 64))
 	if metricErr != nil {
@@ -306,7 +330,7 @@ func (e engine) perf(args []string) error {
 // one core step per frame, so the same script gives the same game. Output: events.jsonl, shots and the log in --out.
 func (e engine) play(args []string) error {
 	if len(args) == 0 || strings.HasPrefix(args[0], "--") {
-		return errors.New("usage: ue play <script> [--out DIR] [--mode title|vs|training|demo|versus] [--frames N] [--res WxH] [--editor]")
+		return errors.New("usage: ue play <script> [--out DIR] [--mode title|vs|training|demo|versus|ladder|film] [--frames N] [--res WxH] [--editor]")
 	}
 	script, err := filepath.Abs(args[0])
 	if err != nil {
@@ -383,10 +407,15 @@ func summarizeEvents(path string) {
 
 // execArg passes --exec "cvar value, cvar value" to the game as -ExecCmds (experiments with renderer settings).
 func execArg(args []string) []string {
+	var out []string
 	if x := flag(args, "--exec"); x != "" {
-		return []string{"-ExecCmds=" + x}
+		out = append(out, "-ExecCmds="+x)
 	}
-	return nil
+	// --arena dome|roof|grove: the arena of the match (M5b); perf of the heaviest arena
+	if a := flag(args, "--arena"); a != "" {
+		out = append(out, "-BestiaArena="+a)
+	}
+	return out
 }
 
 // sheet renders the silhouette sheet of every move on the real mesh in the game (-BestiaSilhouettes) and checks that
@@ -433,4 +462,56 @@ func (e engine) sheet(args []string) error {
 	}
 	fmt.Printf("ue sheet: ok, no pair at or above %.2f\n", r.Threshold)
 	return nil
+}
+
+// soak: CPU against CPU with the whole presentation (intros, KO replays, winner pages, results) until --kos KO rounds
+// (plan M5: 100 KOs without a crash). Several presentation ticks per rendered frame keep it short.
+func (e engine) soak(args []string) error {
+	kos := 100
+	if s := flag(args, "--kos"); s != "" {
+		kos, _ = strconv.Atoi(s)
+	}
+	speed := "8"
+	if s := flag(args, "--speed"); s != "" {
+		speed = s
+	}
+	resX, resY, packaged, err := gameFlags(args, 1280, 720)
+	if err != nil {
+		return err
+	}
+	events, err := filepath.Abs("run/soak/events.jsonl")
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(events), 0o755); err != nil {
+		return err
+	}
+	_ = os.Remove(events)
+	start := time.Now()
+	out, runErr := e.runGame(gameRun{name: "ue-soak", resX: resX, resY: resY, packaged: packaged, limit: 3 * time.Hour,
+		args: []string{"-BestiaMode=demo", "-BestiaSeed=9", fmt.Sprintf("-BestiaKOs=%d", kos), "-BestiaSpeed=" + speed, "-BestiaEvents=" + events, "-BestiaFixedStep"}})
+	got := soakKOs(out)
+	matches := bytes.Count(mustRead(events), []byte(`"kind":"match_end"`))
+	labMetrics = map[string]any{"kos": got, "matches": matches, "seconds": roundTo(time.Since(start).Seconds(), 1), "packaged": packaged}
+	if got < kos || !bytes.Contains(out, []byte("BESTIA_SESSION_DONE")) {
+		return fmt.Errorf("ue soak: %d of %d KOs, %d matches (see run/ue-soak.log): %v", got, kos, matches, runErr)
+	}
+	fmt.Printf("ue soak: %d KOs in %d matches without a crash, %.0f s\n", got, matches, time.Since(start).Seconds())
+	return nil
+}
+
+func mustRead(p string) []byte {
+	b, _ := os.ReadFile(p)
+	return b
+}
+
+// soakKOs reads the KO count of the last BESTIA_KOS line of a soak log (0 without one).
+func soakKOs(out []byte) int {
+	got := 0
+	for _, line := range strings.Split(string(out), "\n") {
+		if i := strings.Index(line, "BESTIA_KOS "); i >= 0 {
+			fmt.Sscanf(line[i+len("BESTIA_KOS "):], "%d", &got)
+		}
+	}
+	return got
 }

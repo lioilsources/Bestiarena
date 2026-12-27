@@ -20,12 +20,12 @@ bool FBestiaMatch::LoadData(FString& Error)
 	return true;
 }
 
-void FBestiaMatch::Start(int32 P1, int32 P2, uint64 InSeed)
+void FBestiaMatch::Start(int32 P1, int32 P2, uint64 InSeed, int32 Arena)
 {
 	Mode = EMode::Live;
 	Seed = InSeed;
 	Frames = 0;
-	State = start_match(*GameData, P1, P2);
+	State = start_match(*GameData, P1, P2, Arena >= 0 && Arena < GameData->narenas ? Arena : 0);
 	Recorded.Reset();
 	LastMask[0] = LastMask[1] = 0;
 	for (int32 I = 0; I < 2; ++I)
@@ -66,9 +66,19 @@ bool FBestiaMatch::StartReplay(const FString& Text, FString& Error)
 	}
 	Replay = MoveTemp(R);
 	ReplayPos = 0;
+	int32 Arena = 0;
+	if (!Replay.arena.empty())
+	{
+		Arena = GameData->arena(Replay.arena.c_str());
+		if (Arena < 0)
+		{
+			Error = TEXT("unknown arena in the replay");
+			return false;
+		}
+	}
 	Seed = Replay.seed;
 	Frames = 0;
-	State = start_match(*GameData, A, B);
+	State = start_match(*GameData, A, B, Arena);
 	Recorded.Reset();
 	Who[0] = Who[1] = EBestiaSide::Replay;
 	Mode = EMode::Replay;
@@ -135,6 +145,10 @@ FString FBestiaMatch::RecordingText() const
 		case EBestiaSide::Dummy: R.ctrl[I] = "Dummy"; break;
 		default: R.ctrl[I] = "Human"; break;
 		}
+	}
+	if (State.arena > 0 && State.arena < GameData->narenas)
+	{
+		R.arena = GameData->arenas[State.arena].name;
 	}
 	R.in.assign(Recorded.GetData(), Recorded.GetData() + Recorded.Num());
 	R.final_hash = state_hash(State);

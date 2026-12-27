@@ -16,6 +16,7 @@
 #include "Misc/Paths.h"
 #include "Misc/RunResult.h"
 #include "Sound/SoundWave.h"
+#include "Engine/Texture2D.h"
 #include "UObject/Package.h"
 #include "UObject/SavePackage.h"
 #include "UObject/UObjectIterator.h"
@@ -152,6 +153,8 @@ int32 UBestiaAssetsCommandlet::Main(const FString& Params)
 
 		TArray<FString> Clips;
 		IFileManager::Get().FindFiles(Clips, *(Root / TEXT("clips") / Code / Code + TEXT("_*.fbx")), true, false);
+		// M5a writes target silhouettes beside the clips (<clip>.target.fbx, a static pose for the judges): not clips
+		Clips.RemoveAll([](const FString& F) { return F.EndsWith(TEXT(".target.fbx")); });
 		Clips.Sort();
 		TArray<FString> Imported;
 		for (const FString& ClipFile : Clips)
@@ -194,8 +197,64 @@ int32 UBestiaAssetsCommandlet::Main(const FString& Params)
 		}
 	}
 
-	const FString Json = FString::Printf(TEXT("{\"root\":\"run/assets\",\"errors\":%d,\"fighters\":[%s],\"sounds\":[%s]}\n"), Errors,
-		*FString::Join(Report, TEXT(",")), *FString::Join(SoundPaths, TEXT(",")));
+	// M5b: music, announcer and ui sounds by group (run/assets/audio/<group>/<name>.wav -> /Game/Audio/<group>/<name>)
+	TArray<FString> Groups;
+	IFileManager::Get().FindFiles(Groups, *(Root / TEXT("audio/*")), false, true);
+	for (const FString& Group : Groups)
+	{
+		TArray<FString> Files;
+		IFileManager::Get().FindFiles(Files, *(Root / TEXT("audio") / Group / TEXT("*.wav")), true, false);
+		Files.Sort();
+		for (const FString& File : Files)
+		{
+			UAssetImportTask* Task = NewTask(Root / TEXT("audio") / Group / File, TEXT("/Game/Audio/") + Group, FPaths::GetBaseFilename(File), nullptr, nullptr);
+			Tools.ImportAssetTasks({Task});
+			if (USoundWave* Wave = FirstOf<USoundWave>(Task))
+			{
+				SoundPaths.Add(FString::Printf(TEXT("\"%s\""), *Wave->GetPathName()));
+			}
+			else
+			{
+				UE_LOG(LogBestiaAssets, Error, TEXT("BESTIA_ASSETS_FAILED sound %s/%s"), *Group, *File);
+				++Errors;
+			}
+		}
+	}
+
+	// M5b: arena art (run/assets/arenas/<arena>/<style>/<part>.png -> /Game/Arenas/<arena>/T_<arena>_<style>_<part>)
+	TArray<FString> TexturePaths;
+	TArray<FString> Arenas;
+	IFileManager::Get().FindFiles(Arenas, *(Root / TEXT("arenas/*")), false, true);
+	for (const FString& Arena : Arenas)
+	{
+		TArray<FString> Styles;
+		IFileManager::Get().FindFiles(Styles, *(Root / TEXT("arenas") / Arena / TEXT("*")), false, true);
+		for (const FString& Style : Styles)
+		{
+			TArray<FString> Parts;
+			IFileManager::Get().FindFiles(Parts, *(Root / TEXT("arenas") / Arena / Style / TEXT("*.png")), true, false);
+			for (const FString& Part : Parts)
+			{
+				const FString Name = FString::Printf(TEXT("T_%s_%s_%s"), *Arena, *Style, *FPaths::GetBaseFilename(Part));
+				UAssetImportTask* Task = NewTask(Root / TEXT("arenas") / Arena / Style / Part, TEXT("/Game/Arenas/") + Arena, Name, nullptr, nullptr);
+				Tools.ImportAssetTasks({Task});
+				if (UTexture2D* Tex = FirstOf<UTexture2D>(Task))
+				{
+					TexturePaths.Add(FString::Printf(TEXT("\"%s\""), *Tex->GetPathName()));
+				}
+				else
+				{
+					UE_LOG(LogBestiaAssets, Error, TEXT("BESTIA_ASSETS_FAILED texture %s/%s/%s"), *Arena, *Style, *Part);
+					++Errors;
+				}
+			}
+		}
+	}
+	SaveDirty(TEXT("/Game/Arenas"), Errors);
+	SaveDirty(TEXT("/Game/Audio"), Errors);
+
+	const FString Json = FString::Printf(TEXT("{\"root\":\"run/assets\",\"errors\":%d,\"fighters\":[%s],\"sounds\":[%s],\"textures\":[%s]}\n"), Errors,
+		*FString::Join(Report, TEXT(",")), *FString::Join(SoundPaths, TEXT(",")), *FString::Join(TexturePaths, TEXT(",")));
 	FFileHelper::SaveStringToFile(Json, *(FPaths::ProjectSavedDir() / TEXT("BestiaAssets.json")));
 	if (Errors == 0)
 	{

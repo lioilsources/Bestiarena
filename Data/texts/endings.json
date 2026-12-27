@@ -1,0 +1,21 @@
+{
+  "about": "Ladder endings and win quotes (M5b), our own text. One page per line, shown over the ending camera.",
+  "mia": {
+    "quotes": ["Fast is not a style. It is a promise.", "Get up. I want a real fight."],
+    "ending": [
+      "The last gate of the arena opens onto a silent hall.",
+      "Mia walks out with the champion's band on her wrist and no one left to chase.",
+      "Somewhere below the dome, a new cage is already being built.",
+      "She smiles. Next season will not be boring."
+    ]
+  },
+  "bestie": {
+    "quotes": ["*a low, satisfied rumble*", "*tail sweeps the dust, eyes on the next one*"],
+    "ending": [
+      "The keepers never planned for it to win three times.",
+      "Bestie climbs the broken barrier and looks at the open sky for the first time.",
+      "The city lights go out one block at a time as it passes.",
+      "Nobody follows. Nobody dares."
+    ]
+  }
+}

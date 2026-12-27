@@ -1,6 +1,861 @@
 # Source assets kept outside git (run/assets on the external disk), one row per file.
 # Written by bestia (anim rig|clips|sheets, assets add); checked by `bestia assets verify`.
 assets:
+    - path: run/assets/arenas/dome/anime/backdrop.png
+      sha256: 3a8cf9786e7ac1f381dce56c42a8d678173d52440340623f708fce94d5db6fae
+      bytes: 1622921
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/dome/anime/floor.png
+      sha256: 398f9d04cf6b7a8101e7beed331f4ce0c3d222b4ae27ade31df419b809764576
+      bytes: 2110681
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/dome/anime/wall.png
+      sha256: b30a8db73acc0d9e6f067b3f1dd97303f239f4b514b249fda1ebb42aca89a0e1
+      bytes: 1586638
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/dome/lowpoly/backdrop.png
+      sha256: 38f6f179eebe404e1b966341820b26675ff871e6c0c7b8087386b648b5ff7942
+      bytes: 1426806
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/dome/lowpoly/floor.png
+      sha256: 3708f5b53f46d710e7f007a19e9b2c314d79a853dfec3d63c9d4ceccf971c3ba
+      bytes: 1898660
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/dome/lowpoly/wall.png
+      sha256: 61272bc15b9c64575fd647a5c6e6bee9e541fc8e59b5f1dc6b801a7404e83f06
+      bytes: 1504004
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/dome/pbr/backdrop.png
+      sha256: 28112c0cdcbba095aa70552e86a08a49438449e2b9400946fe33abf3cc40310c
+      bytes: 1569749
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/dome/pbr/floor.png
+      sha256: be53c367da38b909e239c26fe232122ad1ef17704ef45d3e974f8a6bca3b65ef
+      bytes: 2196453
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/dome/pbr/wall.png
+      sha256: d4810f57279b88db6e21eaa60f6587fee874adf1563e75581c29572d606fc9cf
+      bytes: 1786079
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/grove/anime/backdrop.png
+      sha256: d1f6d6978c111245055236e8796cf9da297351a80717a36f2ba4f7527dc0e77a
+      bytes: 1945560
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/grove/anime/floor.png
+      sha256: 56b0112175cd9c5c33ee60e89784884a271119419e19fc1b3eb2a3343ac35a84
+      bytes: 2277749
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/grove/anime/wall.png
+      sha256: 2f51b55a6e4ad9916c95e27e77f5083e039fede1f13e731aed9be682287c8cde
+      bytes: 2354554
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/grove/lowpoly/backdrop.png
+      sha256: 0cfe67a76d3744ee19e3d7dc0aefccc89fac3be1ccec2a7dfb46339405450910
+      bytes: 1563692
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/grove/lowpoly/floor.png
+      sha256: 93c518c9ea6f6fb19016ec70bb41fa12d388c9075e8e9941d44ba62673028115
+      bytes: 1902945
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/grove/lowpoly/wall.png
+      sha256: 4f571a8cba0a23df4feabb0fc0e0417a3b762c4ccd58dbe555ff18253e81157e
+      bytes: 2206633
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/grove/pbr/backdrop.png
+      sha256: b227a30954ca98250ff4340780fbf9a37e156a8930f81ee5b2101cec928244ae
+      bytes: 1828719
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/grove/pbr/floor.png
+      sha256: 3cd5ed2e35ba334839fb731baa1535fc96b58cd7779ea94f4c258842976e238e
+      bytes: 2329206
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/grove/pbr/wall.png
+      sha256: b52bb892637eae4fd2e7792b5aa9b8ad9e835eda72e7c8a680250ef57d095a83
+      bytes: 2342301
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/roof/anime/backdrop.png
+      sha256: 8bd54886dfbcd32b65216675e1360f4060ce8fdd4e3d9587c39212a32b2a7630
+      bytes: 1800182
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/roof/anime/floor.png
+      sha256: 8d5a6de62be4f5b2ff3e8db8faded81e29140ef4dd664df4b634d481417d90e6
+      bytes: 1867960
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/roof/anime/wall.png
+      sha256: 0be001916aa74dbf0745aa9b3ea6559f242cb4bdf23af24f38f0cf387c4525d1
+      bytes: 1868092
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/roof/lowpoly/backdrop.png
+      sha256: 75bded31bc50abf7a14927ad6fa66a79262ae0bd4a07e4f4ac6d1220cc2af80e
+      bytes: 1489012
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/roof/lowpoly/floor.png
+      sha256: e010a41426c548dcfb2c406be6c68e9d89c84d863ae2124a2a6ddf8639fb34a2
+      bytes: 1610087
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/roof/lowpoly/wall.png
+      sha256: 79709041a64a870d73ee1d293401658057d3e655a0296ef97c63479144a9d827
+      bytes: 1554033
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/roof/pbr/backdrop.png
+      sha256: 223ab386131554db76081c942da692fd53fa5406ae2d3927c9c04800d164c0d9
+      bytes: 1700273
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/roof/pbr/floor.png
+      sha256: 08c050a96bd94a5143d2f66641b09275d837fcc1edea9e8691ea234dba58e124
+      bytes: 2149464
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/arenas/roof/pbr/wall.png
+      sha256: c7bda61809dae68dbbc71001e8ac71822001c46e2c0a8226418ff4e24b2cd941
+      bytes: 1827862
+      tool: ComfyUI (SPARK, sparkctl)
+      model: Qwen-Image fp8_e4m3fn, 20 steps, cfg 2.5
+      source: Tools/pipeline/gen_arena.py (prompts and seeds in the .json beside each image)
+      licence: Apache-2.0 model; own design, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/choose.wav
+      sha256: b54a9c82cb731f6e7b80c9d57049fd7016c291fc5841a2a57713c7c53bd0b038
+      bytes: 125628
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/clean.wav
+      sha256: d884da68174f2b0031f9d5280121c5091967f0413940d4543f15c3b243cdc480
+      bytes: 92144
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/counter.wav
+      sha256: 3843a46c4af9339be9c6a3fb1a503a8500496f88f0f0752ea3cc14eecc755302
+      bytes: 71524
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/draw.wav
+      sha256: 5ee4d03d32de0edcccc4e5526e9bb773e66d12531311da63a84ff2eaa0e348fe
+      bytes: 59500
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/fight.wav
+      sha256: 647322e8df3031bf77b6cb4aab033eedf3274c375756d6f763dea28bff7f70fb
+      bytes: 59860
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/final_battle.wav
+      sha256: 168e1d10bf883595d9a49a69482b3909e9f42407c2a8e690809cb9de957f6c43
+      bytes: 101746
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/great.wav
+      sha256: 6e1451703c1705711ac23acc8caa6fa5e30956c11784b1eadf82c9d9a2756f86
+      bytes: 65080
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/ko.wav
+      sha256: 2b04d478683d943b25e42e0d29d1e266b816ab27f063611c63f5a07ef51c2c3e
+      bytes: 91490
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/ladder_clear.wav
+      sha256: 21ae13031821da1b5cfb7f9d259094374178e4f0a8dccfaf0eb76681bc8823aa
+      bytes: 117518
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/launch.wav
+      sha256: 4feedef1c824fae0d90905b23aa50a793b5c957c6bd46d650674555a9a18a43a
+      bytes: 62426
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/next.wav
+      sha256: 26028e65e36904c2a47bd59d6a1ed237ca250b742e8455d5f10af11a5bf2a3ad
+      bytes: 129178
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/perfect.wav
+      sha256: 6e0b154ff74246564e4d512499577f7dbc1e7133e74924b46c22268357586e8f
+      bytes: 80456
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/choose.wav
+      sha256: 070fd761b2b5ca37346ddf34f6ee1dd36423b550bb93df161a2e307833f4dc13
+      bytes: 126242
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/clean.wav
+      sha256: 4d8f2ea1e7cebe283101224375adb6c632ee9d96469e6c2e2b76245a259c6429
+      bytes: 92742
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/counter.wav
+      sha256: da1675b412a5800eeb9d8e3ef85c2e9294122bf5751b2984d1de5fa0e64a8d6f
+      bytes: 72102
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/draw.wav
+      sha256: 44b9135bf19c58037ece0babf2cc7a5306d13a926070f2c43ec58243d2230122
+      bytes: 60118
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/fight.wav
+      sha256: 8dc9ae6b1809555580a555a0e74c7c7e9c6ca7f5bf07dc62741b02438a02038d
+      bytes: 60518
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/final_battle.wav
+      sha256: cf17f4234f09a9bc285e47147c6f127eb55b789648308884af7cc4a85145c5ac
+      bytes: 102326
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/great.wav
+      sha256: db1986320447d5849c7b1e4e16a69e2e98a031592df4ab4d79e4ae413f51c7bf
+      bytes: 65682
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/ko.wav
+      sha256: 9503a6d03f061d5d6a22a85731b3d4cf98a10b9d3fcadf9df2da1b899bc7c1be
+      bytes: 92122
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/ladder_clear.wav
+      sha256: 0c4914aa7622d859b35d8dc745436bd258d6992b8c326715b209872beb3723b5
+      bytes: 118226
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/launch.wav
+      sha256: 5eef2f0116c45960fef4b83a33b0de220f009d0d714af4009a73c1ce64d64e2a
+      bytes: 62966
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/next.wav
+      sha256: 823906e097d209f308f1ee474959d84b2d287ccbab407189abac408c9fb4ced3
+      bytes: 129942
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/perfect.wav
+      sha256: 93c9a8607a5a5089cd1f3a4adcf7e156295da90ad07cf9fb0626ba47474f4cce
+      bytes: 81090
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/ready.wav
+      sha256: 68ca026b7c0f894732c81ed410ca5e0bf04248b284f99b30ffe87dcb9f9bb7e1
+      bytes: 78850
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/round_1.wav
+      sha256: 1dea70f992d505591a5ec96d391741edfe5fea2e7c13eb82c4f7de207011662b
+      bytes: 82470
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/round_2.wav
+      sha256: c130aadf2db6ccbf75ccfe0d1376612d9215db080415517ca98b521649c8ece5
+      bytes: 89570
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/round_3.wav
+      sha256: d6a5fe3465a3ed7045b6153a5f676e457da699051be52cc11208920f33b87967
+      bytes: 93154
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/round_final.wav
+      sha256: 2b60521481f1d1b0e9b05a6447ec5cf5d764567dff63cc80d82d810658780eba
+      bytes: 102938
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/time.wav
+      sha256: e62ceb6c4988b4db181cbd3ab524c5cdad5a3ff77b4ee27516433686e7ce880a
+      bytes: 60698
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/title.wav
+      sha256: 66a7342e758f65b2c8749095247269e532cb8526f6f5711407a8cfb4f2a3dfda
+      bytes: 123306
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/versus.wav
+      sha256: a907b1fcd2038050bea9522d1f09f28e167355b604a6674a30d9b1a4f5ebbeef
+      bytes: 75914
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/wall.wav
+      sha256: 76c515176da13c7eca466bdbf4d2fd03d9e3ac1eaf2651d4c0198a62d809cc4c
+      bytes: 89050
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/win_bestie.wav
+      sha256: 02825b704f7bb3f98148298c905ae1214fd5aca4ab46482419fdf1e284d6dc4e
+      bytes: 102986
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/raw/win_mia.wav
+      sha256: fd348dbc516f7e8934009f8b509a14eefa946e09322a3360e901133071788722
+      bytes: 90542
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/ready.wav
+      sha256: 5d278b60a1549ffe8a6a36d3a27159d2661b90a5dd7b6ec2f87c2d831421fe20
+      bytes: 78136
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/round_1.wav
+      sha256: 7dc369a2ef14a2cb36d3ce5d3d97c3136def74be31a2e406845e1ee3e60ed22d
+      bytes: 81862
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/round_2.wav
+      sha256: cafe4feb4c95d0da38407f4dc2e52c7b543c04916b8e35c723d9352248b6d52a
+      bytes: 88974
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/round_3.wav
+      sha256: b23c7d175943061cc2802435a5dc74f4e511638febcde2341ed2a2c0e9e0a4e6
+      bytes: 92570
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/round_final.wav
+      sha256: bb0fe2bb3e1470a8bc29947362f36701f615b7cc787059d461f3d721a4aef87a
+      bytes: 102330
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/time.wav
+      sha256: f4f171e9561c0fc59e9c7d4ebd53db78c969a9679d7b85a4ebca2ddb4aff0980
+      bytes: 60090
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/title.wav
+      sha256: d6c9f6ac571b441fcbd1f261ccedfda8fe1a5db47e54e39fdcaea30d1a8452ff
+      bytes: 122686
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/versus.wav
+      sha256: 2caeebd1fb3059a36cc0cc8970bfbf4dc5116b64ef32d415c065ecc244d90881
+      bytes: 75236
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/wall.wav
+      sha256: 4bdf7e7083a2d7c5f5fd5569826b56b5bb2a8f68ef028acafd04c74ce1f63663
+      bytes: 88446
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/win_bestie.wav
+      sha256: 539f9c1ffbafd43ec82b2462d4f5a158c5a19408d30f8102c30d991b6a29cf6c
+      bytes: 102390
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/announcer/win_mia.wav
+      sha256: 601ee215d2da5d5b18164c2bd8e23c8a6abbd6dfdc4a933a5bd9597734f0b6bc
+      bytes: 90010
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: Kokoro 82M, voice am_onyx
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own text, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/music/dome.wav
+      sha256: 1c7e381445106d2f80f3c6899e04fbacd75a5f7f4cc3f1d064ae5a34fede891c
+      bytes: 16074830
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: ACE-Step 1.5 turbo
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: MIT model; own work, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/music/ending.wav
+      sha256: adb0d1d53b6b0caeb83f1e763193828dba9b1ccef7e9f0e971ce0992794b0e47
+      bytes: 10780838
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: ACE-Step 1.5 turbo
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: MIT model; own work, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/music/grove.wav
+      sha256: 1c1d4489ce598164579eaa67713070f097cede43a1df30792df507fb75969a63
+      bytes: 16378406
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: ACE-Step 1.5 turbo
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: MIT model; own work, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/music/raw/dome.wav
+      sha256: 843b68847bb48cff7dc7472b3a3befa1ff859ce382336567022e26cecf716072
+      bytes: 14768754
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: ACE-Step 1.5 turbo
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: MIT model; own work, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/music/raw/ending.wav
+      sha256: fb9f1b8a5d8d78798fb28f82e2b5de9b309613f2078b196a77d37cebd7dbbc09
+      bytes: 9904898
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: ACE-Step 1.5 turbo
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: MIT model; own work, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/music/raw/grove.wav
+      sha256: 7c023ccf38a90a3bd309bb42616859e2754894900188ccbca6238c218ef0427d
+      bytes: 15047666
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: ACE-Step 1.5 turbo
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: MIT model; own work, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/music/raw/roof.wav
+      sha256: e70beadb28c6b4917ce4fc5a41e57d00876ab2108e5c9264421b337aa8119ce9
+      bytes: 15211538
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: ACE-Step 1.5 turbo
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: MIT model; own work, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/music/raw/title.wav
+      sha256: 7aff622667ede567434d585581b5d6ca8a3c4801d41b4688efd00d5f55d7f193
+      bytes: 12439734
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: ACE-Step 1.5 turbo
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: MIT model; own work, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/music/roof.wav
+      sha256: e00e0a0829b11b3805c998912782e67aef7a2ca2534b05f1289bd349fbdd63f3
+      bytes: 16556770
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: ACE-Step 1.5 turbo
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: MIT model; own work, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/music/title.wav
+      sha256: 43a9acc9e84a508f1b64508f30c8ee7d73d03c708fabfbcc2396fb33a7413d44
+      bytes: 13539842
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: ACE-Step 1.5 turbo
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: MIT model; own work, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/ui/chain_tone.wav
+      sha256: 4c77c14bc4346f0b85bb5a0df5168e7a4194673d848609fa44d8b0f4baecffc6
+      bytes: 47598
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: MOSS-SoundEffect v2
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own work, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/ui/crowd_cheer.wav
+      sha256: e247715acc6688124e6e7095646d7efe96c3b35af12105882ca1d0c8dd94f862
+      bytes: 283978
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: MOSS-SoundEffect v2
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own work, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/ui/raw/chain_tone.wav
+      sha256: f6d054446731a8c6f81b17c1ff952b65d1a0bb6605f3600c065403f8bb78385a
+      bytes: 44178
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: MOSS-SoundEffect v2
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own work, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/ui/raw/crowd_cheer.wav
+      sha256: f1f45c22c73b1ee6e6f7c03a0950f0f2df09995bbcbeeaf9bcebdb786702e05c
+      bytes: 261350
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: MOSS-SoundEffect v2
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own work, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/ui/raw/slowmo.wav
+      sha256: 0e6a1e053c3ee9a9e053822c6f5b705db39a5e54334371e001d94c0d768eb668
+      bytes: 141198
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: MOSS-SoundEffect v2
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own work, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/ui/raw/ui_back.wav
+      sha256: a3bcaff145a35e304a2d88c0ca98bef212ca5d65075ae48aa0119c57fb9e0b0f
+      bytes: 19812
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: MOSS-SoundEffect v2
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own work, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/ui/raw/ui_move.wav
+      sha256: 99f09923dc251998bec8eaff052b9443f3776e4dfb8c808c6a97d9e03a9f45fa
+      bytes: 26538
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: MOSS-SoundEffect v2
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own work, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/ui/raw/ui_ok.wav
+      sha256: de2b314effdc5dbabbe16593210071bf1de15c5fb5c25b7d4c57a6e22df39ff0
+      bytes: 52998
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: MOSS-SoundEffect v2
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own work, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/ui/slowmo.wav
+      sha256: 6f0f0e68c13ac0818e027aaaa12d06ad7d6dee8ac03ae365fa48cce3f21a17fd
+      bytes: 153188
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: MOSS-SoundEffect v2
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own work, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/ui/ui_back.wav
+      sha256: 1a655c171dbabefdb42b8709947316d302b6e67f1ca07d7df6d1d93e0683c007
+      bytes: 21084
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: MOSS-SoundEffect v2
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own work, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/ui/ui_move.wav
+      sha256: 38e773cea728b84771300e4f61f45ee902378ab19bd039d7706a4d8b48cb2496
+      bytes: 28400
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: MOSS-SoundEffect v2
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own work, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
+    - path: run/assets/audio/ui/ui_ok.wav
+      sha256: df4ba900120e59ab5fe5a953ee8e2a56397323d1003284021150c0bda45aa33a
+      bytes: 57204
+      tool: AiStack ai-audio (SPARK, sparkctl)
+      model: MOSS-SoundEffect v2
+      source: Tools/pipeline/gen_audio.py, run/assets/audio/audio.json
+      licence: Apache-2.0 model; own work, Bestiarena (non-commercial)
+      by: Engine (agent)
+      date: "2026-12-26"
     - path: run/assets/clips/bestie/bestie_backdash.fbx
       sha256: 19f0cab4fa29f474ed67e140d259219cae6b712083dc827d5472e87618f935b9
       bytes: 617180

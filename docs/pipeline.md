@@ -35,6 +35,8 @@ Log Blenderu: `run/logs/anim-*.log`. Python vždy s `-I`.
 | `Tools/pipeline/render_sheets.py` | arch 8 snímků na klip, arch siluet v okamžiku zásahu a jejich překryv |
 | `Tools/pipeline/conform_mesh.py` | síť z L40S (TRELLIS + UniRig) převedená na naši kostru a znovu navážená (člověk i čtyřnožec) |
 | `Tools/pipeline/spark_actor.py` | cesta A: herecká videa Wan 2.2 na SPARKu |
+| `Tools/pipeline/gen_arena.py` | arény M5: pozadí, podlaha a stěna každé arény ve třech vzhledech (anime, pbr, lowpoly), Qwen-Image na SPARKu → `run/assets/arenas/<aréna>/<vzhled>/` |
+| `Tools/pipeline/gen_audio.py` | hudba (ACE-Step), hlasatel (Kokoro) a zvuky rozhraní a řetězu (MOSS) ze SPARKu → `run/assets/audio/{music,announcer,ui}/` |
 | `Tools/pipeline/retarget_smplx.py` | cesta A: GVHMR (SMPL-X) → naše kostra, přečasování na data, úklid nohou → `run/assets/clips_pathA/` |
 | `Tools/pipeline/clip_list.json` | seznam 83 klipů na postavu (M5a), proti němu `anim check` hlásí pokrytí |
 | `Tools/pipeline/face_shapes.py` | tvarové klíče obličeje (mrknutí, čelist, výrazy) procedurálně z hlavy sítě (M5a) |

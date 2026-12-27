@@ -300,3 +300,14 @@ func TestPackagedApps(t *testing.T) {
 		t.Fatalf("staged app not found: %v", got)
 	}
 }
+
+func TestSoakKOs(t *testing.T) {
+	log := []byte("LogBestiaSession: Display: BestiaAlive phase 2 mode 3 frame 10 kos 3\n" +
+		"[2026.12.26-22.47.17:659][ 16]LogBestiaSession: Display: BESTIA_KOS 100 frames=46015\n")
+	if got := soakKOs(log); got != 100 {
+		t.Fatalf("soakKOs = %d, want 100", got)
+	}
+	if got := soakKOs([]byte("no marker")); got != 0 {
+		t.Fatalf("soakKOs without a marker = %d", got)
+	}
+}

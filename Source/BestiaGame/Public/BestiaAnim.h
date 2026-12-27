@@ -32,10 +32,14 @@ struct FBestiaClipPick
 struct FBestiaAnimContext
 {
 	int32 HitLevel = 0;     // level of the last move that hit this fighter (bestia::LV_*)
+	bool bHeavyHit = false; // the last move that hit this fighter has a heavy reaction (M5a clip choice)
+	bool bTrip = false;     // knocked down by a low knockdown move: the trip clip
+	int32 GroundHit = -1;   // game frame of the last hit on the floor (EV_GROUND): down_hit plays from it
 	bool bIntro = false;    // round intro
 	bool bWinner = false;   // won the round that just ended
 	int64 GameFrame = 0;    // free-running frame counter for loops
 	int32 EndFrames = -1;   // game frames since the round ended (KO, win), -1 while it runs
+	float SubFrame = 0.f;   // part of a frame between two core states (the KO replay plays in slow motion, M5b)
 };
 
 /** Settings of Data/anim/clips.json shared by all fighters. */
@@ -74,6 +78,9 @@ public:
 	/** The mesh and every clip: the owner keeps them in a UPROPERTY, this class holds raw pointers the GC cannot see. */
 	void Collect(TArray<TObjectPtr<UObject>>& Out) const;
 
+	/** Every clip of the fighter by short name, sorted (the move list's clip gallery shows them all, M5b). */
+	TArray<FString> ClipNames() const;
+
 	/** Clip names the core can ask for that have no clip (reported by the asset test). */
 	TArray<FString> Missing() const { return MissingNames; }
 
@@ -85,6 +92,8 @@ private:
 	TArray<FString> MissingNames;
 
 	UAnimSequence* ForKey(FName Key) const;
+	/** The first key of the list with a clip; Key is set to it (M5a names first, then the M4 clips). */
+	UAnimSequence* ForKeys(std::initializer_list<const TCHAR*> Keys, FName& Key) const;
 	UAnimSequence* LoadClip(const FString& Name);
 };
 
@@ -104,6 +113,13 @@ public:
 	TObjectPtr<UAnimSequence> PrevClip;
 	float CurFrame = 0.f, PrevFrame = 0.f;
 	float Alpha = 1.f;       // weight of CurClip
+	/** Hit bend (M5b): bones bent by an angle in degrees about an axis in each bone's own frame, set the frame of the hit. */
+	TArray<FName> BendBones;
+	TArray<FVector> BendAxes;  // per bone, the mesh's side axis in the bone's reference frame
+	TArray<float> BendWeights;
+	float BendDeg = 0.f;
+	/** Fills BendAxes from the mesh's reference pose (once per mesh). */
+	void SetupBend(const TArray<FName>& Bones, const TArray<float>& Weights);
 	FName CurKey;
 	int32 CurInstance = -1;
 	int32 FadeLeft = 0, FadeLen = 1;
@@ -123,4 +139,8 @@ struct FBestiaAnimProxy : public FAnimInstanceProxy
 	UAnimSequence* Cur = nullptr;
 	UAnimSequence* Prev = nullptr;
 	float CurFrame = 0.f, PrevFrame = 0.f, Alpha = 1.f;
+	TArray<FName> BendBones;
+	TArray<FVector> BendAxes;
+	TArray<float> BendWeights;
+	float BendDeg = 0.f;
 };

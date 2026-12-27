@@ -319,7 +319,7 @@ func (e engine) perf(args []string) error {
 // one core step per frame, so the same script gives the same game. Output: events.jsonl, shots and the log in --out.
 func (e engine) play(args []string) error {
 	if len(args) == 0 || strings.HasPrefix(args[0], "--") {
-		return errors.New("usage: ue play <script> [--out DIR] [--mode title|vs|training|demo|versus] [--frames N] [--res WxH] [--editor]")
+		return errors.New("usage: ue play <script> [--out DIR] [--mode title|vs|training|demo|versus|ladder|film] [--frames N] [--res WxH] [--editor]")
 	}
 	script, err := filepath.Abs(args[0])
 	if err != nil {

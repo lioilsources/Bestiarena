@@ -66,8 +66,10 @@ Proti počítači a v tréninku ovládá hráče 1 i druhá polovina klávesnice
 
 ## Obrazovky a režimy
 
-Titul (za menu běží ukázkový zápas) → Versus CPU / 2 Players / Training / Demo → výběr postav (a obtížnosti) →
-boj → výsledek (odveta, výběr, titul). Pauza: pokračovat, znovu, výběr, titul.
+Titul (za menu běží ukázkový zápas) → Ladder / Versus CPU / 2 Players / Training / Film / Demo / Move list /
+Settings → výběr postav (a obtížnosti) → výběr arény a vzhledu → „proti“ → nástupy → boj → stránka vítěze →
+výsledek (odveta, výběr, titul). Pauza: pokračovat, znovu, výběr, titul, pod menu klávesy obou hráčů.
+Podrobně oddíl Plná šíře (M5b) výše.
 Trénink: figurína stojí, krčí se, kryje, kryje ve skrčení, skáče nebo hraje jako střední AI (F2), zdraví se doplňuje,
 čas stojí; kapsle těla zeleně, aktivní kapsle úderu červeně, rozběh žlutě, hrana arény oranžově;
 snímková data ukazují stav, úder, snímek úderu a výhodu po posledním zásahu nebo krytu.

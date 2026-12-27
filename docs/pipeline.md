@@ -9,6 +9,7 @@ v `run/assets/` (mimo git, externí disk) a každý má řádek v `Assets/MANIFE
 go run ./Tools/bestia anim all                 # rig + clips + check + sheets pro mia a bestie (asi 50 s)
 go run ./Tools/bestia anim rig|clips|sheets [mia|bestie] [--mesh FBX|auto]   # auto: síť postavy, archy do sheets/<postava>_mesh/
 go run ./Tools/bestia anim check               # měřicí brána, totéž: python3 -I Tools/pipeline/anim_check.py
+go run ./Tools/bestia anim check mia --clips run/assets/clips_pathA   # brána jen nad klipy jiné sady (cesta A)
 go run ./Tools/bestia assets verify            # každý řádek manifestu: soubor existuje, sha256 sedí
 go run ./Tools/bestia assets add <soubor> --tool T --licence L [--model M] [--prompt P] [--seed N]
 go run ./Tools/bestia lab log "<co>" <s> [fail] --machine SPARK --model M --tool T --vram MB --cost '{...}' --ref R
@@ -36,6 +37,7 @@ Log Blenderu: `run/logs/anim-*.log`. Python vždy s `-I`.
 | `Tools/pipeline/spark_actor.py` | cesta A: herecká videa Wan 2.2 na SPARKu |
 | `Tools/pipeline/gen_arena.py` | arény M5: pozadí, podlaha a stěna každé arény ve třech vzhledech (anime, pbr, lowpoly), Qwen-Image na SPARKu → `run/assets/arenas/<aréna>/<vzhled>/` |
 | `Tools/pipeline/gen_audio.py` | hudba (ACE-Step), hlasatel (Kokoro) a zvuky rozhraní a řetězu (MOSS) ze SPARKu → `run/assets/audio/{music,announcer,ui}/` |
+| `Tools/pipeline/retarget_smplx.py` | cesta A: GVHMR (SMPL-X) → naše kostra, přečasování na data, úklid nohou → `run/assets/clips_pathA/` |
 | `Tools/pipeline/clip_list.json` | seznam 83 klipů na postavu (M5a), proti němu `anim check` hlásí pokrytí |
 | `Tools/pipeline/face_shapes.py` | tvarové klíče obličeje (mrknutí, čelist, výrazy) procedurálně z hlavy sítě (M5a) |
 
@@ -234,6 +236,16 @@ tělem ve 3/4; mia `wu_lk`, `wu_rp` pěst se natáhne až po zásahu, `jp_rp`). 
 takže číslo je druhé oko, ne brána. Otevřené vady: dosed `getup_roll_fwd` až snímek 18 z 22, lýtka mia vleže
 zvednutá o 200–300 mm, `wu_rk` bestie skluz zadních nohou 25 mm (mez 30), kyj bestie se v `pw_rp`/`st_rk` boří
 do podlahy (brána kolizi ocasu se zemí neměří).
+
+## Cesta A: retarget GVHMR (27. 12.)
+
+`retarget_smplx.py` (Blender bez okna) čte npz z GVHMR (`smpl_params_global__*`, 16 fps). Rotace přenese
+na naši kostru přes změnu globální rotace (obě kostry mají klidovou T-pózu), najde okno úderu, přečasuje ho
+kotvami start, hit, active_end a end na snímky dat, postaví chodidla na zem a zamkne je IK. Začátek a konec
+prolne do střehu klipu C, vybere záběr podle brány a ViTPose a zapíše `run/assets/clips_pathA/` a sadu
+`mixed/` pro siluety proti všem útokům. Produkční klipy nikdy nepřepisuje. Srovnání s cestou C a doporučení:
+`docs/lab/pathA_vs_C.md`. Všechny tři klipy A projdou branou, soudci ale dávají přednost C (5,6 proti 7,6),
+protože zásah A neodpovídá cíli.
 
 ## Co zbývá pro L40S (předávka `handoff/M3-5-l40s-pathA.md`)
 

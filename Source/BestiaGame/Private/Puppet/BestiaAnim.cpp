@@ -148,7 +148,11 @@ bool FBestiaClipSet::Load(const FighterDef& Def, const FBestiaAnimConfig& InConf
 	{
 		TArray<FAssetData> Found;
 		IAssetRegistry& Reg = FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry")).Get();
-		Reg.GetAssetsByPath(FName(*FString::Printf(TEXT("/Game/Fighters/%s/Anims"), *Code)), Found, false);
+		const FString AnimPath = FString::Printf(TEXT("/Game/Fighters/%s/Anims"), *Code);
+		// in the editor (-game) the registry gathers asynchronously: without the scan clips no state names
+		// (the whiff recoveries) were missing from the gallery
+		Reg.ScanPathsSynchronous({AnimPath}, false);
+		Reg.GetAssetsByPath(FName(*AnimPath), Found, false);
 		const FString Prefix = Code + TEXT("_");
 		for (const FAssetData& A : Found)
 		{

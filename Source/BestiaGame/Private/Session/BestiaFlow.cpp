@@ -661,7 +661,11 @@ void ABestiaSession::Autopilot()
 		case 0: GoTo(T_Moves); break;
 		case 1: GoTo(T_Settings); break;
 		case 2: GoTo(T_Ladder); break;
-		case 3: GoTo(T_Film); break;
+		case 3:
+			// the film on the walled arena: wall hits are a moment of the M5 recording too
+			ArenaSel = FMath::Max(0, Present.ArenaIndex(TEXT("roof")));
+			GoTo(T_Film);
+			break;
 		default: bQuitRequested = true; break;
 		}
 		break;
@@ -677,9 +681,14 @@ void ABestiaSession::Autopilot()
 				MenuIn.Ok = true; // into the gallery
 			}
 		}
-		else if (GalleryIndex == GalleryNames.Num() - 1 && GalleryFrame == 1)
+		else if (GalleryIndex == GalleryNames.Num() - 1)
 		{
-			// the last clip started: next fighter, or back to the title after both
+			bAutoLastClip = true; // the last clip plays to its end (the gallery tells each clip when it ends)
+		}
+		else if (bAutoLastClip && GalleryIndex == 0)
+		{
+			// the last clip ended: next fighter, or back to the title after both
+			bAutoLastClip = false;
 			if (MoveListFighter == SelFighter[0])
 			{
 				MenuIn.Right = true;

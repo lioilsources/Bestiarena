@@ -118,7 +118,7 @@ type gameRun struct {
 // runGame starts the game offscreen (-AgentMode renders without a window unless -nullrhi) and returns its output.
 func (e engine) runGame(g gameRun) ([]byte, error) {
 	common := []string{"-AgentMode", "-AgentModeTextStdOut", "-stdout", "-windowed", fmt.Sprintf("-ResX=%d", g.resX), fmt.Sprintf("-ResY=%d", g.resY),
-		fmt.Sprintf("-ExitTimeout=%d", int(g.limit.Seconds())), "-NoProgressTimeout=120", "-nosound"}
+		fmt.Sprintf("-ExitTimeout=%d", int(scaleLimit(g.limit).Seconds())), fmt.Sprintf("-NoProgressTimeout=%d", int(scaleLimit(120*time.Second).Seconds())), "-nosound"}
 	if g.packaged {
 		apps := packagedApps(stagedBuilds)
 		if len(apps) == 0 {

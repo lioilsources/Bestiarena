@@ -401,12 +401,14 @@ TArray<FBestiaFilm::FCandidate> FBestiaFilm::Pick(FBestiaMatch& M, int32 N, uint
 		M.SetSide(0, EBestiaSide::Ai, CK_AI, AiLevel);
 		M.SetSide(1, EBestiaSide::Ai, CK_AI, AiLevel);
 		int32 Score = 0, Steps = 0;
+		uint32 Kinds = 0; // which core events the film shows at least once
 		while (M.Step(0, 0) && ++Steps < 60 * 60 * 6)
 		{
 			const MatchState& S = M.State;
 			for (int32 I = 0; I < 2; ++I)
 			{
 				const int32 Ev = S.f[I].event;
+				Kinds |= Ev > 0 && Ev < 32 ? 1u << Ev : 0u;
 				if (Ev == EV_COUNTER || Ev == EV_LAUNCH || Ev == EV_WALL || Ev == EV_CRUMPLE || Ev == EV_GUARDBREAK)
 				{
 					Score += Ev == EV_COUNTER ? 4 : 6;
@@ -426,6 +428,11 @@ TArray<FBestiaFilm::FCandidate> FBestiaFilm::Pick(FBestiaMatch& M, int32 N, uint
 				Score += 8;
 				C.SlowFrames.Add(static_cast<int32>(M.Frames));
 			}
+		}
+		// variety: every rare kind of moment (wall, crumple, guard break, ground hit, throw) the film shows once
+		for (const int32 Ev : {EV_WALL, EV_CRUMPLE, EV_GUARDBREAK, EV_GROUND, EV_THROWN})
+		{
+			Score += (Kinds & (1u << Ev)) ? 25 : 0;
 		}
 		const MatchState& S = M.State;
 		// close matches are better: every round played, a KO rather than the timer, a comeback in the last round

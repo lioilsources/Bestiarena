@@ -297,6 +297,7 @@ private:
 	int32 SlowAccum = 0;
 	bool bAutopilot = false;
 	int32 AutoStage = 0;
+	bool bAutoLastClip = false; // the showcase reached the gallery's last clip and waits for it to end
 	int32 KoTarget = 0;
 	int32 SimSpeed = 1;
 	bool bNoIntro = false;

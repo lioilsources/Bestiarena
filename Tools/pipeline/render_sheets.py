@@ -7,6 +7,8 @@ Contact sheet: 8 frames per clip (the hit frame always among them), 3/4 front vi
 Silhouette sheet: black silhouette at the hit frame of every attack of the character, from the fixed side camera in
 Data/skeleton/<char>.json ("silhouette") and from the front, plus the pairwise IoU of the masks averaged over both
 views (silhouettes.json): two attacks with a score above max_iou look alike (plan ch. 1.4: no two attacks of one character may have a similar silhouette).
+Target silhouettes (M5a): an attack whose pose file has a "target" pose also gets the silhouette of that one-frame
+target clip (grey rows of the sheet) and target_iou = IoU of target and hit frame, mean of both views.
 """
 import json
 import sys
@@ -116,7 +118,8 @@ def contact(char, clips, clips_dir, out, mesh_fbx, tmp):
         for f in pick_frames(n, hit):
             bpy.context.scene.frame_set(f)
             r = root_world(arm)
-            cam.location = cam_off + Vector((r.x, r.y, 0))
+            # follow the root sideways, and most of the way up in the air, so jump clips keep the head in frame
+            cam.location = cam_off + Vector((r.x, r.y, 0.7 * max(0.0, r.z)))
             label.data.body = f"{clip} f{f}/{n}" + ("  HIT" if f == hit else "")
             p = Path(tmp) / f"{char}_{clip}_{f:03d}.png"
             C.render_to(p)
@@ -163,6 +166,36 @@ def silhouettes(char, clips, clips_dir, out, mesh_fbx, tmp):
             p2 = Path(tmp) / f"{char}_{clip}_sil_{vname}_label.png"
             C.render_to(p2)
             tiles[vname].append(read_png(p2))
+    # target silhouettes (plan ch. 1.4): the intended hit pose of every attack against the clip's hit frame
+    targets = []
+    ttiles = {v[0]: [] for v in views}
+    for k, (clip, bake) in enumerate(attacks):
+        tf = bake.get("target_fbx")
+        if not tf or not Path(tf).exists():
+            targets.append(dict(move=names[k], target_iou=None))
+            for vname, _, _ in views:
+                ttiles[vname].append(np.ones((TILE, TILE, 4), dtype=np.float32))
+            continue
+        ious = {}
+        for vname, cam, look in views:
+            scene_for(tf, mesh_fbx, True, (TILE, TILE))
+            camo = C.ortho_camera(C.mm(cam), C.mm(look), cfg["ortho_mm"] / 1000)
+            bpy.context.scene.frame_set(1)
+            p = Path(tmp) / f"{char}_{clip}_target_{vname}.png"
+            C.render_to(p)
+            tm = read_png(p)[..., 0] < 0.5
+            hm = masks[vname][k]
+            union = np.logical_or(tm, hm).sum()
+            ious[vname] = round(float(np.logical_and(tm, hm).sum() / union) if union else 1.0, 3)
+            lab = text(f"target {names[k]} {vname}", (0, 0, 0), cfg["ortho_mm"] / 1000 * 0.05)
+            lab.parent = camo
+            lab.location = (-cfg["ortho_mm"] / 1000 * 0.46, cfg["ortho_mm"] / 1000 * 0.42, -1)
+            p2 = Path(tmp) / f"{char}_{clip}_target_{vname}_label.png"
+            C.render_to(p2)
+            t = read_png(p2)
+            t[..., :3] = np.where(t[..., :3] < 0.5, 0.45, t[..., :3])  # targets in grey, clips in black
+            ttiles[vname].append(t)
+        targets.append(dict(move=names[k], target_iou=round(sum(ious.values()) / len(ious), 3), views=ious))
     pairs = []
     for i in range(len(names)):
         for j in range(i + 1, len(names)):
@@ -175,9 +208,16 @@ def silhouettes(char, clips, clips_dir, out, mesh_fbx, tmp):
             pairs.append(dict(a=names[i], b=names[j], iou=score, views=ious, ok=score <= cfg["max_iou"]))
     path = Path(out) / f"{char}_silhouettes.png"
     if names:
-        write_png(path, grid(tiles["side"] + tiles["front"], len(names)))
+        rows = tiles["side"] + tiles["front"]
+        if any(t["target_iou"] is not None for t in targets):
+            rows += ttiles["side"] + ttiles["front"]
+        write_png(path, grid(rows, len(names)))
+    tv = [t["target_iou"] for t in targets if t["target_iou"] is not None]
+    worst = max(pairs, key=lambda p: p["iou"]) if pairs else None
     res = dict(char=char, views=[v[0] for v in views], camera=cfg, max_iou=cfg["max_iou"], attacks=names, pairs=pairs,
                ok=all(p["ok"] for p in pairs), sheet=str(path),
+               max_pair=worst, targets=targets,
+               target_iou_min=min(tv) if tv else None, target_iou_avg=round(sum(tv) / len(tv), 3) if tv else None,
                mesh=str(mesh_fbx) if mesh_fbx else "proxy capsules")
     C.write_json(Path(out) / f"{char}_silhouettes.json", res, indent=1)
     return res
@@ -202,8 +242,9 @@ def main():
     mesh = opt.get("--mesh")
     sheet = contact(char, clips, clips_dir, out, mesh, tmp)
     sil = silhouettes(char, clips, clips_dir, out, mesh, tmp)
-    print("BESTIA_RESULT " + json.dumps(dict(char=char, contact=str(sheet), silhouettes=sil["sheet"], pairs=sil["pairs"],
-                                             silhouettes_ok=sil["ok"], seconds=round(time.time() - t0, 1),
+    print("BESTIA_RESULT " + json.dumps(dict(char=char, contact=str(sheet), silhouettes=sil["sheet"],
+                                             max_pair=sil["max_pair"], target_iou_min=sil["target_iou_min"],
+                                             target_iou_avg=sil["target_iou_avg"], silhouettes_ok=sil["ok"], seconds=round(time.time() - t0, 1),
                                              peak_rss_mb=C.peak_rss_mb(), blender=C.blender_version())))
 
 

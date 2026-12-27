@@ -1,0 +1,146 @@
+{
+ "clip": "mia_sidestep_r",
+ "about": "Sidestep to her right (tap down): the rear foot leads out to the right, the lead foot follows, guard kept up.",
+ "frames_from": "fighter.sidestep.frames",
+ "root_motion": {
+  "burst": "sidestep_r"
+ },
+ "feet_space": "world",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "guard"
+  },
+  {
+   "at": 3,
+   "pose": "guard",
+   "pelvis_mm": [
+    20,
+    0,
+    -90
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -25,
+     6
+    ],
+    "spine_02": [
+     6,
+     0,
+     -6
+    ]
+   },
+   "feet": {
+    "leg_r": [
+     -210,
+     190,
+     130
+    ],
+    "leg_l": [
+     80,
+     -170,
+     110
+    ]
+   }
+  },
+  {
+   "at": 7,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    0,
+    -70
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -20,
+     4
+    ],
+    "bx_sash_01": [
+     0,
+     0,
+     20
+    ],
+    "bx_hair_l": [
+     0,
+     0,
+     15
+    ]
+   },
+   "feet": {
+    "leg_r": [
+     -590,
+     190,
+     150
+    ],
+    "leg_l": [
+     -90,
+     -170,
+     160
+    ]
+   }
+  },
+  {
+   "at": 11,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    0,
+    -95
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -25,
+     -4
+    ]
+   },
+   "feet": {
+    "leg_r": [
+     -808,
+     190,
+     85
+    ],
+    "leg_l": [
+     -410,
+     -170,
+     130
+    ]
+   }
+  },
+  {
+   "at": 15,
+   "pose": "guard",
+   "feet": {
+    "leg_r": [
+     -808,
+     190,
+     85
+    ],
+    "leg_l": [
+     -578,
+     -170,
+     85
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "guard",
+   "feet": {
+    "leg_r": [
+     -808,
+     190,
+     85
+    ],
+    "leg_l": [
+     -578,
+     -170,
+     85
+    ]
+   }
+  }
+ ]
+}

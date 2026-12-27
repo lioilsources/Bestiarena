@@ -1,0 +1,466 @@
+{
+ "clip": "bestie_fall_face",
+ "about": "Falling face-first out of the air: the head and forelegs hit first, the chin skids, the hindquarters drop after into the down pose.",
+ "frames": 30,
+ "keys": [
+  {
+   "at": "start",
+   "pose": "stand",
+   "root_mm": [
+    0,
+    0,
+    260
+   ],
+   "bones": {
+    "pelvis": [
+     -14,
+     0,
+     0
+    ],
+    "neck_01": [
+     -24,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     -30,
+     0,
+     -30
+    ],
+    "bx_arm_upper_r": [
+     -30,
+     0,
+     30
+    ]
+   },
+   "feet": {
+    "front_l": [
+     310,
+     -480,
+     380
+    ],
+    "front_r": [
+     -310,
+     -480,
+     380
+    ],
+    "back_l": [
+     280,
+     420,
+     320
+    ],
+    "back_r": [
+     -280,
+     420,
+     320
+    ]
+   },
+   "foot_lock": {
+    "front_l": 0.3,
+    "front_r": 0.3
+   }
+  },
+  {
+   "at": 8,
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    -20,
+    -80
+   ],
+   "root_mm": [
+    0,
+    -40,
+    120
+   ],
+   "bones": {
+    "pelvis": [
+     10,
+     0,
+     0
+    ],
+    "spine_03": [
+     8,
+     0,
+     0
+    ],
+    "neck_01": [
+     10,
+     0,
+     0
+    ],
+    "head": [
+     16,
+     0,
+     0
+    ],
+    "bx_jaw": [
+     20,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     50,
+     0,
+     -30
+    ],
+    "bx_arm_upper_r": [
+     50,
+     0,
+     30
+    ]
+   },
+   "feet": {
+    "front_l": [
+     330,
+     -560,
+     200
+    ],
+    "front_r": [
+     -330,
+     -560,
+     200
+    ],
+    "back_l": [
+     320,
+     420,
+     380
+    ],
+    "back_r": [
+     -320,
+     420,
+     380
+    ]
+   },
+   "foot_lock": {
+    "front_l": 0.3,
+    "front_r": 0.3
+   }
+  },
+  {
+   "at": 15,
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    20,
+    -420
+   ],
+   "root_mm": [
+    0,
+    -40,
+    0
+   ],
+   "bones": {
+    "pelvis": [
+     6,
+     0,
+     0
+    ],
+    "neck_01": [
+     6,
+     0,
+     0
+    ],
+    "neck_02": [
+     10,
+     0,
+     0
+    ],
+    "head": [
+     24,
+     0,
+     0
+    ],
+    "bx_jaw": [
+     24,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     70,
+     0,
+     -30
+    ],
+    "bx_arm_lower_l": [
+     -50,
+     0,
+     0
+    ],
+    "bx_arm_upper_r": [
+     70,
+     0,
+     30
+    ],
+    "bx_arm_lower_r": [
+     -50,
+     0,
+     0
+    ]
+   },
+   "feet": {
+    "front_l": [
+     360,
+     -1000,
+     160
+    ],
+    "front_r": [
+     -360,
+     -1000,
+     160
+    ],
+    "back_l": [
+     360,
+     320,
+     300
+    ],
+    "back_r": [
+     -360,
+     320,
+     300
+    ]
+   },
+   "foot_lock": {
+    "front_l": 0.3,
+    "front_r": 0.3
+   }
+  },
+  {
+   "at": 21,
+   "pose": "down",
+   "pelvis_mm": [
+    0,
+    40,
+    -540
+   ],
+   "root_mm": [
+    0,
+    -40,
+    0
+   ],
+   "bones": {
+    "pelvis": [
+     -4,
+     0,
+     0
+    ],
+    "spine_02": [
+     2,
+     0,
+     0
+    ],
+    "spine_03": [
+     0,
+     0,
+     0
+    ],
+    "neck_01": [
+     0,
+     0,
+     0
+    ],
+    "neck_02": [
+     4,
+     0,
+     0
+    ],
+    "head": [
+     26,
+     0,
+     4
+    ],
+    "bx_jaw": [
+     10,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     10,
+     0,
+     -30
+    ],
+    "bx_arm_lower_l": [
+     -20,
+     0,
+     0
+    ],
+    "bx_claw_l": [
+     -30,
+     0,
+     0
+    ],
+    "bx_arm_upper_r": [
+     10,
+     0,
+     30
+    ],
+    "bx_arm_lower_r": [
+     -20,
+     0,
+     0
+    ],
+    "bx_claw_r": [
+     -30,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": 25,
+   "pose": "down",
+   "pelvis_mm": [
+    0,
+    60,
+    -520
+   ],
+   "root_mm": [
+    0,
+    -40,
+    0
+   ],
+   "bones": {
+    "pelvis": [
+     -4,
+     0,
+     0
+    ],
+    "spine_02": [
+     2,
+     0,
+     0
+    ],
+    "spine_03": [
+     0,
+     0,
+     0
+    ],
+    "neck_01": [
+     -4,
+     0,
+     0
+    ],
+    "neck_02": [
+     4,
+     0,
+     0
+    ],
+    "head": [
+     22,
+     0,
+     4
+    ],
+    "bx_jaw": [
+     10,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     10,
+     0,
+     -30
+    ],
+    "bx_arm_lower_l": [
+     -20,
+     0,
+     0
+    ],
+    "bx_claw_l": [
+     -30,
+     0,
+     0
+    ],
+    "bx_arm_upper_r": [
+     10,
+     0,
+     30
+    ],
+    "bx_arm_lower_r": [
+     -20,
+     0,
+     0
+    ],
+    "bx_claw_r": [
+     -30,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "down",
+   "root_mm": [
+    0,
+    -40,
+    0
+   ],
+   "bones": {
+    "pelvis": [
+     -4,
+     0,
+     0
+    ],
+    "spine_02": [
+     2,
+     0,
+     0
+    ],
+    "spine_03": [
+     0,
+     0,
+     0
+    ],
+    "neck_01": [
+     -4,
+     0,
+     0
+    ],
+    "neck_02": [
+     4,
+     0,
+     0
+    ],
+    "head": [
+     22,
+     0,
+     4
+    ],
+    "bx_jaw": [
+     10,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     10,
+     0,
+     -30
+    ],
+    "bx_arm_lower_l": [
+     -20,
+     0,
+     0
+    ],
+    "bx_claw_l": [
+     -30,
+     0,
+     0
+    ],
+    "bx_arm_upper_r": [
+     10,
+     0,
+     30
+    ],
+    "bx_arm_lower_r": [
+     -20,
+     0,
+     0
+    ],
+    "bx_claw_r": [
+     -30,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

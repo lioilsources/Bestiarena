@@ -1,0 +1,567 @@
+[
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_ch_lk",
+  "build": "b006",
+  "scores": {
+   "readability": 5,
+   "silhouette_match": 5,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 6
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 16,
+    "text": "Kop LK se čte jako máchnutí obou paží přes obličej, ne jako kop; cíl a směr nejasné."
+   },
+   {
+    "criterion": "silhouette_match",
+    "frame": 16,
+    "text": "Zadání chce vzepjetí s pažemi do V nahoru, klip má trup jen mírně zvednutý a paže zkřížené před hlavou."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_ch_rk",
+  "build": "b006",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 7,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 4
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 18,
+    "text": "Nízký výpad s pažemi dopředu a ocasem nahoru je téměř shodný s ds_rp, st_rk a zásahem maul."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_ds_lk",
+  "build": "b006",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 7,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 5
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 16,
+    "text": "Jedna paže k zemi, druhá vzhůru: stejný tvar jako pr_lp a st_rp."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_ds_rp",
+  "build": "b006",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 6,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 4
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 14,
+    "text": "Hlava dolů a paže dopředu, prakticky kopie ch_rk a st_rk."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_maul",
+  "build": "b006",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 7,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 5
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 13,
+    "text": "Snímek zásahu se shoduje s ds_rp/ch_rk; odlišuje ho až zvednutí v f24."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_po_lk",
+  "build": "b006",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 15,
+    "text": "Přikrčení s hlavou dolů a pažemi do stran je skoro stejné jako po_rp, liší se jen stočeným ocasem."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_po_lp",
+  "build": "b006",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 6
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_po_rk",
+  "build": "b006",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 5,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 5,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "silhouette_match",
+    "frame": 12,
+    "text": "Na HIT je paže teprve na půl cesty; tvaru zadání (paže k zemi) dosahuje až f17."
+   },
+   {
+    "criterion": "flow",
+    "frame": 17,
+    "text": "Maximum úderu přichází po snímku zásahu, ocas pak vyletí nad hlavu bez váhy."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 17,
+    "text": "Paže dolů k zemi opakuje ds_lk a pr_lp."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_po_rp",
+  "build": "b006",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 6,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 13,
+    "text": "Hlava dolů, ocas nahoru, paže dopředu: blízko po_lk a ch_rk."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_pr_lk",
+  "build": "b006",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 7
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_pr_lp",
+  "build": "b006",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 4
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 12,
+    "text": "Paže dolů před tlamou a druhá vzhůru, téměř kopie ds_lk."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_pr_rk",
+  "build": "b006",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 20,
+    "text": "Smetení ocasem po zemi je stejné jako pr_lk; liší se jen zvednutými pažemi."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_pr_rp",
+  "build": "b006",
+  "scores": {
+   "readability": 8,
+   "silhouette_match": 8,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 7
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_pw_rp",
+  "build": "b006",
+  "scores": {
+   "readability": 8,
+   "silhouette_match": 8,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 8,
+   "distinctness": 7
+  },
+  "overall": 8,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_ss_rk",
+  "build": "b006",
+  "scores": {
+   "readability": 5,
+   "silhouette_match": 6,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 17,
+    "text": "Kop RK se čte hlavně jako zvednutí paže nad hlavu; švih ocasu do strany je ve 3/4 pohledu skoro neviditelný."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 17,
+    "text": "Vzorec paže nahoru a paže dolů sdílí s ds_lk, pr_lp a wu_rp."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_st_lk",
+  "build": "b006",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 7,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 7
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_st_lp",
+  "build": "b006",
+  "scores": {
+   "readability": 4,
+   "silhouette_match": 5,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 5,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 11,
+    "text": "Na snímku zásahu se póza od klidu skoro neliší, paže zůstávají u hlavy."
+   },
+   {
+    "criterion": "silhouette_match",
+    "frame": 11,
+    "text": "Zadání má jednu paži vztyčenou a druhou vymrštěnou dopředu, klip má obě paže blízko tlamy."
+   },
+   {
+    "criterion": "flow",
+    "frame": 14,
+    "text": "Největší vysunutí paže je až po zásahu, nápřah chybí."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 11,
+    "text": "Bez výrazného tvaru splývá s klidovou pózou a st_rp."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_st_rk",
+  "build": "b006",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 7,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 4
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 22,
+    "text": "Výpad s hlavou dolů, pažemi dopředu a ocasem nahoru je kopie ch_rk."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_st_rp",
+  "build": "b006",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 16,
+    "text": "Paže zaseknutá dolů před tlamou opakuje ds_lk a pr_lp."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_wu_lk",
+  "build": "b006",
+  "scores": {
+   "readability": 4,
+   "silhouette_match": 5,
+   "anatomy": 7,
+   "contact": 6,
+   "flow": 5,
+   "distinctness": 6
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 13,
+    "text": "Od f1 do f22 se tvor téměř nehne, zásah nízkého kopu není vidět."
+   },
+   {
+    "criterion": "silhouette_match",
+    "frame": 13,
+    "text": "Zadání chce paže roztažené do stran u země, klip je drží u hlavy."
+   },
+   {
+    "criterion": "flow",
+    "frame": 22,
+    "text": "Chybí nápřah i dojezd; dlouho ležící póza a pak rychlé vstávání."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_wu_rk",
+  "build": "b006",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 5
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 17,
+    "text": "Vzepjetí s pažemi do V se podobá pr_rp a ch_lk."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_wu_rp",
+  "build": "b006",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 15,
+    "text": "Paže nahoru a druhá dolů opakuje ss_rk a ds_lk."
+   }
+  ]
+ }
+]

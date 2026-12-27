@@ -1,0 +1,553 @@
+[
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_ch_lk",
+  "build": "b007",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 6,
+   "contact": 6,
+   "flow": 7,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 16,
+    "text": "Rearing on hind legs with arms raised is nearly the same shape as pr_rp at its hit frame."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_ch_rk",
+  "build": "b007",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 7,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 7
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_ds_lk",
+  "build": "b007",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 16,
+    "text": "Low lunge with one arm swept down to the floor in front repeats po_rk and st_rp."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_ds_rp",
+  "build": "b007",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 14,
+    "text": "Low head lunge with arms flung wide back is close to po_rp and maul."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_maul",
+  "build": "b007",
+  "scores": {
+   "readability": 5,
+   "silhouette_match": 6,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 13,
+    "text": "At the hit the arms only spread forward-sideways; nothing reads as a grab or hold, and the throw only shows as a head toss in f24."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 13,
+    "text": "Hit pose with arms spread is close to ds_rp and po_rp."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_po_lk",
+  "build": "b007",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 7
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_po_lp",
+  "build": "b007",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 6,
+   "contact": 6,
+   "flow": 6,
+   "distinctness": 6
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_po_rk",
+  "build": "b007",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 12,
+    "text": "Claws swept down to the ground in front of the head repeat ds_lk and wu_rk."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_po_rp",
+  "build": "b007",
+  "scores": {
+   "readability": 5,
+   "silhouette_match": 7,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 4
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 13,
+    "text": "Arms trail backward and the head drops, so it is unclear which part strikes."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 13,
+    "text": "Nearly the same shape as ds_rp: low head lunge with arms spread backward."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_pr_lk",
+  "build": "b007",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 6
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_pr_lp",
+  "build": "b007",
+  "scores": {
+   "readability": 4,
+   "silhouette_match": 5,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 5,
+   "distinctness": 4
+  },
+  "overall": 5,
+  "pass": false,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 12,
+    "text": "Small crouch with arms folded back; from across the room nothing reads as a strike."
+   },
+   {
+    "criterion": "silhouette_match",
+    "frame": 12,
+    "text": "The target has both arms hanging down at the sides; in the frame they are folded back over the body."
+   },
+   {
+    "criterion": "flow",
+    "frame": 12,
+    "text": "Wind-up, hit and recovery are all small, low-amplitude movements with no clear weight shift."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 12,
+    "text": "Low head lunge, much like ds_rp and po_rp, only weaker."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_pr_rk",
+  "build": "b007",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 8,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 6
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_pr_rp",
+  "build": "b007",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 8,
+   "anatomy": 6,
+   "contact": 6,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 15,
+    "text": "Vertical rear-up with arms raised is almost the ch_lk hit pose."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_pw_rp",
+  "build": "b007",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 7,
+   "anatomy": 6,
+   "contact": 6,
+   "flow": 7,
+   "distinctness": 6
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_ss_rk",
+  "build": "b007",
+  "scores": {
+   "readability": 4,
+   "silhouette_match": 5,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 5,
+   "distinctness": 5
+  },
+  "overall": 5,
+  "pass": false,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 17,
+    "text": "Only the tail curls to the side; the body and arms stay close to idle, so the hit is hard to spot."
+   },
+   {
+    "criterion": "silhouette_match",
+    "frame": 17,
+    "text": "The target spreads the arms wide to the sides with the tail hooked; in the frame the arms hang forward in their rest position."
+   },
+   {
+    "criterion": "flow",
+    "frame": 17,
+    "text": "There is hardly any wind-up; the tail moves on its own and the body carries no weight."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 17,
+    "text": "Close to the idle stance with a tail flick, a weaker version of po_lk and st_lk."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_st_lk",
+  "build": "b007",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 8,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 6
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_st_lp",
+  "build": "b007",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 11,
+    "text": "One arm up and one forward over a lowered head, close to wu_rp and ch_lk."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_st_rk",
+  "build": "b007",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 6,
+   "anatomy": 6,
+   "contact": 6,
+   "flow": 6,
+   "distinctness": 6
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_st_rp",
+  "build": "b007",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 16,
+    "text": "Arm stretched forward and low in a lean, similar to ds_lk and maul."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_wu_lk",
+  "build": "b007",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 6,
+   "contact": 6,
+   "flow": 6,
+   "distinctness": 6
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_wu_rk",
+  "build": "b007",
+  "scores": {
+   "readability": 4,
+   "silhouette_match": 5,
+   "anatomy": 6,
+   "contact": 6,
+   "flow": 5,
+   "distinctness": 4
+  },
+  "overall": 5,
+  "pass": false,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 17,
+    "text": "While standing up the arms only hang forward and down; no strike is visible."
+   },
+   {
+    "criterion": "silhouette_match",
+    "frame": 17,
+    "text": "The target has the arms arched over the head and the tail between the legs; in the frame the arms hang down and the tail is behind."
+   },
+   {
+    "criterion": "flow",
+    "frame": 17,
+    "text": "The hit lands in the middle of standing up with no wind-up or impact, and the clip blends into the recovery."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 17,
+    "text": "Claws pointing down in front repeat po_rk and ds_lk."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_wu_rp",
+  "build": "b007",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 6,
+   "anatomy": 6,
+   "contact": 6,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 15,
+    "text": "Arm raised forward over the head, close to st_lp and ch_lk."
+   }
+  ]
+ }
+]

@@ -15,9 +15,14 @@ Reads <assets>/clips/<char>/<char>_<clip>.bake.json (sampled from the exported F
   spikes    effector speed change per frame under max_dv_mm_f, speed under max_speed_mm_f (loops: across the seam)
   walk      root speed of a gait clip == walk speed of the fighter (Data/fighters) within walk_speed_tolerance
   root      a clip with "root_motion" (dash, sidestep, roll, jump) travels what the core travels, within 5 mm
-Exit code 1 when any clip fails. Standard library only.
+  target    an attack ("move") has a "target" pose (the hit silhouette written before the clip) and that target
+            still has the hash recorded in Tools/pipeline/targets.lock.json: a target is a spec, it is never moved
+            toward the clip afterwards. Re-specifying a move on purpose: --lock rewrites the lock (say why in the commit)
+Exit code 1 when any clip fails. Also reports coverage against Tools/pipeline/clip_list.json (83 clips per fighter,
+plan ch. 1.4): missing clips and clips whose length differs from the list. Standard library only.
 """
 import argparse
+import hashlib
 import json
 import math
 import sys
@@ -175,13 +180,96 @@ def check_clip(bake, sk, spec):
     return res
 
 
+POWER = {"mia": "pw_rk", "bestie": "pw_rp"}
+
+
+def fill(text, char):
+    """Placeholders of clip_list.json: {me}, {opp}, {power}; "a|b" in a move name picks the move that exists."""
+    opp = "bestie" if char == "mia" else "mia"
+    text = text.replace("{me}", char).replace("{opp}", opp).replace("{power}", POWER.get(char, ""))
+    if "|" in text:
+        who, rest = text.split(".", 1)
+        names, field = rest.rsplit(".", 1)
+        for n in names.split("|"):
+            if (REPO / "Data" / "moves" / who / f"{n}.json").exists():
+                return f"{who}.{n}.{field}"
+    return text
+
+
+LOCK = REPO / "Tools" / "pipeline" / "targets.lock.json"
+
+
+def target_hash(target):
+    return hashlib.sha256(json.dumps(target, sort_keys=True, separators=(",", ":")).encode()).hexdigest()[:16]
+
+
+def target_fails(clip, spec, lock):
+    """The target rule (plan ch. 1.4: a move starts as a silhouette and ends compared with it)."""
+    if "move" not in spec:
+        return []
+    if not spec.get("target"):
+        return ["target: an attack needs a target pose (the hit silhouette, written before the keys)"]
+    want = lock.get(clip)
+    if want is None:
+        return ["target: not in targets.lock.json (anim_check.py --lock records a new spec)"]
+    if want != target_hash(spec["target"]):
+        return ["target: changed after it was locked; a target is the spec, fix the clip instead "
+                "(or re-spec on purpose: anim_check.py --lock)"]
+    return []
+
+
+def coverage(char, poses):
+    """Clips of Tools/pipeline/clip_list.json (83 per fighter) against the pose files: missing ones, and clips whose
+    length differs from the list's frame source."""
+    cl = load(REPO / "Tools" / "pipeline" / "clip_list.json")
+    want = {}
+    for group, items in cl["groups"].items():
+        for it in items:
+            if it["name"].startswith("<"):
+                for m in cl["moves"].get(char, []):
+                    want[m] = (group, {"move": f"{char}.{m}"})
+                continue
+            src = {k: (fill(v, char) if isinstance(v, str) else v) for k, v in it.items()
+                   if k in ("move", "frames_from", "frames")}
+            want[it["name"]] = (group, src)
+    missing, wrong = [], []
+    for name, (group, src) in want.items():
+        pf = poses / f"{name}.json"
+        if not pf.exists():
+            missing.append(name)
+            continue
+        if not src:  # a loop whose length the pose file chooses
+            continue
+        try:
+            got, _ = T.clip_frames(char, load(pf))
+            exp, _ = T.clip_frames(char, src)
+        except (KeyError, ValueError, FileNotFoundError) as e:
+            wrong.append(f"{name}: {e}")
+            continue
+        if got != exp:
+            wrong.append(f"{name}: {got} frames, the list says {exp} ({src})")
+    extra = sorted(p.stem for p in poses.glob("*.json") if not p.stem.startswith("_") and p.stem not in want)
+    return {"char": char, "listed": len(want), "present": len(want) - len(missing), "missing": sorted(missing),
+            "wrong_length": wrong, "extra": extra}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--char", action="append")
     ap.add_argument("--assets", default=str(REPO / "run" / "assets"))
     ap.add_argument("--json")
+    ap.add_argument("--lock", action="store_true", help="record the current targets as the spec")
     a = ap.parse_args()
     chars = a.char or ["mia", "bestie"]
+    lock = load(LOCK) if LOCK.exists() else {}
+    if a.lock:
+        for char in chars:
+            for pf in sorted((REPO / "Tools" / "pipeline" / "poses" / char).glob("*.json")):
+                spec = load(pf)
+                if spec.get("target"):
+                    lock[f"{char}_{pf.stem}"] = target_hash(spec["target"])
+        LOCK.write_text(json.dumps(dict(sorted(lock.items())), indent=1) + "\n")
+        print(f"targets.lock.json: {len(lock)} targets")
     results = []
     for char in chars:
         sk = load(REPO / "Data" / "skeleton" / f"{char}.json")
@@ -195,7 +283,12 @@ def main():
                 results.append({"clip": f"{char}_{pf.stem}", "ok": False, "fails": ["missing: no exported clip"],
                                 "metrics": {}})
                 continue
-            results.append(check_clip(load(bp), sk, {k: v for k, v in spec.items() if k != "keys"}))
+            r = check_clip(load(bp), sk, {k: v for k, v in spec.items() if k != "keys"})
+            tf = target_fails(f"{char}_{pf.stem}", spec, lock)
+            if tf:
+                r["fails"] = r["fails"] + tf
+                r["ok"] = False
+            results.append(r)
     w = max(len(r["clip"]) for r in results) if results else 10
     for r in results:
         m = r["metrics"]
@@ -209,9 +302,19 @@ def main():
             print("    " + f)
     passed = sum(r["ok"] for r in results)
     print(f"anim check: {passed}/{len(results)} clips pass")
+    # coverage of plan ch. 1.4 (83 clips per fighter): reported, not part of the exit code, so a fighter in progress
+    # still gets its finished clips measured
+    cov = [coverage(c, REPO / "Tools" / "pipeline" / "poses" / c) for c in chars]
+    for c in cov:
+        print(f"coverage {c['char']}: {c['present']}/{c['listed']} clips of clip_list.json"
+              + (f"; missing {', '.join(c['missing'])}" if c["missing"] else "")
+              + (f"; not in the list {', '.join(c['extra'])}" if c["extra"] else ""))
+        for w in c["wrong_length"]:
+            print("    length " + w)
     if a.json:
         Path(a.json).parent.mkdir(parents=True, exist_ok=True)
-        Path(a.json).write_text(json.dumps({"passed": passed, "total": len(results), "clips": results}, indent=1) + "\n")
+        Path(a.json).write_text(json.dumps({"passed": passed, "total": len(results), "coverage": cov,
+                                            "clips": results}, indent=1) + "\n")
     sys.exit(0 if results and passed == len(results) else 1)
 
 

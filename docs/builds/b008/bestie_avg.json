@@ -1,0 +1,54 @@
+{
+ "build": "b008",
+ "round": "r4",
+ "rubric": "animation",
+ "prompt_version": "anim-1",
+ "judges": 4,
+ "files": {
+  "r4-1A": "anim_bestie_A.json",
+  "r4-1B": "anim_bestie_B.json",
+  "r4-2A": "bestie_scores_a.json",
+  "r4-2B": "bestie_scores_b.json"
+ },
+ "judge_avg": {
+  "r4-1A": 6.55,
+  "r4-1B": 6.86,
+  "r4-2A": 7.05,
+  "r4-2B": 7.0
+ },
+ "pair_avg": {
+  "pair1 (anim_A/B)": 6.71,
+  "pair2 (scores_a/b)": 7.03
+ },
+ "avg_overall": 6.86,
+ "under_6": 0,
+ "target": {
+  "avg_min": 7,
+  "under_6_max_share": 0.1
+ },
+ "met": false,
+ "clips": {
+  "bestie_ch_lk": 6.75,
+  "bestie_ch_rk": 7.0,
+  "bestie_ds_lk": 7.25,
+  "bestie_ds_rp": 6.75,
+  "bestie_maul": 7.0,
+  "bestie_po_lk": 7.0,
+  "bestie_po_lp": 7.25,
+  "bestie_po_rk": 6.75,
+  "bestie_po_rp": 6.75,
+  "bestie_pr_lk": 7.0,
+  "bestie_pr_lp": 6.75,
+  "bestie_pr_rk": 6.5,
+  "bestie_pr_rp": 7.0,
+  "bestie_pw_rp": 7.0,
+  "bestie_ss_rk": 6.75,
+  "bestie_st_lk": 7.0,
+  "bestie_st_lp": 7.0,
+  "bestie_st_rk": 7.0,
+  "bestie_st_rp": 6.5,
+  "bestie_wu_lk": 7.0,
+  "bestie_wu_rk": 7.0,
+  "bestie_wu_rp": 6.0
+ }
+}

@@ -1,0 +1,445 @@
+{
+ "clip": "bestie_wall",
+ "about": "Splatted against a wall: slammed backwards, the hindquarters jam up against the wall and the front rears, arms flung wide; it hangs there stunned, then slides down to the floor. Lasts WALL_STUN.",
+ "frames_from": "sim.WALL_STUN",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "stand"
+  },
+  {
+   "at": 4,
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    120,
+    -70
+   ],
+   "bones": {
+    "pelvis": [
+     -12,
+     0,
+     0
+    ],
+    "spine_02": [
+     -3,
+     0,
+     0
+    ],
+    "spine_03": [
+     -4,
+     0,
+     0
+    ],
+    "neck_01": [
+     -24,
+     0,
+     0
+    ],
+    "neck_02": [
+     -6,
+     0,
+     0
+    ],
+    "head": [
+     2,
+     0,
+     0
+    ],
+    "bx_jaw": [
+     34,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     20,
+     0,
+     18
+    ],
+    "bx_arm_lower_l": [
+     -30,
+     0,
+     8
+    ],
+    "bx_arm_upper_r": [
+     20,
+     0,
+     -18
+    ],
+    "bx_arm_lower_r": [
+     -30,
+     0,
+     -8
+    ],
+    "bx_tail_01": [
+     15.0,
+     0,
+     0.0
+    ],
+    "bx_tail_02": [
+     10.4,
+     0,
+     0.0
+    ],
+    "bx_tail_03": [
+     6.0,
+     0,
+     0.0
+    ],
+    "bx_tail_04": [
+     1.6,
+     0,
+     0.0
+    ],
+    "bx_tail_05": [
+     1.3,
+     0,
+     0.0
+    ],
+    "bx_tail_06": [
+     -2.8,
+     0,
+     0.0
+    ],
+    "bx_tail_07": [
+     1.1,
+     0,
+     0.0
+    ],
+    "bx_tail_08": [
+     -5.1,
+     0,
+     0.0
+    ],
+    "bx_tail_09": [
+     0.6,
+     0,
+     0.0
+    ],
+    "bx_tail_10": [
+     -7.5,
+     0,
+     0.0
+    ],
+    "bx_tail_club": [
+     0.4,
+     0,
+     0.0
+    ]
+   },
+   "feet": {
+    "front_l": [
+     310,
+     -400,
+     300
+    ],
+    "front_r": [
+     -310,
+     -400,
+     300
+    ],
+    "back_l": [
+     280,
+     500,
+     80
+    ],
+    "back_r": [
+     -280,
+     500,
+     80
+    ]
+   },
+   "foot_lock": {
+    "front_l": 0.3,
+    "front_r": 0.3
+   }
+  },
+  {
+   "at": 12,
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    170,
+    -80
+   ],
+   "bones": {
+    "pelvis": [
+     -20,
+     0,
+     0
+    ],
+    "spine_03": [
+     -8,
+     0,
+     0
+    ],
+    "neck_01": [
+     -30,
+     0,
+     6
+    ],
+    "head": [
+     -4,
+     0,
+     8
+    ],
+    "bx_jaw": [
+     26,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     5,
+     0,
+     35
+    ],
+    "bx_arm_lower_l": [
+     -36,
+     0,
+     15
+    ],
+    "bx_arm_upper_r": [
+     5,
+     0,
+     -35
+    ],
+    "bx_arm_lower_r": [
+     -36,
+     0,
+     -15
+    ],
+    "bx_tail_01": [
+     17.0,
+     0,
+     0.0
+    ],
+    "bx_tail_02": [
+     12.0,
+     0,
+     0.0
+    ],
+    "bx_tail_03": [
+     7.2,
+     0,
+     0.0
+    ],
+    "bx_tail_04": [
+     2.8,
+     0,
+     0.0
+    ],
+    "bx_tail_05": [
+     2.2,
+     0,
+     0.0
+    ],
+    "bx_tail_06": [
+     -2.0,
+     0,
+     0.0
+    ],
+    "bx_tail_07": [
+     1.8,
+     0,
+     0.0
+    ],
+    "bx_tail_08": [
+     -4.5,
+     0,
+     0.0
+    ],
+    "bx_tail_09": [
+     1.0,
+     0,
+     0.0
+    ],
+    "bx_tail_10": [
+     -7.2,
+     0,
+     0.0
+    ],
+    "bx_tail_club": [
+     0.8,
+     0,
+     0.0
+    ]
+   },
+   "feet": {
+    "front_l": [
+     310,
+     -400,
+     320
+    ],
+    "front_r": [
+     -310,
+     -400,
+     320
+    ],
+    "back_l": [
+     280,
+     500,
+     80
+    ],
+    "back_r": [
+     -280,
+     500,
+     80
+    ]
+   },
+   "foot_lock": {
+    "front_l": 0.3,
+    "front_r": 0.3
+   }
+  },
+  {
+   "at": 19,
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    60,
+    -380
+   ],
+   "bones": {
+    "pelvis": [
+     -6,
+     0,
+     0
+    ],
+    "spine_03": [
+     2,
+     0,
+     0
+    ],
+    "neck_01": [
+     -26,
+     0,
+     0
+    ],
+    "head": [
+     4,
+     0,
+     4
+    ],
+    "bx_jaw": [
+     24,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     22,
+     0,
+     -20
+    ],
+    "bx_arm_lower_l": [
+     -25,
+     0,
+     0
+    ],
+    "bx_arm_upper_r": [
+     22,
+     0,
+     20
+    ],
+    "bx_arm_lower_r": [
+     -25,
+     0,
+     0
+    ],
+    "bx_tail_01": [
+     18.0,
+     0,
+     0.0
+    ],
+    "bx_tail_02": [
+     6.8,
+     0,
+     3.6
+    ],
+    "bx_tail_03": [
+     1.6,
+     0,
+     6.0
+    ],
+    "bx_tail_04": [
+     -2.4,
+     0,
+     6.0
+    ],
+    "bx_tail_05": [
+     -3.6,
+     0,
+     6.0
+    ],
+    "bx_tail_06": [
+     -5.2,
+     0,
+     4.8
+    ],
+    "bx_tail_07": [
+     -2.4,
+     0,
+     3.6
+    ],
+    "bx_tail_08": [
+     -3.6,
+     0,
+     2.4
+    ],
+    "bx_tail_09": [
+     0.0,
+     0,
+     0.0
+    ],
+    "bx_tail_10": [
+     -3.2,
+     0,
+     0.0
+    ],
+    "bx_tail_club": [
+     0.0,
+     0,
+     0.0
+    ]
+   },
+   "feet": {
+    "front_l": [
+     340,
+     -760,
+     320
+    ],
+    "front_r": [
+     -340,
+     -720,
+     300
+    ],
+    "back_l": [
+     340,
+     380,
+     260
+    ],
+    "back_r": [
+     -340,
+     380,
+     240
+    ]
+   },
+   "foot_lock": {
+    "front_l": 0.3,
+    "front_r": 0.3
+   }
+  },
+  {
+   "at": 24,
+   "pose": "down",
+   "pelvis_mm": [
+    0,
+    60,
+    -520
+   ]
+  },
+  {
+   "at": "end",
+   "pose": "down"
+  }
+ ]
+}

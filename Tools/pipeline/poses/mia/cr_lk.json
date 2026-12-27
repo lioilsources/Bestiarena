@@ -1,7 +1,79 @@
 {
  "clip": "mia_cr_lk",
- "about": "Crouching left low kick: from the crouch the lead leg shoots out flat along the floor at the shin, the body leans away over the rear leg.",
+ "about": "Crouching left sweep (low): from the crouch she turns the hips and swings the nearly straight lead leg out long and low across the floor at the ankles.",
  "move": "mia.cr_lk",
+ "target": {
+  "pose": "crouch",
+  "pelvis_mm": [
+   -30,
+   110,
+   -385
+  ],
+  "bones": {
+   "pelvis": [
+    -2,
+    -55,
+    -6
+   ],
+   "spine_02": [
+    6,
+    8,
+    -4
+   ],
+   "spine_04": [
+    4,
+    14,
+    -4
+   ],
+   "head": [
+    -10,
+    40,
+    0
+   ],
+   "upperarm_l": [
+    -35,
+    0,
+    -45
+   ],
+   "lowerarm_l": [
+    0,
+    0,
+    -95
+   ],
+   "upperarm_r": [
+    -75,
+    0,
+    30
+   ],
+   "lowerarm_r": [
+    0,
+    0,
+    120
+   ],
+   "bx_sash_01": [
+    0,
+    0,
+    20
+   ]
+  },
+  "feet": {
+   "leg_l": [
+    -190,
+    -740,
+    100
+   ]
+  },
+  "feet_rot": {
+   "leg_l": [
+    -30,
+    0,
+    -40
+   ]
+  },
+  "foot_lock": {
+   "leg_l": 0
+  }
+ },
  "keys": [
   {
    "at": "start",
@@ -28,7 +100,7 @@
    "bones": {
     "pelvis": [
      4,
-     -20,
+     -32,
      -4
     ]
    }
@@ -37,40 +109,40 @@
    "at": "hit",
    "pose": "crouch",
    "pelvis_mm": [
-    -40,
+    -30,
     110,
-    -370
+    -385
    ],
    "bones": {
     "pelvis": [
-     -4,
-     -10,
-     -8
-    ],
-    "spine_02": [
-     4,
-     0,
+     -2,
+     -55,
      -6
     ],
+    "spine_02": [
+     6,
+     8,
+     -4
+    ],
     "spine_04": [
-     2,
-     -5,
+     4,
+     14,
      -4
     ],
     "head": [
      -10,
-     25,
+     40,
      0
     ],
     "upperarm_l": [
-     -30,
+     -35,
      0,
-     -40
+     -45
     ],
     "lowerarm_l": [
      0,
      0,
-     -90
+     -95
     ],
     "upperarm_r": [
      -75,
@@ -90,16 +162,16 @@
    },
    "feet": {
     "leg_l": [
-     170,
-     -760,
-     110
+     -190,
+     -740,
+     100
     ]
    },
    "feet_rot": {
     "leg_l": [
      -30,
      0,
-     0
+     -40
     ]
    },
    "foot_lock": {
@@ -110,40 +182,40 @@
    "at": "active_end",
    "pose": "crouch",
    "pelvis_mm": [
-    -40,
+    -30,
     110,
-    -370
+    -385
    ],
    "bones": {
     "pelvis": [
-     -4,
-     -10,
-     -8
-    ],
-    "spine_02": [
-     4,
-     0,
+     -2,
+     -55,
      -6
     ],
+    "spine_02": [
+     6,
+     8,
+     -4
+    ],
     "spine_04": [
-     2,
-     -5,
+     4,
+     14,
      -4
     ],
     "head": [
      -10,
-     25,
+     40,
      0
     ],
     "upperarm_l": [
-     -30,
+     -35,
      0,
-     -40
+     -45
     ],
     "lowerarm_l": [
      0,
      0,
-     -90
+     -95
     ],
     "upperarm_r": [
      -75,
@@ -163,16 +235,16 @@
    },
    "feet": {
     "leg_l": [
-     170,
-     -770,
-     110
+     -200,
+     -748,
+     100
     ]
    },
    "feet_rot": {
     "leg_l": [
      -30,
      0,
-     0
+     -40
     ]
    },
    "foot_lock": {
@@ -189,13 +261,20 @@
    ],
    "feet": {
     "leg_l": [
-     120,
-     -300,
+     60,
+     -320,
      150
     ]
    },
    "foot_lock": {
     "leg_l": 0.4
+   },
+   "bones": {
+    "pelvis": [
+     4,
+     -35,
+     -2
+    ]
    }
   },
   {

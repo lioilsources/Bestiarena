@@ -1,0 +1,105 @@
+{
+ "clip": "mia_turn",
+ "about": "Sides switch after a sidestep: a quick hip and shoulder swivel on the balls of both feet, guard up, back to the stance.",
+ "frames_from": "sim.TURN_FRAMES",
+ "pivot_on_ball": [
+  "leg_l",
+  "leg_r"
+ ],
+ "keys": [
+  {
+   "at": "start",
+   "pose": "guard"
+  },
+  {
+   "at": 4,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    0,
+    -75
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     0,
+     0
+    ],
+    "spine_02": [
+     6,
+     0,
+     0
+    ],
+    "spine_04": [
+     4,
+     10,
+     0
+    ],
+    "head": [
+     -6,
+     -5,
+     0
+    ],
+    "bx_sash_01": [
+     0,
+     0,
+     -18
+    ]
+   },
+   "feet_rot": {
+    "leg_l": [
+     12,
+     0,
+     18
+    ],
+    "leg_r": [
+     12,
+     0,
+     -12
+    ]
+   }
+  },
+  {
+   "at": 8,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    0,
+    -70
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -18,
+     0
+    ],
+    "spine_04": [
+     4,
+     -2,
+     0
+    ],
+    "head": [
+     -6,
+     14,
+     0
+    ]
+   },
+   "feet_rot": {
+    "leg_l": [
+     6,
+     0,
+     6
+    ],
+    "leg_r": [
+     6,
+     0,
+     -24
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "guard"
+  }
+ ]
+}

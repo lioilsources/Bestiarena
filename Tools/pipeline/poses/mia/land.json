@@ -1,0 +1,46 @@
+{
+ "clip": "mia_land",
+ "about": "Landing from a jump: knees give on contact, then she rises back into the stance.",
+ "frames_from": "sim.LAND_FRAMES",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    0,
+    -80
+   ]
+  },
+  {
+   "at": 2,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    5,
+    -125
+   ],
+   "bones": {
+    "spine_02": [
+     10,
+     0,
+     0
+    ],
+    "head": [
+     -12,
+     20,
+     0
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    0,
+    -75
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "clip": "mia_block_crouch",
- "about": "Crouching block: low, forearms close to the knees and face, pushed back by the hit. Lasts the blockstun of bestie.pr_lk (a low move).",
- "frames_from": "bestie.pr_lk.blockstun",
+ "about": "Crouching block: low, forearms close to the knees and face, pushed back by the hit. Lasts the longest blockstun bestie can cause (shorter ones blend out early).",
+ "frames_from": "bestie.max.blockstun",
  "keys": [
   {
    "at": "start",

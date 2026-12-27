@@ -14,6 +14,8 @@ Legs are IK chains whose ankle targets come from the keys ("feet", in root space
 (local rotations every frame), exported as FBX, imported back, and sampled into <clip>.bake.json for the gate.
 Clip length and the core's root motion (dash, backdash, sidestep, roll, jump arc) come from clip_timing.py.
 "feet_space": "world" makes the "feet" keys world positions (dash, roll: a planted foot repeats one value).
+"target" (attacks, M5a): the intended hit pose, written before the keys (a key without "at"). It is built as a
+one-frame <char>_<clip>.target.fbx; render_sheets.py compares its silhouette with the clip's hit frame.
 """
 import json
 import math
@@ -214,6 +216,31 @@ def build_clip(char, clip, out, preview=False):
     spec = C.load_json(POSES / char / f"{clip}.json")
     total, anchors = T.clip_frames(char, spec)
     root_off = T.root_offsets(char, spec, total)
+    target = None
+    if spec.get("target"):
+        # the target silhouette (plan ch. 1.4): the intended hit pose as a one-frame clip, built and solved like a key
+        target = Path(out) / f"{char}_{clip}.target.fbx"
+        tspec = {k: v for k, v in spec.items() if k in ("pivot_on_ball", "feet_space")}
+        tspec["keys"] = [dict(spec["target"], at=1)]
+        animate(char, sk, lib, tspec, 1, {"start": 1, "hit": 1, "active_end": 1, "end": 1}, None)
+        C.export_fbx(target, anim=True)
+    speed = animate(char, sk, lib, spec, total, anchors, root_off)
+    fbx = Path(out) / f"{char}_{clip}.fbx"
+    arm = next(o for o in bpy.data.objects if o.type == "ARMATURE")
+    if arm.animation_data and arm.animation_data.action:
+        arm.animation_data.action.name = f"{char}_{clip}"
+    C.export_fbx(fbx, anim=True)
+    t_build = time.time() - t0
+    bake = sample_fbx(char, clip, fbx, sk, spec, total, anchors, speed)
+    bake["build_seconds"] = round(t_build, 1)
+    if target:
+        bake["target_fbx"] = str(target)
+    C.write_json(Path(out) / f"{char}_{clip}.bake.json", bake)
+    return dict(clip=f"{char}_{clip}", frames=total, fbx=str(fbx), seconds=round(time.time() - t0, 1))
+
+
+def animate(char, sk, lib, spec, total, anchors, root_off):
+    """Builds the armature and bakes the keys of spec into FK keys on frames 1..total; returns the gait speed."""
     feet_world = spec.get("feet_space") == "world"
     keys = []
     for k in spec["keys"]:
@@ -290,15 +317,7 @@ def build_clip(char, clip, out, preview=False):
     bake_visual(arm, frames, setter)
     for tgt, _ in targets.values():
         bpy.data.objects.remove(tgt)
-    fbx = Path(out) / f"{char}_{clip}.fbx"
-    if arm.animation_data and arm.animation_data.action:
-        arm.animation_data.action.name = f"{char}_{clip}"
-    C.export_fbx(fbx, anim=True)
-    t_build = time.time() - t0
-    bake = sample_fbx(char, clip, fbx, sk, spec, total, anchors, speed)
-    bake["build_seconds"] = round(t_build, 1)
-    C.write_json(Path(out) / f"{char}_{clip}.bake.json", bake)
-    return dict(clip=f"{char}_{clip}", frames=total, fbx=str(fbx), seconds=round(time.time() - t0, 1))
+    return speed
 
 
 def sample_fbx(char, clip, fbx, sk, spec, total, anchors, speed):

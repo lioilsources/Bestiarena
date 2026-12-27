@@ -1,0 +1,307 @@
+{
+ "clip": "mia_guard_break",
+ "about": "Guard broken: her arms are knocked wide apart, she reels back with the chest open, wobbles, and only slowly brings the hands back up.",
+ "frames_from": "sim.GUARD_BREAK_FRAMES",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    10,
+    -72
+   ],
+   "bones": {
+    "clavicle_l": [
+     0,
+     0,
+     -10
+    ],
+    "upperarm_l": [
+     -35,
+     0,
+     -72
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -140
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     10
+    ],
+    "upperarm_r": [
+     -40,
+     0,
+     68
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     145
+    ],
+    "pelvis": [
+     0,
+     -22,
+     0
+    ],
+    "spine_02": [
+     8,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": 4,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    30,
+    -78
+   ],
+   "bones": {
+    "pelvis": [
+     -4,
+     -20,
+     0
+    ],
+    "spine_02": [
+     0,
+     0,
+     0
+    ],
+    "head": [
+     -8,
+     14,
+     0
+    ],
+    "upperarm_l": [
+     -35,
+     0,
+     -45
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -110
+    ],
+    "upperarm_r": [
+     -40,
+     0,
+     40
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     115
+    ]
+   }
+  },
+  {
+   "at": 9,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    70,
+    -90
+   ],
+   "bones": {
+    "pelvis": [
+     -10,
+     -15,
+     0
+    ],
+    "spine_02": [
+     -14,
+     0,
+     0
+    ],
+    "spine_04": [
+     -10,
+     0,
+     0
+    ],
+    "neck_01": [
+     -10,
+     0,
+     0
+    ],
+    "head": [
+     -24,
+     10,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     5
+    ],
+    "upperarm_l": [
+     -25,
+     0,
+     -5
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -70
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     -5
+    ],
+    "upperarm_r": [
+     -30,
+     0,
+     0
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     70
+    ],
+    "bx_sash_01": [
+     30,
+     0,
+     0
+    ],
+    "bx_hair_back": [
+     25,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": 15,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    60,
+    -110
+   ],
+   "bones": {
+    "pelvis": [
+     -4,
+     -18,
+     0
+    ],
+    "spine_02": [
+     -6,
+     0,
+     0
+    ],
+    "head": [
+     -10,
+     20,
+     0
+    ],
+    "upperarm_l": [
+     -40,
+     0,
+     10
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -60
+    ],
+    "upperarm_r": [
+     -45,
+     0,
+     -10
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     60
+    ]
+   }
+  },
+  {
+   "at": 22,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    40,
+    -100
+   ],
+   "bones": {
+    "pelvis": [
+     4,
+     -22,
+     4
+    ],
+    "spine_02": [
+     10,
+     0,
+     0
+    ],
+    "head": [
+     10,
+     25,
+     6
+    ],
+    "upperarm_l": [
+     -60,
+     0,
+     -20
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -80
+    ],
+    "upperarm_r": [
+     -62,
+     0,
+     15
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     85
+    ]
+   }
+  },
+  {
+   "at": 29,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    20,
+    -80
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -24,
+     -2
+    ],
+    "spine_02": [
+     6,
+     0,
+     0
+    ],
+    "upperarm_l": [
+     -58,
+     0,
+     -45
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -110
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "guard"
+  }
+ ]
+}

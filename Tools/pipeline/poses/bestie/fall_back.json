@@ -1,0 +1,260 @@
+{
+ "clip": "bestie_fall_back",
+ "about": "Falling back-first out of the air: the hindquarters hit the floor first, the front tips over after, legs splay and it lands flat in the down pose.",
+ "frames": 30,
+ "keys": [
+  {
+   "at": "start",
+   "pose": "stand",
+   "root_mm": [
+    0,
+    0,
+    260
+   ],
+   "bones": {
+    "pelvis": [
+     -14,
+     0,
+     0
+    ],
+    "neck_01": [
+     -24,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     -30,
+     0,
+     -30
+    ],
+    "bx_arm_upper_r": [
+     -30,
+     0,
+     30
+    ]
+   },
+   "feet": {
+    "front_l": [
+     310,
+     -480,
+     380
+    ],
+    "front_r": [
+     -310,
+     -480,
+     380
+    ],
+    "back_l": [
+     280,
+     420,
+     320
+    ],
+    "back_r": [
+     -280,
+     420,
+     320
+    ]
+   },
+   "foot_lock": {
+    "front_l": 0.3,
+    "front_r": 0.3
+   }
+  },
+  {
+   "at": 8,
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    40,
+    -80
+   ],
+   "root_mm": [
+    0,
+    60,
+    120
+   ],
+   "bones": {
+    "pelvis": [
+     -20,
+     0,
+     0
+    ],
+    "spine_03": [
+     -6,
+     0,
+     0
+    ],
+    "neck_01": [
+     -30,
+     0,
+     0
+    ],
+    "head": [
+     -10,
+     0,
+     0
+    ],
+    "bx_jaw": [
+     24,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     -40,
+     0,
+     -30
+    ],
+    "bx_arm_upper_r": [
+     -40,
+     0,
+     30
+    ]
+   },
+   "feet": {
+    "front_l": [
+     330,
+     -500,
+     380
+    ],
+    "front_r": [
+     -330,
+     -500,
+     380
+    ],
+    "back_l": [
+     320,
+     420,
+     200
+    ],
+    "back_r": [
+     -320,
+     420,
+     200
+    ]
+   },
+   "foot_lock": {
+    "front_l": 0.3,
+    "front_r": 0.3
+   }
+  },
+  {
+   "at": 15,
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    80,
+    -400
+   ],
+   "root_mm": [
+    0,
+    60,
+    0
+   ],
+   "bones": {
+    "pelvis": [
+     -14,
+     0,
+     0
+    ],
+    "neck_01": [
+     -30,
+     0,
+     0
+    ],
+    "head": [
+     -4,
+     0,
+     0
+    ],
+    "bx_jaw": [
+     20,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     22,
+     0,
+     -20
+    ],
+    "bx_arm_lower_l": [
+     -25,
+     0,
+     0
+    ],
+    "bx_arm_upper_r": [
+     22,
+     0,
+     20
+    ],
+    "bx_arm_lower_r": [
+     -25,
+     0,
+     0
+    ]
+   },
+   "feet": {
+    "front_l": [
+     340,
+     -760,
+     340
+    ],
+    "front_r": [
+     -340,
+     -760,
+     340
+    ],
+    "back_l": [
+     360,
+     300,
+     140
+    ],
+    "back_r": [
+     -360,
+     300,
+     140
+    ]
+   },
+   "foot_lock": {
+    "front_l": 0.3,
+    "front_r": 0.3
+   }
+  },
+  {
+   "at": 21,
+   "pose": "down",
+   "pelvis_mm": [
+    0,
+    60,
+    -540
+   ],
+   "root_mm": [
+    0,
+    60,
+    0
+   ]
+  },
+  {
+   "at": 25,
+   "pose": "down",
+   "pelvis_mm": [
+    0,
+    60,
+    -500
+   ],
+   "root_mm": [
+    0,
+    60,
+    0
+   ]
+  },
+  {
+   "at": "end",
+   "pose": "down",
+   "root_mm": [
+    0,
+    60,
+    0
+   ]
+  }
+ ]
+}

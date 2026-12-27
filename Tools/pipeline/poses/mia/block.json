@@ -1,7 +1,7 @@
 {
  "clip": "mia_block",
- "about": "Standing block: forearms snap up in front of the face, the impact pushes her back a little, then guard. Lasts the blockstun of bestie.st_rp.",
- "frames_from": "bestie.st_rp.blockstun",
+ "about": "Standing block: forearms snap up in front of the face, the impact pushes her back a little, then guard. Lasts the longest blockstun bestie can cause (shorter ones blend out early).",
+ "frames_from": "bestie.max.blockstun",
  "keys": [
   {
    "at": "start",

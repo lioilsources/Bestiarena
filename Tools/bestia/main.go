@@ -30,6 +30,8 @@ const usage = `usage: go run ./Tools/bestia <command>
   ue perf [--res 1920x1200] [--frames 2400] [--packaged] [--arena A]  frame time p50/p95/p99 of a demo match, gate p95 < 16.7 ms
   ue play <script> [--out DIR] [--mode M] [--editor]  scripted input with shots and events (docs/hra.md)
   test                       gate: data check + sim test + ue test (ue test skipped without an engine)
+  release trailer [--record DIR]  60-90 s trailer from a showcase recording (Tools/pipeline/trailer.py) -> run/share
+  release package [--version V]   staged app -> Saved/Release (bundle id, ad hoc signature, smoke) -> run/share zip + sha256
   progress                   plans/progress.yaml -> PROGRESS.md
   lab log <what> <s> [fail] [--machine M] [--at T] [--tool T] [--model M] [--rss MB] [--vram MB] [--cost JSON] [--ref R]
                              append a run made outside bestia to docs/lab/runs.jsonl
@@ -109,6 +111,8 @@ func run(args []string) error {
 		case "add":
 			return assetsAdd(rest)
 		}
+	case "release":
+		return release(sub, rest)
 	case "metrics":
 		if sub == "add" && len(rest) == 2 {
 			return metricsAdd(rest[0], rest[1])

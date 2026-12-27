@@ -378,6 +378,11 @@ func (e engine) smoke() error {
 	if len(apps) == 0 {
 		return errors.New("no complete packaged app (with Contents/UE) under " + stagedBuilds + ", run ue package --platform mac")
 	}
+	return e.smokeApp(apps[0])
+}
+
+// smokeApp is smoke for one app binary (release package smoke-tests its signed copy).
+func (e engine) smokeApp(bin string) error {
 	dir, err := filepath.Abs("run/smoke")
 	if err != nil {
 		return err
@@ -386,7 +391,7 @@ func (e engine) smoke() error {
 		return err
 	}
 	harness := filepath.Join(e.root, "Engine/Extras/AgentTools/run/native_run.py")
-	out, runErr := loggedNow("ue-smoke", 4*time.Minute, "python3", harness, "run", "--exe", apps[0], "--fixture", "boot",
+	out, runErr := loggedNow("ue-smoke", 4*time.Minute, "python3", harness, "run", "--exe", bin, "--fixture", "boot",
 		"--out", dir, "--timeout", "120", "--args", "-AgentMode -ExitTimeout=60 -BestiaQuitAfterFrames=300 -ResultFile="+filepath.Join(dir, "app.result.json"))
 	data, err := os.ReadFile(filepath.Join(dir, "result.json"))
 	if err != nil {

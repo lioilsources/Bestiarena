@@ -14,7 +14,7 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 | M3 | 9 / 15 | 0 | 6 | 0 |
 | M4 | 6 / 6 | 0 | 0 | 0 |
 | M5 | 15 / 20 | 0 | 5 | 0 |
-| M6 | 0 / 2 | 0 | 0 | 2 |
+| M6 | 5 / 6 | 1 | 0 | 0 |
 
 ## Odchylky a výklady plánu
 
@@ -33,7 +33,7 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 
 - 2026-12-25: 13 bodů
 - 2026-12-26: 31 bodů
-- 2026-12-27: 12 bodů
+- 2026-12-27: 17 bodů
 
 ## Položky
 
@@ -75,4 +75,9 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 | M5b-3 | kamery hodu, velkého úderu, zpomaleného KO a vítěze; hlášky z událostí jádra; ohnutí v témže snímku; stopy za končetinami | M | hotovo | 2026-12-27 | týž záznam: kamery hodu (10), velkého úderu (32), zpomaleného KO (9) a vítěze (5), hlášky (121), stěna, složení, zásah ležícího; ue perf --packaged p95 9,24 ms při 1920x1200 |
 | M5b-4 | zvuk ze SPARKu: hlasatel, hudba na arénu, tón řetězu, zvuky rozhraní; dozvuk arény | S | hotovo | 2026-12-27 | týž záznam: hlasatel (kola, KO, žebřík), hudba titulu, aréna dome, roof, grove a závěru; tón řetězu a zvuky rozhraní z run/assets/sfx |
 | M5b-5 | arény dome, roof, grove s generovaným uměním (Qwen-Image) ve třech vzhledech | M | hotovo | 2026-12-27 | týž záznam: arény dome, roof a grove; ue perf --packaged p95 9,24 ms |
-| M6-1 | vydání | M | todo |  |  |
+| M6-1 | kontrola originality jmen a motivů proti předloze (jen veřejné zdroje) | S | hotovo | 2026-12-27 | docs/originalita.md: kolize nenalezena |
+| M6-2 | licence: modely, nástroje, písma, zvuky; žádná data z SMPL/SMPL-X v repu ani v balíčku; LICENSE | S | hotovo | 2026-12-27 | docs/licence.md; LICENSE (kód MIT, assety a hra CC BY-NC 4.0) |
+| M6-3 | README česky: hra, ovládání, build přes bestia, vznik, deník, otevření nepodepsané aplikace | S | hotovo | 2026-12-27 | README.md |
+| M6-4 | trailer z filmařského režimu a prohlídky (60 až 90 s, hudba, titulní a závěrečná karta) | S | hotovo | 2026-12-27 | go run ./Tools/bestia release trailer: run/share/bestiarena-trailer.mp4 (80,7 s, 720p) a -540p.mp4 (18,3 MB) ze záznamu 20261227-220929 |
+| M6-5 | balíček: bundle id com.ol1n.bestiarena, podpis ad hoc, smoke, ZIP přes ditto, sha256, draft GitHub Release | S | hotovo | 2026-12-27 | go run ./Tools/bestia release package: run/share/Bestiarena-1.0.0-mac-arm64.zip (255,1 MB, sha256 f8b69cd6…329b0), smoke PASS; draft release v1.0.0 |
+| M6-6 | podpis Developer ID, notarizace a zveřejnění vydání | S | čeká na Olina |  | na Macu není certifikát Developer ID Application ani notarizační profil; zveřejnění draftu je rozhodnutí Olina |

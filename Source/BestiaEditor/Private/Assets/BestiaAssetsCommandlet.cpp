@@ -153,6 +153,8 @@ int32 UBestiaAssetsCommandlet::Main(const FString& Params)
 
 		TArray<FString> Clips;
 		IFileManager::Get().FindFiles(Clips, *(Root / TEXT("clips") / Code / Code + TEXT("_*.fbx")), true, false);
+		// M5a writes target silhouettes beside the clips (<clip>.target.fbx, a static pose for the judges): not clips
+		Clips.RemoveAll([](const FString& F) { return F.EndsWith(TEXT(".target.fbx")); });
 		Clips.Sort();
 		TArray<FString> Imported;
 		for (const FString& ClipFile : Clips)

@@ -1,0 +1,386 @@
+{
+ "clip": "bestie_sidestep_r",
+ "about": "Sidestep to its right (-X): the right pair steps out first, the left pair follows; body and head stay on the opponent. Root = the core's sidestep (fastest first); paws are world positions.",
+ "frames_from": "fighter.sidestep.frames",
+ "root_motion": {
+  "burst": "sidestep_r"
+ },
+ "feet_space": "world",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "stand"
+  },
+  {
+   "at": 3,
+   "pose": "stand",
+   "pelvis_mm": [
+    -30,
+    0,
+    -80
+   ],
+   "bones": {
+    "spine_02": [
+     2,
+     0,
+     4
+    ],
+    "neck_01": [
+     -14,
+     0,
+     -4
+    ],
+    "bx_tail_01": [
+     12.0,
+     0,
+     -2.1
+    ],
+    "bx_tail_02": [
+     8.0,
+     0,
+     -1.8
+    ],
+    "bx_tail_03": [
+     4.0,
+     0,
+     -1.5
+    ],
+    "bx_tail_04": [
+     0.0,
+     0,
+     -1.2
+    ],
+    "bx_tail_05": [
+     0.0,
+     0,
+     -1.1
+    ],
+    "bx_tail_06": [
+     -4.0,
+     0,
+     -0.9
+    ],
+    "bx_tail_07": [
+     0.0,
+     0,
+     -0.7
+    ],
+    "bx_tail_08": [
+     -6.0,
+     0,
+     -0.6
+    ],
+    "bx_tail_09": [
+     0.0,
+     0,
+     -0.6
+    ],
+    "bx_tail_10": [
+     -8.0,
+     0,
+     -0.5
+    ],
+    "bx_tail_club": [
+     0.0,
+     0,
+     -0.3
+    ]
+   },
+   "feet": {
+    "front_r": [
+     -390,
+     -400,
+     260
+    ],
+    "back_r": [
+     -360,
+     500,
+     200
+    ],
+    "front_l": [
+     310,
+     -400,
+     140
+    ],
+    "back_l": [
+     280,
+     500,
+     80
+    ]
+   },
+   "foot_lock": {
+    "front_r": 0.4,
+    "back_r": 0.4,
+    "front_l": 0.5
+   }
+  },
+  {
+   "at": 7,
+   "pose": "stand",
+   "pelvis_mm": [
+    -40,
+    0,
+    -60
+   ],
+   "bones": {
+    "spine_02": [
+     2,
+     0,
+     6
+    ],
+    "neck_01": [
+     -14,
+     0,
+     -6
+    ],
+    "bx_arm_upper_r": [
+     30,
+     0,
+     10
+    ],
+    "bx_arm_upper_l": [
+     30,
+     0,
+     -10
+    ],
+    "bx_tail_01": [
+     12.0,
+     0,
+     -4.2
+    ],
+    "bx_tail_02": [
+     8.0,
+     0,
+     -3.6
+    ],
+    "bx_tail_03": [
+     4.0,
+     0,
+     -3.0
+    ],
+    "bx_tail_04": [
+     0.0,
+     0,
+     -2.4
+    ],
+    "bx_tail_05": [
+     0.0,
+     0,
+     -2.2
+    ],
+    "bx_tail_06": [
+     -4.0,
+     0,
+     -1.8
+    ],
+    "bx_tail_07": [
+     0.0,
+     0,
+     -1.4
+    ],
+    "bx_tail_08": [
+     -6.0,
+     0,
+     -1.2
+    ],
+    "bx_tail_09": [
+     0.0,
+     0,
+     -1.2
+    ],
+    "bx_tail_10": [
+     -8.0,
+     0,
+     -1.0
+    ],
+    "bx_tail_club": [
+     0.0,
+     0,
+     -0.6
+    ]
+   },
+   "feet": {
+    "front_r": [
+     -830,
+     -400,
+     300
+    ],
+    "back_r": [
+     -800,
+     500,
+     240
+    ],
+    "front_l": [
+     250,
+     -400,
+     250
+    ],
+    "back_l": [
+     220,
+     500,
+     190
+    ]
+   },
+   "foot_lock": {
+    "front_r": 0.4,
+    "back_r": 0.4,
+    "front_l": 0.4,
+    "back_l": 0.4
+   }
+  },
+  {
+   "at": 10,
+   "pose": "stand",
+   "pelvis_mm": [
+    -20,
+    0,
+    -80
+   ],
+   "bones": {
+    "spine_02": [
+     2,
+     0,
+     3
+    ],
+    "bx_tail_01": [
+     12.0,
+     0,
+     -2.1
+    ],
+    "bx_tail_02": [
+     8.0,
+     0,
+     -1.8
+    ],
+    "bx_tail_03": [
+     4.0,
+     0,
+     -1.5
+    ],
+    "bx_tail_04": [
+     0.0,
+     0,
+     -1.2
+    ],
+    "bx_tail_05": [
+     0.0,
+     0,
+     -1.1
+    ],
+    "bx_tail_06": [
+     -4.0,
+     0,
+     -0.9
+    ],
+    "bx_tail_07": [
+     0.0,
+     0,
+     -0.7
+    ],
+    "bx_tail_08": [
+     -6.0,
+     0,
+     -0.6
+    ],
+    "bx_tail_09": [
+     0.0,
+     0,
+     -0.6
+    ],
+    "bx_tail_10": [
+     -8.0,
+     0,
+     -0.5
+    ],
+    "bx_tail_club": [
+     0.0,
+     0,
+     -0.3
+    ]
+   },
+   "feet": {
+    "front_r": [
+     -947,
+     -400,
+     140
+    ],
+    "back_r": [
+     -917,
+     500,
+     80
+    ],
+    "front_l": [
+     -70,
+     -400,
+     300
+    ],
+    "back_l": [
+     -100,
+     500,
+     240
+    ]
+   },
+   "foot_lock": {
+    "front_l": 0.4,
+    "back_l": 0.4
+   }
+  },
+  {
+   "at": 14,
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    0,
+    -70
+   ],
+   "feet": {
+    "front_r": [
+     -947,
+     -400,
+     140
+    ],
+    "front_l": [
+     -327,
+     -400,
+     140
+    ],
+    "back_r": [
+     -917,
+     500,
+     80
+    ],
+    "back_l": [
+     -357,
+     500,
+     80
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "stand",
+   "feet": {
+    "front_r": [
+     -947,
+     -400,
+     140
+    ],
+    "front_l": [
+     -327,
+     -400,
+     140
+    ],
+    "back_r": [
+     -917,
+     500,
+     80
+    ],
+    "back_l": [
+     -357,
+     500,
+     80
+    ]
+   }
+  }
+ ]
+}

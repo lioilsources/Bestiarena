@@ -2,14 +2,18 @@
 
 Standard library only. Frame sources a pose file may name:
   "move": "mia.st_lp"                       startup + active - 1 + recovery of Data/moves/mia/st_lp.json
-  "frames_from": "bestie.st_lp.hitstun"     a field of a move (a reaction lasts the hitstun of the move causing it)
+  "frames_from": "bestie.st_lp.hitstun"     a field of a move (a reaction lasts the hitstun of the move causing it);
+                                            frame fields too: "mia.st_rp.recovery" (a whiff ending lasts the recovery)
+  "frames_from": "mia.max.blockstun"        the largest value of that field over all moves of a fighter (a block lasts
+                                            the longest blockstun the opponent can cause; shorter ones blend out early)
   "frames_from": "fighter.dash.frames"      a field of the clip's own fighter (Data/fighters/<char>.json)
   "frames_from": "sim.GETUP_FRAMES"         a constant of the core (Source/BestiaSim/Public/BestiaSim/Match.h)
   "frames_from": "jump.airtime"             frames in the air of the core's jump (jump.vy, jump.gravity)
   "frames": 48                              a loop or a presentation clip
 Root motion the core applies, reproduced per frame (frame 1 = 0):
-  "root_motion": {"burst": "dash"|"backdash"|"sidestep"|"roll"}   distance in n frames, fastest first (burst())
+  "root_motion": {"burst": "dash"|"backdash"|"sidestep"|"sidestep_r"|"roll"|"roll_fwd"}   distance in n frames, fastest first
   "root_motion": {"arc": "jump"}                                  height of the core's jump, y += vy; vy -= g
+  "root_motion": {"arc": "jump", "drift": 1|-1}                   forward or back jump: jump.vx per frame in the air
 """
 import json
 import re
@@ -64,7 +68,13 @@ def frames_from(char, ref):
     if ref == "jump.airtime":
         return len(jump_heights(char))
     mid, field = ref.rsplit(".", 1)
-    return int(move(mid)[field])
+    owner, name = mid.split(".", 1)
+    if name == "max":
+        vals = [frames_from(char, f"{owner}.{p.stem}.{field}")
+                for p in sorted((REPO / "Data" / "moves" / owner).glob("*.json"))]
+        return max(vals)
+    m = move(mid)
+    return int(m[field] if field in m else m["frames"][field])
 
 
 def clip_frames(char, spec):
@@ -81,7 +91,9 @@ BURSTS = {  # sim direction in the facing frame: forward +, left +; Blender: for
     "dash": ("dash", (0, -1, 0)),
     "backdash": ("backdash", (0, 1, 0)),
     "sidestep": ("sidestep", (1, 0, 0)),
+    "sidestep_r": ("sidestep", (-1, 0, 0)),  # sidestep to the fighter's right (tap down)
     "roll": (None, (0, 1, 0)),  # FS_ROLL backwards (sdir -1), ROLL_MM in ROLL_FRAMES
+    "roll_fwd": (None, (0, -1, 0)),  # FS_ROLL forwards (sdir +1)
 }
 
 
@@ -110,8 +122,11 @@ def root_offsets(char, spec, total):
             s += burst(dist, n, f + 1)
     if rm.get("arc") == "jump":
         h = jump_heights(char)
+        drift = int(rm.get("drift", 0))
+        vx = fighter(char)["jump"]["vx"]
         for f in range(total):
             out[f][2] += h[f] if f < len(h) else 0
+            out[f][1] += -drift * vx * min(f, len(h) - 1)  # forward is -Y; the drift stops on landing
     return out
 
 

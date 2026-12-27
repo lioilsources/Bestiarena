@@ -1,0 +1,217 @@
+{
+ "clip": "bestie_hit_side_r",
+ "about": "Hit on its right side: the body bends away to the left, the head is knocked round, the right arm flinches across; it recovers.",
+ "frames": 20,
+ "keys": [
+  {
+   "at": "start",
+   "pose": "stand"
+  },
+  {
+   "at": 5,
+   "pose": "stand",
+   "pelvis_mm": [
+    50,
+    20,
+    -100
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     0,
+     -3
+    ],
+    "spine_02": [
+     0,
+     0,
+     -3
+    ],
+    "spine_03": [
+     0,
+     0,
+     -3
+    ],
+    "neck_01": [
+     -14,
+     0,
+     -20
+    ],
+    "neck_02": [
+     -6,
+     0,
+     -10
+    ],
+    "head": [
+     6,
+     0,
+     -10
+    ],
+    "bx_jaw": [
+     22,
+     0,
+     0
+    ],
+    "bx_arm_upper_r": [
+     40,
+     0,
+     20
+    ],
+    "bx_arm_upper_l": [
+     20,
+     0,
+     10
+    ],
+    "bx_tail_01": [
+     12.4,
+     0,
+     2.7
+    ],
+    "bx_tail_02": [
+     8.4,
+     0,
+     2.7
+    ],
+    "bx_tail_03": [
+     4.4,
+     0,
+     2.7
+    ],
+    "bx_tail_04": [
+     0.4,
+     0,
+     2.7
+    ],
+    "bx_tail_05": [
+     0.4,
+     0,
+     2.7
+    ],
+    "bx_tail_06": [
+     -3.6,
+     0,
+     2.7
+    ],
+    "bx_tail_07": [
+     0.4,
+     0,
+     2.7
+    ],
+    "bx_tail_08": [
+     -5.6,
+     0,
+     2.7
+    ],
+    "bx_tail_09": [
+     0.4,
+     0,
+     2.7
+    ],
+    "bx_tail_10": [
+     -7.6,
+     0,
+     2.7
+    ],
+    "bx_tail_club": [
+     0.4,
+     0,
+     2.7
+    ]
+   }
+  },
+  {
+   "at": 11,
+   "pose": "stand",
+   "pelvis_mm": [
+    35,
+    20,
+    -95
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     0,
+     -2
+    ],
+    "spine_03": [
+     0,
+     0,
+     -2
+    ],
+    "neck_01": [
+     -14,
+     0,
+     -14
+    ],
+    "head": [
+     6,
+     0,
+     -8
+    ],
+    "bx_jaw": [
+     10,
+     0,
+     0
+    ],
+    "bx_tail_01": [
+     12.2,
+     0,
+     2.2
+    ],
+    "bx_tail_02": [
+     8.2,
+     0,
+     2.2
+    ],
+    "bx_tail_03": [
+     4.2,
+     0,
+     2.2
+    ],
+    "bx_tail_04": [
+     0.2,
+     0,
+     2.2
+    ],
+    "bx_tail_05": [
+     0.2,
+     0,
+     2.2
+    ],
+    "bx_tail_06": [
+     -3.8,
+     0,
+     2.2
+    ],
+    "bx_tail_07": [
+     0.2,
+     0,
+     2.2
+    ],
+    "bx_tail_08": [
+     -5.8,
+     0,
+     2.2
+    ],
+    "bx_tail_09": [
+     0.2,
+     0,
+     2.2
+    ],
+    "bx_tail_10": [
+     -7.8,
+     0,
+     2.2
+    ],
+    "bx_tail_club": [
+     0.2,
+     0,
+     2.2
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "stand"
+  }
+ ]
+}

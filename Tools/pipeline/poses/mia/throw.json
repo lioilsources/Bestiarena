@@ -1,10 +1,85 @@
 {
  "clip": "mia_throw",
- "about": "Throw: both hands shoot out and grab at chest height (left hand leads), then she turns her hips in and pulls the victim over her hip and down.",
+ "about": "Throw: both arms shoot forward into a clinch round the opponent's neck, she yanks them in to her chest, turns her hips and heaves them round past her left side with a deep follow-through, then settles back into guard.",
  "move": "mia.throw",
  "pivot_on_ball": [
   "leg_r"
  ],
+ "target": {
+  "pose": "guard",
+  "bones": {
+   "pelvis": [
+    0,
+    -8,
+    0
+   ],
+   "spine_02": [
+    12,
+    0,
+    0
+   ],
+   "spine_04": [
+    6,
+    0,
+    0
+   ],
+   "head": [
+    -6,
+    6,
+    0
+   ],
+   "bx_sash_01": [
+    15,
+    0,
+    0
+   ],
+   "clavicle_l": [
+    0,
+    0,
+    -22
+   ],
+   "upperarm_l": [
+    20,
+    0,
+    -36
+   ],
+   "lowerarm_l": [
+    0,
+    0,
+    -38
+   ],
+   "hand_l": [
+    0,
+    0,
+    20
+   ],
+   "clavicle_r": [
+    0,
+    0,
+    22
+   ],
+   "upperarm_r": [
+    20,
+    0,
+    34
+   ],
+   "lowerarm_r": [
+    0,
+    0,
+    38
+   ],
+   "hand_r": [
+    0,
+    0,
+    -20
+   ]
+  },
+  "pelvis_mm": [
+   0,
+   -80,
+   -100
+  ]
+ },
  "keys": [
   {
    "at": "start",
@@ -13,164 +88,128 @@
   {
    "at": "hit-4",
    "pose": "guard",
-   "pelvis_mm": [
-    0,
-    -30,
-    -80
-   ],
    "bones": {
-    "pelvis": [
-     0,
-     -20,
-     0
+    "bx_sash_01": [
+     8.2,
+     0.0,
+     0.0
     ],
-    "spine_02": [
-     10,
-     0,
-     0
+    "clavicle_l": [
+     0.0,
+     0.0,
+     -14.4
     ],
-    "upperarm_l": [
-     -30,
-     0,
-     -60
+    "clavicle_r": [
+     0.0,
+     0.0,
+     14.4
+    ],
+    "hand_l": [
+     0.0,
+     0.0,
+     11.0
+    ],
+    "hand_r": [
+     0.0,
+     0.0,
+     -11.0
+    ],
+    "head": [
+     -6.0,
+     12.3,
+     0.0
     ],
     "lowerarm_l": [
-     0,
-     0,
-     -80
-    ],
-    "upperarm_r": [
-     -40,
-     0,
-     60
+     0.0,
+     0.0,
+     -77.2
     ],
     "lowerarm_r": [
-     0,
-     0,
-     90
+     0.0,
+     0.0,
+     81.7
+    ],
+    "neck_01": [
+     0.0,
+     10.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     -15.6,
+     0.0
+    ],
+    "spine_02": [
+     8.4,
+     0.0,
+     0.0
+    ],
+    "spine_04": [
+     5.1,
+     -2.2,
+     0.0
+    ],
+    "upperarm_l": [
+     -13.8,
+     0.0,
+     -44.5
+    ],
+    "upperarm_r": [
+     -16.9,
+     0.0,
+     39.0
     ]
-   }
-  },
-  {
-   "at": "hit",
-   "pose": "guard",
+   },
    "pelvis_mm": [
     0,
-    -80,
-    -100
-   ],
+    -40,
+    -70
+   ]
+  },
+  {
+   "at": "hit-1",
+   "pose": "guard",
    "bones": {
     "pelvis": [
      0,
-     -10,
+     -8,
      0
     ],
     "spine_02": [
-     16,
+     12,
      0,
      0
     ],
     "spine_04": [
-     8,
+     6,
      0,
      0
     ],
     "head": [
-     -20,
-     10,
+     -6,
+     6,
      0
-    ],
-    "clavicle_l": [
-     0,
-     0,
-     -15
-    ],
-    "upperarm_l": [
-     -5,
-     0,
-     -78
-    ],
-    "lowerarm_l": [
-     0,
-     0,
-     -20
-    ],
-    "hand_l": [
-     0,
-     0,
-     20
-    ],
-    "clavicle_r": [
-     0,
-     0,
-     15
-    ],
-    "upperarm_r": [
-     -15,
-     0,
-     72
-    ],
-    "lowerarm_r": [
-     0,
-     0,
-     30
-    ],
-    "hand_r": [
-     0,
-     0,
-     -20
     ],
     "bx_sash_01": [
      15,
      0,
      0
-    ]
-   }
-  },
-  {
-   "at": "active_end",
-   "pose": "guard",
-   "pelvis_mm": [
-    0,
-    -82,
-    -100
-   ],
-   "bones": {
-    "pelvis": [
-     0,
-     -10,
-     0
-    ],
-    "spine_02": [
-     16,
-     0,
-     0
-    ],
-    "spine_04": [
-     8,
-     0,
-     0
-    ],
-    "head": [
-     -20,
-     10,
-     0
     ],
     "clavicle_l": [
-     0,
-     0,
-     -15
-    ],
-    "upperarm_l": [
-     -5,
-     0,
-     -78
-    ],
-    "lowerarm_l": [
      0,
      0,
      -22
     ],
+    "upperarm_l": [
+     20,
+     0,
+     -36
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -38
+    ],
     "hand_l": [
      0,
      0,
@@ -179,33 +218,506 @@
     "clavicle_r": [
      0,
      0,
-     15
+     22
     ],
     "upperarm_r": [
-     -15,
+     20,
      0,
-     72
+     34
     ],
     "lowerarm_r": [
      0,
      0,
-     32
+     38
     ],
     "hand_r": [
      0,
      0,
      -20
+    ]
+   },
+   "pelvis_mm": [
+    0,
+    -75,
+    -95
+   ]
+  },
+  {
+   "at": "hit",
+   "pose": "guard",
+   "bones": {
+    "pelvis": [
+     0,
+     -8,
+     0
+    ],
+    "spine_02": [
+     12,
+     0,
+     0
+    ],
+    "spine_04": [
+     6,
+     0,
+     0
+    ],
+    "head": [
+     -6,
+     6,
+     0
     ],
     "bx_sash_01": [
      15,
      0,
      0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -22
+    ],
+    "upperarm_l": [
+     20,
+     0,
+     -36
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -38
+    ],
+    "hand_l": [
+     0,
+     0,
+     20
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     22
+    ],
+    "upperarm_r": [
+     20,
+     0,
+     34
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     38
+    ],
+    "hand_r": [
+     0,
+     0,
+     -20
+    ]
+   },
+   "pelvis_mm": [
+    0,
+    -80,
+    -100
+   ]
+  },
+  {
+   "at": "active_end",
+   "pose": "guard",
+   "bones": {
+    "pelvis": [
+     0,
+     -8,
+     0
+    ],
+    "spine_02": [
+     12,
+     0,
+     0
+    ],
+    "spine_04": [
+     6,
+     0,
+     0
+    ],
+    "head": [
+     -6,
+     6,
+     0
+    ],
+    "bx_sash_01": [
+     15,
+     0,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -22
+    ],
+    "upperarm_l": [
+     20,
+     0,
+     -36
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -38
+    ],
+    "hand_l": [
+     0,
+     0,
+     20
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     22
+    ],
+    "upperarm_r": [
+     20,
+     0,
+     34
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     38
+    ],
+    "hand_r": [
+     0,
+     0,
+     -20
+    ]
+   },
+   "pelvis_mm": [
+    0,
+    -80,
+    -100
+   ]
+  },
+  {
+   "at": "hit+6",
+   "pose": "guard",
+   "bones": {
+    "pelvis": [
+     0,
+     6,
+     0
+    ],
+    "spine_02": [
+     2,
+     4,
+     0
+    ],
+    "spine_04": [
+     -2,
+     6,
+     0
+    ],
+    "head": [
+     -4,
+     4,
+     0
+    ],
+    "bx_sash_01": [
+     8,
+     0,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -12
+    ],
+    "upperarm_l": [
+     -24,
+     0,
+     -40
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -92
+    ],
+    "hand_l": [
+     0,
+     0,
+     20
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     12
+    ],
+    "upperarm_r": [
+     -34,
+     0,
+     44
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     104
+    ],
+    "hand_r": [
+     0,
+     0,
+     -20
+    ]
+   },
+   "pelvis_mm": [
+    0,
+    -20,
+    -70
+   ],
+   "feet_rot": {
+    "leg_r": [
+     0,
+     0,
+     6
     ]
    }
   },
   {
    "at": "hit+9",
    "pose": "guard",
+   "bones": {
+    "pelvis": [
+     2,
+     14,
+     0
+    ],
+    "spine_02": [
+     6,
+     14,
+     8
+    ],
+    "spine_04": [
+     4,
+     16,
+     0
+    ],
+    "head": [
+     0,
+     -6,
+     0
+    ],
+    "bx_sash_01": [
+     4,
+     0,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -20
+    ],
+    "upperarm_l": [
+     -18,
+     0,
+     -14
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -78
+    ],
+    "hand_l": [
+     0,
+     0,
+     20
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     8
+    ],
+    "upperarm_r": [
+     -24,
+     0,
+     66
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     80
+    ],
+    "hand_r": [
+     0,
+     0,
+     -20
+    ]
+   },
+   "pelvis_mm": [
+    0,
+    -20,
+    -95
+   ],
+   "feet_rot": {
+    "leg_r": [
+     0,
+     0,
+     18
+    ]
+   }
+  },
+  {
+   "at": "hit+11",
+   "pose": "guard",
+   "bones": {
+    "bx_sash_01": [
+     -0.5,
+     0.0,
+     0.0
+    ],
+    "clavicle_l": [
+     0.0,
+     0.0,
+     -21.8
+    ],
+    "clavicle_r": [
+     0.0,
+     0.0,
+     6.2
+    ],
+    "hand_l": [
+     0.0,
+     0.0,
+     15.5
+    ],
+    "hand_r": [
+     0.0,
+     0.0,
+     -15.5
+    ],
+    "head": [
+     -4.5,
+     -7.8,
+     0.0
+    ],
+    "lowerarm_l": [
+     0.0,
+     0.0,
+     -65.4
+    ],
+    "lowerarm_r": [
+     0.0,
+     0.0,
+     51.2
+    ],
+    "neck_01": [
+     0.0,
+     10.0,
+     0.0
+    ],
+    "pelvis": [
+     4.7,
+     15.8,
+     0.0
+    ],
+    "spine_02": [
+     13.2,
+     16.7,
+     9.8
+    ],
+    "spine_04": [
+     8.5,
+     17.8,
+     0.0
+    ],
+    "upperarm_l": [
+     -4.5,
+     0.0,
+     -7.7
+    ],
+    "upperarm_r": [
+     7.1,
+     0.0,
+     67.8
+    ]
+   },
+   "pelvis_mm": [
+    0,
+    -30,
+    -115
+   ],
+   "feet_rot": {
+    "leg_r": [
+     0,
+     0,
+     22
+    ]
+   }
+  },
+  {
+   "at": "hit+14",
+   "pose": "guard",
+   "bones": {
+    "pelvis": [
+     8,
+     18,
+     0
+    ],
+    "spine_02": [
+     22,
+     20,
+     12
+    ],
+    "spine_04": [
+     14,
+     20,
+     0
+    ],
+    "head": [
+     -10,
+     -10,
+     0
+    ],
+    "bx_sash_01": [
+     -6,
+     0,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -24
+    ],
+    "upperarm_l": [
+     12,
+     0,
+     0
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -50
+    ],
+    "hand_l": [
+     0,
+     0,
+     10
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     4
+    ],
+    "upperarm_r": [
+     45,
+     0,
+     70
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     16
+    ],
+    "hand_r": [
+     0,
+     0,
+     -10
+    ]
+   },
    "pelvis_mm": [
     0,
     -40,
@@ -215,150 +727,178 @@
     "leg_r": [
      0,
      0,
-     20
-    ]
-   },
-   "bones": {
-    "pelvis": [
-     10,
-     25,
-     0
-    ],
-    "spine_02": [
-     20,
-     0,
-     0
-    ],
-    "spine_04": [
-     10,
-     10,
-     0
-    ],
-    "head": [
-     -15,
-     20,
-     0
-    ],
-    "upperarm_l": [
-     -20,
-     0,
-     -30
-    ],
-    "lowerarm_l": [
-     0,
-     0,
-     -100
-    ],
-    "upperarm_r": [
-     -5,
-     0,
-     90
-    ],
-    "lowerarm_r": [
-     0,
-     0,
-     60
-    ],
-    "bx_sash_01": [
-     0,
-     0,
-     -25
+     25
     ]
    }
   },
   {
-   "at": "hit+14",
+   "at": "hit+17",
    "pose": "guard",
+   "bones": {
+    "pelvis": [
+     6,
+     15,
+     0
+    ],
+    "spine_02": [
+     18,
+     14,
+     8
+    ],
+    "spine_04": [
+     10,
+     14,
+     0
+    ],
+    "head": [
+     -8,
+     -6,
+     0
+    ],
+    "bx_sash_01": [
+     -2,
+     0,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -18
+    ],
+    "upperarm_l": [
+     10,
+     0,
+     -5
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -55
+    ],
+    "hand_l": [
+     0,
+     0,
+     10
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     6
+    ],
+    "upperarm_r": [
+     30,
+     0,
+     75
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     35
+    ],
+    "hand_r": [
+     0,
+     0,
+     -10
+    ]
+   },
    "pelvis_mm": [
     0,
     -30,
-    -150
+    -115
    ],
    "feet_rot": {
     "leg_r": [
      0,
      0,
-     25
-    ]
-   },
-   "bones": {
-    "pelvis": [
-     25,
-     32,
-     0
-    ],
-    "spine_02": [
-     22,
-     0,
-     0
-    ],
-    "spine_03": [
-     10,
-     10,
-     0
-    ],
-    "spine_04": [
-     12,
-     10,
-     0
-    ],
-    "head": [
-     -10,
-     10,
-     0
-    ],
-    "upperarm_l": [
-     -60,
-     0,
-     -25
-    ],
-    "lowerarm_l": [
-     0,
-     0,
-     -80
-    ],
-    "upperarm_r": [
-     -60,
-     0,
-     80
-    ],
-    "lowerarm_r": [
-     0,
-     0,
-     40
-    ],
-    "bx_sash_01": [
-     0,
-     0,
-     -30
+     22
     ]
    }
   },
   {
    "at": "end-6",
    "pose": "guard",
+   "bones": {
+    "bx_sash_01": [
+     -0.8,
+     0.0,
+     0.0
+    ],
+    "clavicle_l": [
+     0.0,
+     0.0,
+     -10.2
+    ],
+    "clavicle_r": [
+     0.0,
+     0.0,
+     5.4
+    ],
+    "hand_l": [
+     0.0,
+     0.0,
+     4.0
+    ],
+    "hand_r": [
+     0.0,
+     0.0,
+     -4.0
+    ],
+    "head": [
+     -6.8,
+     9.6,
+     0.0
+    ],
+    "lowerarm_l": [
+     0.0,
+     0.0,
+     -97.0
+    ],
+    "lowerarm_r": [
+     0.0,
+     0.0,
+     95.0
+    ],
+    "neck_01": [
+     0.0,
+     10.0,
+     0.0
+    ],
+    "pelvis": [
+     2.4,
+     -9.0,
+     0.0
+    ],
+    "spine_02": [
+     9.6,
+     5.6,
+     3.2
+    ],
+    "spine_04": [
+     6.4,
+     2.6,
+     0.0
+    ],
+    "upperarm_l": [
+     -29.0,
+     0.0,
+     -35.0
+    ],
+    "upperarm_r": [
+     -25.2,
+     0.0,
+     57.0
+    ]
+   },
    "pelvis_mm": [
     0,
     -10,
-    -110
+    -80
    ],
    "feet_rot": {
     "leg_r": [
      0,
      0,
      -10
-    ]
-   },
-   "bones": {
-    "pelvis": [
-     8,
-     0,
-     0
-    ],
-    "spine_02": [
-     10,
-     0,
-     0
     ]
    }
   },

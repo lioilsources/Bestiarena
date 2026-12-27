@@ -1,6 +1,106 @@
 {
  "clip": "bestie_st_lk",
  "about": "Tail club overhead, high: the tail coils low, then whips up and over the back so the spiked club strikes in front of the head; the front of the body dips.",
+ "target": {
+  "pose": "stand",
+  "pelvis_mm": [
+   0,
+   -30,
+   -80
+  ],
+  "bones": {
+   "pelvis": [
+    10,
+    0,
+    0
+   ],
+   "spine_03": [
+    10,
+    0,
+    0
+   ],
+   "neck_01": [
+    4,
+    0,
+    0
+   ],
+   "head": [
+    22,
+    0,
+    0
+   ],
+   "bx_jaw": [
+    20,
+    0,
+    0
+   ],
+   "bx_arm_upper_l": [
+    10,
+    0,
+    -15
+   ],
+   "bx_arm_upper_r": [
+    10,
+    0,
+    15
+   ],
+   "bx_tail_01": [
+    52,
+    0,
+    0
+   ],
+   "bx_tail_02": [
+    42,
+    0,
+    0
+   ],
+   "bx_tail_03": [
+    32,
+    0,
+    0
+   ],
+   "bx_tail_04": [
+    26,
+    0,
+    0
+   ],
+   "bx_tail_05": [
+    20,
+    0,
+    0
+   ],
+   "bx_tail_06": [
+    15,
+    0,
+    0
+   ],
+   "bx_tail_07": [
+    11,
+    0,
+    0
+   ],
+   "bx_tail_08": [
+    8,
+    0,
+    0
+   ],
+   "bx_tail_09": [
+    6,
+    0,
+    0
+   ],
+   "bx_tail_10": [
+    4,
+    0,
+    0
+   ],
+   "bx_tail_club": [
+    2,
+    0,
+    0
+   ]
+  }
+ },
  "move": "bestie.st_lk",
  "keys": [
   {

@@ -1,0 +1,566 @@
+[
+  {
+    "rubric": "animation",
+    "prompt_version": "anim-1",
+    "judge": "claude-opus-5-5",
+    "clip": "mia_ch_lk",
+    "build": "b006",
+    "scores": {
+      "readability": 6,
+      "silhouette_match": 7,
+      "anatomy": 8,
+      "contact": 8,
+      "flow": 7,
+      "distinctness": 5
+    },
+    "overall": 7,
+    "pass": true,
+    "unsure": false,
+    "notes": [
+      {
+        "criterion": "distinctness",
+        "frame": 14,
+        "text": "Předkop s ohnutým kolenem je téměř stejný tvar jako st_lk, jen chodidlo míří níž."
+      }
+    ]
+  },
+  {
+    "rubric": "animation",
+    "prompt_version": "anim-1",
+    "judge": "claude-opus-5-5",
+    "clip": "mia_ch_rk",
+    "build": "b006",
+    "scores": {
+      "readability": 8,
+      "silhouette_match": 8,
+      "anatomy": 7,
+      "contact": 8,
+      "flow": 7,
+      "distinctness": 5
+    },
+    "overall": 7,
+    "pass": true,
+    "unsure": false,
+    "notes": [
+      {
+        "criterion": "distinctness",
+        "frame": 16,
+        "text": "Vysoký kop s náklonem trupu dozadu je skoro kopie st_rk f18."
+      }
+    ]
+  },
+  {
+    "rubric": "animation",
+    "prompt_version": "anim-1",
+    "judge": "claude-opus-5-5",
+    "clip": "mia_cr_lk",
+    "build": "b006",
+    "scores": {
+      "readability": 7,
+      "silhouette_match": 8,
+      "anatomy": 8,
+      "contact": 8,
+      "flow": 7,
+      "distinctness": 6
+    },
+    "overall": 7,
+    "pass": true,
+    "unsure": false,
+    "notes": []
+  },
+  {
+    "rubric": "animation",
+    "prompt_version": "anim-1",
+    "judge": "claude-opus-5-5",
+    "clip": "mia_cr_lp",
+    "build": "b006",
+    "scores": {
+      "readability": 5,
+      "silhouette_match": 7,
+      "anatomy": 8,
+      "contact": 8,
+      "flow": 6,
+      "distinctness": 5
+    },
+    "overall": 7,
+    "pass": true,
+    "unsure": false,
+    "notes": [
+      {
+        "criterion": "readability",
+        "frame": 11,
+        "text": "Paže míří šikmo k zemi těsně u těla, úder je malý a z dálky splývá s krčením."
+      },
+      {
+        "criterion": "distinctness",
+        "frame": 11,
+        "text": "Krátká paže dolů v dřepu, odlišitelná od ostatních úderů jen málo."
+      }
+    ]
+  },
+  {
+    "rubric": "animation",
+    "prompt_version": "anim-1",
+    "judge": "claude-opus-5-5",
+    "clip": "mia_cr_rk",
+    "build": "b006",
+    "scores": {
+      "readability": 6,
+      "silhouette_match": 7,
+      "anatomy": 7,
+      "contact": 7,
+      "flow": 7,
+      "distinctness": 4
+    },
+    "overall": 6,
+    "pass": true,
+    "unsure": false,
+    "notes": [
+      {
+        "criterion": "distinctness",
+        "frame": 20,
+        "text": "Podmet v dřepu má skoro stejný tvar jako cr_lk f14, knockdown sweep se neliší rozsahem ani rotací."
+      }
+    ]
+  },
+  {
+    "rubric": "animation",
+    "prompt_version": "anim-1",
+    "judge": "claude-opus-5-5",
+    "clip": "mia_cr_rp",
+    "build": "b006",
+    "scores": {
+      "readability": 8,
+      "silhouette_match": 9,
+      "anatomy": 7,
+      "contact": 8,
+      "flow": 7,
+      "distinctness": 8
+    },
+    "overall": 8,
+    "pass": true,
+    "unsure": false,
+    "notes": []
+  },
+  {
+    "rubric": "animation",
+    "prompt_version": "anim-1",
+    "judge": "claude-opus-5-5",
+    "clip": "mia_ds_lk",
+    "build": "b006",
+    "scores": {
+      "readability": 6,
+      "silhouette_match": 7,
+      "anatomy": 6,
+      "contact": 5,
+      "flow": 6,
+      "distinctness": 7
+    },
+    "overall": 6,
+    "pass": true,
+    "unsure": false,
+    "notes": [
+      {
+        "criterion": "contact",
+        "frame": 15,
+        "text": "Pánev visí nízko nad zemí bez opory rukou, na zemi je jen pata, tělo jako by sedělo ve vzduchu (f15 až f19)."
+      }
+    ]
+  },
+  {
+    "rubric": "animation",
+    "prompt_version": "anim-1",
+    "judge": "claude-opus-5-5",
+    "clip": "mia_ds_rp",
+    "build": "b006",
+    "scores": {
+      "readability": 7,
+      "silhouette_match": 8,
+      "anatomy": 8,
+      "contact": 7,
+      "flow": 7,
+      "distinctness": 5
+    },
+    "overall": 7,
+    "pass": true,
+    "unsure": false,
+    "notes": [
+      {
+        "criterion": "distinctness",
+        "frame": 13,
+        "text": "Přímý úder s výpadem je téměř stejný tvar jako st_rp f12 a wu_rp f14."
+      }
+    ]
+  },
+  {
+    "rubric": "animation",
+    "prompt_version": "anim-1",
+    "judge": "claude-opus-5-5",
+    "clip": "mia_jp_lk",
+    "build": "b006",
+    "scores": {
+      "readability": 8,
+      "silhouette_match": 8,
+      "anatomy": 7,
+      "contact": 7,
+      "flow": 7,
+      "distinctness": 6
+    },
+    "overall": 7,
+    "pass": true,
+    "unsure": false,
+    "notes": []
+  },
+  {
+    "rubric": "animation",
+    "prompt_version": "anim-1",
+    "judge": "claude-opus-5-5",
+    "clip": "mia_jp_lp",
+    "build": "b006",
+    "scores": {
+      "readability": 6,
+      "silhouette_match": 9,
+      "anatomy": 7,
+      "contact": 6,
+      "flow": 5,
+      "distinctness": 6
+    },
+    "overall": 7,
+    "pass": true,
+    "unsure": false,
+    "notes": [
+      {
+        "criterion": "flow",
+        "frame": 8,
+        "text": "Celé tělo zůstává ve strnulém dřepu ve vzduchu, pohybuje se jen paže (f8 až f16), chybí váha a dojezd."
+      }
+    ]
+  },
+  {
+    "rubric": "animation",
+    "prompt_version": "anim-1",
+    "judge": "claude-opus-5-5",
+    "clip": "mia_jp_rk",
+    "build": "b006",
+    "scores": {
+      "readability": 5,
+      "silhouette_match": 5,
+      "anatomy": 7,
+      "contact": 6,
+      "flow": 6,
+      "distinctness": 5
+    },
+    "overall": 6,
+    "pass": true,
+    "unsure": false,
+    "notes": [
+      {
+        "criterion": "readability",
+        "frame": 10,
+        "text": "Trup je vzpřímený a ruce zkřížené, kop šikmo dolů vypadá spíš jako sezení ve vzduchu než úder."
+      },
+      {
+        "criterion": "silhouette_match",
+        "frame": 10,
+        "text": "Zadání má trup výrazně zakloněný a dlouze nataženou nohu, render má trup svisle a druhou nohu volně visící."
+      },
+      {
+        "criterion": "distinctness",
+        "frame": 10,
+        "text": "Tvar je blízko jp_lk f9, liší se hlavně kratší extenzí."
+      }
+    ]
+  },
+  {
+    "rubric": "animation",
+    "prompt_version": "anim-1",
+    "judge": "claude-opus-5-5",
+    "clip": "mia_jp_rp",
+    "build": "b006",
+    "scores": {
+      "readability": 5,
+      "silhouette_match": 5,
+      "anatomy": 7,
+      "contact": 6,
+      "flow": 6,
+      "distinctness": 6
+    },
+    "overall": 6,
+    "pass": true,
+    "unsure": false,
+    "notes": [
+      {
+        "criterion": "readability",
+        "frame": 14,
+        "text": "Paže míří do strany a dolů, směr úderu na soupeře není z jednoho snímku jasný."
+      },
+      {
+        "criterion": "silhouette_match",
+        "frame": 14,
+        "text": "Zadání má nohy skrčené pod tělem, render má nohy natažené svisle dolů u sebe."
+      }
+    ]
+  },
+  {
+    "rubric": "animation",
+    "prompt_version": "anim-1",
+    "judge": "claude-opus-5-5",
+    "clip": "mia_pw_rk",
+    "build": "b006",
+    "scores": {
+      "readability": 8,
+      "silhouette_match": 8,
+      "anatomy": 7,
+      "contact": 7,
+      "flow": 7,
+      "distinctness": 7
+    },
+    "overall": 7,
+    "pass": true,
+    "unsure": false,
+    "notes": []
+  },
+  {
+    "rubric": "animation",
+    "prompt_version": "anim-1",
+    "judge": "claude-opus-5-5",
+    "clip": "mia_ss_rk",
+    "build": "b006",
+    "scores": {
+      "readability": 7,
+      "silhouette_match": 5,
+      "anatomy": 7,
+      "contact": 7,
+      "flow": 7,
+      "distinctness": 4
+    },
+    "overall": 6,
+    "pass": true,
+    "unsure": false,
+    "notes": [
+      {
+        "criterion": "silhouette_match",
+        "frame": 15,
+        "text": "Zadání je boční kop do strany (z boku zkrácená noha, zepředu natažená), render kope přímo vpřed jako st_lk."
+      },
+      {
+        "criterion": "distinctness",
+        "frame": 15,
+        "text": "Tvar zásahu je skoro kopie st_lk f14 a ch_rk f12, úkrok se v tvaru neprojeví."
+      }
+    ]
+  },
+  {
+    "rubric": "animation",
+    "prompt_version": "anim-1",
+    "judge": "claude-opus-5-5",
+    "clip": "mia_st_lk",
+    "build": "b006",
+    "scores": {
+      "readability": 8,
+      "silhouette_match": 8,
+      "anatomy": 8,
+      "contact": 8,
+      "flow": 7,
+      "distinctness": 5
+    },
+    "overall": 7,
+    "pass": true,
+    "unsure": false,
+    "notes": [
+      {
+        "criterion": "distinctness",
+        "frame": 14,
+        "text": "Vodorovný předkop je téměř stejný jako ch_lk f14 a ss_rk f15."
+      }
+    ]
+  },
+  {
+    "rubric": "animation",
+    "prompt_version": "anim-1",
+    "judge": "claude-opus-5-5",
+    "clip": "mia_st_lp",
+    "build": "b006",
+    "scores": {
+      "readability": 8,
+      "silhouette_match": 8,
+      "anatomy": 8,
+      "contact": 8,
+      "flow": 7,
+      "distinctness": 6
+    },
+    "overall": 8,
+    "pass": true,
+    "unsure": false,
+    "notes": []
+  },
+  {
+    "rubric": "animation",
+    "prompt_version": "anim-1",
+    "judge": "claude-opus-5-5",
+    "clip": "mia_st_rk",
+    "build": "b006",
+    "scores": {
+      "readability": 8,
+      "silhouette_match": 8,
+      "anatomy": 6,
+      "contact": 8,
+      "flow": 7,
+      "distinctness": 4
+    },
+    "overall": 7,
+    "pass": true,
+    "unsure": false,
+    "notes": [
+      {
+        "criterion": "distinctness",
+        "frame": 18,
+        "text": "Vysoký kop se záklonem je prakticky kopie ch_rk f16."
+      }
+    ]
+  },
+  {
+    "rubric": "animation",
+    "prompt_version": "anim-1",
+    "judge": "claude-opus-5-5",
+    "clip": "mia_st_rp",
+    "build": "b006",
+    "scores": {
+      "readability": 7,
+      "silhouette_match": 6,
+      "anatomy": 8,
+      "contact": 8,
+      "flow": 6,
+      "distinctness": 4
+    },
+    "overall": 7,
+    "pass": true,
+    "unsure": false,
+    "notes": [
+      {
+        "criterion": "distinctness",
+        "frame": 12,
+        "text": "Přímý úder je skoro stejný jako ds_rp f13 a jen delší verze st_lp f10."
+      }
+    ]
+  },
+  {
+    "rubric": "animation",
+    "prompt_version": "anim-1",
+    "judge": "claude-opus-5-5",
+    "clip": "mia_throw",
+    "build": "b006",
+    "scores": {
+      "readability": 4,
+      "silhouette_match": 5,
+      "anatomy": 7,
+      "contact": 7,
+      "flow": 5,
+      "distinctness": 6
+    },
+    "overall": 6,
+    "pass": true,
+    "unsure": false,
+    "notes": [
+      {
+        "criterion": "readability",
+        "frame": 12,
+        "text": "Ruce jsou zkřížené šikmo dolů, chycení soupeře ani hod nejsou čitelné."
+      },
+      {
+        "criterion": "silhouette_match",
+        "frame": 12,
+        "text": "Zadání má obě paže natažené vpřed v úchopu, render má paže u pasu zkřížené."
+      },
+      {
+        "criterion": "flow",
+        "frame": 17,
+        "text": "Po zásahu se tělo jen otočí ke kameře s rukama u boku (f17 až f28), chybí fáze zvednutí a odhození."
+      }
+    ]
+  },
+  {
+    "rubric": "animation",
+    "prompt_version": "anim-1",
+    "judge": "claude-opus-5-5",
+    "clip": "mia_wu_lk",
+    "build": "b006",
+    "scores": {
+      "readability": 4,
+      "silhouette_match": 5,
+      "anatomy": 6,
+      "contact": 5,
+      "flow": 5,
+      "distinctness": 6
+    },
+    "overall": 5,
+    "pass": false,
+    "unsure": false,
+    "notes": [
+      {
+        "criterion": "readability",
+        "frame": 12,
+        "text": "Kopající noha zůstává skrčená u těla, snímek vypadá jako sezení, ne kop."
+      },
+      {
+        "criterion": "silhouette_match",
+        "frame": 12,
+        "text": "Zadání má jednu nohu nataženou nízko podél země, render má obě nohy pokrčené."
+      },
+      {
+        "criterion": "contact",
+        "frame": 20,
+        "text": "Pánev se vznáší nad zemí s chodidly pod sebou a ruka se zvedá z podlahy, opora chybí."
+      },
+      {
+        "criterion": "flow",
+        "frame": 25,
+        "text": "Přechod ze sedu f20 do dřepu f25 je skok bez přenosu váhy."
+      }
+    ]
+  },
+  {
+    "rubric": "animation",
+    "prompt_version": "anim-1",
+    "judge": "claude-opus-5-5",
+    "clip": "mia_wu_rk",
+    "build": "b006",
+    "scores": {
+      "readability": 7,
+      "silhouette_match": 8,
+      "anatomy": 7,
+      "contact": 6,
+      "flow": 6,
+      "distinctness": 6
+    },
+    "overall": 7,
+    "pass": true,
+    "unsure": false,
+    "notes": []
+  },
+  {
+    "rubric": "animation",
+    "prompt_version": "anim-1",
+    "judge": "claude-opus-5-5",
+    "clip": "mia_wu_rp",
+    "build": "b006",
+    "scores": {
+      "readability": 7,
+      "silhouette_match": 8,
+      "anatomy": 8,
+      "contact": 7,
+      "flow": 6,
+      "distinctness": 5
+    },
+    "overall": 7,
+    "pass": true,
+    "unsure": false,
+    "notes": [
+      {
+        "criterion": "distinctness",
+        "frame": 14,
+        "text": "Přímý úder z dřepu má stejný tvar jako ds_rp f13."
+      }
+    ]
+  }
+]

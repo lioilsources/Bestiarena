@@ -1,0 +1,236 @@
+{
+ "clip": "mia_intro_b",
+ "about": "Second intro: she rolls her neck, shakes out both hands, then slaps her right fist into the left palm and drops into guard.",
+ "frames": 90,
+ "keys": [
+  {
+   "at": "start",
+   "pose": "relaxed"
+  },
+  {
+   "at": 14,
+   "pose": "relaxed",
+   "bones": {
+    "neck_01": [
+     10,
+     20,
+     10
+    ],
+    "head": [
+     10,
+     25,
+     15
+    ]
+   }
+  },
+  {
+   "at": 26,
+   "pose": "relaxed",
+   "bones": {
+    "neck_01": [
+     -10,
+     -15,
+     -10
+    ],
+    "head": [
+     -10,
+     -20,
+     -15
+    ]
+   }
+  },
+  {
+   "at": 38,
+   "pose": "relaxed",
+   "bones": {
+    "upperarm_l": [
+     -55,
+     0,
+     -25
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -70
+    ],
+    "hand_l": [
+     40,
+     0,
+     0
+    ],
+    "upperarm_r": [
+     -55,
+     0,
+     25
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     70
+    ],
+    "hand_r": [
+     40,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": 44,
+   "pose": "relaxed",
+   "bones": {
+    "upperarm_l": [
+     -60,
+     0,
+     -20
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -80
+    ],
+    "hand_l": [
+     -40,
+     0,
+     0
+    ],
+    "upperarm_r": [
+     -60,
+     0,
+     20
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     80
+    ],
+    "hand_r": [
+     -40,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": 56,
+   "pose": "relaxed",
+   "pelvis_mm": [
+    0,
+    10,
+    -25
+   ],
+   "bones": {
+    "spine_02": [
+     6,
+     0,
+     0
+    ],
+    "head": [
+     8,
+     0,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -10
+    ],
+    "upperarm_l": [
+     -35,
+     0,
+     -55
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -80
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     10
+    ],
+    "upperarm_r": [
+     -30,
+     0,
+     55
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     95
+    ]
+   },
+   "fist": [
+    "r"
+   ]
+  },
+  {
+   "at": 64,
+   "pose": "relaxed",
+   "pelvis_mm": [
+    0,
+    10,
+    -25
+   ],
+   "bones": {
+    "spine_02": [
+     10,
+     0,
+     0
+    ],
+    "head": [
+     12,
+     0,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -10
+    ],
+    "upperarm_l": [
+     -35,
+     0,
+     -55
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -80
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     10
+    ],
+    "upperarm_r": [
+     -30,
+     0,
+     55
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     95
+    ]
+   },
+   "fist": [
+    "r"
+   ]
+  },
+  {
+   "at": 76,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    0,
+    -75
+   ]
+  },
+  {
+   "at": "end",
+   "pose": "guard"
+  }
+ ]
+}

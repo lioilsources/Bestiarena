@@ -1,0 +1,149 @@
+{
+ "clip": "bestie_hit_low_heavy",
+ "about": "Heavy low hit: both forelegs are knocked from under it, the chest drops toward the floor and the head jerks down, then it pushes back up.",
+ "frames": 22,
+ "keys": [
+  {
+   "at": "start",
+   "pose": "stand"
+  },
+  {
+   "at": 3,
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    20,
+    -140
+   ],
+   "bones": {
+    "pelvis": [
+     4,
+     0,
+     0
+    ],
+    "spine_03": [
+     8,
+     0,
+     0
+    ],
+    "neck_01": [
+     -6,
+     0,
+     0
+    ],
+    "head": [
+     14,
+     0,
+     0
+    ],
+    "bx_jaw": [
+     22,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": 8,
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    30,
+    -220
+   ],
+   "bones": {
+    "pelvis": [
+     8,
+     0,
+     0
+    ],
+    "spine_03": [
+     14,
+     0,
+     0
+    ],
+    "neck_01": [
+     6,
+     0,
+     0
+    ],
+    "head": [
+     20,
+     0,
+     0
+    ],
+    "bx_jaw": [
+     26,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     50,
+     0,
+     -20
+    ],
+    "bx_arm_upper_r": [
+     50,
+     0,
+     20
+    ]
+   },
+   "feet": {
+    "front_l": [
+     330,
+     -400,
+     230
+    ],
+    "front_r": [
+     -330,
+     -400,
+     230
+    ],
+    "back_l": [
+     280,
+     500,
+     80
+    ],
+    "back_r": [
+     -280,
+     500,
+     80
+    ]
+   },
+   "foot_lock": {
+    "front_l": 0.3,
+    "front_r": 0.3
+   }
+  },
+  {
+   "at": 15,
+   "pose": "stand",
+   "pelvis_mm": [
+    0,
+    20,
+    -150
+   ],
+   "bones": {
+    "pelvis": [
+     4,
+     0,
+     0
+    ],
+    "spine_03": [
+     8,
+     0,
+     0
+    ],
+    "head": [
+     12,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "stand"
+  }
+ ]
+}

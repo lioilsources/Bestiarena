@@ -95,10 +95,13 @@ func anim(sub string, rest []string) error {
 		chars = animChars
 	}
 	mesh := flag(rest, "--mesh")
+	if sub == "kit" {
+		return animKit(flag(rest, "--out"), chars)
+	}
 	steps := map[string][]string{"rig": {"rig"}, "clips": {"clips"}, "sheets": {"sheets"}, "check": {"check"},
 		"all": {"rig", "clips", "check", "sheets"}}[sub]
 	if steps == nil {
-		return fmt.Errorf("usage: anim rig|clips|sheets|check|all [char...] [--mesh FBX|auto]")
+		return fmt.Errorf("usage: anim rig|clips|sheets|check|all [char...] [--mesh FBX|auto] | anim kit [char...] --out run/judge/<round>")
 	}
 	var checkErr error
 	for _, s := range steps {
@@ -204,6 +207,19 @@ func manifestFor(sub, char, mesh string) error {
 		}
 	}
 	return manifestUpsert(rows)
+}
+
+// animKit builds the judge images (Tools/pipeline/judge_kit.py) from the mesh sheets: 8 frames + target silhouettes per attack.
+func animKit(out string, chars []string) error {
+	if out == "" {
+		return fmt.Errorf("usage: anim kit [char...] --out run/judge/<round>")
+	}
+	cmd := exec.Command("python3", append([]string{"-I", "Tools/pipeline/judge_kit.py", out}, chars...)...)
+	cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
+	if err := cmd.Run(); err != nil {
+		return fmt.Errorf("anim kit: %w", err)
+	}
+	return nil
 }
 
 func animCheck() error {

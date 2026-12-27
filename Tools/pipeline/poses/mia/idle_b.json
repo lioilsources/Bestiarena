@@ -1,0 +1,124 @@
+{
+ "clip": "mia_idle_b",
+ "about": "Second idle: she shifts her weight from foot to foot, rolls the lead shoulder and glances aside, hands staying up.",
+ "frames": 72,
+ "loop": true,
+ "keys": [
+  {
+   "at": "start",
+   "pose": "guard"
+  },
+  {
+   "at": "25%",
+   "pose": "guard",
+   "pelvis_mm": [
+    18,
+    0,
+    -66
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -25,
+     4
+    ],
+    "spine_02": [
+     4,
+     0,
+     -3
+    ],
+    "spine_04": [
+     4,
+     -8,
+     -3
+    ],
+    "head": [
+     -6,
+     28,
+     2
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     -9
+    ],
+    "upperarm_l": [
+     -50,
+     0,
+     -58
+    ]
+   }
+  },
+  {
+   "at": "50%",
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    4,
+    -74
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -26,
+     0
+    ],
+    "spine_02": [
+     7,
+     0,
+     0
+    ],
+    "head": [
+     -9,
+     18,
+     0
+    ],
+    "upperarm_r": [
+     -58,
+     0,
+     48
+    ]
+   }
+  },
+  {
+   "at": "75%",
+   "pose": "guard",
+   "pelvis_mm": [
+    -16,
+    0,
+    -66
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     -24,
+     -4
+    ],
+    "spine_02": [
+     4,
+     0,
+     3
+    ],
+    "spine_04": [
+     4,
+     -2,
+     3
+    ],
+    "head": [
+     -4,
+     12,
+     -2
+    ],
+    "bx_sash_01": [
+     0,
+     0,
+     6
+    ]
+   }
+  },
+  {
+   "at": "end+1",
+   "pose": "guard"
+  }
+ ]
+}

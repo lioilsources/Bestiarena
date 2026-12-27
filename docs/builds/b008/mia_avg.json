@@ -1,0 +1,54 @@
+{
+ "build": "b008",
+ "round": "r4",
+ "rubric": "animation",
+ "prompt_version": "anim-1",
+ "judges": 4,
+ "files": {
+  "r4-1A": "anim_mia_A.json",
+  "r4-1B": "anim_mia_B.json",
+  "r4-2A": "mia_scores_a.json",
+  "r4-2B": "mia_scores_b.json"
+ },
+ "judge_avg": {
+  "r4-1A": 6.86,
+  "r4-1B": 6.86,
+  "r4-2A": 7.27,
+  "r4-2B": 7.23
+ },
+ "pair_avg": {
+  "pair1 (anim_A/B)": 6.86,
+  "pair2 (scores_a/b)": 7.25
+ },
+ "avg_overall": 7.06,
+ "under_6": 0,
+ "target": {
+  "avg_min": 7,
+  "under_6_max_share": 0.1
+ },
+ "met": true,
+ "clips": {
+  "mia_ch_lk": 7.0,
+  "mia_ch_rk": 7.75,
+  "mia_cr_lk": 7.0,
+  "mia_cr_lp": 7.25,
+  "mia_cr_rk": 7.0,
+  "mia_cr_rp": 7.75,
+  "mia_ds_lk": 6.5,
+  "mia_ds_rp": 6.75,
+  "mia_jp_lk": 7.0,
+  "mia_jp_lp": 6.5,
+  "mia_jp_rk": 7.0,
+  "mia_jp_rp": 6.5,
+  "mia_pw_rk": 7.5,
+  "mia_ss_rk": 7.0,
+  "mia_st_lk": 7.75,
+  "mia_st_lp": 8.0,
+  "mia_st_rk": 7.5,
+  "mia_st_rp": 7.0,
+  "mia_throw": 6.75,
+  "mia_wu_lk": 6.5,
+  "mia_wu_rk": 7.0,
+  "mia_wu_rp": 6.25
+ }
+}

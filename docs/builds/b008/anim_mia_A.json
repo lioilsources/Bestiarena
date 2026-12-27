@@ -1,0 +1,518 @@
+[
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_ch_lk",
+  "build": "b008",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 9,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 6
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_ch_rk",
+  "build": "b008",
+  "scores": {
+   "readability": 8,
+   "silhouette_match": 9,
+   "anatomy": 7,
+   "contact": 8,
+   "flow": 7,
+   "distinctness": 5
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 4,
+    "text": "Vysoký kop f16 má skoro stejný tvar jako st_rk, liší se hlavně menším záklonem trupu."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_cr_lk",
+  "build": "b008",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 9,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 6
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_cr_lp",
+  "build": "b008",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 9,
+   "anatomy": 7,
+   "contact": 8,
+   "flow": 6,
+   "distinctness": 6
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_cr_rk",
+  "build": "b008",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 9,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 4,
+    "text": "Nízký kop z dřepu f20 tvarem připomíná cr_lk, odlišuje ho jen předklon trupu s rukama vzad."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_cr_rp",
+  "build": "b008",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 9,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 8
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_ds_lk",
+  "build": "b008",
+  "scores": {
+   "readability": 5,
+   "silhouette_match": 9,
+   "anatomy": 5,
+   "contact": 6,
+   "flow": 6,
+   "distinctness": 7
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 3,
+    "text": "Kopající noha f15 je nízko a v 3/4 kameře splývá s druhou nohou a rukou opřenou o zem."
+   },
+   {
+    "criterion": "anatomy",
+    "frame": 3,
+    "text": "Hlava f15 je silně vytočená a skloněná na stranu vůči trupu, krk působí zlomeně."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_ds_rp",
+  "build": "b008",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 9,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 4
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 3,
+    "text": "Úder f13 je prakticky kopie st_rp: stejná rovná pěst z téhož postoje, dash není ve snímcích znát."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_jp_lk",
+  "build": "b008",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 9,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 5
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 3,
+    "text": "Výskokový kop f9 má téměř stejnou siluetu jako jp_rk (natažená noha dopředu dolů, druhá pokrčená)."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_jp_lp",
+  "build": "b008",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 9,
+   "anatomy": 7,
+   "contact": 6,
+   "flow": 5,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "flow",
+    "frame": 3,
+    "text": "Nohy zůstávají celý klip f1 až f22 ve stejném dřepu, pohyb dělá jen paže, chybí váha i fáze skoku."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 3,
+    "text": "Paže f8 je stejná rovná pěst jako u st_lp, jen přilepená na postavu v dřepu."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_jp_rk",
+  "build": "b008",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 9,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 4,
+    "text": "Silueta f10 se velmi podobá jp_lk, odlišuje ji jen záklon trupu a rozhozené paže."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_jp_rp",
+  "build": "b008",
+  "scores": {
+   "readability": 4,
+   "silhouette_match": 9,
+   "anatomy": 6,
+   "contact": 6,
+   "flow": 6,
+   "distinctness": 6
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 4,
+    "text": "Pěst f14 míří kolmo dolů vedle kolen; z místnosti to vypadá spíš jako sahání na zem než úder na střed."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_pw_rk",
+  "build": "b008",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 9,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 7
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_ss_rk",
+  "build": "b008",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 9,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 5
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 4,
+    "text": "Kop f15 do středu má tvar blízký st_lk (vodorovná noha, stojná noha rovná), liší ho jen natažená paže."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_st_lk",
+  "build": "b008",
+  "scores": {
+   "readability": 8,
+   "silhouette_match": 9,
+   "anatomy": 7,
+   "contact": 8,
+   "flow": 7,
+   "distinctness": 6
+  },
+  "overall": 8,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_st_lp",
+  "build": "b008",
+  "scores": {
+   "readability": 8,
+   "silhouette_match": 9,
+   "anatomy": 8,
+   "contact": 9,
+   "flow": 6,
+   "distinctness": 6
+  },
+  "overall": 8,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_st_rk",
+  "build": "b008",
+  "scores": {
+   "readability": 8,
+   "silhouette_match": 9,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 6
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_st_rp",
+  "build": "b008",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 9,
+   "anatomy": 7,
+   "contact": 8,
+   "flow": 6,
+   "distinctness": 4
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 4,
+    "text": "Úder f12 je skoro shodný s ds_rp i se st_lp: rovná pěst do výšky ramen bez výrazné rotace."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_throw",
+  "build": "b008",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 9,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 6
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_wu_lk",
+  "build": "b008",
+  "scores": {
+   "readability": 5,
+   "silhouette_match": 9,
+   "anatomy": 6,
+   "contact": 5,
+   "flow": 6,
+   "distinctness": 7
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 3,
+    "text": "Při zásahu f12 jsou obě nohy natažené a není jasné, která kope a kam."
+   },
+   {
+    "criterion": "contact",
+    "frame": 5,
+    "text": "Ve snímku f20 visí pánev nad zemí a postava se nedotýká podlahy rukou ani hýžděmi, působí jako by plavala."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_wu_rk",
+  "build": "b008",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 9,
+   "anatomy": 6,
+   "contact": 6,
+   "flow": 5,
+   "distinctness": 6
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "flow",
+    "frame": 3,
+    "text": "Mezi f7 a f16 skočí postava ze sedu rovnou do kopu na jedné noze, fáze zvedání chybí."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_wu_rp",
+  "build": "b008",
+  "scores": {
+   "readability": 5,
+   "silhouette_match": 9,
+   "anatomy": 7,
+   "contact": 6,
+   "flow": 5,
+   "distinctness": 6
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 3,
+    "text": "Pěst f14 je pokrčená u hlavy, z 3/4 to vypadá spíš jako kryt než úder."
+   },
+   {
+    "criterion": "flow",
+    "frame": 3,
+    "text": "Mezi f7 a f14 přeskočí ze sedu do stoje bez mezifáze a pěst se natahuje až po zásahu (f24)."
+   }
+  ]
+ }
+]

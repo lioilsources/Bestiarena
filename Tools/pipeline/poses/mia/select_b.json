@@ -1,0 +1,78 @@
+{
+ "clip": "mia_select_b",
+ "about": "Character select, second: relaxed, she tucks the hair behind her ear with the left hand and smiles.",
+ "frames": 60,
+ "loop": true,
+ "keys": [
+  {
+   "at": "start",
+   "pose": "relaxed"
+  },
+  {
+   "at": "30%",
+   "pose": "relaxed",
+   "bones": {
+    "clavicle_l": [
+     0,
+     0,
+     -15
+    ],
+    "upperarm_l": [
+     -10,
+     0,
+     -40
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -140
+    ],
+    "hand_l": [
+     20,
+     0,
+     0
+    ],
+    "head": [
+     5,
+     10,
+     8
+    ]
+   }
+  },
+  {
+   "at": "60%",
+   "pose": "relaxed",
+   "bones": {
+    "clavicle_l": [
+     0,
+     0,
+     -15
+    ],
+    "upperarm_l": [
+     -15,
+     0,
+     -38
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -135
+    ],
+    "hand_l": [
+     10,
+     0,
+     0
+    ],
+    "head": [
+     5,
+     12,
+     6
+    ]
+   }
+  },
+  {
+   "at": "end+1",
+   "pose": "relaxed"
+  }
+ ]
+}

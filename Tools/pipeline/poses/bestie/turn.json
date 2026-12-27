@@ -1,0 +1,182 @@
+{
+ "clip": "bestie_turn",
+ "about": "Turn (sides switch): the body coils to one side, the head whips across to find the opponent, the tail swings the other way; paws stay planted.",
+ "frames_from": "sim.TURN_FRAMES",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "stand"
+  },
+  {
+   "at": 5,
+   "pose": "stand",
+   "pelvis_mm": [
+    20,
+    0,
+    -80
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     0,
+     5
+    ],
+    "spine_03": [
+     0,
+     0,
+     4
+    ],
+    "neck_01": [
+     -14,
+     0,
+     12
+    ],
+    "head": [
+     10,
+     0,
+     8
+    ],
+    "bx_tail_01": [
+     12.0,
+     0,
+     -1.1
+    ],
+    "bx_tail_02": [
+     8.0,
+     0,
+     -1.1
+    ],
+    "bx_tail_03": [
+     4.0,
+     0,
+     -1.1
+    ],
+    "bx_tail_04": [
+     0.0,
+     0,
+     -1.1
+    ],
+    "bx_tail_05": [
+     0.0,
+     0,
+     -1.1
+    ],
+    "bx_tail_06": [
+     -4.0,
+     0,
+     -1.1
+    ],
+    "bx_tail_07": [
+     0.0,
+     0,
+     -1.1
+    ],
+    "bx_tail_08": [
+     -6.0,
+     0,
+     -1.1
+    ],
+    "bx_tail_09": [
+     0.0,
+     0,
+     -1.1
+    ],
+    "bx_tail_10": [
+     -8.0,
+     0,
+     -1.1
+    ],
+    "bx_tail_club": [
+     0.0,
+     0,
+     -1.1
+    ]
+   }
+  },
+  {
+   "at": 9,
+   "pose": "stand",
+   "pelvis_mm": [
+    -10,
+    0,
+    -70
+   ],
+   "bones": {
+    "pelvis": [
+     0,
+     0,
+     -3
+    ],
+    "neck_01": [
+     -14,
+     0,
+     -8
+    ],
+    "head": [
+     10,
+     0,
+     -4
+    ],
+    "bx_tail_01": [
+     12.0,
+     0,
+     0.5
+    ],
+    "bx_tail_02": [
+     8.0,
+     0,
+     0.5
+    ],
+    "bx_tail_03": [
+     4.0,
+     0,
+     0.5
+    ],
+    "bx_tail_04": [
+     0.0,
+     0,
+     0.5
+    ],
+    "bx_tail_05": [
+     0.0,
+     0,
+     0.5
+    ],
+    "bx_tail_06": [
+     -4.0,
+     0,
+     0.5
+    ],
+    "bx_tail_07": [
+     0.0,
+     0,
+     0.5
+    ],
+    "bx_tail_08": [
+     -6.0,
+     0,
+     0.5
+    ],
+    "bx_tail_09": [
+     0.0,
+     0,
+     0.5
+    ],
+    "bx_tail_10": [
+     -8.0,
+     0,
+     0.5
+    ],
+    "bx_tail_club": [
+     0.0,
+     0,
+     0.5
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "stand"
+  }
+ ]
+}

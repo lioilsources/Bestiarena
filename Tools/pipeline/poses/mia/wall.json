@@ -1,0 +1,265 @@
+{
+ "clip": "mia_wall",
+ "about": "Slammed into the wall: her back and head hit flat against it, arms thrown out to the sides, and she bounces off forward, hunched.",
+ "frames_from": "sim.WALL_STUN",
+ "keys": [
+  {
+   "at": "start",
+   "pose": "guard"
+  },
+  {
+   "at": 3,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    35,
+    -65
+   ],
+   "bones": {
+    "pelvis": [
+     -6,
+     -19,
+     0
+    ],
+    "spine_02": [
+     -5,
+     0,
+     0
+    ],
+    "head": [
+     -12,
+     14,
+     0
+    ],
+    "upperarm_l": [
+     -48,
+     0,
+     -45
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -115
+    ],
+    "upperarm_r": [
+     -54,
+     0,
+     36
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     120
+    ]
+   }
+  },
+  {
+   "at": 7,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    80,
+    -60
+   ],
+   "bones": {
+    "pelvis": [
+     -14,
+     -10,
+     0
+    ],
+    "spine_02": [
+     -16,
+     0,
+     0
+    ],
+    "spine_04": [
+     -12,
+     0,
+     0
+    ],
+    "neck_01": [
+     -15,
+     0,
+     0
+    ],
+    "head": [
+     -25,
+     5,
+     0
+    ],
+    "upperarm_l": [
+     -38,
+     0,
+     -18
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -80
+    ],
+    "upperarm_r": [
+     -40,
+     0,
+     12
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     82
+    ],
+    "bx_sash_01": [
+     30,
+     0,
+     0
+    ],
+    "bx_hair_back": [
+     -20,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": 10,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    85,
+    -70
+   ],
+   "bones": {
+    "pelvis": [
+     -12,
+     -10,
+     0
+    ],
+    "spine_02": [
+     -14,
+     0,
+     0
+    ],
+    "spine_04": [
+     -10,
+     0,
+     0
+    ],
+    "head": [
+     -15,
+     10,
+     0
+    ],
+    "upperarm_l": [
+     -42,
+     0,
+     -18
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -85
+    ],
+    "upperarm_r": [
+     -44,
+     0,
+     12
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     88
+    ]
+   }
+  },
+  {
+   "at": 16,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    10,
+    -120
+   ],
+   "bones": {
+    "pelvis": [
+     12,
+     -20,
+     0
+    ],
+    "spine_02": [
+     18,
+     0,
+     0
+    ],
+    "spine_04": [
+     10,
+     0,
+     0
+    ],
+    "head": [
+     15,
+     10,
+     0
+    ],
+    "upperarm_l": [
+     -62,
+     0,
+     -10
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -80
+    ],
+    "upperarm_r": [
+     -64,
+     0,
+     10
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     80
+    ]
+   }
+  },
+  {
+   "at": 21,
+   "pose": "guard",
+   "pelvis_mm": [
+    0,
+    10,
+    -95
+   ],
+   "bones": {
+    "pelvis": [
+     6,
+     -22,
+     0
+    ],
+    "spine_02": [
+     10,
+     0,
+     0
+    ],
+    "head": [
+     5,
+     15,
+     0
+    ],
+    "upperarm_l": [
+     -60,
+     0,
+     -40
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -110
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "guard"
+  }
+ ]
+}

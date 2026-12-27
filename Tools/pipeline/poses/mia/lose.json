@@ -1,0 +1,407 @@
+{
+ "clip": "mia_lose",
+ "about": "Losing pose: the guard falls, shoulders slump, head drops; she shakes her head once and stays hunched, breathing hard.",
+ "frames": 120,
+ "keys": [
+  {
+   "at": "start",
+   "pose": "guard"
+  },
+  {
+   "at": 20,
+   "pose": "relaxed",
+   "pelvis_mm": [
+    0,
+    10,
+    -40
+   ],
+   "bones": {
+    "pelvis": [
+     6,
+     -10,
+     0
+    ],
+    "spine_02": [
+     14,
+     0,
+     0
+    ],
+    "spine_04": [
+     10,
+     0,
+     0
+    ],
+    "neck_01": [
+     15,
+     0,
+     0
+    ],
+    "head": [
+     25,
+     5,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     8
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     -8
+    ],
+    "upperarm_l": [
+     -78,
+     0,
+     0
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -10
+    ],
+    "upperarm_r": [
+     -78,
+     0,
+     0
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "at": 50,
+   "pose": "relaxed",
+   "pelvis_mm": [
+    0,
+    10,
+    -45
+   ],
+   "bones": {
+    "pelvis": [
+     6,
+     -10,
+     0
+    ],
+    "spine_02": [
+     14,
+     0,
+     0
+    ],
+    "spine_04": [
+     10,
+     0,
+     0
+    ],
+    "neck_01": [
+     15,
+     0,
+     0
+    ],
+    "head": [
+     28,
+     18,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     8
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     -8
+    ],
+    "upperarm_l": [
+     -78,
+     0,
+     0
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -10
+    ],
+    "upperarm_r": [
+     -78,
+     0,
+     0
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "at": 62,
+   "pose": "relaxed",
+   "pelvis_mm": [
+    0,
+    10,
+    -45
+   ],
+   "bones": {
+    "pelvis": [
+     6,
+     -10,
+     0
+    ],
+    "spine_02": [
+     14,
+     0,
+     0
+    ],
+    "spine_04": [
+     10,
+     0,
+     0
+    ],
+    "neck_01": [
+     15,
+     0,
+     0
+    ],
+    "head": [
+     28,
+     -18,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     8
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     -8
+    ],
+    "upperarm_l": [
+     -78,
+     0,
+     0
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -10
+    ],
+    "upperarm_r": [
+     -78,
+     0,
+     0
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "at": 74,
+   "pose": "relaxed",
+   "pelvis_mm": [
+    0,
+    10,
+    -45
+   ],
+   "bones": {
+    "pelvis": [
+     6,
+     -10,
+     0
+    ],
+    "spine_02": [
+     14,
+     0,
+     0
+    ],
+    "spine_04": [
+     10,
+     0,
+     0
+    ],
+    "neck_01": [
+     15,
+     0,
+     0
+    ],
+    "head": [
+     28,
+     10,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     8
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     -8
+    ],
+    "upperarm_l": [
+     -78,
+     0,
+     0
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -10
+    ],
+    "upperarm_r": [
+     -78,
+     0,
+     0
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "at": 96,
+   "pose": "relaxed",
+   "pelvis_mm": [
+    0,
+    10,
+    -50
+   ],
+   "bones": {
+    "pelvis": [
+     6,
+     -10,
+     0
+    ],
+    "spine_02": [
+     16,
+     0,
+     0
+    ],
+    "spine_04": [
+     10,
+     0,
+     0
+    ],
+    "neck_01": [
+     15,
+     0,
+     0
+    ],
+    "head": [
+     30,
+     5,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     8
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     -8
+    ],
+    "upperarm_l": [
+     -78,
+     0,
+     0
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -10
+    ],
+    "upperarm_r": [
+     -78,
+     0,
+     0
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "relaxed",
+   "pelvis_mm": [
+    0,
+    10,
+    -42
+   ],
+   "bones": {
+    "pelvis": [
+     6,
+     -10,
+     0
+    ],
+    "spine_02": [
+     14,
+     0,
+     0
+    ],
+    "spine_04": [
+     10,
+     0,
+     0
+    ],
+    "neck_01": [
+     15,
+     0,
+     0
+    ],
+    "head": [
+     25,
+     5,
+     0
+    ],
+    "clavicle_l": [
+     0,
+     0,
+     8
+    ],
+    "clavicle_r": [
+     0,
+     0,
+     -8
+    ],
+    "upperarm_l": [
+     -78,
+     0,
+     0
+    ],
+    "lowerarm_l": [
+     0,
+     0,
+     -10
+    ],
+    "upperarm_r": [
+     -78,
+     0,
+     0
+    ],
+    "lowerarm_r": [
+     0,
+     0,
+     10
+    ]
+   }
+  }
+ ]
+}

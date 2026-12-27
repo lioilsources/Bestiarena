@@ -1,0 +1,176 @@
+{
+ "clip": "bestie_down_hit",
+ "about": "Hit while lying down (ground hit): the body bounces off the floor, the head and tail jerk, then it lies flat again.",
+ "frames": 16,
+ "keys": [
+  {
+   "at": "start",
+   "pose": "down"
+  },
+  {
+   "at": 3,
+   "pose": "down",
+   "pelvis_mm": [
+    0,
+    60,
+    -575
+   ],
+   "bones": {
+    "pelvis": [
+     -4,
+     0,
+     0
+    ],
+    "spine_02": [
+     2,
+     0,
+     0
+    ],
+    "spine_03": [
+     4,
+     0,
+     0
+    ],
+    "neck_01": [
+     -18,
+     0,
+     0
+    ],
+    "neck_02": [
+     4,
+     0,
+     0
+    ],
+    "head": [
+     10,
+     0,
+     0
+    ],
+    "bx_jaw": [
+     30,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     10,
+     0,
+     -30
+    ],
+    "bx_arm_lower_l": [
+     -20,
+     0,
+     0
+    ],
+    "bx_claw_l": [
+     -30,
+     0,
+     0
+    ],
+    "bx_arm_upper_r": [
+     10,
+     0,
+     30
+    ],
+    "bx_arm_lower_r": [
+     -20,
+     0,
+     0
+    ],
+    "bx_claw_r": [
+     -30,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": 7,
+   "pose": "down",
+   "pelvis_mm": [
+    0,
+    60,
+    -470
+   ],
+   "bones": {
+    "pelvis": [
+     -4,
+     0,
+     0
+    ],
+    "spine_02": [
+     2,
+     0,
+     0
+    ],
+    "spine_03": [
+     0,
+     0,
+     0
+    ],
+    "neck_01": [
+     -16,
+     0,
+     0
+    ],
+    "neck_02": [
+     4,
+     0,
+     0
+    ],
+    "head": [
+     12,
+     0,
+     4
+    ],
+    "bx_jaw": [
+     24,
+     0,
+     0
+    ],
+    "bx_arm_upper_l": [
+     10,
+     0,
+     -30
+    ],
+    "bx_arm_lower_l": [
+     -20,
+     0,
+     0
+    ],
+    "bx_claw_l": [
+     -30,
+     0,
+     0
+    ],
+    "bx_arm_upper_r": [
+     10,
+     0,
+     30
+    ],
+    "bx_arm_lower_r": [
+     -20,
+     0,
+     0
+    ],
+    "bx_claw_r": [
+     -30,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "at": 11,
+   "pose": "down",
+   "pelvis_mm": [
+    0,
+    60,
+    -545
+   ]
+  },
+  {
+   "at": "end",
+   "pose": "down"
+  }
+ ]
+}

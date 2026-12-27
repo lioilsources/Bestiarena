@@ -1,0 +1,542 @@
+[
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_ch_lk",
+  "build": "b008",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 9,
+   "anatomy": 7,
+   "contact": 8,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 14,
+    "text": "Hit pose is a low straight front kick nearly identical to st_lk and cr_lk, only foot height differs."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_ch_rk",
+  "build": "b008",
+  "scores": {
+   "readability": 8,
+   "silhouette_match": 9,
+   "anatomy": 7,
+   "contact": 8,
+   "flow": 7,
+   "distinctness": 6
+  },
+  "overall": 8,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_cr_lk",
+  "build": "b008",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 9,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 14,
+    "text": "Low poke kick reads as a crouched copy of ch_lk with the same leg line."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_cr_lp",
+  "build": "b008",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 9,
+   "anatomy": 6,
+   "contact": 8,
+   "flow": 6,
+   "distinctness": 6
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_cr_rk",
+  "build": "b008",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 9,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 6
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_cr_rp",
+  "build": "b008",
+  "scores": {
+   "readability": 8,
+   "silhouette_match": 9,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 8
+  },
+  "overall": 8,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_ds_lk",
+  "build": "b008",
+  "scores": {
+   "readability": 5,
+   "silhouette_match": 9,
+   "anatomy": 5,
+   "contact": 6,
+   "flow": 6,
+   "distinctness": 7
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 15,
+    "text": "Body tilts sideways away from the kick with one hand down at the floor; the low kick reads as a stumble rather than a slide strike."
+   },
+   {
+    "criterion": "anatomy",
+    "frame": 15,
+    "text": "Head and neck bent sharply to the side and torso leans laterally, with the right arm hanging straight to the floor."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_ds_rp",
+  "build": "b008",
+  "scores": {
+   "readability": 5,
+   "silhouette_match": 8,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 5,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 13,
+    "text": "Punch arm stays bent with the fist barely ahead of the chest, so the strike lacks reach and direction."
+   },
+   {
+    "criterion": "flow",
+    "frame": 20,
+    "text": "After the hit the fist droops downward limply instead of recoiling, so the follow-through looks dead."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 13,
+    "text": "Near copy of st_rp: same bent-arm hook-like cross at chest height."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_jp_lk",
+  "build": "b008",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 9,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 6
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_jp_lp",
+  "build": "b008",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 9,
+   "anatomy": 7,
+   "contact": 6,
+   "flow": 5,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "flow",
+    "frame": 8,
+    "text": "Legs hold the same deep squat for the whole clip; only the arm moves, so there is no sense of jump arc."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 8,
+    "text": "Squatting body with a straight jab looks like a crouch punch, not an aerial attack."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_jp_rk",
+  "build": "b008",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 9,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 6
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_jp_rp",
+  "build": "b008",
+  "scores": {
+   "readability": 5,
+   "silhouette_match": 9,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 14,
+    "text": "Fist is driven down past the knees with head tucked, so it reads as reaching for the floor rather than a mid strike."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 14,
+    "text": "Downward arm reach repeats the cr_lp shape."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_pw_rk",
+  "build": "b008",
+  "scores": {
+   "readability": 8,
+   "silhouette_match": 9,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 8
+  },
+  "overall": 8,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_ss_rk",
+  "build": "b008",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 9,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 6
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_st_lk",
+  "build": "b008",
+  "scores": {
+   "readability": 8,
+   "silhouette_match": 9,
+   "anatomy": 7,
+   "contact": 8,
+   "flow": 7,
+   "distinctness": 5
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 14,
+    "text": "Straight mid front kick with chambered guard is almost the same shape as ch_lk."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_st_lp",
+  "build": "b008",
+  "scores": {
+   "readability": 8,
+   "silhouette_match": 9,
+   "anatomy": 7,
+   "contact": 9,
+   "flow": 6,
+   "distinctness": 6
+  },
+  "overall": 8,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_st_rk",
+  "build": "b008",
+  "scores": {
+   "readability": 8,
+   "silhouette_match": 9,
+   "anatomy": 6,
+   "contact": 8,
+   "flow": 7,
+   "distinctness": 6
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_st_rp",
+  "build": "b008",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 8,
+   "anatomy": 6,
+   "contact": 8,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 12,
+    "text": "Bent-arm cross at chest height is essentially the same pose as ds_rp."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_throw",
+  "build": "b008",
+  "scores": {
+   "readability": 5,
+   "silhouette_match": 9,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 5,
+   "distinctness": 6
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 12,
+    "text": "Two-arm reach then a one-arm torso swing; no visible grab or pull, so it reads as a shove or wave rather than a throw."
+   },
+   {
+    "criterion": "flow",
+    "frame": 17,
+    "text": "Arms snap back to the chest right after the reach and the throwing turn uses no lower body, so there is no weight transfer."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_wu_lk",
+  "build": "b008",
+  "scores": {
+   "readability": 4,
+   "silhouette_match": 9,
+   "anatomy": 6,
+   "contact": 4,
+   "flow": 4,
+   "distinctness": 7
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 12,
+    "text": "Kicking leg lies almost parallel to the other leg along the floor, so the low kick barely reads."
+   },
+   {
+    "criterion": "contact",
+    "frame": 20,
+    "text": "Seated body hovers above the floor with no hand or hip support."
+   },
+   {
+    "criterion": "flow",
+    "frame": 25,
+    "text": "Jumps from a seated pose (f20) to a full crouch (f25) with no push-off phase."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_wu_rk",
+  "build": "b008",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 9,
+   "anatomy": 6,
+   "contact": 5,
+   "flow": 6,
+   "distinctness": 7
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "contact",
+    "frame": 7,
+    "text": "Hips float above the floor while rising; weight is not carried by the hand or feet."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_wu_rp",
+  "build": "b008",
+  "scores": {
+   "readability": 4,
+   "silhouette_match": 9,
+   "anatomy": 7,
+   "contact": 5,
+   "flow": 5,
+   "distinctness": 6
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 14,
+    "text": "At the HIT frame the fist is raised beside the face with a bent elbow, looking like a guard rather than a punch."
+   },
+   {
+    "criterion": "contact",
+    "frame": 7,
+    "text": "Seated torso hovers with the hips off the floor and little support."
+   },
+   {
+    "criterion": "flow",
+    "frame": 24,
+    "text": "Punch extension only appears ten frames after HIT, and lying-to-standing (f7 to f14) skips the push-up."
+   }
+  ]
+ }
+]

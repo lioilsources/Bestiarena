@@ -1,0 +1,661 @@
+[
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_st_lp",
+  "build": "b005",
+  "scores": {
+   "readability": 4,
+   "silhouette_match": 6,
+   "anatomy": 7,
+   "contact": 8,
+   "flow": 5,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 3,
+    "text": "Úder je jen malý pohyb jedné kostěné paže dolů; z dálky skoro neviditelný."
+   },
+   {
+    "criterion": "flow",
+    "frame": 3,
+    "text": "Nápřah f1-f5 téměř chybí, zásah a dojezd f11-f22 splývají v jeden malý kmit."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 3,
+    "text": "Skoro stejná myšlenka jako st_rp (paže dolů před hlavu), jen slabší."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_st_rp",
+  "build": "b005",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 6,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 6
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_st_lk",
+  "build": "b005",
+  "scores": {
+   "readability": 8,
+   "silhouette_match": 8,
+   "anatomy": 6,
+   "contact": 8,
+   "flow": 7,
+   "distinctness": 7
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_st_rk",
+  "build": "b005",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 8,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 6
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_ch_lk",
+  "build": "b005",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 6,
+   "anatomy": 6,
+   "contact": 6,
+   "flow": 7,
+   "distinctness": 8
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_ch_rk",
+  "build": "b005",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 6,
+   "anatomy": 5,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "anatomy",
+    "frame": 4,
+    "text": "Kostěné paže se v zásahu proplétají a pronikají hlavou a rohy."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 4,
+    "text": "Nízký výpad hlavou s ocasem nahoru je skoro stejný jako ds_rp a po_rk."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_ds_lk",
+  "build": "b005",
+  "scores": {
+   "readability": 5,
+   "silhouette_match": 8,
+   "anatomy": 5,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 6
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 3,
+    "text": "Výška low z tvaru nevyplývá: ocas míří kolmo nahoru, paže do stran, co zasahuje nízko, nejde poznat."
+   },
+   {
+    "criterion": "anatomy",
+    "frame": 3,
+    "text": "Zadní paže prochází trupem a hřbetním krunýřem."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_ds_rp",
+  "build": "b005",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 5
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 3,
+    "text": "Nízký přikrčený postoj s pažemi vpřed kopíruje ds_lk a st_rk, jen bez zdviženého ocasu."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_maul",
+  "build": "b005",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 5,
+   "contact": 7,
+   "flow": 4,
+   "distinctness": 6
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "anatomy",
+    "frame": 3,
+    "text": "Kostěné paže v sevření pronikají hlavou a předními tlapami."
+   },
+   {
+    "criterion": "flow",
+    "frame": 4,
+    "text": "Póza sevření stojí beze změny od f13 do f36, chybí zvednutí nebo hod a f42 skočí rovnou do postoje."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_po_lk",
+  "build": "b005",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 6,
+   "contact": 5,
+   "flow": 7,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": true,
+  "notes": [
+   {
+    "criterion": "contact",
+    "frame": 4,
+    "text": "V zásahu jsou zadní nohy přitažené pod tělem a nejsou na zemi (výskok), tělo visí nad podlahou."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 4,
+    "text": "Přikrčení, ocas nahoru, paže vpřed: skoro stejné jako po_rk a ds_lk."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_po_lp",
+  "build": "b005",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 6,
+   "contact": 6,
+   "flow": 5,
+   "distinctness": 7
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "flow",
+    "frame": 3,
+    "text": "Ocas mezi f4 a f7 přeskočí ze vzduchu na zem bez mezifáze."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_po_rk",
+  "build": "b005",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 5,
+   "contact": 5,
+   "flow": 7,
+   "distinctness": 4
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": true,
+  "notes": [
+   {
+    "criterion": "anatomy",
+    "frame": 4,
+    "text": "Paže v zásahu prochází hlavou a předníma nohama."
+   },
+   {
+    "criterion": "contact",
+    "frame": 4,
+    "text": "Zadní nohy jsou přitažené a nevisí na zemi, tělo plave."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 4,
+    "text": "Skoro kopie po_lk: stejné přikrčení, ocas kolmo nahoru, paže vpřed dolů."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_po_rp",
+  "build": "b005",
+  "scores": {
+   "readability": 5,
+   "silhouette_match": 7,
+   "anatomy": 5,
+   "contact": 5,
+   "flow": 7,
+   "distinctness": 4
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": true,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 4,
+    "text": "Paže se sbalí kolem hlavy, není vidět, co a kam udeří."
+   },
+   {
+    "criterion": "anatomy",
+    "frame": 4,
+    "text": "Paže se kříží přes hlavu a pronikají jí."
+   },
+   {
+    "criterion": "contact",
+    "frame": 4,
+    "text": "Zadní nohy nad zemí, tělo se vznáší."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 4,
+    "text": "Téměř stejný tvar jako po_rk, jen paže sevřené místo roztažených."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_pr_lk",
+  "build": "b005",
+  "scores": {
+   "readability": 3,
+   "silhouette_match": 4,
+   "anatomy": 6,
+   "contact": 8,
+   "flow": 4,
+   "distinctness": 4
+  },
+  "overall": 5,
+  "pass": false,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 3,
+    "text": "V zásahu se změní jen poloha ocasu u zadku a jedné paže na hřbetu; nízký úder není vidět."
+   },
+   {
+    "criterion": "silhouette_match",
+    "frame": 3,
+    "text": "Zadání má ocas vymrštěný do strany u země, snímek má ocas stočený u těla."
+   },
+   {
+    "criterion": "flow",
+    "frame": 3,
+    "text": "Celý klip je drobný pohyb bez čitelného nápřahu a zásahu."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 3,
+    "text": "Prakticky stejný jako pr_rk."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_pr_lp",
+  "build": "b005",
+  "scores": {
+   "readability": 5,
+   "silhouette_match": 7,
+   "anatomy": 6,
+   "contact": 8,
+   "flow": 7,
+   "distinctness": 6
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 4,
+    "text": "Jedna paže letí vysoko nahoru, ale úder je low; čím a kam se trefuje, nejde poznat."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_pr_rk",
+  "build": "b005",
+  "scores": {
+   "readability": 3,
+   "silhouette_match": 4,
+   "anatomy": 5,
+   "contact": 8,
+   "flow": 5,
+   "distinctness": 4
+  },
+  "overall": 5,
+  "pass": false,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 4,
+    "text": "Ocas zmizí za tělem; švih ocasem u země není vidět."
+   },
+   {
+    "criterion": "silhouette_match",
+    "frame": 4,
+    "text": "Zadání má ocas napřažený do strany vpřed u země, snímek ho má schovaný za zadkem."
+   },
+   {
+    "criterion": "anatomy",
+    "frame": 3,
+    "text": "Ocas mezi f15 a f28 vypadá, že prochází zadní částí trupu."
+   },
+   {
+    "criterion": "flow",
+    "frame": 5,
+    "text": "Fáze splývají, švih ocasem nemá čitelný oblouk."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 4,
+    "text": "Podobný pr_lk, oba skoro bez rozdílu v siluetě."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_pr_rp",
+  "build": "b005",
+  "scores": {
+   "readability": 8,
+   "silhouette_match": 8,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 7
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_pw_rp",
+  "build": "b005",
+  "scores": {
+   "readability": 8,
+   "silhouette_match": 7,
+   "anatomy": 6,
+   "contact": 6,
+   "flow": 8,
+   "distinctness": 7
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_ss_rk",
+  "build": "b005",
+  "scores": {
+   "readability": 4,
+   "silhouette_match": 5,
+   "anatomy": 5,
+   "contact": 8,
+   "flow": 5,
+   "distinctness": 5
+  },
+  "overall": 5,
+  "pass": false,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 4,
+    "text": "Ocas jen natáhne vodorovně dozadu; boční švih z úkroku není vidět."
+   },
+   {
+    "criterion": "silhouette_match",
+    "frame": 4,
+    "text": "Zadání má ocas do strany v úrovni boku a jednu paži nahoru, snímek má ocas rovně dozadu."
+   },
+   {
+    "criterion": "anatomy",
+    "frame": 4,
+    "text": "Ocas je od f13 do f30 viditelně delší než v klidu (protažení)."
+   },
+   {
+    "criterion": "flow",
+    "frame": 4,
+    "text": "Švih nemá nápřah, ocas se prostě natáhne a vrátí."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 4,
+    "text": "Kromě ocasu se postoj od klidu skoro neliší."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_wu_lk",
+  "build": "b005",
+  "scores": {
+   "readability": 4,
+   "silhouette_match": 7,
+   "anatomy": 5,
+   "contact": 6,
+   "flow": 5,
+   "distinctness": 5
+  },
+  "overall": 5,
+  "pass": false,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 3,
+    "text": "Ocas se jen natáhne dozadu po zemi, úder nemíří k soupeři."
+   },
+   {
+    "criterion": "anatomy",
+    "frame": 3,
+    "text": "Ocas je v f13 až f22 protažený, sahá až k okraji snímku."
+   },
+   {
+    "criterion": "flow",
+    "frame": 3,
+    "text": "f1 až f16 jsou téměř statické, pak rychlé vstávání bez dojezdu úderu."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 6,
+    "text": "Tvar se blíží ostatním vstávacím úderům."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_wu_rk",
+  "build": "b005",
+  "scores": {
+   "readability": 5,
+   "silhouette_match": 6,
+   "anatomy": 6,
+   "contact": 5,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 4,
+    "text": "Vstávání s přední nohou vpřed a jednou paží nahoru; úder se čte jako přechod, ne útok."
+   },
+   {
+    "criterion": "contact",
+    "frame": 3,
+    "text": "Tělo v f13 visí, přední tlapy bez opory a zadní nohy kloužou během vstávání."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 4,
+    "text": "Podobné wu_rp, liší se hlavně jednou paží."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "bestie_wu_rp",
+  "build": "b005",
+  "scores": {
+   "readability": 5,
+   "silhouette_match": 7,
+   "anatomy": 5,
+   "contact": 6,
+   "flow": 6,
+   "distinctness": 4
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 3,
+    "text": "Paže se sevřou u hlavy, kam úder míří, není jasné."
+   },
+   {
+    "criterion": "anatomy",
+    "frame": 3,
+    "text": "Paže v zásahu prochází hlavou a rohy."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 3,
+    "text": "Skoro stejné jako wu_rk a sevření v maul."
+   }
+  ]
+ }
+]

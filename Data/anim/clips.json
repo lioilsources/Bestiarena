@@ -1,7 +1,7 @@
 {
-  "about": "Clips and sounds by name (M4). A state key maps to candidate clip names, the first that exists wins; moves use their id after the dot (st_lp). Clips live in /Game/Fighters/<code>/Anims/<code>_<name>, sounds in /Game/Audio/<name> (bestia ue assets). Visual only: no effect on the fight core.",
+  "about": "Clips and sounds by name (M4, M5a). A state key maps to candidate clip names, the first that exists wins; moves use their id after the dot (st_lp). Clips live in /Game/Fighters/<code>/Anims/<code>_<name>, sounds in /Game/Audio/<name> (bestia ue assets). Visual only: no effect on the fight core. M5a: the full set of 83 clips per fighter (Tools/pipeline/clip_list.json); how the core states, events and flags pick them: handoff/M5-assets.md.",
   "blend_frames": 5,
-  "loops": ["idle", "walk_fwd", "walk_back", "crouch", "intro"],
+  "loops": ["idle", "idle_b", "walk_fwd", "walk_back", "crouch", "guard", "guard_crouch", "select", "select_b", "wait", "intro"],
   "states": {
     "idle": ["idle"],
     "walk_fwd": ["walk_fwd", "idle"],
@@ -25,11 +25,54 @@
     "recover": ["throw_break", "hit_high"],
     "ko": ["ko", "knockdown"],
     "intro": ["intro", "idle"],
-    "win": ["win", "idle"]
+    "win": ["win", "idle"],
+    "idle_b": ["idle_b", "idle"],
+    "sidestep_r": ["sidestep_r", "sidestep", "walk_fwd"],
+    "jump_fwd": ["jump_fwd", "jump", "idle"],
+    "jump_back": ["jump_back", "jump", "idle"],
+    "turn": ["turn", "idle"],
+    "guard": ["guard", "block", "idle"],
+    "guard_crouch": ["guard_crouch", "block_crouch", "crouch"],
+    "guard_break": ["guard_break", "hit_mid"],
+    "hit_high_heavy": ["hit_high_heavy", "hit_high"],
+    "hit_mid_light": ["hit_mid_light", "hit_mid"],
+    "hit_low_heavy": ["hit_low_heavy", "hit_low"],
+    "hit_side_l": ["hit_side_l", "hit_mid"],
+    "hit_side_r": ["hit_side_r", "hit_mid"],
+    "hit_air": ["hit_air", "launch"],
+    "fall_back": ["fall_back", "knockdown"],
+    "fall_face": ["fall_face", "knockdown"],
+    "trip": ["trip", "knockdown"],
+    "crumple": ["crumple", "hit_mid"],
+    "power_victim": ["power_victim", "crumple", "hit_mid"],
+    "wall": ["wall", "hit_high"],
+    "down_hit": ["down_hit", "knockdown"],
+    "down_face": ["fall_face", "knockdown"],
+    "ko_face": ["ko_face", "ko"],
+    "getup_roll_fwd": ["getup_roll_fwd", "getup_roll", "getup"],
+    "getup_side": ["getup_side", "getup"],
+    "getup_face": ["getup_face", "getup"],
+    "throwing": ["throw_hit", "idle"],
+    "win_b": ["win_b", "win"],
+    "intro_b": ["intro_b", "intro"],
+    "lose": ["lose", "idle"],
+    "select": ["select", "idle"],
+    "select_b": ["select_b", "select"],
+    "taunt": ["taunt", "idle"],
+    "wait": ["wait", "idle"],
+    "outro": ["outro", "win"]
   },
   "fighters": {
-    "mia": { "yaw_deg": -90, "scale": 1.0, "forward_cm": 0 },
-    "bestie": { "yaw_deg": -90, "scale": 0.85, "forward_cm": -45 }
+    "mia": {
+      "yaw_deg": -90,
+      "scale": 1.0,
+      "forward_cm": 0
+    },
+    "bestie": {
+      "yaw_deg": -90,
+      "scale": 0.85,
+      "forward_cm": -45
+    }
   },
   "sounds": {
     "hit_light": ["hit_light_1", "hit_light_2"],
@@ -61,9 +104,63 @@
     "headbutt": ["headbutt_1", "headbutt_2"]
   },
   "move_sounds": {
-    "mia.st_lp": "punch_light", "mia.st_rp": "punch_heavy", "mia.st_lk": "kick_light", "mia.st_rk": "kick_heavy",
-    "mia.cr_lk": "kick_light", "mia.cr_rp": "punch_heavy", "mia.jp_rk": "kick_heavy", "mia.throw": "throw",
-    "bestie.st_lp": "claw_light", "bestie.st_rp": "claw_heavy", "bestie.st_lk": "tail_whip", "bestie.st_rk": "headbutt",
-    "bestie.pr_lk": "tail_sweep", "bestie.pr_rp": "claw_heavy", "bestie.po_rk": "pounce", "bestie.maul": "maul"
+    "mia.st_lp": "punch_light",
+    "mia.st_rp": "punch_heavy",
+    "mia.st_lk": "kick_light",
+    "mia.st_rk": "kick_heavy",
+    "mia.cr_lk": "kick_light",
+    "mia.cr_rp": "punch_heavy",
+    "mia.jp_rk": "kick_heavy",
+    "mia.throw": "throw",
+    "bestie.st_lp": "claw_light",
+    "bestie.st_rp": "claw_heavy",
+    "bestie.st_lk": "tail_whip",
+    "bestie.st_rk": "headbutt",
+    "bestie.pr_lk": "tail_sweep",
+    "bestie.pr_rp": "claw_heavy",
+    "bestie.po_rk": "pounce",
+    "bestie.maul": "maul",
+    "mia.ch_lk": "kick_light",
+    "mia.ch_rk": "kick_heavy",
+    "mia.cr_lp": "punch_light",
+    "mia.cr_rk": "kick_heavy",
+    "mia.ds_lk": "kick_light",
+    "mia.ds_rp": "punch_heavy",
+    "mia.jp_lk": "kick_light",
+    "mia.jp_lp": "punch_light",
+    "mia.jp_rp": "punch_heavy",
+    "mia.pw_rk": "kick_heavy",
+    "mia.ss_rk": "kick_heavy",
+    "mia.wu_lk": "kick_light",
+    "mia.wu_rk": "kick_heavy",
+    "mia.wu_rp": "punch_heavy",
+    "bestie.ch_lk": "tail_whip",
+    "bestie.ch_rk": "bite",
+    "bestie.ds_lk": "claw_light",
+    "bestie.ds_rp": "headbutt",
+    "bestie.po_lk": "tail_whip",
+    "bestie.po_lp": "claw_light",
+    "bestie.po_rp": "bite",
+    "bestie.pr_lp": "claw_light",
+    "bestie.pr_rk": "tail_sweep",
+    "bestie.pw_rp": "claw_heavy",
+    "bestie.ss_rk": "tail_whip",
+    "bestie.wu_lk": "tail_sweep",
+    "bestie.wu_rk": "headbutt",
+    "bestie.wu_rp": "claw_heavy"
+  },
+  "whiff": {
+    "mia": {
+      "st_rp": "whiff_st_rp",
+      "st_rk": "whiff_st_rk",
+      "ds_rp": "whiff_ds_rp",
+      "pw_rk": "whiff_power"
+    },
+    "bestie": {
+      "st_rp": "whiff_st_rp",
+      "st_rk": "whiff_st_rk",
+      "ds_rp": "whiff_ds_rp",
+      "pw_rp": "whiff_power"
+    }
   }
 }

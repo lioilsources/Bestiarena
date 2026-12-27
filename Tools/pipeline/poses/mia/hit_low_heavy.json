@@ -1,0 +1,159 @@
+{
+ "clip": "mia_hit_low_heavy",
+ "about": "Heavy hit to the legs: the struck leg buckles, she drops low and sideways, hands out for balance, then pushes back up.",
+ "frames": 22,
+ "keys": [
+  {
+   "at": "start",
+   "pose": "guard"
+  },
+  {
+   "at": 3,
+   "pose": "guard",
+   "pelvis_mm": [
+    23.0,
+    23.0,
+    -140.5
+   ],
+   "bones": {
+    "pelvis": [
+     0.0,
+     -30.8,
+     9.2
+    ],
+    "spine_02": [
+     6.3,
+     0.0,
+     -6.9
+    ]
+   }
+  },
+  {
+   "at": 7,
+   "pose": "guard",
+   "pelvis_mm": [
+    24.4,
+    48.8,
+    -218.6
+   ],
+   "bones": {
+    "pelvis": [
+     4.9,
+     -27.4,
+     9.8
+    ],
+    "spine_02": [
+     11.3,
+     0.0,
+     -12.2
+    ],
+    "spine_04": [
+     8.9,
+     -5.0,
+     -7.3
+    ],
+    "head": [
+     -15.8,
+     26.1,
+     7.3
+    ],
+    "upperarm_l": [
+     -36.7,
+     0.0,
+     -42.8
+    ],
+    "lowerarm_l": [
+     0.0,
+     0.0,
+     -94.5
+    ],
+    "upperarm_r": [
+     -47.4,
+     0.0,
+     26.7
+    ],
+    "bx_sash_01": [
+     0.0,
+     0.0,
+     24.4
+    ]
+   }
+  },
+  {
+   "at": 12,
+   "pose": "guard",
+   "pelvis_mm": [
+    22.0,
+    44.0,
+    -203.0
+   ],
+   "bones": {
+    "pelvis": [
+     4.4,
+     -27.2,
+     8.8
+    ],
+    "spine_02": [
+     10.6,
+     0.0,
+     -11.0
+    ],
+    "spine_04": [
+     8.4,
+     -5.0,
+     -6.6
+    ],
+    "head": [
+     -14.8,
+     25.5,
+     6.6
+    ],
+    "upperarm_l": [
+     -38.5,
+     0.0,
+     -44.0
+    ],
+    "lowerarm_l": [
+     0.0,
+     0.0,
+     -97.5
+    ],
+    "upperarm_r": [
+     -48.8,
+     0.0,
+     28.5
+    ],
+    "bx_sash_01": [
+     0.0,
+     0.0,
+     22.0
+    ]
+   }
+  },
+  {
+   "at": 16,
+   "pose": "guard",
+   "pelvis_mm": [
+    22.0,
+    27.5,
+    -148.0
+   ],
+   "bones": {
+    "pelvis": [
+     0.0,
+     -28.3,
+     6.6
+    ],
+    "spine_02": [
+     6.2,
+     0.0,
+     -4.4
+    ]
+   }
+  },
+  {
+   "at": "end",
+   "pose": "guard"
+  }
+ ]
+}

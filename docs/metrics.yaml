@@ -135,6 +135,9 @@ ue_build_s:
     - value: "1436.3"
       at: 2026-12-27T18:44
       commit: 618d9c8
+    - value: "1308.5"
+      at: 2026-12-27T21:48
+      commit: 178c0b0
 ue_levels_s:
     - value: "2023.8"
       at: 2026-12-25T20:01
@@ -223,6 +226,9 @@ ue_package_mac_s:
     - value: "4474.8"
       at: 2026-12-27T20:53
       commit: 8b676d6
+    - value: "1030.8"
+      at: 2026-12-27T22:09
+      commit: 178c0b0
 ue_perf_p95_ms_960x600_editor:
     - value: "9.18"
       at: 2026-12-26T15:19
@@ -274,6 +280,9 @@ ue_perf_p95_ms_1920x1200_packaged:
     - value: "8.93"
       at: 2026-12-27T20:53
       commit: 8b676d6
+    - value: "9.24"
+      at: 2026-12-27T22:40
+      commit: 178c0b0
 ue_record_s:
     - value: "143.8"
       at: 2026-12-26T15:34
@@ -287,6 +296,9 @@ ue_record_s:
     - value: "1268.3"
       at: 2026-12-27T21:19
       commit: 8b676d6
+    - value: "1433.0"
+      at: 2026-12-27T22:33
+      commit: 178c0b0
 ue_smoke_s:
     - value: "3.6"
       at: 2026-12-26T13:51
@@ -313,3 +325,6 @@ ue_test_s:
     - value: "198.2"
       at: 2026-12-27T18:47
       commit: 618d9c8
+    - value: "247.6"
+      at: 2026-12-27T21:52
+      commit: 178c0b0

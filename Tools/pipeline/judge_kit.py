@@ -9,7 +9,9 @@ have to map the 3/4 view onto orthographic side and front views.
 Writes <out>/<char>/<move>.png and <out>/index.json (move name, level, context, input, reaction per image),
 which is all a judge agent reads. Standard library + Pillow; run from the repo root:
 
-    python3 -I Tools/pipeline/judge_kit.py run/judge/<round> [char...]
+    python3 -I Tools/pipeline/judge_kit.py run/judge/<round> [char...] [--frames DIR] [--clips st_lp,st_rp]
+
+--frames: sheet frames of another clip set (path A: run/assets/sheets/mia_pathA_mesh/_frames); --clips: only these.
 """
 import glob
 import json
@@ -69,15 +71,17 @@ def crop_tile(img, box, label=None):
     return t
 
 
-def kit(out_root, chars):
+def kit(out_root, chars, frames=None, only=None):
     index = []
     for c in chars:
-        frames_dir = Path(f"run/assets/sheets/{c}_mesh/_frames")
+        frames_dir = Path(frames or f"run/assets/sheets/{c}_mesh/_frames")
         out = Path(out_root) / c
         out.mkdir(parents=True, exist_ok=True)
         for mf in sorted(glob.glob(f"Data/moves/{c}/*.json")):
             m = json.load(open(mf))
             clip = m["anim"][len(c) + 1:]
+            if only and clip not in only:
+                continue
             frames = sorted(frames_dir.glob(f"{c}_{clip}_[0-9][0-9][0-9].png"))
             if len(frames) != 8:
                 raise SystemExit(f"{c}_{clip}: {len(frames)} sheet frames, want 8 (run bestia anim sheets {c} --mesh auto)")
@@ -112,6 +116,14 @@ def kit(out_root, chars):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
+    argv = sys.argv[1:]
+    opt = {}
+    for k in ("--frames", "--clips"):
+        if k in argv:
+            i = argv.index(k)
+            opt[k] = argv.pop(i + 1)
+            argv.pop(i)
+    if not argv:
         raise SystemExit(__doc__)
-    kit(sys.argv[1], sys.argv[2:] or ["mia", "bestie"])
+    kit(argv[0], argv[1:] or ["mia", "bestie"], opt.get("--frames"),
+        set(opt["--clips"].split(",")) if "--clips" in opt else None)

@@ -101,14 +101,14 @@ func anim(sub string, rest []string) error {
 	steps := map[string][]string{"rig": {"rig"}, "clips": {"clips"}, "sheets": {"sheets"}, "check": {"check"},
 		"all": {"rig", "clips", "check", "sheets"}}[sub]
 	if steps == nil {
-		return fmt.Errorf("usage: anim rig|clips|sheets|check|all [char...] [--mesh FBX|auto] | anim kit [char...] --out run/judge/<round>")
+		return fmt.Errorf("usage: anim rig|clips|sheets|check|all [char...] [--mesh FBX|auto] [--clips DIR] | anim kit [char...] --out run/judge/<round>")
 	}
 	var checkErr error
 	for _, s := range steps {
 		start := time.Now()
 		var err error
 		if s == "check" {
-			err = animCheck()
+			err = animCheck(flag(rest, "--clips"), positional(rest))
 		} else {
 			err = animBlender(s, chars, mesh)
 		}
@@ -222,12 +222,23 @@ func animKit(out string, chars []string) error {
 	return nil
 }
 
-func animCheck() error {
+// animCheck runs the gate over the production clips, or with clips != "" over the clips of that directory only
+// (path A in run/assets/clips_pathA); chars limits the fighters.
+func animCheck(clips string, chars []string) error {
 	labTool = "python " + strings.TrimPrefix(strings.TrimSpace(toolVersion("python3", "--version")), "Python ")
-	cmd := exec.Command("python3", "-I", "Tools/pipeline/anim_check.py", "--json", assetsDir+"/clips/check.json")
+	out := assetsDir + "/clips/check.json"
+	args := []string{"-I", "Tools/pipeline/anim_check.py"}
+	if clips != "" {
+		out = filepath.Join(clips, "check.json")
+		args = append(args, "--clips", clips)
+	}
+	for _, c := range chars {
+		args = append(args, "--char", c)
+	}
+	cmd := exec.Command("python3", append(args, "--json", out)...)
 	cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
 	err := cmd.Run()
-	if data, rerr := os.ReadFile(assetsDir + "/clips/check.json"); rerr == nil {
+	if data, rerr := os.ReadFile(out); rerr == nil {
 		var r struct {
 			Passed int `json:"passed"`
 			Total  int `json:"total"`

@@ -1,0 +1,210 @@
+{
+ "what": "path A (Wan 2.2 actor video -> GVHMR SMPL-X -> retarget_smplx.py) vs path C (keyed poses), mia",
+ "date": "2026-12-27",
+ "judge": {
+  "rubric": "anim-1",
+  "judges_per_pair": 2,
+  "blind": true,
+  "kit": "judge_kit.py grid + target silhouettes, mesh"
+ },
+ "moves": {
+  "st_lp": {
+   "A": {
+    "take": "mia_st_lp_take2",
+    "vitpose_conf": 0.9389,
+    "src_window_16fps": [
+     2.0,
+     20.13,
+     21.0,
+     26.0
+    ],
+    "gate_ok": true,
+    "slide_mm": 7.7,
+    "max_speed_mm_f": 120.1,
+    "max_dv_mm_f": 73.9,
+    "limit_over_deg": 0.3,
+    "hit_pos_sim_mm": [
+     611,
+     1443,
+     8
+    ],
+    "takes_gate": {
+     "mia_st_lp_take1": true,
+     "mia_st_lp_take2": true
+    },
+    "raw_gate_ok": true,
+    "target_iou": 0.527,
+    "max_pair": {
+     "iou": 0.497,
+     "with": "mia.cr_rp"
+    },
+    "judge_overall": [
+     4,
+     5
+    ],
+    "judge_avg": 4.42,
+    "gpu_s": {
+     "spark_qwen_wan": 405.2,
+     "l40s_gvhmr": 109.2
+    },
+    "retarget_s_per_take": 1.4
+   },
+   "C": {
+    "gate_ok": true,
+    "slide_mm": 0.0,
+    "max_speed_mm_f": 184.6,
+    "max_dv_mm_f": 107.2,
+    "limit_over_deg": 0.0,
+    "hit_pos_sim_mm": [
+     742,
+     1317,
+     -220
+    ],
+    "target_iou": 1.0,
+    "max_pair": {
+     "iou": 0.651,
+     "with": "mia.cr_rp"
+    },
+    "judge_overall": [
+     8,
+     8
+    ],
+    "judge_avg": 7.83,
+    "gpu_s": 0,
+    "agent_min_per_clip": 2.3
+   }
+  },
+  "st_rp": {
+   "A": {
+    "take": "mia_st_rp_take1",
+    "vitpose_conf": 0.9084,
+    "src_window_16fps": [
+     10.0,
+     29.9,
+     31.71,
+     42.0
+    ],
+    "gate_ok": true,
+    "slide_mm": 14.6,
+    "max_speed_mm_f": 179.7,
+    "max_dv_mm_f": 101.0,
+    "limit_over_deg": 0.3,
+    "hit_pos_sim_mm": [
+     808,
+     1586,
+     -14
+    ],
+    "takes_gate": {
+     "mia_st_rp_take1": true,
+     "mia_st_rp_take2": true
+    },
+    "raw_gate_ok": true,
+    "target_iou": 0.54,
+    "max_pair": {
+     "iou": 0.545,
+     "with": "mia.throw"
+    },
+    "judge_overall": [
+     6,
+     6
+    ],
+    "judge_avg": 6.17,
+    "gpu_s": {
+     "spark_qwen_wan": 392.9,
+     "l40s_gvhmr": 89.1
+    },
+    "retarget_s_per_take": 1.4
+   },
+   "C": {
+    "gate_ok": true,
+    "slide_mm": 0.0,
+    "max_speed_mm_f": 207.8,
+    "max_dv_mm_f": 114.4,
+    "limit_over_deg": 1.0,
+    "hit_pos_sim_mm": [
+     944,
+     1279,
+     124
+    ],
+    "target_iou": 1.0,
+    "max_pair": {
+     "iou": 0.649,
+     "with": "mia.throw"
+    },
+    "judge_overall": [
+     8,
+     7
+    ],
+    "judge_avg": 7.33,
+    "gpu_s": 0,
+    "agent_min_per_clip": 2.3
+   }
+  },
+  "st_rk": {
+   "A": {
+    "take": "mia_st_rk_take2",
+    "vitpose_conf": 0.9238,
+    "src_window_16fps": [
+     16.0,
+     38.43,
+     41.06,
+     63.0
+    ],
+    "gate_ok": true,
+    "slide_mm": 17.1,
+    "max_speed_mm_f": 311.3,
+    "max_dv_mm_f": 117.9,
+    "limit_over_deg": 0.3,
+    "hit_pos_sim_mm": [
+     679,
+     1795,
+     -18
+    ],
+    "takes_gate": {
+     "mia_st_rk_take1": false,
+     "mia_st_rk_take2": true
+    },
+    "raw_gate_ok": true,
+    "target_iou": 0.403,
+    "max_pair": {
+     "iou": 0.467,
+     "with": "mia.cr_rp"
+    },
+    "judge_overall": [
+     6,
+     6
+    ],
+    "judge_avg": 6.17,
+    "gpu_s": {
+     "spark_qwen_wan": 393.3,
+     "l40s_gvhmr": 86.1
+    },
+    "retarget_s_per_take": 1.6
+   },
+   "C": {
+    "gate_ok": true,
+    "slide_mm": 17.0,
+    "max_speed_mm_f": 278.6,
+    "max_dv_mm_f": 89.2,
+    "limit_over_deg": 0.0,
+    "hit_pos_sim_mm": [
+     678,
+     1577,
+     -88
+    ],
+    "target_iou": 1.0,
+    "max_pair": {
+     "iou": 0.357,
+     "with": "mia.st_rp"
+    },
+    "judge_overall": [
+     8,
+     8
+    ],
+    "judge_avg": 7.75,
+    "gpu_s": 0,
+    "agent_min_per_clip": 2.3
+   }
+  }
+ }
+}

@@ -2,6 +2,8 @@
 """Measurement gate for clips (WORKFLOW ch. 5, plan ch. 3.5): hard numbers, no judgement.
 
   python3 -I Tools/pipeline/anim_check.py [--char mia|bestie] [--assets run/assets] [--json OUT]
+        [--clips DIR]   measure the clips of DIR only (<char>_<clip>.bake.json, e.g. path A in run/assets/clips_pathA);
+                        pose files without a clip there are skipped and coverage is not reported
   go run ./Tools/bestia anim check            # the same, logged to docs/lab/runs.jsonl
 
 Reads <assets>/clips/<char>/<char>_<clip>.bake.json (sampled from the exported FBX after re-import) and checks:
@@ -258,6 +260,7 @@ def main():
     ap.add_argument("--char", action="append")
     ap.add_argument("--assets", default=str(REPO / "run" / "assets"))
     ap.add_argument("--json")
+    ap.add_argument("--clips", help="directory of <char>_<clip>.bake.json to measure instead of <assets>/clips/<char>")
     ap.add_argument("--lock", action="store_true", help="record the current targets as the spec")
     a = ap.parse_args()
     chars = a.char or ["mia", "bestie"]
@@ -278,7 +281,9 @@ def main():
             if pf.stem.startswith("_"):
                 continue
             spec = load(pf)
-            bp = Path(a.assets) / "clips" / char / f"{char}_{pf.stem}.bake.json"
+            bp = (Path(a.clips) if a.clips else Path(a.assets) / "clips" / char) / f"{char}_{pf.stem}.bake.json"
+            if a.clips and not bp.exists():
+                continue
             if not bp.exists():
                 results.append({"clip": f"{char}_{pf.stem}", "ok": False, "fails": ["missing: no exported clip"],
                                 "metrics": {}})
@@ -304,7 +309,7 @@ def main():
     print(f"anim check: {passed}/{len(results)} clips pass")
     # coverage of plan ch. 1.4 (83 clips per fighter): reported, not part of the exit code, so a fighter in progress
     # still gets its finished clips measured
-    cov = [coverage(c, REPO / "Tools" / "pipeline" / "poses" / c) for c in chars]
+    cov = [] if a.clips else [coverage(c, REPO / "Tools" / "pipeline" / "poses" / c) for c in chars]
     for c in cov:
         print(f"coverage {c['char']}: {c['present']}/{c['listed']} clips of clip_list.json"
               + (f"; missing {', '.join(c['missing'])}" if c["missing"] else "")

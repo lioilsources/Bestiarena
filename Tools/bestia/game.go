@@ -162,7 +162,16 @@ func (e engine) record(args []string) error {
 	if err != nil {
 		return err
 	}
-	frames := filepath.Join(dir, "frames")
+	// frames go to the internal disk: tens of thousands of JPEGs on the external run/ disk stalled the game
+	// thread behind the writes (watchdog hang in the showcase's film, docs/overeni.md); only the video lands in run/
+	frames, err := filepath.Abs(filepath.Join("Saved/BestiaRecord", stamp))
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(frames)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return err
+	}
 	if err := os.MkdirAll(frames, 0o755); err != nil {
 		return err
 	}
@@ -205,7 +214,9 @@ func (e engine) record(args []string) error {
 	dur := probeSeconds(mp4)
 	// keep three frames as stills, drop the rest (thousands of JPEGs)
 	for _, k := range []int{n / 6, n / 2, n - 1} {
-		_ = os.Rename(filepath.Join(frames, fmt.Sprintf("frame_%05d.jpg", k)), filepath.Join(dir, fmt.Sprintf("still_%05d.jpg", k)))
+		if b, err := os.ReadFile(filepath.Join(frames, fmt.Sprintf("frame_%05d.jpg", k))); err == nil { // frames are on another disk
+			_ = os.WriteFile(filepath.Join(dir, fmt.Sprintf("still_%05d.jpg", k)), b, 0o644)
+		}
 	}
 	_ = os.RemoveAll(frames)
 	fmt.Printf("ue record: %s (%.1f s video, %d frames %dx%d, %.1f MB; capture %.0f s, encode %.0f s)\n", mp4, dur, n, resX, resY,

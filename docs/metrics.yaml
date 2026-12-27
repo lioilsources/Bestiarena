@@ -35,6 +35,9 @@ sim_test_s:
     - value: "8.3"
       at: 2026-12-27T02:06
       commit: 9906a0a
+    - value: "21.1"
+      at: 2026-12-27T18:21
+      commit: 618d9c8
 ue_build_s:
     - value: "1881.8"
       at: 2026-12-25T19:27
@@ -129,6 +132,9 @@ ue_build_s:
     - value: "520.0"
       at: 2026-12-27T17:21
       commit: 3dad0b9
+    - value: "1436.3"
+      at: 2026-12-27T18:44
+      commit: 618d9c8
 ue_levels_s:
     - value: "2023.8"
       at: 2026-12-25T20:01
@@ -295,3 +301,6 @@ ue_test_s:
     - value: "138.5"
       at: 2026-12-27T15:40
       commit: 88fd0f4
+    - value: "198.2"
+      at: 2026-12-27T18:47
+      commit: 618d9c8

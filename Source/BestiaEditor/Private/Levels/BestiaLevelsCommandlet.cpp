@@ -227,6 +227,8 @@ namespace
 		auto Add = [M](UMaterialExpression* E) { M->GetExpressionCollection().AddExpression(E); return E; };
 		M->SetShadingModel(MSM_Unlit);
 		M->BlendMode = BLEND_Translucent;
+		// an overlay on the fighters' skeletal meshes: without the usage flag the game falls back to the default material
+		M->bUsedWithSkeletalMesh = true;
 		UMaterialExpressionFresnel* Fr = NewObject<UMaterialExpressionFresnel>(M);
 		Fr->Exponent = 2.5f;
 		Add(Fr);

@@ -89,6 +89,13 @@ Jádro během příznaku běží dál stejným tempem (determinismus). Zpomalen�
 - `hit_zone`, `hit_side`, `face_down`, `power_hit`, `wall_hit`, `ground_hit` v `FighterState`.
 - Nové stupně AI: `beginner`, `easy`, `medium`, `hard`, `master` (výběr v menu, `-BestiaAI=`).
 
+## Stav assetů (27. 12.)
+- `anim check` 166/166, pokrytí 83/83 u obou postav, cíle zamčené (`Tools/pipeline/targets.lock.json`).
+- Siluety na síti: nejpodobnější pár mia `cr_rp`/`st_lp` 0,651, bestie `maul`/`st_rp` 0,653 (mez 0,75).
+- Soudci r4 (b008, 4 čerství soudci na postavu ve dvou dvojicích): mia 7,06 (dvojice 6,86 a 7,25), bestie 6,86 (6,71 a 7,03), žádný úder pod 6 (0/44). Cíl průměru 7 splněn u mia, u bestie chybí 0,14 (`docs/pipeline.md`, `docs/builds/b008/`).
+- Pózy generují `Tools/pipeline/gen_poses_mia.py` a `gen_poses_bestie.py` (reprodukovatelné).
+- Klipy, sítě, rig, zvuky a archy jsou ve sdíleném `run/assets` hlavního checkoutu; `assets verify` 296/296 řádků.
+
 ## Hotovo, když
 - [ ] engine test: každý z 83 klipů na postavu existuje, má délku z dat a kosti
 - [ ] nové stavy (`FS_WALL`, `FS_CRUMPLE`, `FS_GUARDBREAK`) hrají své klipy, `EV_GROUND` hraje `down_hit`

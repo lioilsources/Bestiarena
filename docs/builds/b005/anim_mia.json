@@ -1,0 +1,637 @@
+[
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_ch_lk",
+  "build": "b005",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 14,
+    "text": "HIT pose (knee up, foot forward, arm overhead) nearly the same as ss_rk f15 and st_rk f18."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_ch_rk",
+  "build": "b005",
+  "scores": {
+   "readability": 4,
+   "silhouette_match": 4,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 5,
+  "pass": false,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 16,
+    "text": "Kicking leg is foreshortened toward the camera and reads as a knee raise, not a high kick."
+   },
+   {
+    "criterion": "silhouette_match",
+    "frame": 16,
+    "text": "Target has leg fully extended horizontally at head height; clip keeps knee chambered with foot barely out."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 23,
+    "text": "Extension/retract shape repeats ch_lk and st_rk."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_cr_lk",
+  "build": "b005",
+  "scores": {
+   "readability": 4,
+   "silhouette_match": 5,
+   "anatomy": 6,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 6
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 14,
+    "text": "Lead foot only slides a short distance forward; the low kick is hard to see from across the room."
+   },
+   {
+    "criterion": "silhouette_match",
+    "frame": 14,
+    "text": "Target is a long low sweep with leg nearly straight; clip leg stays bent and close to the body."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_cr_lp",
+  "build": "b005",
+  "scores": {
+   "readability": 3,
+   "silhouette_match": 6,
+   "anatomy": 7,
+   "contact": 8,
+   "flow": 5,
+   "distinctness": 4
+  },
+  "overall": 6,
+  "pass": false,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 11,
+    "text": "Arm only drops to the side of the knee; no visible punch toward the opponent."
+   },
+   {
+    "criterion": "flow",
+    "frame": 11,
+    "text": "Total motion is tiny, wind-up, hit and recovery are indistinguishable."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 11,
+    "text": "Almost identical to the crouch idle pose in f1 and f26."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_cr_rk",
+  "build": "b005",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 6
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_cr_rp",
+  "build": "b005",
+  "scores": {
+   "readability": 8,
+   "silhouette_match": 8,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 8
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_ds_lk",
+  "build": "b005",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 5,
+   "contact": 6,
+   "flow": 5,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "anatomy",
+    "frame": 15,
+    "text": "Torso leans far back with hips off the floor and no hand support; reads as sitting on air."
+   },
+   {
+    "criterion": "flow",
+    "frame": 42,
+    "text": "Snaps from crouch in f36 to fully upright idle in f42."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 15,
+    "text": "Shape close to cr_lk and wu_lk HIT poses (seated low leg extension)."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_ds_rp",
+  "build": "b005",
+  "scores": {
+   "readability": 3,
+   "silhouette_match": 5,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 5,
+   "distinctness": 4
+  },
+  "overall": 5,
+  "pass": false,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 13,
+    "text": "Both fists stay together at the chest; no arm extends, the punch is not visible."
+   },
+   {
+    "criterion": "silhouette_match",
+    "frame": 13,
+    "text": "Target shows the striking arm reaching forward; clip keeps arms in guard."
+   },
+   {
+    "criterion": "flow",
+    "frame": 13,
+    "text": "No clear wind-up or extension, just a dip into a crouch and back."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 13,
+    "text": "Looks like a crouching guard, not a separate attack."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_jp_lk",
+  "build": "b005",
+  "scores": {
+   "readability": 4,
+   "silhouette_match": 6,
+   "anatomy": 5,
+   "contact": 6,
+   "flow": 6,
+   "distinctness": 6
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 9,
+    "text": "Legs are tucked and overlapping; direction of the kick is unclear."
+   },
+   {
+    "criterion": "anatomy",
+    "frame": 9,
+    "text": "Rear shin folds under/through the thigh, an odd twisted tuck that persists to f14."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_jp_lp",
+  "build": "b005",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 8,
+   "anatomy": 7,
+   "contact": 6,
+   "flow": 6,
+   "distinctness": 6
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_jp_rk",
+  "build": "b005",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 6,
+   "anatomy": 7,
+   "contact": 6,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 10,
+    "text": "Diagonal leg extension repeats cr_rk / ds_lk shape in the air."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_jp_rp",
+  "build": "b005",
+  "scores": {
+   "readability": 3,
+   "silhouette_match": 6,
+   "anatomy": 6,
+   "contact": 6,
+   "flow": 6,
+   "distinctness": 6
+  },
+  "overall": 6,
+  "pass": false,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 14,
+    "text": "Arms hang down limply with the torso hunched; does not read as a punch."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_pw_rk",
+  "build": "b005",
+  "scores": {
+   "readability": 7,
+   "silhouette_match": 8,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 6
+  },
+  "overall": 7,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_ss_rk",
+  "build": "b005",
+  "scores": {
+   "readability": 5,
+   "silhouette_match": 6,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 6,
+   "distinctness": 4
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 15,
+    "text": "Reads as a knee raise with the shin angled down rather than a kick out of a sidestep."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 12,
+    "text": "Frames f12-f23 are near copies of ch_lk and st_rk; no sidestep motion visible."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_st_lk",
+  "build": "b005",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 5,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "silhouette_match",
+    "frame": 14,
+    "text": "Target leg is straight and horizontal at hip height; clip leg is lower and bent at the knee."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 14,
+    "text": "Same chamber-and-extend shape as ch_lk."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_st_lp",
+  "build": "b005",
+  "scores": {
+   "readability": 8,
+   "silhouette_match": 8,
+   "anatomy": 8,
+   "contact": 8,
+   "flow": 7,
+   "distinctness": 6
+  },
+  "overall": 8,
+  "pass": true,
+  "unsure": false,
+  "notes": []
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_st_rk",
+  "build": "b005",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 6,
+   "anatomy": 7,
+   "contact": 7,
+   "flow": 7,
+   "distinctness": 4
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "distinctness",
+    "frame": 18,
+    "text": "Labelled a high kick but HIT pose is a mid front kick nearly identical to ch_lk f14 and ss_rk f15."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_st_rp",
+  "build": "b005",
+  "scores": {
+   "readability": 5,
+   "silhouette_match": 5,
+   "anatomy": 7,
+   "contact": 8,
+   "flow": 6,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 12,
+    "text": "Arm is bent with the fist pointing down, so the heavy high punch reads weaker than the jab."
+   },
+   {
+    "criterion": "silhouette_match",
+    "frame": 12,
+    "text": "Target arm is fully straight at shoulder height; clip arm stays bent and low."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 12,
+    "text": "Looks like a weaker version of st_lp rather than a distinct heavy punch."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_throw",
+  "build": "b005",
+  "scores": {
+   "readability": 5,
+   "silhouette_match": 7,
+   "anatomy": 5,
+   "contact": 6,
+   "flow": 6,
+   "distinctness": 7
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 23,
+    "text": "Without a partner the pull reads as the fighter doubling over, not as a throw."
+   },
+   {
+    "criterion": "anatomy",
+    "frame": 28,
+    "text": "Spine curls so far that the head drops below shoulder line while a knee rises into the chest."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_wu_lk",
+  "build": "b005",
+  "scores": {
+   "readability": 5,
+   "silhouette_match": 7,
+   "anatomy": 6,
+   "contact": 4,
+   "flow": 4,
+   "distinctness": 5
+  },
+  "overall": 5,
+  "pass": false,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "readability",
+    "frame": 12,
+    "text": "Short low kick from a seated pose; the target zone is not obvious."
+   },
+   {
+    "criterion": "contact",
+    "frame": 12,
+    "text": "Hips hover above the floor without support, rear hand does not reach the ground (f6-f15)."
+   },
+   {
+    "criterion": "flow",
+    "frame": 6,
+    "text": "Pops from lying flat in f1 to sitting up in f6 with no transition."
+   },
+   {
+    "criterion": "flow",
+    "frame": 34,
+    "text": "Snaps from crouch in f29 to fully upright idle in f34."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 12,
+    "text": "Seated low leg extension repeats ds_lk and cr_lk."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_wu_rk",
+  "build": "b005",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 7,
+   "anatomy": 6,
+   "contact": 6,
+   "flow": 4,
+   "distinctness": 5
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "flow",
+    "frame": 7,
+    "text": "Jumps from lying flat in f1 to half-sitting in f7 without a get-up phase."
+   },
+   {
+    "criterion": "flow",
+    "frame": 42,
+    "text": "Snaps from crouch in f36 to upright idle in f42."
+   },
+   {
+    "criterion": "distinctness",
+    "frame": 16,
+    "text": "Chambered knee with foot out, close to ch_lk and st_rk."
+   }
+  ]
+ },
+ {
+  "rubric": "animation",
+  "prompt_version": "anim-1",
+  "judge": "claude-opus-5-5",
+  "clip": "mia_wu_rp",
+  "build": "b005",
+  "scores": {
+   "readability": 6,
+   "silhouette_match": 8,
+   "anatomy": 7,
+   "contact": 6,
+   "flow": 4,
+   "distinctness": 6
+  },
+  "overall": 6,
+  "pass": true,
+  "unsure": false,
+  "notes": [
+   {
+    "criterion": "flow",
+    "frame": 7,
+    "text": "Jumps from lying flat in f1 to sitting in f7 without a get-up phase."
+   },
+   {
+    "criterion": "flow",
+    "frame": 42,
+    "text": "Snaps from crouch in f36 to upright idle in f42."
+   }
+  ]
+ }
+]

@@ -161,14 +161,13 @@ spočte IoU(cíl, klip ve snímku zásahu) pro obě kamery a do `<char>_silhouet
 `target_iou_min`, `target_iou_avg` a `max_pair` (nejpodobnější dvojice úderů, mez dál 0,75).
 `anim_check.py` hlásí pokrytí proti `Tools/pipeline/clip_list.json` (83 klipů na postavu; `{me}`, `{opp}`,
 `{power}` = `pw_rk` u mia, `pw_rp` u bestie; `a|b` = ten úder, který existuje): chybějící klipy, délky mimo zdroj
-snímků ze seznamu a klipy navíc. Pokrytí návratový kód nemění. U `idle` a `block`/`block_crouch` seznam délku
-nepředepisuje (smyčka a blockstun jsou podle postavy).
+snímků ze seznamu a klipy navíc. Pokrytí návratový kód nemění. U `idle` seznam délku nepředepisuje (smyčka);
+`block`/`block_crouch` trvají `{opp}.max.blockstun`, nejdelší blockstun soupeře (teď 20 snímků), kratší blockstun
+z klipu vyblenduje dřív (dřív bestie brala délku z jednoho úderu mia, `st_lk`, a to byla chyba).
 
 **Výsledky mia.** 54 nových souborů pózy (14 úderů M4/M5, 40 pohybů, reakcí, vstávání a prezentací), všech 83 klipů
 projde branou (`anim check`: 166/166 s bestie, pokrytí mia 83/83, bestie 83/83). Siluety na síti: nejpodobnější
-dvojice `cr_rp`/`st_lp` 0,651 (mez 0,75). Cílové IoU min 1,0, průměr 1,0: cíle jsou zatím přesně klíče zásahu,
-takže číslo jen hlídá, že se zásah klipu od cíle neodchýlí (při přečasování dat nebo úpravě klíčů klesne).
-Hodí se, až cíl přijde odjinud (obraz z cesty A, ruční póza).
+dvojice `cr_rp`/`st_lp` 0,651 (mez 0,75). Cílové IoU viz níže (zámek cílů).
 
 **Poučení z autorství (cesta C).** Mezi IK a FK nohou přepínat jen tam, kde FK póza odpovídá IK výsledku: přesné
 FK nohou ve stoji a podřepu jsou přečtené z upečených klipů (rotace `thigh/calf/foot` snímku 1), jinak IK
@@ -190,6 +189,49 @@ jako kost `bx_jaw`, takže otevření tlamy jde klipem bez tvarových klíčů.
 ```
 blender -b --factory-startup -P Tools/pipeline/face_shapes.py -- mia
 ```
+
+## M5a: generátory póz, zámek cílů, sada pro soudce, kola soudců (27. 12.)
+
+**Generátory.** Soubory póz nepíše nikdo ručně: `python3 -I Tools/pipeline/gen_poses_mia.py` (moduly
+`mia_gen_*.py`) a `python3 -I Tools/pipeline/gen_poses_bestie.py` je zapíšou celé znovu, dva běhy po sobě dají
+bajtově stejné soubory (pořadí přes slovníky, ne množiny). Ruční jsou jen `_lib.json` a `block*.json`.
+
+**Cíl napřed, zámek cílů.** Plán kap. 1.4: úder začíná siluetou a končí porovnáním s ní. V cestě C píše autor (agent)
+cílovou pózu jako první a klíč zásahu z ní odvodí, proto je IoU(cíl, zásah) 1,0 a samo o sobě nic neměří. Měřítkem
+se stává teprve tím, že cíl zůstane pevný: `Tools/pipeline/targets.lock.json` drží otisk (sha256) cíle každého
+úderu a `anim check` selže, když útok cíl nemá, když v zámku chybí, nebo když se cíl od zamčení změnil. Úprava
+klipu (přečasování dat, ladění klíčů, IK) se tak proti cíli opravdu změří; posunout cíl ke klipu jde jen vědomě
+(`python3 -I Tools/pipeline/anim_check.py --lock`, důvod do commitu). Nezávislý cíl (obraz z cesty A, ruční póza)
+přijde s L40S; pak IoU pod 1 je očekávané a mez se nastaví kalibrací.
+
+**Sada pro soudce.** `go run ./Tools/bestia anim kit [postava] --out run/judge/<kolo>` (`judge_kit.py`): na úder
+jeden obrázek, 8 snímků v mřížce 4×2 oříznutých kolem postavy (jeden výřez pro všechny snímky, pohyb zůstane
+vidět), pod nimi cíl z boku a zepředu a vedle silueta zásahu klipu ze stejných kamer, plus `index.json`.
+Dřívější pruh 8×1 zmenšil model soudce tak, že končetiny nebyly čitelné, a soudci porovnávali pohled 3/4
+s ortografickým cílem.
+
+**Kola soudců** (rubrika anim-1, čerství soudci Claude, verdikty v `docs/builds/b005`–`b008/`):
+
+| Kolo (build) | Sada | mia průměr, pod 6 | bestie průměr, pod 6 |
+|---|---|---|---|
+| r1 (b005) | pruh 8×1 | 6,14, 3/22 | 6,14, 4/22 |
+| r2 (b006) | pruh 8×1 | 6,73, 1/22 | 6,50, 0/22 |
+| r3 (b007) | pruh 8×1 | – | 6,09, 3/22 |
+| r4 (b008), dvojice 1 (`anim_<postava>_A/B.json`) | mřížka + siluety | 6,86, 0/22 | 6,71, 0/22 |
+| r4 (b008), dvojice 2 (`<postava>_scores_a/b.json`) | mřížka + siluety | 7,25, 0/22 | 7,03, 0/22 |
+| **r4 (b008), všichni 4 soudci** (`<postava>_avg.json`) | mřížka + siluety | **7,06, 0/22** | **6,86, 0/22** |
+
+Cíl M5a (průměr ≥ 7, nejvýš 10 % pod 6) se měří průměrem všech čtyř soudců r4 (dvě nezávislé dvojice, každý
+soudce čerstvý, stejná sada): podmínka „pod 6“ splněná u obou (0/44, všechny klipy `pass` u všech soudců),
+průměr splněný u mia (7,06), u bestie chybí 0,14 (6,86). Dvojice se liší o 0,3–0,4 bodu (první dvojice by
+nesplnila ani mia, druhá obě postavy), proto se nehlásí jedna z nich. r4 je poslední kolo M5a. `silhouette_match` je v r4 všude 8–9; body berou `distinctness`
+(mia: `ds_rp`≈`st_rp`, `jp_lk`≈`jp_rk`, `ch_lk`/`st_lk`/`cr_lk`; bestie: tři vzepětí `po_lp`/`po_rp`/`pr_rp`)
+a čitelnost (bestie `wu_rp` průnik hlavy do hrudi, `pr_rk` ocas nahoře u nízkého úderu, `st_rp` paže schovaná za
+tělem ve 3/4; mia `wu_lk`, `wu_rp` pěst se natáhne až po zásahu, `jp_rp`). Rozptyl mezi soudci je ±0,3–0,4
+(bestie r2 6,5 → r3 6,09 na podobných klipech), rubrika ještě neprošla kalibrací na 18 klipech (WORKFLOW kap. 5),
+takže číslo je druhé oko, ne brána. Otevřené vady: dosed `getup_roll_fwd` až snímek 18 z 22, lýtka mia vleže
+zvednutá o 200–300 mm, `wu_rk` bestie skluz zadních nohou 25 mm (mez 30), kyj bestie se v `pw_rp`/`st_rk` boří
+do podlahy (brána kolizi ocasu se zemí neměří).
 
 ## Co zbývá pro L40S (předávka `handoff/M3-5-l40s-pathA.md`)
 

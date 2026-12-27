@@ -377,4 +377,5 @@ def main():
                                              peak_rss_mb=C.peak_rss_mb(), blender=C.blender_version())))
 
 
-main()
+if __name__ == "__main__":  # retarget_smplx.py imports the rig and bake helpers
+    main()

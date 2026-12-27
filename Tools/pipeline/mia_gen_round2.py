@@ -139,11 +139,12 @@ def run():
 
     # st_rp: a cross: hips and shoulders turn in hard behind the rear fist, the rear heel pivots out
     reshape("st_rp", {"pelvis_mm": [0, -120, -80], "feet_rot": {"leg_r": [0, 0, 0]},
-                      "bones": {"pelvis": [4, 28, 0], "spine_02": [8, 0, 0], "spine_03": [2, 10, 0], "spine_04": [6, 12, 0],
+                      "bones": {"pelvis": [4, 24, 0], "spine_02": [8, 0, 0], "spine_03": [2, 10, 0], "spine_04": [6, 12, 0],
                                 "neck_01": [0, -18, 0], "head": [-8, -28, 0], "clavicle_r": [0, 0, 26], "upperarm_r": [22, 0, 32], "lowerarm_r": [0, 0, 0],
                                 "hand_r": [0, 0, -15], "upperarm_l": [-60, 0, -50], "lowerarm_l": [0, 0, -138], "bx_sash_01": [10, 0, 10]}},
             "start", "Standing right cross (high): she turns the hips and shoulders in hard behind the rear fist, the rear heel pivots out and the arm locks out across the centre line at the chin.",
-            top={"pivot_on_ball": ["leg_r"]})
+            top={"pivot_on_ball": ["leg_r"]},
+            rec={"hit-6": {"bones": {"upperarm_r": [-58, 0, 42], "lowerarm_r": [0, 0, 118]}}})
     # ds_rp: a body hook: low in the lunge, the rear arm bent square swings round at rib height
     reshape("ds_rp", {"feet_rot": {"leg_r": [24, 0, -8]},
                       "bones": {"pelvis": [12, 14, 0], "spine_02": [14, 0, 0], "spine_03": [2, 8, 0], "spine_04": [8, 14, 0], "head": [-14, -16, 0],

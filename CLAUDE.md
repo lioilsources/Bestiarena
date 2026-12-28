@@ -13,7 +13,7 @@ go test ./Tools/bestia
 go run ./Tools/bestia doctor      # stroj, engine, Metal, běžící procesy enginu
 ```
 Další: `ue build | assets | levels | sheet | package --platform mac|win64|linux | smoke | mcp smoke|game | record | perf | play`, `progress`, `lab report`,
-`release trailer | package` (M6: trailer, podpis ad hoc, ZIP do `run/share`; originalita `docs/originalita.md`, licence `docs/licence.md`).
+`release trailer | package` (M6: trailer, podpis ad hoc, ZIP do `run/share`; podpis Developer ID `docs/podpis.md`; originalita `docs/originalita.md`, licence `docs/licence.md`).
 Každý build, test a balíček se sám zapíše do `docs/lab/runs.jsonl` (projekt je laboratoř) a časy do `docs/metrics.yaml`.
 
 ## Mapa

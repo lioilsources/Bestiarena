@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// The engine replay set: 20 different matches, both fighters on both sides, every controller at least once.
+// The engine replay set: 20 different matches, every fighter on both sides, every controller at least once.
 func TestReplaySet(t *testing.T) {
 	set := replaySet()
 	if len(set) != replayCount {
@@ -28,7 +28,7 @@ func TestReplaySet(t *testing.T) {
 			t.Errorf("controller %s never plays", c)
 		}
 	}
-	if len(sides) != 4 {
+	if len(sides) != 2*len(fighterCodes()) || len(sides) < 4 {
 		t.Errorf("fighter sides covered: %v", sides)
 	}
 }
@@ -41,5 +41,18 @@ func TestCompareReplays(t *testing.T) {
 	}
 	if err := compareReplays([]byte("BestiaReplay r01-mia-easy-bestie-Spammer 0123456789abcdee"), want); err == nil {
 		t.Fatal("a different hash must fail")
+	}
+}
+
+// Every pair of fighters is judged, not only a roster of two.
+func TestMatchups(t *testing.T) {
+	if got := len(matchups([]string{"a", "b"})); got != 1 {
+		t.Errorf("2 fighters: %d matchups, want 1", got)
+	}
+	if got := len(matchups([]string{"a", "b", "c", "d"})); got != 6 {
+		t.Errorf("4 fighters: %d matchups, want 6", got)
+	}
+	if judgeMatches(2) != 100000 || judgeMatches(4) != 400000 {
+		t.Errorf("judge sizes %d and %d", judgeMatches(2), judgeMatches(4))
 	}
 }

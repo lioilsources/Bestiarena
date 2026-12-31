@@ -6,6 +6,7 @@ Standard library only. Frame sources a pose file may name:
                                             frame fields too: "mia.st_rp.recovery" (a whiff ending lasts the recovery)
   "frames_from": "mia.max.blockstun"        the largest value of that field over all moves of a fighter (a block lasts
                                             the longest blockstun the opponent can cause; shorter ones blend out early)
+  "frames_from": "opp.max.blockstun"        the same over all the other fighters
   "frames_from": "fighter.dash.frames"      a field of the clip's own fighter (Data/fighters/<char>.json)
   "frames_from": "sim.GETUP_FRAMES"         a constant of the core (Source/BestiaSim/Public/BestiaSim/Match.h)
   "frames_from": "jump.airtime"             frames in the air of the core's jump (jump.vy, jump.gravity)
@@ -35,6 +36,24 @@ def move(move_id):
 
 def fighter(char):
     return load(REPO / "Data" / "fighters" / f"{char}.json")
+
+
+def fighters():
+    """Codes of Data/fighters, in the core's order."""
+    return [p.stem for p in sorted((REPO / "Data" / "fighters").glob("*.json"))]
+
+
+def animated():
+    """Fighters that already have clips (a new one starts grey, with data only)."""
+    return [c for c in fighters() if (REPO / "Tools" / "pipeline" / "poses" / c).is_dir()]
+
+
+def power_move(char):
+    """Name of the fighter's power move (context "power"), or ""."""
+    for p in sorted((REPO / "Data" / "moves" / char).glob("*.json")):
+        if load(p)["context"] == "power":
+            return p.stem
+    return ""
 
 
 def sim_const(name):
@@ -67,6 +86,8 @@ def frames_from(char, ref):
         return sim_const(rest)
     if ref == "jump.airtime":
         return len(jump_heights(char))
+    if head == "opp":  # the longest over every possible opponent
+        return max(frames_from(char, f"{o}.{rest}") for o in fighters() if o != char)
     mid, field = ref.rsplit(".", 1)
     owner, name = mid.split(".", 1)
     if name == "max":

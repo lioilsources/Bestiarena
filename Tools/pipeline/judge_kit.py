@@ -21,6 +21,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script directory out
+import clip_timing as T  # noqa: E402
+
 TILE = 480
 LABEL_ROWS = 48  # render_sheets.py writes the frame label into the top rows (grey text down to ~row 40)
 
@@ -125,5 +128,5 @@ if __name__ == "__main__":
             argv.pop(i)
     if not argv:
         raise SystemExit(__doc__)
-    kit(argv[0], argv[1:] or ["mia", "bestie"], opt.get("--frames"),
+    kit(argv[0], argv[1:] or T.animated(), opt.get("--frames"),
         set(opt["--clips"].split(",")) if "--clips" in opt else None)

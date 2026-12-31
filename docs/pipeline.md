@@ -163,10 +163,10 @@ zamýšlená póza zásahu. `build_clips.py` z něj upeče jednosnímkový `<cha
 `bake.json` (`target_fbx`). `render_sheets.py` cíl vykreslí stejnou kamerou jako zásah (šedé řádky pod siluetami),
 spočte IoU(cíl, klip ve snímku zásahu) pro obě kamery a do `<char>_silhouettes.json` zapíše `targets`,
 `target_iou_min`, `target_iou_avg` a `max_pair` (nejpodobnější dvojice úderů, mez dál 0,75).
-`anim_check.py` hlásí pokrytí proti `Tools/pipeline/clip_list.json` (83 klipů na postavu; `{me}`, `{opp}`,
+`anim_check.py` hlásí pokrytí proti `Tools/pipeline/clip_list.json` (83 klipů na postavu; `{me}`,
 `{power}` = `pw_rk` u mia, `pw_rp` u bestie; `a|b` = ten úder, který existuje): chybějící klipy, délky mimo zdroj
 snímků ze seznamu a klipy navíc. Pokrytí návratový kód nemění. U `idle` seznam délku nepředepisuje (smyčka);
-`block`/`block_crouch` trvají `{opp}.max.blockstun`, nejdelší blockstun soupeře (teď 20 snímků), kratší blockstun
+`block`/`block_crouch` trvají `opp.max.blockstun`, nejdelší blockstun ze všech soupeřů (teď 20 snímků), kratší blockstun
 z klipu vyblenduje dřív (dřív bestie brala délku z jednoho úderu mia, `st_lk`, a to byla chyba).
 
 **Výsledky mia.** 54 nových souborů pózy (14 úderů M4/M5, 40 pohybů, reakcí, vstávání a prezentací), všech 83 klipů

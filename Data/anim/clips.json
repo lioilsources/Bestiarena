@@ -71,7 +71,8 @@
     "bestie": {
       "yaw_deg": -90,
       "scale": 0.85,
-      "forward_cm": -45
+      "forward_cm": -45,
+      "chest_cm": 95
     }
   },
   "sounds": {

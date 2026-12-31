@@ -27,7 +27,26 @@ const (
 	ownLicence   = "own work, Bestiarena (non-commercial, plans/ROZHODNUTI.md 3)"
 )
 
-var animChars = []string{"mia", "bestie"}
+// fighterCodes lists the fighters of Data/fighters by code, in the core's order (sorted by file name).
+func fighterCodes() []string {
+	files, _ := filepath.Glob(filepath.Join(repoRoot(), "Data", "fighters", "*.json"))
+	var codes []string
+	for _, f := range files {
+		codes = append(codes, strings.TrimSuffix(filepath.Base(f), ".json"))
+	}
+	return codes
+}
+
+// animChars are the fighters that already have clips; a new fighter starts grey, with data only.
+func animChars() []string {
+	var out []string
+	for _, c := range fighterCodes() {
+		if _, err := os.Stat(filepath.Join(repoRoot(), "Tools", "pipeline", "poses", c)); err == nil {
+			out = append(out, c)
+		}
+	}
+	return out
+}
 
 func blenderBin() string {
 	if b := os.Getenv("BESTIA_BLENDER"); b != "" {
@@ -92,7 +111,7 @@ func parseResults(out []byte) []map[string]any {
 func anim(sub string, rest []string) error {
 	chars := positional(rest)
 	if len(chars) == 0 {
-		chars = animChars
+		chars = animChars()
 	}
 	mesh := flag(rest, "--mesh")
 	if sub == "kit" {

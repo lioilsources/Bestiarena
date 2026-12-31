@@ -106,9 +106,13 @@ void ABestiaSession::LoadPresentation()
 		}
 		// try every name the game can ask for; DoesPackageExist keeps it cheap
 		static const TCHAR* const Fixed[] = {TEXT("round_1"), TEXT("round_2"), TEXT("round_3"), TEXT("round_final"), TEXT("fight"), TEXT("ko"), TEXT("time"),
-			TEXT("draw"), TEXT("perfect"), TEXT("win_mia"), TEXT("win_bestie"), TEXT("counter"), TEXT("launch"), TEXT("wall"), TEXT("clean"), TEXT("great"),
+			TEXT("draw"), TEXT("perfect"), TEXT("counter"), TEXT("launch"), TEXT("wall"), TEXT("clean"), TEXT("great"),
 			TEXT("title"), TEXT("choose"), TEXT("next"), TEXT("final_battle"), TEXT("versus"), TEXT("ladder_clear"), TEXT("ready"), TEXT("dome"), TEXT("roof"),
 			TEXT("grove"), TEXT("ending"), TEXT("chain_tone"), TEXT("ui_move"), TEXT("ui_ok"), TEXT("ui_back"), TEXT("slowmo"), TEXT("crowd_cheer")};
+		for (int32 K = 0; K < Match.Data().nfighters; ++K)
+		{
+			Names.AddUnique(FString(TEXT("win_")) + UTF8_TO_TCHAR(Match.Data().fighters[K].code));
+		}
 		for (const TCHAR* N : Fixed)
 		{
 			Names.AddUnique(N);
@@ -547,7 +551,7 @@ void ABestiaSession::ShotCamera(EBestiaShot S, const MatchState& St, FVector& Po
 	const FVector Fwd = FacingOf(F);
 	const FVector Side = FVector::CrossProduct(FVector::UpVector, Fwd);
 	const float T = static_cast<float>(ShotFrames);
-	const float Chest = FCStringAnsi::Strcmp(Match.Data().fighters[F.def].code, "bestie") == 0 ? 95.f : 125.f;
+	const float Chest = AnimConfig.Fighter(UTF8_TO_TCHAR(Match.Data().fighters[F.def].code)).ChestCm;
 	switch (S)
 	{
 	case EBestiaShot::Intro:

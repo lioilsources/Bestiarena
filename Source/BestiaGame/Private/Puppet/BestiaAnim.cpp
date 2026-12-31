@@ -74,6 +74,7 @@ bool FBestiaAnimConfig::Parse(const FString& Json, FString& Error)
 			F->TryGetNumberField(TEXT("yaw_deg"), Out.YawDeg);
 			F->TryGetNumberField(TEXT("scale"), Out.Scale);
 			F->TryGetNumberField(TEXT("forward_cm"), Out.ForwardCm);
+			F->TryGetNumberField(TEXT("chest_cm"), Out.ChestCm);
 		}
 	}
 	if (Root->TryGetObjectField(TEXT("sounds"), Obj))

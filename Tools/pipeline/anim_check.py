@@ -182,13 +182,9 @@ def check_clip(bake, sk, spec):
     return res
 
 
-POWER = {"mia": "pw_rk", "bestie": "pw_rp"}
-
-
 def fill(text, char):
-    """Placeholders of clip_list.json: {me}, {opp}, {power}; "a|b" in a move name picks the move that exists."""
-    opp = "bestie" if char == "mia" else "mia"
-    text = text.replace("{me}", char).replace("{opp}", opp).replace("{power}", POWER.get(char, ""))
+    """Placeholders of clip_list.json: {me}, {power}; "a|b" in a move name picks the move that exists."""
+    text = text.replace("{me}", char).replace("{power}", T.power_move(char))
     if "|" in text:
         who, rest = text.split(".", 1)
         names, field = rest.rsplit(".", 1)
@@ -263,7 +259,7 @@ def main():
     ap.add_argument("--clips", help="directory of <char>_<clip>.bake.json to measure instead of <assets>/clips/<char>")
     ap.add_argument("--lock", action="store_true", help="record the current targets as the spec")
     a = ap.parse_args()
-    chars = a.char or ["mia", "bestie"]
+    chars = a.char or T.animated()
     lock = load(LOCK) if LOCK.exists() else {}
     if a.lock:
         for char in chars:

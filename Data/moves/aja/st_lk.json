@@ -4,7 +4,7 @@
   "silhouette": "aja_st_lk",
   "context": "stand",
   "input": "LK",
-  "frames": { "startup": 14, "active": 3, "recovery": 14 },
+  "frames": { "startup": 14, "active": 3, "recovery": 12 },
   "level": "mid",
   "damage": 12,
   "hitstop": 8,

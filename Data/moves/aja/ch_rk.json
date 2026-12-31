@@ -4,7 +4,7 @@
   "silhouette": "aja_ch_rk",
   "context": "chain",
   "input": "RK",
-  "frames": { "startup": 17, "active": 3, "recovery": 24 },
+  "frames": { "startup": 17, "active": 3, "recovery": 23 },
   "level": "mid",
   "damage": 11,
   "hitstop": 10,

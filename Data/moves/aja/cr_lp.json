@@ -6,7 +6,7 @@
   "input": "LP",
   "frames": { "startup": 12, "active": 2, "recovery": 18 },
   "level": "low",
-  "damage": 5,
+  "damage": 6,
   "hitstop": 5,
   "blockstun": 12,
   "hitstun": 18,

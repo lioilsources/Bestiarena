@@ -2,7 +2,7 @@
   "code": "aja",
   "name": "Ája",
   "skeleton": "human",
-  "health": 161,
+  "health": 163,
   "weight": 105,
   "walk_fwd_mm": 30,
   "walk_back_mm": 26,

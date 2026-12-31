@@ -24,3 +24,10 @@ Olin: „je to lab, trackuj co můžeš“. Každý běh (GPU, build, test, gene
 co, kdy, stroj, model a verze, doba, paměť (VRAM, RAM), cena nebo energie, výsledek. Souhrny a grafy v `docs/lab/`.
 
 Olin: „pokračuj bez ptaní až do konce“. Zastavuje se jen u věcí, které chtějí jeho přihlášení, peníze nebo mazání.
+
+## 2026-12-31
+
+| # | Otázka | Rozhodnutí |
+|---|---|---|
+| 12 | Nové postavy | **Ája** (`aja`), bojovnice s velkým mečem, nová postava, Mia se nemění. Pak **Quad** (`quad`), kluk se **6 pažemi** a 2 nohama, původní návrh, ne Kálí. Plán: `plans/NOVE_POSTAVY.md`. |
+| 13 | Verze 1.0.0 | Vyjde dřív, nové postavy až do 1.1.0. |

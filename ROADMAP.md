@@ -17,6 +17,7 @@ Rozdíl mezi plánem a skutečným stavem k **31. 12. 2026**, ověřeno proti hl
 - [ ] M3-1 linka assetů na jednom řezu (wip, M3 9 / 15 bodů) (`PROGRESS.md`)
 - [ ] M3-5 cesta A: GVHMR na 6 videích, mesh bestie v klidové póze + UniRig, řádky do `runs.jsonl` (`handoff/M3-5-l40s-pathA.md`, `docs/pipeline.md`)
 - [ ] Engine testy klipů a nových stavů (`FS_WALL`, `FS_CRUMPLE`, `FS_GUARDBREAK`), kamery `CI_POWER`/`CI_KO` (`handoff/M4-assets.md`, `handoff/M5-assets.md`; checkboxy neověřeny)
+- [ ] Verze 1.1.0: nové postavy Ája (velký meč) a Quad (šest paží), etapy N0 až N7 (`plans/NOVE_POSTAVY.md`)
 
 ## Údržba
 

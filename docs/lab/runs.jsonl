@@ -456,3 +456,4 @@
 {"what":"data check","at":"2026-12-31T21:49:54+01:00","machine":"MacBookPro18,3, Apple M1 Pro, 32 GB, macOS 27.2.1","duration_s":0,"peak_rss_mb":2,"ok":true,"commit":"620bc0c"}
 {"what":"sim test","at":"2026-12-31T21:50:20+01:00","machine":"MacBookPro18,3, Apple M1 Pro, 32 GB, macOS 27.2.1","duration_s":8.6,"peak_rss_mb":163,"ok":true,"commit":"620bc0c"}
 {"what":"sim tourney","at":"2026-12-31T21:50:26+01:00","machine":"MacBookPro18,3, Apple M1 Pro, 32 GB, macOS 27.2.1","duration_s":6.2,"peak_rss_mb":2,"ok":true,"commit":"620bc0c","metrics":{"bounds_failed":0,"cores":10,"frames":27405236,"hash":"1d677ae32b45a1ce","matches":4000,"matches_per_s":7463,"peak_rss_mb":2,"seed":1,"sim_s":0.54,"stuck":0}}
+{"what":"test","at":"2026-12-31T22:16:53+01:00","machine":"MacBookPro18,3, Apple M1 Pro, 32 GB, macOS 27.2.1","duration_s":4047.4,"peak_rss_mb":1935,"ok":true,"commit":"1398192","engine":"5.9.0-61469031","metrics":{"replays_identical":20}}

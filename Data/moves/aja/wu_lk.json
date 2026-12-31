@@ -6,7 +6,7 @@
   "input": "LK",
   "frames": { "startup": 13, "active": 3, "recovery": 21 },
   "level": "low",
-  "damage": 11,
+  "damage": 9,
   "hitstop": 8,
   "blockstun": 12,
   "hitstun": 22,

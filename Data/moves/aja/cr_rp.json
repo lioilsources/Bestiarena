@@ -6,7 +6,7 @@
   "input": "RP",
   "frames": { "startup": 17, "active": 3, "recovery": 33 },
   "level": "mid",
-  "damage": 18,
+  "damage": 17,
   "hitstop": 10,
   "blockstun": 12,
   "hitstun": 30,

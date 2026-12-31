@@ -6,7 +6,7 @@
   "input": "RK",
   "frames": { "startup": 21, "active": 3, "recovery": 23 },
   "level": "high",
-  "damage": 24,
+  "damage": 20,
   "hitstop": 11,
   "blockstun": 15,
   "hitstun": 28,

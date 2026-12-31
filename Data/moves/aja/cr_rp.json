@@ -1,0 +1,26 @@
+{
+  "id": "aja.cr_rp",
+  "anim": "aja_cr_rp",
+  "silhouette": "aja_cr_rp",
+  "context": "crouch",
+  "input": "RP",
+  "frames": { "startup": 17, "active": 3, "recovery": 30 },
+  "level": "mid",
+  "damage": 15,
+  "hitstop": 10,
+  "blockstun": 12,
+  "hitstun": 30,
+  "on_counter": "none",
+  "reaction": "launch",
+  "pushback_mm": 0,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    { "f": [17, 19], "bone": "blade_mid", "r_mm": 110, "len_mm": 750 }
+  ],
+  "events": [
+    { "f": 17, "sfx": "blade_heavy", "fx": "spark_mid" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] }
+}

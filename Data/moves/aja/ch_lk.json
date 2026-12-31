@@ -1,0 +1,28 @@
+{
+  "id": "aja.ch_lk",
+  "anim": "aja_ch_lk",
+  "silhouette": "aja_ch_lk",
+  "context": "chain",
+  "input": "LK",
+  "frames": { "startup": 14, "active": 3, "recovery": 19 },
+  "level": "mid",
+  "damage": 9,
+  "hitstop": 8,
+  "blockstun": 13,
+  "hitstun": 22,
+  "on_counter": "stagger",
+  "reaction": "mid_heavy",
+  "pushback_mm": 150,
+  "tracks": "none",
+  "reach_assist_mm": 250,
+  "cancel": [
+    { "from": 16, "to": 20, "into": ["aja.ch_rk"] }
+  ],
+  "hit": [
+    { "f": [14, 16], "bone": "foot_l", "r_mm": 100, "len_mm": 700 }
+  ],
+  "events": [
+    { "f": 14, "sfx": "kick_light", "fx": "spark_mid" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "aja.pw_rk",
+  "anim": "aja_pw_rk",
+  "silhouette": "aja_pw_rk",
+  "context": "power",
+  "input": "RK",
+  "frames": { "startup": 29, "active": 4, "recovery": 33 },
+  "level": "mid",
+  "damage": 32,
+  "hitstop": 14,
+  "blockstun": 20,
+  "hitstun": 40,
+  "on_counter": "crumple",
+  "reaction": "crumple",
+  "pushback_mm": 600,
+  "tracks": "both",
+  "reach_assist_mm": 400,
+  "cancel": [],
+  "hit": [
+    { "f": [29, 29], "bone": "blade_hi", "r_mm": 120, "len_mm": 1000 },
+    { "f": [30, 31], "bone": "blade_mid", "r_mm": 120, "len_mm": 1200 },
+    { "f": [32, 32], "bone": "blade_lo", "r_mm": 120, "len_mm": 1000 }
+  ],
+  "events": [
+    { "f": 29, "sfx": "blade_heavy", "fx": "spark_mid" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] },
+  "cinematic": true,
+  "guard_damage": 65
+}

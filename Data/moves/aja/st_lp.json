@@ -1,0 +1,28 @@
+{
+  "id": "aja.st_lp",
+  "anim": "aja_st_lp",
+  "silhouette": "aja_st_lp",
+  "context": "stand",
+  "input": "LP",
+  "frames": { "startup": 12, "active": 2, "recovery": 14 },
+  "level": "high",
+  "damage": 7,
+  "hitstop": 6,
+  "blockstun": 12,
+  "hitstun": 22,
+  "on_counter": "stagger",
+  "reaction": "high_light",
+  "pushback_mm": 150,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [
+    { "from": 14, "to": 18, "into": ["aja.st_rp"] }
+  ],
+  "hit": [
+    { "f": [12, 13], "bone": "hilt", "r_mm": 85, "len_mm": 420 }
+  ],
+  "events": [
+    { "f": 12, "sfx": "hilt_light", "fx": "spark_high" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] }
+}

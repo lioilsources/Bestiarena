@@ -1,0 +1,26 @@
+{
+  "id": "aja.st_lk",
+  "anim": "aja_st_lk",
+  "silhouette": "aja_st_lk",
+  "context": "stand",
+  "input": "LK",
+  "frames": { "startup": 14, "active": 3, "recovery": 18 },
+  "level": "mid",
+  "damage": 11,
+  "hitstop": 8,
+  "blockstun": 12,
+  "hitstun": 20,
+  "on_counter": "none",
+  "reaction": "mid_light",
+  "pushback_mm": 500,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    { "f": [14, 16], "bone": "foot_l", "r_mm": 100, "len_mm": 480 }
+  ],
+  "events": [
+    { "f": 14, "sfx": "kick_light", "fx": "spark_mid" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] }
+}

@@ -4,7 +4,7 @@
   "silhouette": "aja_wu_rk",
   "context": "wakeup",
   "input": "RK",
-  "frames": { "startup": 18, "active": 3, "recovery": 26 },
+  "frames": { "startup": 18, "active": 3, "recovery": 21 },
   "level": "mid",
   "damage": 15,
   "hitstop": 9,

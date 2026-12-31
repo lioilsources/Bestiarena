@@ -4,7 +4,7 @@
   "silhouette": "aja_ds_rp",
   "context": "dash",
   "input": "RP",
-  "frames": { "startup": 15, "active": 3, "recovery": 23 },
+  "frames": { "startup": 15, "active": 3, "recovery": 21 },
   "level": "mid",
   "damage": 17,
   "hitstop": 10,

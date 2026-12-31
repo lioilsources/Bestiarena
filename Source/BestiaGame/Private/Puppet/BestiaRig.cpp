@@ -146,6 +146,7 @@ bool FBestiaRig::Load(const FString& Json, FString& Error, const FighterDef* Fit
 		Bones.Add(B);
 	}
 	Pelvis = Find(TEXT("pelvis"));
+	Weapon = Find(TEXT("bx_weapon"));
 	if (Pelvis < 0)
 	{
 		Error = TEXT("skeleton has no pelvis");
@@ -340,6 +341,13 @@ void FBestiaRig::Pose(const MatchState& S, const GameData& D, int32 I, FBestiaRi
 		TailP[B] = TorsoT(Bones[B].Tail);
 	}
 
+	// the hand strikes for the hilt and the blade; a blade strike puts the tip, not the hand, on the end of the capsule
+	const bool bBlade = Weapon >= 0 && StrikeBone.StartsWith(TEXT("blade_"));
+	auto Strikes = [&](const FLimb& Limb) {
+		return Limb.SimBone == StrikeBone || (Weapon >= 0 && Limb.SimBone == TEXT("hand_r") && (bBlade || StrikeBone == TEXT("hilt")));
+	};
+	const float BladeLen = Weapon >= 0 ? (Bones[Weapon].Tail - Bones[Weapon].Head).Size() : 0.f;
+
 	// jaw strikes lunge the head; tail strikes swing the tail chain towards the tip
 	if (Reach > 0.f && StrikeBone == TEXT("jaw") && HeadGroup.Num() > 0)
 	{
@@ -468,9 +476,10 @@ void FBestiaRig::Pose(const MatchState& S, const GameData& D, int32 I, FBestiaRi
 				Guard = TorsoT(Bones[Limb.B0].Head + FVector(bQuadruped ? 30 : 22, Bones[Limb.B0].Head.Y > 0 ? -12 : 12, bQuadruped ? 10 : 18));
 			}
 			Target = Guard;
-			if (Reach > 0.f && Limb.SimBone == StrikeBone)
+			if (Reach > 0.f && Strikes(Limb))
 			{
-				Target = FMath::Lerp(Guard, StrikeTip, Reach);
+				const FVector Hand = bBlade ? StrikeTip - (StrikeTip - J0).GetSafeNormal() * BladeLen : StrikeTip;
+				Target = FMath::Lerp(Guard, Hand, Reach);
 			}
 			else if (F.state == FS_THROWING || (F.state == FS_ATTACK && FD.moves[F.move].input == MI_THROW))
 			{
@@ -497,12 +506,28 @@ void FBestiaRig::Pose(const MatchState& S, const GameData& D, int32 I, FBestiaRi
 		Head[Limb.B2] = J2;
 	}
 
+	if (Weapon >= 0)
+	{
+		// carried upright, tilted forward; the swing brings it down onto the line to the tip
+		const FVector Grip = Head[Bones[Weapon].Parent];
+		const FVector Carry = Q.RotateVector(FVector(0.45f, 0.1f, 0.9f)).GetSafeNormal();
+		const FVector Swing = (StrikeTip - Grip).GetSafeNormal();
+		const FVector Dir = bBlade ? FMath::Lerp(Carry, Swing, Reach).GetSafeNormal() : Carry;
+		Head[Weapon] = Grip;
+		TailP[Weapon] = Grip + (Dir.IsNearlyZero() ? Carry : Dir) * BladeLen;
+		TailP[Weapon].Z = FMath::Max(TailP[Weapon].Z, 4.f - Height); // a fallen fighter's blade lies on the floor
+	}
+
 	Mem.bInit = true;
 	Mem.LastRound = S.round;
 	// nothing goes through the floor: a body that would (rolls, falls, the tail in the air) rests on its lowest point
 	float Lowest = 0.f;
 	for (int32 B : Segs)
 	{
+		if (B == Weapon)
+		{
+			continue; // a blade on the ground does not lift the body
+		}
 		Lowest = FMath::Min3(Lowest, static_cast<float>(Head[B].Z) + Height - Bones[B].R * 0.5f, static_cast<float>(TailP[B].Z) + Height - Bones[B].R * 0.5f);
 	}
 	const FVector Lift3(0, 0, -Lowest);

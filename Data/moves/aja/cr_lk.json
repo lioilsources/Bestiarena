@@ -4,7 +4,7 @@
   "silhouette": "aja_cr_lk",
   "context": "crouch",
   "input": "LK",
-  "frames": { "startup": 14, "active": 2, "recovery": 17 },
+  "frames": { "startup": 14, "active": 2, "recovery": 15 },
   "level": "low",
   "damage": 8,
   "hitstop": 6,

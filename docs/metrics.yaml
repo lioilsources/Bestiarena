@@ -45,6 +45,9 @@ sim_test_s:
     - value: "8.7"
       at: 2026-12-31T21:50
       commit: 620bc0c
+    - value: "8.1"
+      at: 2026-12-31T23:31
+      commit: 2cc57e6
 trailer_s:
     - value: "80.7"
       at: 2026-12-27T23:18

@@ -13,6 +13,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -336,7 +337,7 @@ func (e engine) perf(args []string) error {
 // one core step per frame, so the same script gives the same game. Output: events.jsonl, shots and the log in --out.
 func (e engine) play(args []string) error {
 	if len(args) == 0 || strings.HasPrefix(args[0], "--") {
-		return errors.New("usage: ue play <script> [--out DIR] [--mode title|vs|training|demo|versus|ladder|film] [--frames N] [--res WxH] [--editor]")
+		return errors.New("usage: ue play <script> [--out DIR] [--mode title|vs|training|demo|versus|ladder|film] [--p1 CODE] [--p2 CODE] [--no-intro] [--frames N] [--res WxH] [--editor]")
 	}
 	script, err := filepath.Abs(args[0])
 	if err != nil {
@@ -370,9 +371,21 @@ func (e engine) play(args []string) error {
 	if mode == "" {
 		mode = "title"
 	}
+	gameArgs := []string{"-BestiaMode=" + mode, "-BestiaScript=" + script, "-BestiaEvents=" + events, "-BestiaFrames=" + frames}
+	for side, opt := range map[string]string{"-BestiaP1=": "--p1", "-BestiaP2=": "--p2"} {
+		if code := flag(args, opt); code != "" {
+			if !slices.Contains(fighterCodes(), code) {
+				return fmt.Errorf("ue play: no fighter %q in Data/fighters", code)
+			}
+			gameArgs = append(gameArgs, side+code)
+		}
+	}
+	if hasFlag(args, "--no-intro") {
+		gameArgs = append(gameArgs, "-BestiaNoIntro")
+	}
 	n, _ := strconv.Atoi(frames)
 	log, runErr := e.runGame(gameRun{name: "ue-play", resX: resX, resY: resY, packaged: !hasFlag(args, "--editor"), limit: time.Duration(n/60*3+180) * time.Second,
-		args: []string{"-BestiaMode=" + mode, "-BestiaScript=" + script, "-BestiaEvents=" + events, "-BestiaFrames=" + frames}})
+		args: gameArgs})
 	_ = os.WriteFile(filepath.Join(out, "game.log"), log, 0o644)
 	shots, _ := filepath.Glob(filepath.Join(out, "*.png"))
 	sort.Strings(shots)

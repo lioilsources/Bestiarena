@@ -1,6 +1,6 @@
 # One item = one scope point of BESTIARENA_PLAN ch. 5. size: S = 1, M = 2, L = 4, set once.
 # status: todo | wip | hotovo | blokováno | čeká na Olina | ověřeno (Olin only). Regenerate: go run ./Tools/bestia progress
-milestones: [M0, M1, M2, M3, M4, M5, M6]
+milestones: [M0, M1, M2, M3, M4, M5, M6, M7]
 
 notes:
   - "Rozhodnutí Olina z 25. 12. jsou v plans/ROZHODNUTI.md: veřejné repo, nic na NAS (run/ je symlink na externí disk), kódy postav mia a bestie, platformy macOS, Windows a Linux (M0 balí jen Mac)."
@@ -57,3 +57,11 @@ items:
   - {id: M6-4, milestone: M6, name: "trailer z filmařského režimu a prohlídky (60 až 90 s, hudba, titulní a závěrečná karta)", size: S, status: hotovo, done: 2026-12-27, evidence: "go run ./Tools/bestia release trailer: run/share/bestiarena-trailer.mp4 (80,7 s, 720p) a -540p.mp4 (18,3 MB) ze záznamu 20261227-220929"}
   - {id: M6-5, milestone: M6, name: "balíček: bundle id com.ol1n.bestiarena, podpis ad hoc, smoke, ZIP přes ditto, sha256, draft GitHub Release", size: S, status: hotovo, done: 2026-12-27, evidence: "go run ./Tools/bestia release package: run/share/Bestiarena-1.0.0-mac-arm64.zip (255,1 MB, sha256 f8b69cd6…329b0), smoke PASS; draft release v1.0.0"}
   - {id: M6-6, milestone: M6, name: "podpis Developer ID, notarizace a zveřejnění vydání", size: S, status: "čeká na Olina", evidence: "na Macu není certifikát Developer ID Application ani notarizační profil; zveřejnění draftu je rozhodnutí Olina"}
+  - {id: M7-N0, milestone: M7, name: "nové postavy (plans/NOVE_POSTAVY.md): základ pro víc než dvě postavy", size: S, status: hotovo, done: 2027-01-01, evidence: "PR 17; go test ./Tools/bestia (TestMatchups); go run ./Tools/bestia test (otisky beze změny)"}
+  - {id: M7-N1, milestone: M7, name: "Ája v šedém: data, 22 úderů, kostra s mečem, rovnováha", size: M, status: hotovo, done: 2027-01-01, evidence: "sim test (1130 scénářů); sim tourney 900 000 zápasů, seed 3: Ája 47,4 až 53,6 % na všech stupních; ue test; ue play --p1 aja (čepel sleduje kapsle úderu)"}
+  - {id: M7-N2, milestone: M7, name: "Ája vzhled: tři koncepty, STOP (vybírá Olin), síť, meč, řez klipů", size: M, status: todo}
+  - {id: M7-N3, milestone: M7, name: "Ája celá: 83 klipů, soudci, zvuky, závěr žebříku", size: L, status: todo}
+  - {id: M7-N4, milestone: M7, name: "Quad v šedém: nejdřív zkouška sítě se šesti pažemi, pak data a rovnováha", size: M, status: todo}
+  - {id: M7-N5, milestone: M7, name: "Quad vzhled: tři koncepty, STOP (vybírá Olin), síť, řez klipů", size: M, status: todo}
+  - {id: M7-N6, milestone: M7, name: "Quad celý: 83 klipů, soudci, zvuky, závěr žebříku", size: L, status: todo}
+  - {id: M7-N7, milestone: M7, name: "vydání 1.1.0: výběr postavy, žebřík, čerstvý hráč, balíček, trailer", size: M, status: todo}

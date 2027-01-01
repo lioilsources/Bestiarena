@@ -16,7 +16,7 @@
     "degrees": { "light": 14, "heavy": 24 },
     "frames": 12
   },
-  "trails": { "frames": 9, "mia": [0.3, 1.6, 4.0], "bestie": [4.0, 0.6, 2.4] },
+  "trails": { "frames": 9, "mia": [0.3, 1.6, 4.0], "bestie": [4.0, 0.6, 2.4], "aja": [3.6, 2.2, 0.4] },
   "camera": {
     "throw_dist": 360, "big_dist": 300, "ko_dist": 330, "win_dist": 400, "intro_dist": 260,
     "ko_replay_frames": 42, "ko_slowmo": 3, "blend_frames": 12

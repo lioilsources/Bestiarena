@@ -78,6 +78,7 @@ private:
 	TArray<int32> Tail;      // tail chain (bestie), base first
 	TArray<int32> HeadGroup; // neck and head bones for jaw strikes
 	int32 Pelvis = -1;
+	int32 Weapon = -1;       // bx_weapon: a rigid blade in the right hand
 	float CrouchDrop = 40.f, IdleDrop = 4.f, StepCm = 18.f;
 	bool bQuadruped = false;
 	float Scale = 1.f;

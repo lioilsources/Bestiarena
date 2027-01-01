@@ -1,0 +1,28 @@
+{
+  "id": "aja.throw",
+  "anim": "aja_throw",
+  "silhouette": "aja_throw",
+  "context": "throw",
+  "input": "LP+LK",
+  "frames": { "startup": 13, "active": 2, "recovery": 27 },
+  "level": "throw",
+  "damage": 27,
+  "hitstop": 0,
+  "blockstun": 0,
+  "hitstun": 0,
+  "on_counter": "none",
+  "reaction": "throw",
+  "pushback_mm": 0,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    { "f": [13, 14], "bone": "hand_l", "r_mm": 120, "len_mm": 300 }
+  ],
+  "events": [
+    { "f": 13, "sfx": "throw", "fx": "dust" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] },
+  "break_window": 20,
+  "pair": { "gap_mm": 80, "attacker_clip": "throw_hit", "victim_clip": "thrown" }
+}

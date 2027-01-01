@@ -1,0 +1,26 @@
+{
+  "id": "aja.wu_lk",
+  "anim": "aja_wu_lk",
+  "silhouette": "aja_wu_lk",
+  "context": "wakeup",
+  "input": "LK",
+  "frames": { "startup": 13, "active": 3, "recovery": 21 },
+  "level": "low",
+  "damage": 9,
+  "hitstop": 8,
+  "blockstun": 12,
+  "hitstun": 22,
+  "on_counter": "knockdown",
+  "reaction": "low_heavy",
+  "pushback_mm": 300,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    { "f": [13, 15], "bone": "foot_l", "r_mm": 100, "len_mm": 500 }
+  ],
+  "events": [
+    { "f": 13, "sfx": "kick_light", "fx": "spark_low" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] }
+}

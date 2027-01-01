@@ -1,0 +1,29 @@
+{
+  "id": "aja.st_rp",
+  "anim": "aja_st_rp",
+  "silhouette": "aja_st_rp",
+  "context": "stand",
+  "input": "RP",
+  "frames": { "startup": 16, "active": 3, "recovery": 17 },
+  "level": "mid",
+  "damage": 9,
+  "hitstop": 9,
+  "blockstun": 14,
+  "hitstun": 21,
+  "on_counter": "stagger",
+  "reaction": "mid_heavy",
+  "pushback_mm": 280,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [
+    { "from": 18, "to": 22, "into": ["aja.ch_lk"] }
+  ],
+  "hit": [
+    { "f": [16, 16], "bone": "blade_hi", "r_mm": 90, "len_mm": 850 },
+    { "f": [17, 18], "bone": "blade_mid", "r_mm": 90, "len_mm": 1000 }
+  ],
+  "events": [
+    { "f": 16, "sfx": "blade_light", "fx": "spark_mid" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] }
+}

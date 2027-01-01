@@ -1,0 +1,26 @@
+{
+  "id": "aja.ds_rp",
+  "anim": "aja_ds_rp",
+  "silhouette": "aja_ds_rp",
+  "context": "dash",
+  "input": "RP",
+  "frames": { "startup": 15, "active": 3, "recovery": 22 },
+  "level": "mid",
+  "damage": 17,
+  "hitstop": 10,
+  "blockstun": 14,
+  "hitstun": 24,
+  "on_counter": "crumple",
+  "reaction": "mid_heavy",
+  "pushback_mm": 500,
+  "tracks": "none",
+  "reach_assist_mm": 200,
+  "cancel": [],
+  "hit": [
+    { "f": [15, 17], "bone": "blade_mid", "r_mm": 90, "len_mm": 650 }
+  ],
+  "events": [
+    { "f": 15, "sfx": "blade_heavy", "fx": "spark_mid" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] }
+}

@@ -15,6 +15,7 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 | M4 | 6 / 6 | 0 | 0 | 0 |
 | M5 | 15 / 20 | 0 | 5 | 0 |
 | M6 | 5 / 6 | 1 | 0 | 0 |
+| M7 | 3 / 19 | 0 | 0 | 16 |
 
 ## Odchylky a výklady plánu
 
@@ -34,6 +35,7 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 - 2026-12-25: 13 bodů
 - 2026-12-26: 31 bodů
 - 2026-12-27: 17 bodů
+- 2027-01-01: 3 bodů
 
 ## Položky
 
@@ -81,3 +83,11 @@ Velikost S = 1, M = 2, L = 4 body. **hotovo** jen s důkazem, který jde spustit
 | M6-4 | trailer z filmařského režimu a prohlídky (60 až 90 s, hudba, titulní a závěrečná karta) | S | hotovo | 2026-12-27 | go run ./Tools/bestia release trailer: run/share/bestiarena-trailer.mp4 (80,7 s, 720p) a -540p.mp4 (18,3 MB) ze záznamu 20261227-220929 |
 | M6-5 | balíček: bundle id com.ol1n.bestiarena, podpis ad hoc, smoke, ZIP přes ditto, sha256, draft GitHub Release | S | hotovo | 2026-12-27 | go run ./Tools/bestia release package: run/share/Bestiarena-1.0.0-mac-arm64.zip (255,1 MB, sha256 f8b69cd6…329b0), smoke PASS; draft release v1.0.0 |
 | M6-6 | podpis Developer ID, notarizace a zveřejnění vydání | S | čeká na Olina |  | na Macu není certifikát Developer ID Application ani notarizační profil; zveřejnění draftu je rozhodnutí Olina |
+| M7-N0 | nové postavy (plans/NOVE_POSTAVY.md): základ pro víc než dvě postavy | S | hotovo | 2027-01-01 | PR 17; go test ./Tools/bestia (TestMatchups); go run ./Tools/bestia test (otisky beze změny) |
+| M7-N1 | Ája v šedém: data, 22 úderů, kostra s mečem, rovnováha | M | hotovo | 2027-01-01 | sim test (1130 scénářů); sim tourney 900 000 zápasů, seed 3: Ája 47,4 až 53,6 % na všech stupních; ue test; ue play --p1 aja (čepel sleduje kapsle úderu) |
+| M7-N2 | Ája vzhled: tři koncepty, STOP (vybírá Olin), síť, meč, řez klipů | M | todo |  |  |
+| M7-N3 | Ája celá: 83 klipů, soudci, zvuky, závěr žebříku | L | todo |  |  |
+| M7-N4 | Quad v šedém: nejdřív zkouška sítě se šesti pažemi, pak data a rovnováha | M | todo |  |  |
+| M7-N5 | Quad vzhled: tři koncepty, STOP (vybírá Olin), síť, řez klipů | M | todo |  |  |
+| M7-N6 | Quad celý: 83 klipů, soudci, zvuky, závěr žebříku | L | todo |  |  |
+| M7-N7 | vydání 1.1.0: výběr postavy, žebřík, čerstvý hráč, balíček, trailer | M | todo |  |  |

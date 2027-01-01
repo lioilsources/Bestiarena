@@ -1,0 +1,26 @@
+{
+  "id": "aja.st_rk",
+  "anim": "aja_st_rk",
+  "silhouette": "aja_st_rk",
+  "context": "stand",
+  "input": "RK",
+  "frames": { "startup": 21, "active": 3, "recovery": 23 },
+  "level": "high",
+  "damage": 20,
+  "hitstop": 11,
+  "blockstun": 15,
+  "hitstun": 28,
+  "on_counter": "knockdown",
+  "reaction": "high_heavy",
+  "pushback_mm": 500,
+  "tracks": "both",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    { "f": [21, 23], "bone": "blade_hi", "r_mm": 100, "len_mm": 1150 }
+  ],
+  "events": [
+    { "f": 21, "sfx": "blade_heavy", "fx": "spark_high" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "aja.cr_lp",
+  "anim": "aja_cr_lp",
+  "silhouette": "aja_cr_lp",
+  "context": "crouch",
+  "input": "LP",
+  "frames": { "startup": 12, "active": 2, "recovery": 18 },
+  "level": "low",
+  "damage": 6,
+  "hitstop": 5,
+  "blockstun": 12,
+  "hitstun": 18,
+  "on_counter": "none",
+  "reaction": "low_light",
+  "pushback_mm": 200,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    { "f": [12, 13], "bone": "hilt", "r_mm": 80, "len_mm": 350 }
+  ],
+  "events": [
+    { "f": 12, "sfx": "hilt_light", "fx": "spark_low" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] }
+}

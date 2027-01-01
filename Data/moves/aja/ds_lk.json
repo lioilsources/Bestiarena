@@ -1,0 +1,26 @@
+{
+  "id": "aja.ds_lk",
+  "anim": "aja_ds_lk",
+  "silhouette": "aja_ds_lk",
+  "context": "dash",
+  "input": "LK",
+  "frames": { "startup": 19, "active": 4, "recovery": 25 },
+  "level": "low",
+  "damage": 13,
+  "hitstop": 8,
+  "blockstun": 12,
+  "hitstun": 28,
+  "on_counter": "knockdown",
+  "reaction": "knockdown",
+  "pushback_mm": 300,
+  "tracks": "none",
+  "reach_assist_mm": 0,
+  "cancel": [],
+  "hit": [
+    { "f": [19, 22], "bone": "blade_lo", "r_mm": 100, "len_mm": 800 }
+  ],
+  "events": [
+    { "f": 19, "sfx": "blade_light", "fx": "spark_low" }
+  ],
+  "generated": { "root_mm": [], "hit_track": [] }
+}

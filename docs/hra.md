@@ -83,7 +83,7 @@ go run ./Tools/bestia ue levels                       # mapy Empty a Arena (dóm
 go run ./Tools/bestia ue test                         # + 20 záznamů simcli přehraných smyčkou hry (Bestia.Game.ReplayParity)
 go run ./Tools/bestia ue record [--seconds 60] [--packaged]  # minutové video ukázky bez okna -> run/record/<čas>/demo-60s.mp4
 go run ./Tools/bestia ue perf [--res 1920x1200] [--packaged] # čas snímku p50/p95/p99, brána p95 < 16,7 ms
-go run ./Tools/bestia ue play skript.txt [--out DIR]  # skriptovaný vstup se snímky (soudce hráč)
+go run ./Tools/bestia ue play skript.txt [--out DIR] [--p1 aja --p2 mia] [--no-intro]  # skriptovaný vstup se snímky (soudce hráč)
 go run ./Tools/bestia ue sheet [--packaged]          # arch siluet úderů na meshi, brána: žádná dvojice nad 0,75 -> run/sheet/
 go run ./Tools/bestia ue mcp game                     # BestiaToolset v PIE: stav, kroky, záznam, snímek
 go run ./Tools/bestia ue record --showcase [--seconds N]  # přehlídka M5: titul, seznam úderů s galerií klipů, nastavení,

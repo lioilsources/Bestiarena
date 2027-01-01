@@ -291,7 +291,14 @@ void FBestiaRig::Pose(const MatchState& S, const GameData& D, int32 I, FBestiaRi
 		const MoveDef& M = FD.moves[F.move];
 		if (M.nhit > 0)
 		{
-			const HitDef& H = M.hit[0];
+			// a slash is several hit windows from high to low: follow the one of this frame (the first in the startup,
+			// the last in the recovery)
+			int32 Window = 0;
+			while (F.state == FS_ATTACK && Window + 1 < M.nhit && F.mf >= M.hit[Window + 1].f0)
+			{
+				++Window;
+			}
+			const HitDef& H = M.hit[Window];
 			StrikeBone = UTF8_TO_TCHAR(FD.bone_names[H.bone]);
 			const Local P = FD.pose[M.ctx][H.bone];
 			StrikeTip = SimLocal(Local{P.f + H.len, P.u, P.s});

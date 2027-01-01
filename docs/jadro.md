@@ -104,6 +104,13 @@ go run ./Tools/bestia data report                    # snímková data úderů
 - Slabiny k ladění v M4: Masher bere střední AI 87 %, Novice proti lehké 0 % (cíl 60 až 85 %),
   čas rozhoduje 59 % kol (táhnou to Turtle a Runner).
 
+## Výsledky N1 (900 000 zápasů, seed 3, tři postavy, 2 000 zápasů dvojice na stupeň, ±2,2)
+
+- `aja` proti `bestie`: beginner 48,1 %, easy 51,6 %, medium 52,6 %, hard 47,4 %, master 49,5 %.
+- `aja` proti `mia`: 48,5 / 48,3 / 53,6 / 52,8 / 48,2 %. `bestie` proti `mia`: 46,0 až 52,5 %. Ája má 160 zdraví.
+- Meč: kosti `hilt`, `blade_hi`, `blade_mid`, `blade_lo` jsou jen v datech postavy, kapsle vede od kosti vodorovně
+  vpřed. Mez se posuzuje u každé dvojice; počet zápasů proto roste se čtvercem počtu postav.
+
 ## Výsledky M5a (100 000 zápasů, seed 1, střídají se arény dome a roof)
 
 - Proti střední AI: Spammer 5,2 %, Turtle 0 %, Runner 0 %. Masher proti střední 58 %, proti těžké 20 %, mistrovi 6 %.

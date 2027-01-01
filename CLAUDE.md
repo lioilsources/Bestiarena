@@ -25,7 +25,7 @@ Každý build, test a balíček se sám zapíše do `docs/lab/runs.jsonl` (proje
 - `Data/` JSON (údery, postavy, AI, arény). `docs/overeni.md` výsledky míst OVĚŘ, `docs/metrics.yaml` časy.
 - `Data/skeleton/` kostry jako text, `Tools/pipeline/` Blender bez okna a měření klipů (`bestia anim …`): `docs/pipeline.md`.
 - `run/` (mimo git, symlink na externí disk MacBooku) logy, PID, reporty. Balíček v `Saved/StagedBuilds` (hra z externího disku visí, `docs/overeni.md`). `Content/` (mimo git) jen generované assety.
-- `plans/ROZHODNUTI.md` rozhodnutí Olina, mají přednost před plánem. Kódy postav: `mia`, `bestie`.
+- `plans/ROZHODNUTI.md` rozhodnutí Olina, mají přednost před plánem. Kódy postav: `mia`, `bestie`, `aja` (zatím šedá, `plans/NOVE_POSTAVY.md`).
 
 ## Invarianty
 - Jádro: žádná hlavička enginu (kromě `BestiaSimModule.cpp`), žádný `float`/`double`, čas ani náhoda mimo seed.

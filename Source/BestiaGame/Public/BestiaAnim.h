@@ -53,6 +53,7 @@ struct BESTIAGAME_API FBestiaAnimConfig
 		float YawDeg = 0.f;
 		float Scale = 1.f;
 		float ForwardCm = 0.f;
+		float ChestCm = 125.f; // where the cinematic cameras look
 	};
 	TMap<FString, FFighter> Fighters;
 	TMap<FName, TArray<FString>> Sounds;   // event -> sound names under /Game/Audio

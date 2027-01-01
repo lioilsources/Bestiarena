@@ -387,6 +387,8 @@ private:
 	void ReadMenuInput();
 	void Autopilot();
 	void StartLadderFight();
+	/** Fighter index of a ladder step: a named one, the mirror, or the next of the others in turn. */
+	int32 LadderOpponent(int32 Step) const;
 	void StartFilm();
 	void BeginFighterIntros();
 	void Announce(const FString& Line);

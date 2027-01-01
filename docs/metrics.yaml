@@ -42,6 +42,9 @@ sim_test_s:
     - value: "21.1"
       at: 2026-12-27T18:21
       commit: 618d9c8
+    - value: "8.7"
+      at: 2026-12-31T21:50
+      commit: 620bc0c
 trailer_s:
     - value: "80.7"
       at: 2026-12-27T23:18
@@ -146,6 +149,9 @@ ue_build_s:
     - value: "1308.5"
       at: 2026-12-27T21:48
       commit: 178c0b0
+    - value: "958.2"
+      at: 2026-12-31T23:37
+      commit: 5e82dda
 ue_levels_s:
     - value: "2023.8"
       at: 2026-12-25T20:01

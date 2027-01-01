@@ -147,18 +147,37 @@ void ABestiaSession::BeginFighterIntros()
 	StartShot(EBestiaShot::Intro, 100, 0, true);
 }
 
-void ABestiaSession::StartLadderFight()
+int32 ABestiaSession::LadderOpponent(int32 Step) const
 {
 	const GameData& D = Match.Data();
-	const FBestiaLadderStep& St = Present.Ladder.IsValidIndex(LadderStep) ? Present.Ladder[LadderStep] : FBestiaLadderStep();
 	const int32 NF = FMath::Max(1, D.nfighters);
-	SelFighter[0] = LadderFighter;
-	int32 Opp = D.fighter(TCHAR_TO_UTF8(*St.Opponent));
-	if (Opp < 0)
+	if (!Present.Ladder.IsValidIndex(Step) || NF < 2)
 	{
-		Opp = St.Opponent == TEXT("mirror") ? LadderFighter : (LadderFighter + 1) % NF;
+		return LadderFighter;
 	}
-	SelFighter[1] = Opp;
+	const FString& Name = Present.Ladder[Step].Opponent;
+	if (const int32 Named = D.fighter(TCHAR_TO_UTF8(*Name)); Named >= 0)
+	{
+		return Named;
+	}
+	if (Name == TEXT("mirror"))
+	{
+		return LadderFighter;
+	}
+	int32 Others = 0; // "other" steps before this one: each brings the next fighter
+	for (int32 K = 0; K < Step; ++K)
+	{
+		const FString& O = Present.Ladder[K].Opponent;
+		Others += O != TEXT("mirror") && D.fighter(TCHAR_TO_UTF8(*O)) < 0 ? 1 : 0;
+	}
+	return (LadderFighter + 1 + Others % (NF - 1)) % NF;
+}
+
+void ABestiaSession::StartLadderFight()
+{
+	const FBestiaLadderStep& St = Present.Ladder.IsValidIndex(LadderStep) ? Present.Ladder[LadderStep] : FBestiaLadderStep();
+	SelFighter[0] = LadderFighter;
+	SelFighter[1] = LadderOpponent(LadderStep);
 	for (int32 K = 0; K < AiCount(); ++K)
 	{
 		SelAi = AiName(K) == St.Ai ? K : SelAi;
@@ -976,12 +995,10 @@ void ABestiaSession::DrawScreen(UCanvas* C, float S)
 	{
 		HudBox(C, 0, 0, W, H, FLinearColor(0, 0, 0, 0.5f));
 		HudText(C, FString::Printf(TEXT("LADDER  -  %s"), *Code(LadderFighter)), W * 0.5f, H * 0.12f, 2.4f * S, FLinearColor::White, 0.5f);
-		const int32 NF = FMath::Max(1, D.nfighters);
 		for (int32 K = 0; K < Present.Ladder.Num(); ++K)
 		{
 			const FBestiaLadderStep& St = Present.Ladder[K];
-			int32 Opp = D.fighter(TCHAR_TO_UTF8(*St.Opponent));
-			Opp = Opp >= 0 ? Opp : (St.Opponent == TEXT("mirror") ? LadderFighter : (LadderFighter + 1) % NF);
+			const int32 Opp = LadderOpponent(K);
 			const int32 Ai = Present.Arenas.IsValidIndex(Present.ArenaIndex(St.Arena)) ? Present.ArenaIndex(St.Arena) : 0;
 			const FLinearColor Col = K < LadderStep ? FLinearColor(0.5f, 0.9f, 0.5f) : (K == LadderStep ? FLinearColor(1.f, 0.8f, 0.3f) : FLinearColor(0.7f, 0.7f, 0.7f));
 			const float Y = H * 0.32f + K * 90.f * S;

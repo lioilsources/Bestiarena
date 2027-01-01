@@ -32,10 +32,16 @@ type replaySpec struct {
 	seed           int
 }
 
-// replaySet covers both fighters on both sides, the three AI levels and every test bot.
+// replaySet covers every fighter on both sides, the three AI levels and every test bot.
 func replaySet() []replaySpec {
 	ctrl := []string{"easy", "medium", "hard", "Novice", "Masher", "Spammer", "Turtle", "Runner", "Random"}
-	fighters := [][2]string{{"mia", "bestie"}, {"bestie", "mia"}, {"mia", "mia"}, {"bestie", "bestie"}}
+	codes := fighterCodes()
+	var fighters [][2]string
+	for shift := range codes { // mirrors last, so every fighter meets another one first
+		for i, c := range codes {
+			fighters = append(fighters, [2]string{c, codes[(i+shift+1)%len(codes)]})
+		}
+	}
 	var out []replaySpec
 	for k := 0; len(out) < replayCount; k++ {
 		f := fighters[k%len(fighters)]

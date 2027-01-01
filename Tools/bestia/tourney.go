@@ -44,6 +44,21 @@ type tourneyOut struct {
 // entries give 500 per level, whose 95 % interval (+-4.4) is narrower than the 45 to 55 % band.
 const minMatchupSample = 450
 
+// judgeMatches is the tourney size that gives every matchup 500 matches per AI level: the roster pairs grow with the
+// square of the fighters (100 000 for two, 225 000 for three, 400 000 for four).
+func judgeMatches(fighters int) int { return 25000 * fighters * fighters }
+
+// matchups are the unordered pairs of different fighters.
+func matchups(fighters []string) [][2]string {
+	var out [][2]string
+	for i, a := range fighters {
+		for _, b := range fighters[i+1:] {
+			out = append(out, [2]string{a, b})
+		}
+	}
+	return out
+}
+
 var tourneySlots = []string{"beginner", "easy", "medium", "hard", "master", "Novice", "Masher", "Spammer", "Turtle", "Runner"}
 
 // simTourney: sim tourney [--matches N] [--seed S] [--threads T] [--strict]. Every ordered pair of the roster (fighter x
@@ -139,8 +154,8 @@ func slotIs(s string) func(string, string) bool {
 }
 
 func playSlot(f, slot string) bool { return aiSlot(f, slot) || slot == "Novice" }
-func aiSlot(_, slot string) bool  { return contains(aiLevels, slot) }
-func botSlot(f, slot string) bool { return !aiSlot(f, slot) }
+func aiSlot(_, slot string) bool   { return contains(aiLevels, slot) }
+func botSlot(f, slot string) bool  { return !aiSlot(f, slot) }
 
 // roundsOf sums rounds, timeouts and frames of the matches whose P1 and P2 pass the filters.
 func (t tourneyOut) roundsOf(p1, p2 func(fighter, slot string) bool) (rounds, timeouts, frames int64) {
@@ -206,10 +221,10 @@ func tourneySummary(t tourneyOut) (string, []string) {
 		w, d, l := t.cell(slotIs(bot), slotIs("medium"))
 		bound(pct(w, w+d+l) < 25, "%s wins %.1f %% against medium (under 25 %%)", bot, pct(w, w+d+l))
 	}
-	if len(fighters) == 2 {
+	for _, pair := range matchups(fighters) {
 		for _, lvl := range aiLevels {
-			f0 := fighters[0]
-			w, d, l := t.cell(func(f, s string) bool { return f == f0 && s == lvl }, func(f, s string) bool { return f != f0 && s == lvl })
+			f0, f1 := pair[0], pair[1]
+			w, d, l := t.cell(func(f, s string) bool { return f == f0 && s == lvl }, func(f, s string) bool { return f == f1 && s == lvl })
 			n := w + d + l
 			score := pct(2*w+d, 2*n)
 			// 95 % interval of a share from n matches: a 10 000-match tourney has about 80 per level, so +-11 %
@@ -219,12 +234,12 @@ func tourneySummary(t tourneyOut) (string, []string) {
 			}
 			if n < minMatchupSample {
 				// +-11 % from 80 matches cannot show a 10 % band: say so instead of passing or failing on noise
-				fmt.Fprintf(&b, "  ?    %s vs %s at %s: %.1f %% +- %.1f from %d matches: too few, judge with --matches 100000\n",
-					fighters[0], fighters[1], lvl, score, ci, n)
+				fmt.Fprintf(&b, "  ?    %s vs %s at %s: %.1f %% +- %.1f from %d matches: too few, judge with --matches %d\n",
+					f0, f1, lvl, score, ci, n, judgeMatches(len(fighters)))
 				continue
 			}
 			bound(score >= 45 && score <= 55, "%s vs %s at %s: %.1f %% +- %.1f from %d matches (45 to 55 %%, draws count half)",
-				fighters[0], fighters[1], lvl, score, ci, n)
+				f0, f1, lvl, score, ci, n)
 		}
 	}
 	b.WriteString("\nbounds (plan ch. 2.6, M4)\n")
@@ -232,7 +247,7 @@ func tourneySummary(t tourneyOut) (string, []string) {
 	band := func(win, n int64, lo, hi float64, minN int64, what string) {
 		share := pct(win, n)
 		if n < minN {
-			fmt.Fprintf(&b, "  ?    %s %.1f %% from %d matches (%.0f to %.0f %%): too few, judge with --matches 100000\n", what, share, n, lo, hi)
+			fmt.Fprintf(&b, "  ?    %s %.1f %% from %d matches (%.0f to %.0f %%): too few, judge with --matches %d\n", what, share, n, lo, hi, judgeMatches(len(fighters)))
 			return
 		}
 		bound(share >= lo && share <= hi, "%s %.1f %% from %d matches (%.0f to %.0f %%)", what, share, n, lo, hi)

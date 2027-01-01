@@ -1,5 +1,5 @@
 {
- "about": "The 83 clips per fighter of plan ch. 1.4 (v1, M5a). Clip file <fighter>_<name>; frame source as in a pose file (move, frames_from with {opp} = the other fighter, frames, root_motion). Pose files: Tools/pipeline/poses/<fighter>/<name>.json.",
+ "about": "The 83 clips per fighter of plan ch. 1.4 (v1, M5a). Clip file <fighter>_<name>; frame source as in a pose file (move, frames_from with opp = all other fighters, frames, root_motion). Pose files: Tools/pipeline/poses/<fighter>/<name>.json.",
  "groups": {
   "movement": [
    {
@@ -129,12 +129,12 @@
   "defense": [
    {
     "name": "block",
-    "frames_from": "{opp}.max.blockstun",
+    "frames_from": "opp.max.blockstun",
     "about": "the longest blockstun the opponent can cause; a shorter blockstun blends out early"
    },
    {
     "name": "block_crouch",
-    "frames_from": "{opp}.max.blockstun",
+    "frames_from": "opp.max.blockstun",
     "about": "the longest blockstun the opponent can cause; a shorter blockstun blends out early"
    },
    {

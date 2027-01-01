@@ -107,7 +107,7 @@ def contact(char, clips, clips_dir, out, mesh_fbx, tmp):
         hit = bake["anchors"]["hit"] if "move" in bake["spec"] else None
         arm = scene_for(bake["fbx"], mesh_fbx, False, (TILE, TILE))
         C.ground(12)
-        big = char == "bestie"
+        big = len(C.skeleton(char)["legs"]) > 2  # a quadruped with a tail needs a wider view
         cam = C.ortho_camera((5, -6, 2.6) if not big else (7, -8, 3.4), (0, 0, 0.95 if not big else 1.1),
                              2.2 if not big else 4.4)
         label = text("", (0, 0, 0), cam.data.ortho_scale * 0.06)

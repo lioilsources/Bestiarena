@@ -158,6 +158,9 @@ ue_build_s:
     - value: "1308.5"
       at: 2026-12-27T21:48
       commit: 178c0b0
+    - value: "958.2"
+      at: 2026-12-31T23:37
+      commit: 5e82dda
 ue_levels_s:
     - value: "2023.8"
       at: 2026-12-25T20:01

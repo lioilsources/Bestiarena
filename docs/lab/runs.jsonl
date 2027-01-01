@@ -486,3 +486,4 @@
 {"what":"ue play","at":"2027-01-01T02:18:32+01:00","machine":"MacBookPro18,3, Apple M1 Pro, 32 GB, macOS 27.2.1","duration_s":1415.6,"peak_rss_mb":1125,"ok":true,"commit":"143dad4","engine":"5.9.0-61469031"}
 {"what":"ue build","at":"2027-01-01T02:30:20+01:00","machine":"MacBookPro18,3, Apple M1 Pro, 32 GB, macOS 27.2.1","duration_s":670,"peak_rss_mb":1312,"ok":true,"commit":"143dad4","engine":"5.9.0-61469031"}
 {"what":"ue play","at":"2027-01-01T02:40:13+01:00","machine":"MacBookPro18,3, Apple M1 Pro, 32 GB, macOS 27.2.1","duration_s":577.8,"peak_rss_mb":1289,"ok":true,"commit":"143dad4","engine":"5.9.0-61469031"}
+{"what":"test","at":"2027-01-01T02:47:37+01:00","machine":"MacBookPro18,3, Apple M1 Pro, 32 GB, macOS 27.2.1","duration_s":384,"peak_rss_mb":1769,"ok":true,"commit":"c18b2a6","engine":"5.9.0-61469031","metrics":{"replays_identical":20}}
